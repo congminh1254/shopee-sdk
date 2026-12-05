@@ -622,7 +622,8 @@
     }
   ],
   "api_permission": [
-    "Shopee Video Management"
+    "Shopee Video Management",
+    "Video Content Platform - Meta"
   ],
   "path": "/api/v2/video/get_video_list",
   "related_documents": {
