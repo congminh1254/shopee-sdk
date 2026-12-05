@@ -7,6 +7,8 @@ import {
   DownloadFbsInvoicesResponse,
   DownloadInvoiceDocRequest,
   DownloadInvoiceDocResponse,
+  DownloadSellerInvoiceDocRequest,
+  DownloadSellerInvoiceDocResponse,
   GenerateFbsInvoicesRequest,
   GenerateFbsInvoicesResponse,
   GetBookingDetailRequest,
@@ -110,6 +112,28 @@ export class OrderManager extends BaseManager {
     return ShopeeFetch.fetch<DownloadInvoiceDocResponse>(
       this.config,
       "/order/download_invoice_doc",
+      {
+        method: "GET",
+        auth: true,
+        params: params,
+        request: options,
+      }
+    );
+  }
+  /**
+   * This endpoint is available only to Mart/Outlet sellers in Indonesia (ID). Sellers can download all invoice files using the Mart/Outlet shop ID, under which invoices for both Instant Mart and Outlet transactions are consolidated.
+   *
+   * @param {DownloadSellerInvoiceDocRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<DownloadSellerInvoiceDocResponse>} Promise resolving to the response
+   */
+  public async downloadSellerInvoiceDoc(
+    params: DownloadSellerInvoiceDocRequest,
+    options?: RequestOptions
+  ): Promise<DownloadSellerInvoiceDocResponse> {
+    return ShopeeFetch.fetch<DownloadSellerInvoiceDocResponse>(
+      this.config,
+      "/order/download_seller_invoice_doc",
       {
         method: "GET",
         auth: true,
