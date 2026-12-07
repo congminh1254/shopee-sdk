@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.16.0](https://github.com/congminh1254/shopee-sdk/compare/v2.15.0...v2.16.0) (2026-12-07)
+
+
+### Features
+
+* **order:** add download_seller_invoice_doc endpoint ([#330](https://github.com/congminh1254/shopee-sdk/issues/330)) ([b746cf8](https://github.com/congminh1254/shopee-sdk/commit/b746cf850343355e62de3d32777d67a397933b13))
+
 ## [2.15.0](https://github.com/congminh1254/shopee-sdk/compare/v2.14.1...v2.15.0) (2026-11-27)
 
 
