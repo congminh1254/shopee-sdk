@@ -1112,7 +1112,7 @@
                     "key": "JjPArWY"
                   },
                   {
-                    "description": "<p>Reason for adjustment.&nbsp;</p><p>Possible cases could be:</p><p>- Return Refund deduction or compensation</p><p>- logistic issue deduction or compensation</p><p>- marketing fee deduction</p><p>- payment related fee<br /></p>",
+                    "description": "<p>Reason for adjustment.&nbsp;</p><p>Possible cases could be:</p><p>- Return Refund deduction or compensation</p><p>- Return Handling Fee deduction</p><p>- Logistic Issue deduction or compensation</p><p>- Marketing Fee deduction</p><p>- Payment-related fee</p>",
                     "name": "adjustment_reason",
                     "sample": " ",
                     "type": "string",
@@ -1130,7 +1130,7 @@
                 "key": "BsnpBX"
               },
               {
-                "description": "<p>Final income seller can get from this order after deduct the order-level adjustment.<br /></p>",
+                "description": "<p>Final income seller can get from this order after deducting order-level adjustments.<br /></p>",
                 "name": "escrow_amount_after_adjustment",
                 "sample": "110.1",
                 "type": "float",
@@ -1990,6 +1990,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/payment/get_escrow_detail",
   "update_log_list": [
     {
+      "date": "2026-12-03",
+      "content": "Add Return Handling Fee deduction to adjustment_reason description to mention potential RHF Adjustment Escrow charge."
+    },
+    {
       "date": "2026-11-05",
       "content": "Added new escrow component: SSPL Service Fee"
     },
@@ -2004,10 +2008,6 @@
     {
       "date": "2026-07-31",
       "content": "update the type of the \"promotion_id\" and \"activity_id\" to uint64"
-    },
-    {
-      "date": "2026-07-23",
-      "content": "add \"voucher_from_external_party\" under \"order_income\""
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/payment/get_escrow_detail",

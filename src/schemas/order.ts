@@ -279,6 +279,62 @@ export interface DownloadInvoiceDocResponseData {
  */
 export type DownloadInvoiceDocResponse = FetchResponse<DownloadInvoiceDocResponseData>;
 /**
+ * Request parameters for download_seller_invoice_doc
+ *
+ * This endpoint is available only to Mart/Outlet sellers in Indonesia (ID). Sellers can download all invoice files using the Mart/Outlet shop ID, under which invoices for both Instant Mart and Outlet transactions are consolidated.
+ */
+export interface DownloadSellerInvoiceDocRequest {
+  /**
+   * Year of Invoice dateformatting: yyyy
+   */
+  year: number;
+  /**
+   * Month of Invoice dateformatting: mm
+   */
+  month: number;
+  /**
+   * Invoice cycle of each monthsample data: 1 or 2Details:1: Monthly Invoice Issuance (ID Region)
+   */
+  cycle: number;
+  /**
+   * 1 = pdf only2 = itemized billing only3 = both
+   */
+  file_type: number;
+}
+/**
+ * DownloadSellerInvoiceDocResult sub-interface for DownloadSellerInvoiceDocResponse
+ */
+export interface DownloadSellerInvoiceDocResult {
+  /**
+   * Link to download the Commercial (Master) Invoice PDF
+   */
+  commercial_invoice_link?: string;
+  /**
+   * Link to download the Tax Invoice PDF
+   */
+  tax_invoice_link?: string;
+  /**
+   * Links to download Itemized Billing
+   */
+  itemized_billing_links?: string[];
+}
+/**
+ * Response data payload for download_seller_invoice_doc
+ */
+export interface DownloadSellerInvoiceDocResponseData {
+  /**
+   * timestamp of the response.
+   */
+  timestamp?: string;
+  result_list?: DownloadSellerInvoiceDocResult[];
+}
+/**
+ * Response payload for download_seller_invoice_doc
+ *
+ * This endpoint is available only to Mart/Outlet sellers in Indonesia (ID). Sellers can download all invoice files using the Mart/Outlet shop ID, under which invoices for both Instant Mart and Outlet transactions are consolidated.
+ */
+export type DownloadSellerInvoiceDocResponse = FetchResponse<DownloadSellerInvoiceDocResponseData>;
+/**
  * GenerateFbsInvoicesBatchDownload sub-interface for GenerateFbsInvoicesRequest
  */
 export interface GenerateFbsInvoicesBatchDownload {

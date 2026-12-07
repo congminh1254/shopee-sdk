@@ -133,6 +133,48 @@ describe("OrderManager (Generated Tests)", () => {
     });
   });
 
+  describe("downloadSellerInvoiceDoc", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        year: 2025,
+        month: 12,
+        cycle: 1,
+        file_type: 1,
+      };
+      const exampleResponse = {
+        error: "invoice_unavailable",
+        message: "invoice is not available for the requested period",
+        timestamp: "2025-04-28T14:32:00Z",
+        request_id: "e3e3e7f36114ec70913ce20493bc5d00",
+        result_list: [
+          {
+            commercial_invoice_link: "link",
+            tax_invoice_link: "link",
+            itemized_billing_links: ["link"],
+          },
+        ],
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.downloadSellerInvoiceDoc(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/order/download_seller_invoice_doc", {
+        method: "GET",
+        auth: true,
+        params: exampleRequest,
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("generateFbsInvoices", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
