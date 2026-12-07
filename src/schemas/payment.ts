@@ -442,7 +442,7 @@ export interface GetEscrowDetailOrderAdjustment {
    */
   currency?: string;
   /**
-   * Reason for adjustment. Possible cases could be:- Return Refund deduction or compensation- logistic issue deduction or compensation- marketing fee deduction- payment related fee
+   * Reason for adjustment. Possible cases could be:- Return Refund deduction or compensation- Return Handling Fee deduction- Logistic Issue deduction or compensation- Marketing Fee deduction- Payment-related fee
    */
   adjustment_reason?: string;
 }
@@ -783,7 +783,7 @@ export interface GetEscrowDetailOrderIncome {
    */
   total_adjustment_amount?: number;
   /**
-   * Final income seller can get from this order after deduct the order-level adjustment.
+   * Final income seller can get from this order after deducting order-level adjustments.
    */
   escrow_amount_after_adjustment?: number;
   /**

@@ -392,7 +392,8 @@
   "api_permission": [
     "ERP System",
     "Seller In House System",
-    "Product Management"
+    "Product Management",
+    "Swam ERP"
   ],
   "path": "/api/v2/global_product/search_global_attribute_value_list",
   "related_documents": {

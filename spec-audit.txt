@@ -8,8 +8,8 @@ Strategy:
   2) HTTP methods must match spec definitions exactly
   3) Endpoint request/response must use explicit endpoint type definitions
   4) Spec request/response fields must exist in those endpoint types with exact names
-- Specs scanned: 464
-- SDK endpoints discovered: 462
+- Specs scanned: 465
+- SDK endpoints discovered: 463
 - Missing endpoints: 0
 - SDK endpoints not in spec: 0
 - Method mismatches: 0
@@ -17,7 +17,7 @@ Strategy:
 - Request field gaps: 0
 - Response field gaps: 8
 - Extra request fields: 0
-- Extra response fields: 31
+- Extra response fields: 32
 - Request type mismatches: 1
 - Response type mismatches: 2
 - Request optionality mismatches: 0
@@ -44,6 +44,7 @@ Extra response fields:
   - media.upload_video_part: warning
   - merchant.get_merchant_info: merchant_name, auth_time, expire_time, merchant_currency, merchant_region, is_upgraded_cbsc
   - merchant.get_shop_list_by_merchant: shop_list, shop_list.shop_id, shop_list.sip_affi_shops, shop_list.sip_affi_shops.affi_shop_id, more
+  - order.download_seller_invoice_doc: timestamp, result_list, result_list.commercial_invoice_link, result_list.tax_invoice_link, result_list.itemized_billing_links
   - order.generate_fbs_invoices: error_msg, result_list, result_list.request_id, result_list.fail_error, result_list.fail_message
   - order.get_buyer_invoice_info: invoice_info_list, invoice_info_list.order_sn, invoice_info_list.invoice_type, invoice_info_list.invoice_detail, invoice_info_list.invoice_detail.name, invoice_info_list.invoice_detail.email, invoice_info_list.invoice_detail.phone_number, invoice_info_list.invoice_detail.tax_id, invoice_info_list.invoice_detail.address, invoice_info_list.invoice_detail.id_card_address, invoice_info_list.invoice_detail.address_breakdown, invoice_info_list.invoice_detail.address_breakdown.region, invoice_info_list.invoice_detail.address_breakdown.state, invoice_info_list.invoice_detail.address_breakdown.city, invoice_info_list.invoice_detail.address_breakdown.town, invoice_info_list.invoice_detail.address_breakdown.postcode, invoice_info_list.invoice_detail.address_breakdown.detailed_address, invoice_info_list.invoice_detail.address_breakdown.additional_info, invoice_info_list.invoice_detail.address_breakdown.full_address, invoice_info_list.invoice_detail.company_head_office, invoice_info_list.invoice_detail.company_name, invoice_info_list.invoice_detail.company_branch_name, invoice_info_list.invoice_detail.company_branch_id, invoice_info_list.invoice_detail.company_type, invoice_info_list.invoice_detail.company_email, invoice_info_list.invoice_detail.company_tax_id, invoice_info_list.invoice_detail.company_address, invoice_info_list.invoice_detail.company_address_breakdown, invoice_info_list.invoice_detail.company_address_breakdown.company_region, invoice_info_list.invoice_detail.company_address_breakdown.company_state, invoice_info_list.invoice_detail.company_address_breakdown.company_city, invoice_info_list.invoice_detail.company_address_breakdown.company_district, invoice_info_list.invoice_detail.company_address_breakdown.company_town, invoice_info_list.invoice_detail.company_address_breakdown.company_postcode, invoice_info_list.invoice_detail.company_address_breakdown.company_detailed_address, invoice_info_list.invoice_detail.company_address_breakdown.company_additional_info, invoice_info_list.invoice_detail.company_address_breakdown.company_full_address, invoice_info_list.invoice_detail.household_address_breakdown, invoice_info_list.invoice_detail.household_address_breakdown.household_region, invoice_info_list.invoice_detail.household_address_breakdown.household_state, invoice_info_list.invoice_detail.household_address_breakdown.household_city, invoice_info_list.invoice_detail.household_address_breakdown.household_province, invoice_info_list.invoice_detail.household_address_breakdown.household_district, invoice_info_list.invoice_detail.household_address_breakdown.household_town, invoice_info_list.invoice_detail.household_address_breakdown.household_barangay, invoice_info_list.invoice_detail.household_address_breakdown.household_postcode, invoice_info_list.invoice_detail.household_address_breakdown.household_detailed_address, invoice_info_list.invoice_detail.household_address_breakdown.household_additional_info, invoice_info_list.invoice_detail.household_address_breakdown.household_full_address, invoice_info_list.invoice_detail.national_id, invoice_info_list.error, invoice_info_list.is_requested
   - order.get_fbs_invoices_result: error_msg, result_list, result_list.request_id, result_list.file_name, result_list.status
