@@ -1,5 +1,5 @@
 
-> @congminh1254/shopee-sdk@2.15.0 audit:specs
+> @congminh1254/shopee-sdk@2.16.0 audit:specs
 > tsx scripts/audit-specs.ts
 
 Shopee SDK Spec Audit
@@ -8,8 +8,8 @@ Strategy:
   2) HTTP methods must match spec definitions exactly
   3) Endpoint request/response must use explicit endpoint type definitions
   4) Spec request/response fields must exist in those endpoint types with exact names
-- Specs scanned: 465
-- SDK endpoints discovered: 463
+- Specs scanned: 473
+- SDK endpoints discovered: 471
 - Missing endpoints: 0
 - SDK endpoints not in spec: 0
 - Method mismatches: 0
