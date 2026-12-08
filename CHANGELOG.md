@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.17.0](https://github.com/congminh1254/shopee-sdk/compare/v2.16.0...v2.17.0) (2026-12-08)
+
+
+### Features
+
+* **fbs:** add 8 inbound request endpoints ([#334](https://github.com/congminh1254/shopee-sdk/issues/334)) ([4055763](https://github.com/congminh1254/shopee-sdk/commit/4055763dbabe5ce69529521d13b4d1c92d40c787))
+
 ## [2.16.0](https://github.com/congminh1254/shopee-sdk/compare/v2.15.0...v2.16.0) (2026-12-07)
 
 
