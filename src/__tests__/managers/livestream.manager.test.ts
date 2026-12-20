@@ -470,6 +470,18 @@ describe("LiveStreamManager", () => {
               shop_id: 456,
               name: "Test Product",
               image_url: "https://cf.shopee.sg/file/test.jpg",
+              price: {
+                currency: "SGD",
+                current_price: 10.99,
+                original_price: 15.99,
+              },
+              affiliate: {
+                commission_rate: 0.1,
+                is_campaign: true,
+                campaign_mcn_name: "Test MCN",
+                campaign_start_time: 1735870969,
+                campaign_end_time: 1735870969,
+              },
             },
           ],
         },
@@ -494,6 +506,8 @@ describe("LiveStreamManager", () => {
       });
 
       expect(result).toEqual(mockResponse);
+      expect(result.response.list?.[0]?.price?.current_price).toBe(10.99);
+      expect(result.response.list?.[0]?.affiliate?.commission_rate).toBe(0.1);
       expect(result.response.list).toHaveLength(1);
     });
   });
@@ -543,6 +557,18 @@ describe("LiveStreamManager", () => {
               shop_id: 456,
               name: "Recent Product",
               image_url: "https://cf.shopee.sg/file/recent.jpg",
+              price: {
+                currency: "SGD",
+                current_price: 9.99,
+                original_price: 12.99,
+              },
+              affiliate: {
+                commission_rate: 0.05,
+                is_campaign: false,
+                campaign_mcn_name: "",
+                campaign_start_time: 0,
+                campaign_end_time: 0,
+              },
             },
           ],
         },
@@ -565,6 +591,8 @@ describe("LiveStreamManager", () => {
       });
 
       expect(result).toEqual(mockResponse);
+      expect(result.response.list?.[0]?.price?.current_price).toBe(9.99);
+      expect(result.response.list?.[0]?.affiliate?.commission_rate).toBe(0.05);
     });
   });
 
@@ -583,6 +611,18 @@ describe("LiveStreamManager", () => {
               shop_id: 456,
               name: "Liked Product",
               image_url: "https://cf.shopee.sg/file/liked.jpg",
+              price: {
+                currency: "SGD",
+                current_price: 19.99,
+                original_price: 29.99,
+              },
+              affiliate: {
+                commission_rate: 0.15,
+                is_campaign: true,
+                campaign_mcn_name: "Popular MCN",
+                campaign_start_time: 1735870969,
+                campaign_end_time: 1735970969,
+              },
             },
           ],
         },
@@ -607,6 +647,8 @@ describe("LiveStreamManager", () => {
       });
 
       expect(result).toEqual(mockResponse);
+      expect(result.response.list?.[0]?.price?.current_price).toBe(19.99);
+      expect(result.response.list?.[0]?.affiliate?.commission_rate).toBe(0.15);
     });
   });
 
@@ -701,6 +743,18 @@ describe("LiveStreamManager", () => {
               shop_id: 456,
               name: "Set Item 1",
               image_url: "https://cf.shopee.sg/file/item1.jpg",
+              price: {
+                currency: "SGD",
+                current_price: 15.99,
+                original_price: 20.99,
+              },
+              affiliate: {
+                commission_rate: 0.1,
+                is_campaign: false,
+                campaign_mcn_name: "",
+                campaign_start_time: 0,
+                campaign_end_time: 0,
+              },
             },
           ],
         },
@@ -729,6 +783,8 @@ describe("LiveStreamManager", () => {
       );
 
       expect(result).toEqual(mockResponse);
+      expect(result.response.list?.[0]?.price?.current_price).toBe(15.99);
+      expect(result.response.list?.[0]?.affiliate?.commission_rate).toBe(0.1);
     });
   });
 
@@ -744,6 +800,11 @@ describe("LiveStreamManager", () => {
             shop_id: 456,
             name: "Displayed Product",
             image_url: "https://cf.shopee.sg/file/show.jpg",
+            price: {
+              currency: "SGD",
+              current_price: 25.99,
+              original_price: 35.99,
+            },
           },
         },
       };
@@ -763,6 +824,7 @@ describe("LiveStreamManager", () => {
       });
 
       expect(result).toEqual(mockResponse);
+      expect(result.response.item?.price?.current_price).toBe(25.99);
       expect(result.response.item).not.toBeNull();
     });
 
