@@ -37,7 +37,7 @@ describe("FollowPrizeManager (Generated Tests)", () => {
         max_price: 300,
       };
       const exampleResponse = {
-        campagin_id: 2365452,
+        campaign_id: 2365452,
       };
 
       mockFetch.mockResolvedValueOnce({

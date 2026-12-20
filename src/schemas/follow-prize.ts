@@ -68,7 +68,7 @@ export interface AddFollowPrizeResponseData {
   /**
    * The unique identifier for the created follow prize.
    */
-  campagin_id?: number;
+  campaign_id?: number;
 }
 /**
  * Response payload for add_follow_prize

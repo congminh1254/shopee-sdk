@@ -448,7 +448,7 @@
         "children": [
           {
             "description": "<p>The unique identifier for the created follow prize.<br /></p>",
-            "name": "campagin_id",
+            "name": "campaign_id",
             "sample": "2365452",
             "type": "int32",
             "required": null,
@@ -495,7 +495,7 @@
       "type": "JSON",
       "value": {
         "response": {
-          "campagin_id": 2365452
+          "campaign_id": 2365452
         },
         "error": "",
         "request_id": "70ef2c3c6e461cd4258f9962409634d5",
