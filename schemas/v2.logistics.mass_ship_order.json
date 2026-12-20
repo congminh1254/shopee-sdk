@@ -38,6 +38,22 @@
   "error_list": [
     {
       "name": "logistics.error_param",
+      "description": "You cannot arrange shipment because your KYC information is incomplete or rejected. Check details at: https://banhang.shopee.vn/edu/article/19798",
+      "solution": {
+        "content": "",
+        "raw_content": []
+      }
+    },
+    {
+      "name": "logistics.error_param",
+      "description": "You cannot arrange shipment because your KYC verification is pending approval. Check details at: https://banhang.shopee.vn/edu/article/19798",
+      "solution": {
+        "content": "",
+        "raw_content": []
+      }
+    },
+    {
+      "name": "logistics.error_param",
       "description": "Duplicate package number",
       "solution": null
     },

@@ -37,19 +37,55 @@
   "define": "This API checks whether a given shop_id is eligible to enroll in the Brazil Fulfilled-by-Shopee (FBS) service.",
   "error_list": [
     {
-      "name": "fbs_err_param",
+      "name": "FBS_ERR_PARAM",
       "description": "%v is invalid",
-      "solution": null
+      "solution": {
+        "content": "<p>One or more request parameters are missing or invalid. Refer to the message for details. For query_br_shop_invoice_error, page_no must be at least 1 and page_size must be between 1 and 100; both parameters are required.</p>",
+        "raw_content": [
+          {
+            "name": "paragraph",
+            "children": [
+              {
+                "data": "One or more request parameters are missing or invalid. Refer to the message for details. For query_br_shop_invoice_error, page_no must be at least 1 and page_size must be between 1 and 100; both parameters are required."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
-      "name": "fbs_err_record_not_found",
+      "name": "FBS_ERR_RECORD_NOT_FOUND",
       "description": "%v is not found",
-      "solution": null
+      "solution": {
+        "content": "<p>No record was found for the specified identifier. For query_br_sku_block_status, verify that shop_sku_id is a valid shop SKU (MPSKU), in the format {shop_item_id}_{shop_model_id}. A missing SKU record does not mean that the SKU is unblocked.</p>",
+        "raw_content": [
+          {
+            "name": "paragraph",
+            "children": [
+              {
+                "data": "No record was found for the specified identifier. For query_br_sku_block_status, verify that shop_sku_id is a valid shop SKU (MPSKU), in the format {shop_item_id}_{shop_model_id}. A missing SKU record does not mean that the SKU is unblocked."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
-      "name": "fbs_err_region_not_br",
+      "name": "FBS_ERR_REGION_NOT_BR",
       "description": "Region is not BR",
-      "solution": null
+      "solution": {
+        "content": "<p>This API only supports shops in Brazil (BR). Use an authorized BR shop_id.</p>",
+        "raw_content": [
+          {
+            "name": "paragraph",
+            "children": [
+              {
+                "data": "This API only supports shops in Brazil (BR). Use an authorized BR shop_id."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "name": "fbs_err_shop_sku_not_related",

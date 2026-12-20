@@ -5,6 +5,8 @@ import {
   DeleteVideoResponse,
   EditVideoInfoRequest,
   EditVideoInfoResponse,
+  GetAffiliatePdpVideoListRequest,
+  GetAffiliatePdpVideoListResponse,
   GetCoverListRequest,
   GetCoverListResponse,
   GetMetricTrendRequest,
@@ -13,6 +15,8 @@ import {
   GetOverviewPerformanceResponse,
   GetProdcutPerformanceListRequest,
   GetProdcutPerformanceListResponse,
+  GetProductPageVideoEligibilityRequest,
+  GetProductPageVideoEligibilityResponse,
   GetUserDemographicsRequest,
   GetUserDemographicsResponse,
   GetVideoDetailRequest,
@@ -31,6 +35,8 @@ import {
   GetVideoPerformanceListResponse,
   PostVideoRequest,
   PostVideoResponse,
+  UpdateProductPageVideoEligibilityRequest,
+  UpdateProductPageVideoEligibilityResponse,
 } from "../schemas/video.js";
 import { ShopeeConfig } from "../sdk.js";
 import { BaseManager } from "./base.manager.js";
@@ -75,6 +81,28 @@ export class VideoManager extends BaseManager {
       body: params,
       request: options,
     });
+  }
+  /**
+   * List affiliate videos linked to this shop's products that are candidates for product detail pages (PDPs) or have been removed by the shop. Candidate data comes from the previous day's snapshot. Use get_product_page_video_eligibility to check the current status before taking action.
+   *
+   * @param {GetAffiliatePdpVideoListRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<GetAffiliatePdpVideoListResponse>} Promise resolving to the response
+   */
+  public async getAffiliatePdpVideoList(
+    params: GetAffiliatePdpVideoListRequest,
+    options?: RequestOptions
+  ): Promise<GetAffiliatePdpVideoListResponse> {
+    return ShopeeFetch.fetch<GetAffiliatePdpVideoListResponse>(
+      this.config,
+      "/video/get_affiliate_pdp_video_list",
+      {
+        method: "GET",
+        auth: "user",
+        params: params,
+        request: options,
+      }
+    );
   }
   /**
    * You need to call v2.media.init_video_upload, v2.media.upload_video_part, and v2.media.complete_video_upload to upload the video, and call the v2.media.get_video_upload_result to get the video_upload_id of uploaded video. After the video is uploaded, obtain the frame-by-frame results and select a specific frame as the video cover.
@@ -148,6 +176,28 @@ export class VideoManager extends BaseManager {
     return ShopeeFetch.fetch<GetProdcutPerformanceListResponse>(
       this.config,
       "/video/get_prodcut_performance_list",
+      {
+        method: "GET",
+        auth: "user",
+        params: params,
+        request: options,
+      }
+    );
+  }
+  /**
+   * Check whether the authorized shop can remove an affiliate video from its product detail pages (PDPs) or undo a removal. This check does not change the video's status. A successful check can return is_eligible=false. See reason_code and reason_message for details.
+   *
+   * @param {GetProductPageVideoEligibilityRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<GetProductPageVideoEligibilityResponse>} Promise resolving to the response
+   */
+  public async getProductPageVideoEligibility(
+    params: GetProductPageVideoEligibilityRequest,
+    options?: RequestOptions
+  ): Promise<GetProductPageVideoEligibilityResponse> {
+    return ShopeeFetch.fetch<GetProductPageVideoEligibilityResponse>(
+      this.config,
+      "/video/get_product_page_video_eligibility",
       {
         method: "GET",
         auth: "user",
@@ -353,5 +403,27 @@ export class VideoManager extends BaseManager {
       body: params,
       request: options,
     });
+  }
+  /**
+   * Remove an affiliate video from this shop's product detail pages (PDPs) or undo its removal. The change applies to all current and future product links in this shop. Other shops are unaffected. Undoing removal does not guarantee placement. Pass shop_id in the URL query. Send only post_id and action in a single application/json object of at most 16 KiB.
+   *
+   * @param {UpdateProductPageVideoEligibilityRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<UpdateProductPageVideoEligibilityResponse>} Promise resolving to the response
+   */
+  public async updateProductPageVideoEligibility(
+    params: UpdateProductPageVideoEligibilityRequest,
+    options?: RequestOptions
+  ): Promise<UpdateProductPageVideoEligibilityResponse> {
+    return ShopeeFetch.fetch<UpdateProductPageVideoEligibilityResponse>(
+      this.config,
+      "/video/update_product_page_video_eligibility",
+      {
+        method: "POST",
+        auth: "user",
+        body: params,
+        request: options,
+      }
+    );
   }
 }

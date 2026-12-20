@@ -1049,7 +1049,13 @@
   ],
   "path": "/api/v2/fbs/create_inbound_request",
   "related_documents": {
-    "developer_guides": [],
+    "developer_guides": [
+      {
+        "document_id": 769,
+        "title": "Shopee FBS Inbound Open API Integration Guide",
+        "status": 1
+      }
+    ],
     "faqs": []
   }
 }

@@ -257,9 +257,9 @@ export interface GetItemListRequest {
   page_size: number;
 }
 /**
- * GetItemListPriceInfo sub-interface for GetItemListList
+ * GetItemListPrice sub-interface for GetItemListList
  */
-export interface GetItemListPriceInfo {
+export interface GetItemListPrice {
   /**
    * The three-digit code representing the currency unit used for the item.
    */
@@ -274,9 +274,9 @@ export interface GetItemListPriceInfo {
   original_price?: number;
 }
 /**
- * GetItemListAffiliateInfo sub-interface for GetItemListList
+ * GetItemListAffiliate sub-interface for GetItemListList
  */
-export interface GetItemListAffiliateInfo {
+export interface GetItemListAffiliate {
   /**
    * The commission rate that the streamer can get, for example, 0.1 means 10%.
    */
@@ -322,8 +322,8 @@ export interface GetItemListList {
    * The image url of this item.
    */
   image_url?: string;
-  price_info?: GetItemListPriceInfo;
-  affiliate_info?: GetItemListAffiliateInfo;
+  price?: GetItemListPrice;
+  affiliate?: GetItemListAffiliate;
 }
 /**
  * GetItemListResponseData sub-interface for GetItemListResponse
@@ -365,9 +365,9 @@ export interface GetItemSetItemListRequest {
   page_size: number;
 }
 /**
- * GetItemSetItemListPriceInfo sub-interface for GetItemSetItemListList
+ * GetItemSetItemListPrice sub-interface for GetItemSetItemListList
  */
-export interface GetItemSetItemListPriceInfo {
+export interface GetItemSetItemListPrice {
   /**
    * The three-digit code representing the currency unit used for the item.
    */
@@ -382,9 +382,9 @@ export interface GetItemSetItemListPriceInfo {
   original_price?: number;
 }
 /**
- * GetItemSetItemListAffiliateInfo sub-interface for GetItemSetItemListList
+ * GetItemSetItemListAffiliate sub-interface for GetItemSetItemListList
  */
-export interface GetItemSetItemListAffiliateInfo {
+export interface GetItemSetItemListAffiliate {
   /**
    * The commission rate that the streamer can get, for example, 0.1 means 10%.
    */
@@ -426,8 +426,8 @@ export interface GetItemSetItemListList {
    * The image url of this item.
    */
   image_url?: string;
-  price_info?: GetItemSetItemListPriceInfo;
-  affiliate_info?: GetItemSetItemListAffiliateInfo;
+  price?: GetItemSetItemListPrice;
+  affiliate?: GetItemSetItemListAffiliate;
 }
 /**
  * GetItemSetItemListResponseData sub-interface for GetItemSetItemListResponse
@@ -581,9 +581,9 @@ export interface GetLikeItemListRequest {
   keyword?: string;
 }
 /**
- * GetLikeItemListPriceInfo sub-interface for GetLikeItemListList
+ * GetLikeItemListPrice sub-interface for GetLikeItemListList
  */
-export interface GetLikeItemListPriceInfo {
+export interface GetLikeItemListPrice {
   /**
    * The three-digit code representing the currency unit used for the item.
    */
@@ -598,9 +598,9 @@ export interface GetLikeItemListPriceInfo {
   original_price?: number;
 }
 /**
- * GetLikeItemListAffiliateInfo sub-interface for GetLikeItemListList
+ * GetLikeItemListAffiliate sub-interface for GetLikeItemListList
  */
-export interface GetLikeItemListAffiliateInfo {
+export interface GetLikeItemListAffiliate {
   /**
    * The commission rate that the streamer can get, for example, 0.1 means 10%.
    */
@@ -642,8 +642,8 @@ export interface GetLikeItemListList {
    * The image url of this item.
    */
   image_url?: string;
-  price_info?: GetLikeItemListPriceInfo;
-  affiliate_info?: GetLikeItemListAffiliateInfo;
+  price?: GetLikeItemListPrice;
+  affiliate?: GetLikeItemListAffiliate;
 }
 /**
  * GetLikeItemListResponseData sub-interface for GetLikeItemListResponse
@@ -681,9 +681,9 @@ export interface GetRecentItemListRequest {
   page_size: number;
 }
 /**
- * GetRecentItemListPriceInfo sub-interface for GetRecentItemListList
+ * GetRecentItemListPrice sub-interface for GetRecentItemListList
  */
-export interface GetRecentItemListPriceInfo {
+export interface GetRecentItemListPrice {
   /**
    * The three-digit code representing the currency unit used for the item.
    */
@@ -698,9 +698,9 @@ export interface GetRecentItemListPriceInfo {
   original_price?: number;
 }
 /**
- * GetRecentItemListAffiliateInfo sub-interface for GetRecentItemListList
+ * GetRecentItemListAffiliate sub-interface for GetRecentItemListList
  */
-export interface GetRecentItemListAffiliateInfo {
+export interface GetRecentItemListAffiliate {
   /**
    * The commission rate that the streamer can get, for example, 0.1 means 10%.
    */
@@ -742,8 +742,12 @@ export interface GetRecentItemListList {
    * The image url of this item.
    */
   image_url?: string;
-  price_info?: GetRecentItemListPriceInfo;
-  affiliate_info?: GetRecentItemListAffiliateInfo;
+  /**
+   * The item's sequence number in the livestream shopping bag, starting from 1.
+   */
+  item_no?: any;
+  price?: GetRecentItemListPrice;
+  affiliate?: GetRecentItemListAffiliate;
 }
 /**
  * GetRecentItemListResponseData sub-interface for GetRecentItemListResponse
@@ -873,9 +877,9 @@ export interface GetSessionItemMetricRequest {
   page_size: number;
 }
 /**
- * GetSessionItemMetricPriceInfo sub-interface for GetSessionItemMetricItem
+ * GetSessionItemMetricPrice sub-interface for GetSessionItemMetricItem
  */
-export interface GetSessionItemMetricPriceInfo {
+export interface GetSessionItemMetricPrice {
   /**
    * The three-digit code representing the currency unit used for the item.
    */
@@ -909,7 +913,7 @@ export interface GetSessionItemMetricItem {
    * The image url of the item.
    */
   image_url?: string;
-  price_info?: GetSessionItemMetricPriceInfo;
+  price?: GetSessionItemMetricPrice;
 }
 /**
  * GetSessionItemMetricMetric sub-interface for GetSessionItemMetricList
@@ -1041,9 +1045,9 @@ export interface GetShowItemRequest {
   session_id: number;
 }
 /**
- * GetShowItemPriceInfo sub-interface for GetShowItemItem
+ * GetShowItemPrice sub-interface for GetShowItemItem
  */
-export interface GetShowItemPriceInfo {
+export interface GetShowItemPrice {
   /**
    * The three-digit code representing the currency unit used for the item.
    */
@@ -1056,6 +1060,31 @@ export interface GetShowItemPriceInfo {
    * The original price of the item in the listing currency.
    */
   original_price?: number;
+}
+/**
+ * GetShowItemAffiliate sub-interface for GetShowItemItem
+ */
+export interface GetShowItemAffiliate {
+  /**
+   * The commission rate that the streamer can get, for example, 0.1 means 10%.
+   */
+  commission_rate?: number;
+  /**
+   * Whether participate in a campaign project (generally, the commission will be higher)
+   */
+  is_campaign?: boolean;
+  /**
+   * MCN agency that initiated this campaign
+   */
+  campaign_mcn_name?: string;
+  /**
+   * Campaign start time, it's unix timestamp in seconds.
+   */
+  campaign_start_time?: number;
+  /**
+   * Campaign end time, it's unix timestamp in seconds.
+   */
+  campaign_end_time?: number;
 }
 /**
  * GetShowItemItem sub-interface for GetShowItemResponseData
@@ -1081,7 +1110,8 @@ export interface GetShowItemItem {
    * The image url of this item.
    */
   image_url?: string;
-  price_info?: GetShowItemPriceInfo;
+  price?: GetShowItemPrice;
+  affiliate?: GetShowItemAffiliate;
 }
 /**
  * GetShowItemResponseData sub-interface for GetShowItemResponse

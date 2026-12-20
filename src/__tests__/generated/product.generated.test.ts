@@ -3849,7 +3849,7 @@ describe("ProductManager (Generated Tests)", () => {
           cest: "test_string",
           measure_unit: "test_string",
           invoice_option: "test_string",
-          vat_rate: "test_string",
+          vat_rate: '"21%"',
           hs_code: "test_string",
           tax_code: "test_string",
           tax_type: 123,

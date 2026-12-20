@@ -659,7 +659,7 @@ export interface AddItemRequest {
    */
   purchase_limit_info?: AddItemPurchaseLimitInfo;
   /**
-   * [Only for ID local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline
+   * [For ID、TH、MY local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline
    */
   medicine_id?: number;
   /**
@@ -3728,7 +3728,7 @@ export interface GetItemBaseInfoItem {
    */
   size_chart_id?: number;
   /**
-   * [Only for ID local sellers] as a unique identifier for each standardized medicine.
+   * [For ID、TH、MY local sellers] as a unique identifier for each standardized medicine.
    */
   medicine_id?: number;
   promotion_image?: GetItemBaseInfoPromotionImage;
@@ -8105,7 +8105,7 @@ export interface UpdateItemTaxInfo {
    */
   invoice_option?: string;
   /**
-   * Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)
+   * Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)AR local shops: To change the VAT rate, submit an allowed rate for the shop as a percentage string, for example 21% or 10.5%. Omit this field to leave the current AR VAT rate unchanged.AR request fragment: {&quot;tax_info&quot;:{&quot;vat_rate&quot;:&quot;21%&quot;}}
    */
   vat_rate?: string;
   /**
@@ -8485,7 +8485,7 @@ export interface UpdateItemRequest {
    */
   purchase_limit_info?: UpdateItemPurchaseLimitInfo;
   /**
-   * [Only for ID local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline
+   * [For ID、TH、MY local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline
    */
   medicine_id?: number;
   /**
