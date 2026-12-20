@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.18.0](https://github.com/congminh1254/shopee-sdk/compare/v2.17.0...v2.18.0) (2026-12-20)
+
+
+### Features
+
+* add product page video APIs and update livestream price and affiliate fields ([#338](https://github.com/congminh1254/shopee-sdk/issues/338)) ([bc302e5](https://github.com/congminh1254/shopee-sdk/commit/bc302e53927ef7990182e8b56543eeee07c02c4a))
+
+
+### Bug Fixes
+
+* align follow prize and livestream fixtures with updated schemas ([#336](https://github.com/congminh1254/shopee-sdk/issues/336)) ([65f790c](https://github.com/congminh1254/shopee-sdk/commit/65f790c7c0998c5ad3aa1c84696631e2b98cfe95))
+
 ## [2.17.0](https://github.com/congminh1254/shopee-sdk/compare/v2.16.0...v2.17.0) (2026-12-08)
 
 
