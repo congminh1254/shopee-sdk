@@ -181,6 +181,183 @@ export interface EditVideoInfoResponseData {
  */
 export type EditVideoInfoResponse = FetchResponse<EditVideoInfoResponseData>;
 /**
+ * Request parameters for get_affiliate_pdp_video_list
+ *
+ * List affiliate videos linked to this shop's products that are candidates for product detail pages (PDPs) or have been removed by the shop. Candidate data comes from the previous day's snapshot. Use get_product_page_video_eligibility to check the current status before taking action.
+ */
+export interface GetAffiliatePdpVideoListRequest {
+  /**
+   * Positive ID of the shop linked to the authorized user.
+   */
+  shop_id: number;
+  /**
+   * Page number starting at 1. Only the first 10,000 videos are accessible. Stop when has_more is false. The first page can be empty.
+   */
+  page_no: number;
+  /**
+   * Number of videos per page, from 1 to 10 inclusive.
+   */
+  page_size: number;
+  /**
+   * Use product_page_videos for PDP candidates or removed_videos for videos removed by this shop.
+   */
+  video_list_type: string[];
+  /**
+   * Inclusive start of the publication time range in Unix milliseconds. Must be nonnegative. Provide both post_time_start and post_time_end or omit both.
+   */
+  post_time_start?: number;
+  /**
+   * Exclusive end of the publication time range in Unix milliseconds. Must be greater than post_time_start. These bounds filter publication time only.
+   */
+  post_time_end?: number;
+  /**
+   * Sort by placed sales (placed_order, default) or confirmed sales (confirmed_order), highest first. Ties are sorted by newest publication time and then by ascending video ID.
+   */
+  order_type?: string;
+  /**
+   * Filter by the exact positive ID of a product in this shop. Do not pass item_name in the same request.
+   */
+  item_id?: number;
+  /**
+   * Filter by a product name in this shop. Use 1 to 100 characters after trimming whitespace. Matching is case-insensitive. Omit item_id when using this filter.
+   */
+  item_name?: string;
+  /**
+   * Filter by affiliate username, ignoring case. Use 1 to 100 characters after trimming whitespace. Can be combined with either product filter.
+   */
+  user_name?: string;
+}
+/**
+ * GetAffiliatePdpVideoListAffiliateInfo sub-interface for GetAffiliatePdpVideoListList
+ */
+export interface GetAffiliatePdpVideoListAffiliateInfo {
+  /**
+   * User ID of the affiliate who published the video.
+   */
+  user_id?: number;
+  /**
+   * Affiliate username. Empty if unavailable.
+   */
+  affiliate_name?: string;
+  /**
+   * Affiliate avatar URL. Empty if unavailable.
+   */
+  affiliate_avatar?: string;
+}
+/**
+ * GetAffiliatePdpVideoListItem sub-interface for GetAffiliatePdpVideoListList
+ */
+export interface GetAffiliatePdpVideoListItem {
+  /**
+   * ID of the authorized shop.
+   */
+  shop_id?: number;
+  /**
+   * ID of the linked product.
+   */
+  item_id?: number;
+  /**
+   * Product name.
+   */
+  item_name?: string;
+  /**
+   * Product cover URL. Empty if unavailable.
+   */
+  item_cover_image_url?: string;
+}
+/**
+ * GetAffiliatePdpVideoListList sub-interface for GetAffiliatePdpVideoListResponseData
+ */
+export interface GetAffiliatePdpVideoListList {
+  /**
+   * Encoded video ID. Pass this value unchanged to the eligibility and update APIs.
+   */
+  post_id?: string;
+  /**
+   * Video caption from the snapshot.
+   */
+  caption?: string;
+  /**
+   * Video cover URL. Empty if unavailable.
+   */
+  cover_image_url?: string;
+  /**
+   * Publication time as a string containing a Unix timestamp in milliseconds.
+   */
+  post_time?: string;
+  /**
+   * Duration in milliseconds. Returns 0 if unavailable.
+   */
+  duration?: number;
+  /**
+   * Cumulative video views in the snapshot.
+   */
+  views?: number;
+  /**
+   * Cumulative video likes in the snapshot.
+   */
+  likes?: number;
+  /**
+   * Cumulative orders placed through this video.
+   */
+  placed_orders?: number;
+  /**
+   * Cumulative confirmed orders attributed to this video.
+   */
+  confirmed_orders?: number;
+  /**
+   * Cumulative sales from placed orders for this video, in local currency. Returned as a double-precision JSON number.
+   */
+  placed_sales?: number;
+  /**
+   * Cumulative sales from confirmed orders for this video, in local currency. Returned as a double-precision JSON number.
+   */
+  confirmed_sales?: number;
+  /**
+   * Number of linked products across all shops. Null if the total is unavailable. This may exceed the size of item_list.
+   */
+  related_item_count?: number;
+  /**
+   * Affiliate who published the video.
+   */
+  affiliate_info?: GetAffiliatePdpVideoListAffiliateInfo;
+  /**
+   * Up to six distinct products currently linked to this video in the authorized shop. Empty if no product details are available.
+   */
+  item_list?: GetAffiliatePdpVideoListItem[];
+  /**
+   * Source snapshot date in YYYY-MM-DD format. An unavailable date produces an empty string and a warning.
+   */
+  grass_date?: string;
+  /**
+   * candidate_snapshot for product_page_videos or removal_snapshot for removed_videos.
+   */
+  metrics_source?: string;
+}
+/**
+ * GetAffiliatePdpVideoListResponseData sub-interface for GetAffiliatePdpVideoListResponse
+ */
+export interface GetAffiliatePdpVideoListResponseData {
+  /**
+   * Total distinct matching videos, including matches beyond the first 10,000.
+   */
+  total_count?: number;
+  /**
+   * True if another page is accessible within the first 10,000 results. Stop requesting pages when false.
+   */
+  has_more?: boolean;
+  /**
+   * Videos on the current page. Returns an empty array on page 1 if no videos match.
+   */
+  list?: GetAffiliatePdpVideoListList[];
+}
+/**
+ * Response payload for get_affiliate_pdp_video_list
+ *
+ * List affiliate videos linked to this shop's products that are candidates for product detail pages (PDPs) or have been removed by the shop. Candidate data comes from the previous day's snapshot. Use get_product_page_video_eligibility to check the current status before taking action.
+ */
+export type GetAffiliatePdpVideoListResponse = FetchResponse<GetAffiliatePdpVideoListResponseData>;
+/**
  * Request parameters for get_cover_list
  *
  * You need to call v2.media.init_video_upload, v2.media.upload_video_part, and v2.media.complete_video_upload to upload the video, and call the v2.media.get_video_upload_result to get the video_upload_id of uploaded video. After the video is uploaded, obtain the frame-by-frame results and select a specific frame as the video cover.
@@ -622,6 +799,65 @@ export interface GetProdcutPerformanceListResponseData {
  */
 export type GetProdcutPerformanceListResponse =
   FetchResponse<GetProdcutPerformanceListResponseData>;
+/**
+ * Request parameters for get_product_page_video_eligibility
+ *
+ * Check whether the authorized shop can remove an affiliate video from its product detail pages (PDPs) or undo a removal. This check does not change the video's status. A successful check can return is_eligible=false. See reason_code and reason_message for details.
+ */
+export interface GetProductPageVideoEligibilityRequest {
+  /**
+   * Required query parameter. Use the positive shop ID linked to the authorized user.
+   */
+  shop_id: number;
+  /**
+   * Encoded video ID from get_affiliate_pdp_video_list. Pass it unchanged without leading or trailing spaces.
+   */
+  post_id: string;
+  /**
+   * Use remove to hide the video from this shop’s product pages or undo_remove to undo its removal. You cannot select individual products.
+   */
+  action: string;
+}
+/**
+ * GetProductPageVideoEligibilityResponseData sub-interface for GetProductPageVideoEligibilityResponse
+ */
+export interface GetProductPageVideoEligibilityResponseData {
+  /**
+   * Encoded video ID from the request.
+   */
+  post_id?: string;
+  /**
+   * Requested action, either remove or undo_remove.
+   */
+  action?: string;
+  /**
+   * Current status for this shop. available means the shop has not removed the video. removed means the shop has removed it. Availability does not guarantee display.
+   */
+  product_page_display_status?: string;
+  /**
+   * Distinct IDs of all products currently linked to this video in the authorized shop.
+   */
+  item_id_list?: number[];
+  /**
+   * True if the action can be performed now. False is a successful check with a reason, not a request failure.
+   */
+  is_eligible?: boolean;
+  /**
+   * Empty when eligible. already_removed means remove was requested for a removed video. not_removed means undo_remove was requested for an available video. video_not_eligible means the video is no longer a candidate or failed the eligibility check.
+   */
+  reason_code?: string;
+  /**
+   * Empty when eligible. Otherwise one of the following messages is returned. The video has already been removed. / The video has not been removed. / The video is no longer a PDP candidate. / The video is not eligible for this action.
+   */
+  reason_message?: string;
+}
+/**
+ * Response payload for get_product_page_video_eligibility
+ *
+ * Check whether the authorized shop can remove an affiliate video from its product detail pages (PDPs) or undo a removal. This check does not change the video's status. A successful check can return is_eligible=false. See reason_code and reason_message for details.
+ */
+export type GetProductPageVideoEligibilityResponse =
+  FetchResponse<GetProductPageVideoEligibilityResponseData>;
 /**
  * Request parameters for get_user_demographics
  *
@@ -1524,3 +1760,58 @@ export interface PostVideoResponseData {
  * You need to call v2.media.init_video_upload, v2.media.upload_video_part, and v2.media.complete_video_upload to upload the video, then call the v2.video.edit_video_info API to set video post information, finally call this API to post the video to Shopee Video.
  */
 export type PostVideoResponse = FetchResponse<PostVideoResponseData>;
+/**
+ * Request parameters for update_product_page_video_eligibility
+ *
+ * Remove an affiliate video from this shop's product detail pages (PDPs) or undo its removal. The change applies to all current and future product links in this shop. Other shops are unaffected. Undoing removal does not guarantee placement. Pass shop_id in the URL query. Send only post_id and action in a single application/json object of at most 16 KiB.
+ */
+export interface UpdateProductPageVideoEligibilityRequest {
+  /**
+   * URL query only. Use the positive shop ID linked to the authorized user. Omit shop_id from the JSON body.
+   */
+  shop_id: number;
+  /**
+   * JSON body only. Use the encoded video ID from get_affiliate_pdp_video_list unchanged, without leading or trailing spaces.
+   */
+  post_id: string;
+  /**
+   * JSON body only. Use remove to hide the video from this shop’s product pages or undo_remove to undo its removal. You cannot select individual products.
+   */
+  action: string;
+}
+/**
+ * UpdateProductPageVideoEligibilityResponseData sub-interface for UpdateProductPageVideoEligibilityResponse
+ */
+export interface UpdateProductPageVideoEligibilityResponseData {
+  /**
+   * Encoded video ID from the request.
+   */
+  post_id?: string;
+  /**
+   * Requested action, either remove or undo_remove.
+   */
+  action?: string;
+  /**
+   * Status after the request. removed means the shop has removed this video. available means the shop has not removed it or has undone the removal.
+   */
+  product_page_display_status?: string;
+  /**
+   * Distinct IDs of all products currently linked to this video in the authorized shop.
+   */
+  item_id_list?: number[];
+  /**
+   * succeeded means the status changed. unchanged means the video was already in the requested state. Both are successful results.
+   */
+  operation_status?: string;
+  /**
+   * Unix timestamp in milliseconds when the status changed. For unchanged results, a repeated remove returns the original removal time if available, or 0 otherwise. A repeated undo_remove returns 0, including after a successful undo.
+   */
+  update_time?: number;
+}
+/**
+ * Response payload for update_product_page_video_eligibility
+ *
+ * Remove an affiliate video from this shop's product detail pages (PDPs) or undo its removal. The change applies to all current and future product links in this shop. Other shops are unaffected. Undoing removal does not guarantee placement. Pass shop_id in the URL query. Send only post_id and action in a single application/json object of at most 16 KiB.
+ */
+export type UpdateProductPageVideoEligibilityResponse =
+  FetchResponse<UpdateProductPageVideoEligibilityResponseData>;

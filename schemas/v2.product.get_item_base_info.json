@@ -1040,7 +1040,7 @@
                 "key": "HPTzWfh"
               },
               {
-                "description": "<p>[Only for ID local sellers] as a unique identifier for each standardized medicine.</p>",
+                "description": "<p>[For ID、TH、MY local sellers] as a unique identifier for each standardized medicine.</p>",
                 "name": "medicine_id",
                 "sample": "",
                 "type": "int64",
@@ -1779,7 +1779,7 @@
     ]
   },
   "perm_mtime": 1682591736,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "guanlin.ma@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 7,
@@ -1967,6 +1967,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_item_base_info",
   "update_log_list": [
     {
+      "date": "2026-12-14",
+      "content": "MY telemedicine "
+    },
+    {
       "date": "2026-10-30",
       "content": "add new response field \"default_model_id\""
     },
@@ -1981,10 +1985,6 @@
     {
       "date": "2025-11-17",
       "content": " add new response field \"purchase_limit_info\" "
-    },
-    {
-      "date": "2025-11-07",
-      "content": "add new response field \"has_promotion\" \n"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/get_item_base_info",

@@ -100,6 +100,11 @@
       "name": "shop_flash_sale_param_error",
       "description": "The Wrong parameters, detail: {msg}.",
       "solution": null
+    },
+    {
+      "name": "shop_flash_sale_in_holiday_mode",
+      "description": "Shop in holiday mode",
+      "solution": null
     }
   ],
   "common_error_list": [

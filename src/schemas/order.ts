@@ -1261,11 +1261,11 @@ export interface GetOrderDetailItem {
    */
   product_location_id?: string;
   /**
-   * To indicate if this item is prescription item. Only for PH, TH, ID local shop.
+   * To indicate if this item is prescription item. Only for PH, TH, ID, MY local shop.
    */
   is_prescription_item?: boolean;
   /**
-   * To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for TH, PH, ID local shop.
+   * To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for TH, PH, ID, MY local shop.
    */
   error_in_fetching_is_prescription_item?: boolean;
   /**
@@ -1603,6 +1603,14 @@ export interface GetOrderDetailOrder {
    */
   invoice_data?: GetOrderDetailInvoiceData;
   /**
+   * To indicate the prescription ID of this item. Only for MY whitelisted sellers.
+   */
+  prescription_id?: string;
+  /**
+   * Return prescription images of this order, only for ID, PH and MY whitelist sellers.Please add the prefix to review:for ID: https://cf.shopee.co.id/file/+prescription_imagefor PH:https://cf.shopee.ph/file/+prescription_imageFor MY:The URL returned is a full url which can be immediately used without adding a prefix. The e-prescription will be returned in a HTML format.The URL expires after a limited time. If it has expired, please call this API again to get a new URL.
+   */
+  prescription_images?: PrescriptionImages | (string & {}) | number;
+  /**
    * For non masking order, the logistics service provider that the buyer selected for the order to deliver items.  For masking order, the logistics service type that the buyer selected for the order to deliver items.
    */
   checkout_shipping_carrier?: string;
@@ -1615,17 +1623,13 @@ export interface GetOrderDetailOrder {
    */
   order_chargeable_weight_gram?: number;
   /**
-   * Prescription check status. For ID, PH whitelisted sellers, the applicable values:0: NONE1: PASSED2: FAILEDFor TH whitelisted sellers, the applicable values:0: NONE1: PASSED
+   * Prescription check status. For ID, PH, MY whitelisted sellers, the applicable values:0: NONE1: PASSED2: FAILEDFor TH whitelisted sellers, the applicable values:0: NONE1: PASSED
    */
   prescription_check_status?: number;
   /**
    * Name of the Pharmacist for Prescription Order.
    */
   pharmacist_name?: string;
-  /**
-   * Return prescription images of this order, only for ID and PH whitelist sellers.Please add the prefix to review:for ID: https://cf.shopee.co.id/file/+prescription_imagefor PH:https://cf.shopee.ph/file/+prescription_image
-   */
-  prescription_images?: PrescriptionImages | (string & {}) | number;
   /**
    * Time of when the prescription is approved.
    */
@@ -1635,7 +1639,7 @@ export interface GetOrderDetailOrder {
    */
   prescription_rejection_time?: Date | number;
   /**
-   * Return the reason why a prescription is rejected. If there is no rejection reason, return empty.Only for ID and PH whitelist sellers
+   * Return the reason why a prescription is rejected. If there is no rejection reason, return empty. Only for ID, PH, and MY whitelisted sellers
    */
   prescription_reject_reason?: string;
   /**
@@ -1879,19 +1883,19 @@ export interface GetPackageDetailItem {
    */
   consultation_id?: string;
   /**
-   * To indicate if this item is a prescription item. Default false. Only for PH, TH, ID whitelist shops.
+   * To indicate if this item is a prescription item. Default false. Only for PH, TH, ID, MY whitelisted shops.
    */
   is_prescription_item?: boolean;
   /**
-   * To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for PH, TH, ID whitelist shops.
+   * To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for PH, TH, ID, MY whitelisted shops.
    */
   error_in_fetching_is_prescription_item?: boolean;
   /**
-   * Prescription check status. For ID, PH whitelisted sellers, the applicable values:0: NONE1: PASSED2: FAILEDFor TH whitelisted sellers, the applicable values:0: NONE1: PASSED
+   * Prescription check status. For ID, PH, MY whitelisted sellers, the applicable values:0: NONE1: PASSED2: FAILEDFor TH whitelisted sellers, the applicable values:0: NONE1: PASSED
    */
   prescription_check_status?: number;
   /**
-   * Return the reason why a prescription is rejected. If no rejection reason, return empty. Only for ID and PH whitelist sellers.
+   * Return the reason why a prescription is rejected. If no rejection reason, return empty. Only for ID, PH, and MY whitelisted sellers.
    */
   prescription_reject_reason?: string;
   /**
@@ -2137,9 +2141,13 @@ export interface GetPackageDetailPackage {
    */
   pharmacist_name?: string;
   /**
-   * Return prescription images of this order, only for ID and PH whitelist sellers.Please add the prefix to review:for ID: https://cf.shopee.co.id/file/+prescription_imagefor PH: https://cf.shopee.ph/file/+prescription_image
+   * Return prescription images of this order, only for ID, PH, and MY whitelisted sellers.Please add the prefix to review:for ID: https://cf.shopee.co.id/file/+prescription_imagefor PH: https://cf.shopee.ph/file/+prescription_imageFor MY:The URL returned is a full url which can be immediately used without adding a prefix.The e-prescription will be returned in a HTML format.The URL expires after a limited time. If it has expired, please call this API again to get a new URL.
    */
   prescription_images?: PrescriptionImages | (string & {}) | number;
+  /**
+   * To indicate the prescription ID of this item. Only for MY whitelisted sellers.
+   */
+  prescription_id?: string;
   /**
    * Time of when the prescription is approved.
    */
@@ -2402,7 +2410,7 @@ export interface HandlePrescriptionCheckRequest {
    */
   is_approved: boolean;
   /**
-   * Reject reason code. Available values: 1 = Invalid Prescription (counterfeit/incorrect format)2 = Incorrect Dosage3 = No Prescription4 = Unclear Image5 = Free Text
+   * Reject reason code. Available values: 1 = Invalid Prescription (counterfeit/incorrect format)2 = Incorrect Dosage3 = No Prescription4 = Unclear Image5 = Free TextMY only:6 = Quantity exceeds terms and conditions
    */
   reject_reason_code?: number;
   /**
@@ -2410,13 +2418,29 @@ export interface HandlePrescriptionCheckRequest {
    */
   items?: HandlePrescriptionCheckItem[];
   /**
-   * Full name of the pharmacist. Required for PH and ID Prescription Orders.
+   * Full name of the pharmacist. Required for PH, ID, and MY Prescription Orders.
    */
   pharmacist_name?: string;
   /**
    * The reason for rejecting the prescription. Only usable when the reject_reason_code = 5.
    */
   free_text?: string;
+  /**
+   * License Number of the Pharmacist for Prescription Order.Applies for MY only. Only required when "is_approved" is true.
+   */
+  pharmacist_license_number?: string;
+  /**
+   * NRIC of the Pharmacist for Prescription Order.Applies for MY only. Only required when "is_approved" is true.
+   */
+  pharmacist_nric?: string;
+  /**
+   * Trustgate certificate PIN of the pharmacist.Applies for MY only. Only required when "is_approved" is true.
+   */
+  pharmacist_trustgate_pin?: string;
+  /**
+   * Trustgate OTP of the Pharmacy for Prescription Order.Only required if the pharmacist's Trustgate account is configured for OTP and "is_approved" is true.Applies for MY only.
+   */
+  pharmacist_trustgate_otp?: string;
 }
 /**
  * HandlePrescriptionCheckResponseData sub-interface for HandlePrescriptionCheckResponse

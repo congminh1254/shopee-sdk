@@ -278,12 +278,12 @@ describe("LiveStreamManager (Generated Tests)", () => {
             shop_id: 123,
             name: "test",
             image_url: "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
-            price_info: {
+            price: {
               currency: "SGD",
               current_price: 100,
               original_price: 120,
             },
-            affiliate_info: {
+            affiliate: {
               commission_rate: 0.1,
               is_campaign: true,
               campaign_mcn_name: "test",
@@ -330,12 +330,12 @@ describe("LiveStreamManager (Generated Tests)", () => {
             shop_id: 1,
             name: "test",
             image_url: "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
-            price_info: {
+            price: {
               currency: "SGD",
               current_price: 100,
               original_price: 120,
             },
-            affiliate_info: {
+            affiliate: {
               commission_rate: 0.1,
               is_campaign: true,
               campaign_mcn_name: "test",
@@ -461,12 +461,12 @@ describe("LiveStreamManager (Generated Tests)", () => {
             shop_id: 123,
             name: "test_string",
             image_url: "test_string",
-            price_info: {
+            price: {
               currency: "SGD",
               current_price: 90,
               original_price: 100,
             },
-            affiliate_info: {
+            affiliate: {
               commission_rate: 123,
               is_campaign: true,
               campaign_mcn_name: "test_string",
@@ -512,12 +512,13 @@ describe("LiveStreamManager (Generated Tests)", () => {
             shop_id: 1,
             name: "test",
             image_url: "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
-            price_info: {
+            item_no: "1",
+            price: {
               currency: "SGD",
               current_price: 100,
               original_price: 110,
             },
-            affiliate_info: {
+            affiliate: {
               commission_rate: 0.1,
               is_campaign: true,
               campaign_mcn_name: "mcn",
@@ -614,7 +615,7 @@ describe("LiveStreamManager (Generated Tests)", () => {
               shop_id: 1,
               name: "test item",
               image_url: "test_string",
-              price_info: {
+              price: {
                 currency: "SGD",
                 current_price: 100,
                 original_price: 120,
@@ -703,10 +704,17 @@ describe("LiveStreamManager (Generated Tests)", () => {
           shop_id: 123,
           name: "test",
           image_url: "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
-          price_info: {
+          price: {
             currency: "SGD",
             current_price: 100,
             original_price: 120,
+          },
+          affiliate: {
+            commission_rate: 0.1,
+            is_campaign: true,
+            campaign_mcn_name: "test_string",
+            campaign_start_time: 1735870969,
+            campaign_end_time: 1735870969,
           },
         },
       };

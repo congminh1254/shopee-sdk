@@ -1955,7 +1955,7 @@
         ]
       },
       {
-        "description": "<p>[Only for ID local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>",
+        "description": "<p>[For ID、TH、MY local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>",
         "name": "medicine_id",
         "sample": "",
         "type": "int64",
@@ -2549,7 +2549,7 @@
     ]
   },
   "perm_mtime": 1682591749,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "guanlin.ma@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 9,
@@ -2797,6 +2797,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/add_item",
   "update_log_list": [
     {
+      "date": "2026-12-14",
+      "content": "MY telemedicine "
+    },
+    {
       "date": "2026-09-01",
       "content": "Condition is required for BR"
     },
@@ -2811,10 +2815,6 @@
     {
       "date": "2025-09-19",
       "content": "The request field certification_type has been removed. If this field is still passed in the request, it will be ignored by the system."
-    },
-    {
-      "date": "2025-04-28",
-      "content": "Add permit_id"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/add_item",

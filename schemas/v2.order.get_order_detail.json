@@ -849,7 +849,7 @@
                     "description": "The fulfilment warehouse ID(s) of the items in the order. (Multi-Warehouse sellers only)"
                   },
                   {
-                    "description": "<p>To indicate if this item is prescription item. Only for PH, TH, ID local shop.<br /></p>",
+                    "description": "<p>To indicate if this item is prescription item. Only for PH, TH, ID, MY local shop.<br /></p>",
                     "required": null,
                     "sample": "",
                     "key": "nJxwrkc",
@@ -857,7 +857,7 @@
                     "name": "is_prescription_item"
                   },
                   {
-                    "description": "<p>To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for TH, PH, ID local shop.</p>",
+                    "description": "<p>To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for TH, PH, ID, MY local shop.</p>",
                     "name": "error_in_fetching_is_prescription_item",
                     "sample": "",
                     "type": "boolean",
@@ -1257,6 +1257,22 @@
                 "name": "invoice_data"
               },
               {
+                "description": "<p>To indicate the prescription ID of this item. Only for MY whitelisted sellers.</p>",
+                "name": "prescription_id",
+                "sample": "10468",
+                "type": "string",
+                "required": null,
+                "key": "tcCCFSz"
+              },
+              {
+                "description": "<p>Return prescription images of this order, only for ID, PH and MY whitelist sellers.</p><p><br /></p><p>Please add the prefix to review:</p><p>for ID:&nbsp;<a href=\"https://cf.shopee.co.id/file/+prescription_image\" target=\"_blank\" style=\"font-size:14px;\">https://cf.shopee.co.id/file/+prescription_image</a></p><p>for PH:<a href=\"https://cf.shopee.co.id/file/+prescription_image\" target=\"_blank\" style=\"font-size:14px;\">https://cf.shopee.ph/file/+prescription_image</a></p><p><br /></p><p>For MY:</p><p>The URL returned is a full url which can be immediately used without adding a prefix.&nbsp;</p><p>The e-prescription will be returned in a HTML format.</p><p>The URL expires after a limited time. If it has expired, please call this API again to get a new URL.</p>",
+                "required": null,
+                "sample": "",
+                "key": "MKmrZkF",
+                "type": "string[]",
+                "name": "prescription_images"
+              },
+              {
                 "sample": "Standard Delivery",
                 "type": "string",
                 "name": "checkout_shipping_carrier",
@@ -1278,11 +1294,11 @@
                 "description": "display weight used to calculate ASF for this order"
               },
               {
-                "description": "<p>Prescription check status. For ID, PH whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED</p><p>2: FAILED</p><p>For TH whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED<strong></strong></p>",
+                "description": "<p>Prescription check status. For ID, PH, MY whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED</p><p>2: FAILED</p><p>For TH whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED<strong></strong></p>",
                 "required": null,
                 "sample": "",
                 "key": "PGwNDEi",
-                "type": "int",
+                "type": "int32",
                 "name": "prescription_check_status"
               },
               {
@@ -1292,14 +1308,6 @@
                 "type": "string",
                 "required": null,
                 "key": "MmwrRGC"
-              },
-              {
-                "description": "<p>Return prescription images of this order, only for ID and PH whitelist sellers.</p><p><br /></p><p>Please add the prefix to review:</p><p>for ID:&nbsp;<a href=\"https://cf.shopee.co.id/file/+prescription_image\" target=\"_blank\" style=\"font-size:14px;\">https://cf.shopee.co.id/file/+prescription_image</a></p><p>for PH:<a href=\"https://cf.shopee.co.id/file/+prescription_image\" target=\"_blank\" style=\"font-size:14px;\">https://cf.shopee.ph/file/+prescription_image</a></p>",
-                "required": null,
-                "sample": "",
-                "key": "MKmrZkF",
-                "type": "string[]",
-                "name": "prescription_images"
               },
               {
                 "description": "<p>Time of when the prescription is approved.</p>",
@@ -1318,7 +1326,7 @@
                 "key": "NjwMyKy"
               },
               {
-                "description": "<p>Return the reason why a prescription is rejected. If there is no rejection reason, return empty.Only for ID and PH whitelist sellers</p>",
+                "description": "<p>Return the reason why a prescription is rejected. If there is no rejection reason, return empty. Only for ID, PH, and MY whitelisted sellers</p>",
                 "name": "prescription_reject_reason",
                 "sample": "Insufficient prescription detail",
                 "type": "string",
@@ -1525,13 +1533,209 @@
   "response_sample": [
     {
       "type": "JSON",
-      "value": "{\n{\n    \"error\": \"\",\n    \"message\": \"\",\n    \"request_id\": \"023c50ace933ba38473a5fb2a7dc8821\",\n    \"response\": {\n        \"order_list\": [\n            {\n                \"actual_shipping_fee_confirmed\": true,\n                \"buyer_cancel_reason\": \"\",\n                \"buyer_cpf_id\": null,\n                \"buyer_user_id\": 1170319091,\n                \"buyer_username\": \"xt4fdsf96j\",\n                \"cancel_by\": \"\",\n                \"cancel_reason\": \"\",\n                \"cod\": true,\n                \"create_time\": 1712601591,\n                \"currency\": \"VND\",\n                \"days_to_ship\": 2,\n                \"dropshipper\": null,\n                \"dropshipper_phone\": null,\n                \"estimated_shipping_fee\": 5000,\n                \"fulfillment_flag\": \"fulfilled_by_local_seller\",\n                \"goods_to_declare\": false,\n                \"invoice_data\": null,\n                \"item_list\": [\n                    {\n                        \"add_on_deal\": false,\n                        \"add_on_deal_id\": 0,\n                        \"image_info\": {\n                            \"image_url\": \"https://cf.shopee.vn/file/vn-11134207-7qukw-lf6guphtf6oad3_tn\"\n                        },\n                        \"is_b2c_owned_item\": false,\n                        \"is_prescription_item\": false,\n                        \"item_id\": 23620853561,\n                        \"item_name\": \"🦋giảm giá🦋Kem nở ngực SADOER enlarging breast cream Papaya / Coconut essence 60g Chiết xuất đu đủ, cùi dừa, nở ngực, kem nâng ngực nhanh\",\n                        \"item_sku\": \"\",\n                        \"main_item\": false,\n                        \"model_discounted_price\": 48000,\n                        \"model_id\": 221404189791,\n                        \"model_name\": \"60g（Papaya）\",\n                        \"model_original_price\": 300000,\n                        \"model_quantity_purchased\": 1,\n                        \"model_sku\": \"QAZ-SADOER-05\",\n                        \"order_item_id\": 23620853561,\n                        \"product_location_id\": [\n                            \"VN10XX2UZ\"\n                        ],\n                        \"promotion_group_id\": 0,\n                        \"promotion_id\": 779222207758537,\n                        \"promotion_type\": \"flash_sale\",\n                        \"weight\": 0.01,\n                        \"wholesale\": false\n                    }\n                ],\n                \"message_to_seller\": \"\",\n                \"note\": \"\",\n                \"note_update_time\": 0,\n                \"order_sn\": \"2404098R48U37H\",\n                \"order_status\": \"COMPLETED\",\n                \"package_list\": [\n                    {\n                        \"group_shipment_id\": null,\n                        \"item_list\": [\n                            {\n                                \"item_id\": 23620853561,\n                                \"model_id\": 221404189791,\n                                \"model_quantity\": 1,\n                                \"order_item_id\": 23620853561,\n                                \"product_location_id\": \"VN10XX2UZ\",\n                                \"promotion_group_id\": 0\n                            }\n                        ],\n                        \"logistics_status\": \"LOGISTICS_DELIVERY_DONE\",\n                        \"package_number\": \"OFG166300791210964\",\n                        \"parcel_chargeable_weight_gram\": 10,\n                        \"shipping_carrier\": \"5-Day Delivery (SPX)\",\n                        \"logistics_channel_id\": 18080\n                        \"allow_self_design_awb\": true,\n\t\t\t\"sorting_group\": \"North\"\n                    }\n                ],\n                \"pay_time\": 1712817766,\n                \"payment_method\": \"Cash on Delivery\",\n                \"pickup_done_time\": 1712726577,\n                \"recipient_address\": {\n                    \"city\": \"Huyện Phước Long\",\n                    \"district\": \"Xã Phong Thạnh Tây B\",\n                    \"full_address\": \"Ấp******\",\n                    \"name\": \"P******n\",\n                    \"phone\": \"******64\",\n                    \"region\": \"VN\",\n                    \"state\": \"Bạc Liêu\",\n                    \"town\": \"\",\n                    \"zipcode\": \"\"\n                },\n                \"region\": \"VN\",\n                \"reverse_shipping_fee\": 0,\n                \"ship_by_date\": 1712671200,\n                \"shipping_carrier\": \"Giao Hàng Nhanh\",\n                \"split_up\": false,\n                \"total_amount\": 32119,\n                \"update_time\": 1713139948\n            }\n        ]\n    }\n}"
+      "value": {
+        "request_id": "a8e1b94f51d64540bf5762abe7783073",
+        "error": "common.error_auth",
+        "message": "Invalid access_token.",
+        "response": {
+          "order_list": [
+            {
+              "order_sn": "2404098R48U37H",
+              "region": "VN",
+              "currency": "VND",
+              "cod": false,
+              "total_amount": 1004,
+              "pending_terms": [
+                "SYSTEM_PENDING",
+                "KYC_PENDING"
+              ],
+              "pending_description": [
+                "Order is being processed by Shopee"
+              ],
+              "order_status": "CANCELLED",
+              "shipping_carrier": "Standard Delivery",
+              "payment_method": "Bank Transfer",
+              "estimated_shipping_fee": 4,
+              "message_to_seller": "-",
+              "create_time": 1607930885,
+              "update_time": 1608134691,
+              "days_to_ship": 2,
+              "ship_by_date": 1608103685,
+              "buyer_user_id": 9193214,
+              "buyer_username": "Tom",
+              "recipient_address": {
+                "name": "Max",
+                "phone": "3828203",
+                "town": "Sara",
+                "district": "Dada",
+                "city": "Asajaya",
+                "state": "Sarawak",
+                "region": "MY",
+                "zipcode": "40009",
+                "full_address": "C-15-14 BLOK C JALAN 30/146, Asajaya, 40009, Sarawak",
+                "geolocation": {
+                  "latitude": -23.567851,
+                  "longitude": -46.6912611
+                }
+              },
+              "actual_shipping_fee": 0.1,
+              "goods_to_declare": false,
+              "note": "haha",
+              "note_update_time": 1608103685,
+              "item_list": [
+                {
+                  "item_id": 2600144043,
+                  "item_name": "backpack",
+                  "item_sku": "sku",
+                  "model_id": 0,
+                  "model_name": "-",
+                  "model_sku": "-",
+                  "model_quantity_purchased": 1,
+                  "is_fulfillment_mapping": true,
+                  "bundle_sku_id": "-",
+                  "components": [
+                    {
+                      "parent_sku_id": "-",
+                      "barcode_upc": "-",
+                      "quantity": 0,
+                      "warehouse_id": "-",
+                      "mapping_type": "-"
+                    }
+                  ],
+                  "model_original_price": 1000,
+                  "model_discounted_price": 1000,
+                  "wholesale": false,
+                  "weight": 12,
+                  "add_on_deal": false,
+                  "main_item": false,
+                  "add_on_deal_id": 0,
+                  "promotion_type": "flash_sale",
+                  "promotion_id": 0,
+                  "order_item_id": 2600144043,
+                  "line_item_id": 2600144043,
+                  "promotion_group_id": 0,
+                  "image_info": {
+                    "image_url": "-"
+                  },
+                  "product_location_id": "-",
+                  "is_prescription_item": true,
+                  "error_in_fetching_is_prescription_item": true,
+                  "consultation_id": "-",
+                  "is_b2c_owned_item": true,
+                  "promotion_list": [
+                    {
+                      "promotion_type": "seller_discount",
+                      "promotion_id": 848474823
+                    }
+                  ],
+                  "hot_listing_item": true,
+                  "active_qty": 0,
+                  "cancel_requested_qty": 0,
+                  "cancelled_qty": 0,
+                  "return_requested_qty": 0,
+                  "returned_qty": 0,
+                  "imei_list": [
+                    "-"
+                  ]
+                }
+              ],
+              "pay_time": 1607930885,
+              "dropshipper": "-",
+              "dropshipper_phone": "-",
+              "split_up": false,
+              "buyer_cancel_reason": "-",
+              "cancel_by": "system",
+              "cancel_reason": "BACKEND_LOGISTICS_NOT_STARTED",
+              "actual_shipping_fee_confirmed": false,
+              "buyer_cpf_id": "-",
+              "fulfillment_flag": "fulfilled_by_shopee",
+              "pickup_done_time": 0,
+              "package_list": [
+                {
+                  "package_number": "\"61630084074470\"",
+                  "logistics_status": "LOGISTICS_INVALID",
+                  "logistics_channel_id": 18080,
+                  "shipping_carrier": "Standard Delivery",
+                  "allow_self_design_awb": false,
+                  "item_list": [
+                    {
+                      "item_id": 2600144043,
+                      "model_id": 0,
+                      "model_quantity": 1,
+                      "order_item_id": 2600144043,
+                      "promotion_group_id": 7850298,
+                      "product_location_id": "IDL"
+                    }
+                  ],
+                  "group_shipment_id": 150654369130420,
+                  "virtual_contact_number": "0928000886",
+                  "package_query_number": "66668888",
+                  "sorting_group": "North"
+                }
+              ],
+              "invoice_data": {
+                "number": "-",
+                "series_number": "-",
+                "access_key": "-",
+                "issue_date": 1794534151504,
+                "total_value": 0.1,
+                "products_total_value": 0.1,
+                "tax_code": "-",
+                "status": "valid",
+                "pending_reason": "-"
+              },
+              "prescription_id": "10468",
+              "prescription_images": [
+                "-"
+              ],
+              "checkout_shipping_carrier": "Standard Delivery",
+              "reverse_shipping_fee": 0.1,
+              "prescription_check_status": 0,
+              "pharmacist_name": "-",
+              "prescription_approval_time": 1794534151504,
+              "prescription_rejection_time": 1794534151504,
+              "prescription_reject_reason": "Insufficient prescription detail",
+              "is_buyer_shop_collection": true,
+              "buyer_proof_of_collection": [
+                "-"
+              ],
+              "edt_from": 1794534151504,
+              "edt_to": 1794534151504,
+              "booking_sn": "2404098R48U37H",
+              "advance_package": true,
+              "return_request_due_date": 1794534151504,
+              "payment_info": [
+                {
+                  "payment_method": "Debit Card",
+                  "payment_processor_register": "38.372.267/0001-82",
+                  "card_brand": "VISA",
+                  "transaction_id": "951679",
+                  "payment_amount": 1004
+                }
+              ],
+              "hot_listing_order": true,
+              "is_international": false,
+              "can_full_cancel_order": true,
+              "can_partial_cancel_order": false,
+              "buyer_preference_for_partial_cancellation": 1,
+              "affiliate_sample_type": 1
+            }
+          ]
+        },
+        "warning": [
+          "-"
+        ]
+      }
     }
   ],
   "status": 1,
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/get_order_detail",
   "update_log_list": [
+    {
+      "date": "2026-12-11",
+      "content": "Add prescription_id field, add new description to prescription_images, prescription_check_status, prescription_reject_reason for MY Teleconsultation,"
+    },
     {
       "date": "2026-10-22",
       "content": "Add \"imei_list\" into \"item_list\" as response param"
@@ -1547,10 +1751,6 @@
     {
       "date": "2026-07-17",
       "content": "add \"line_item_id\" as Response Parameter"
-    },
-    {
-      "date": "2026-07-01",
-      "content": "add affiliate_sample_type"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/order/get_order_detail",

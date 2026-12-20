@@ -1375,9 +1375,9 @@
             "name": "vat_rate",
             "limits": "",
             "required": "False",
-            "sample": "",
+            "sample": "\"21%\"",
             "type": "string",
-            "description": "Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)",
+            "description": "<p>Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)</p><p><strong>AR local shops:</strong> To change the VAT rate, submit an allowed rate for the shop as a percentage string, for example <code>21%</code> or <code>10.5%</code>. Omit this field to leave the current AR VAT rate unchanged.</p><p>AR request fragment: <code>{&quot;tax_info&quot;:{&quot;vat_rate&quot;:&quot;21%&quot;}}</code></p>",
             "key": "XkZmimr"
           },
           {
@@ -1926,7 +1926,7 @@
         ]
       },
       {
-        "description": "<p>[Only for ID local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>",
+        "description": "<p>[For ID、TH、MY local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>",
         "name": "medicine_id",
         "sample": "",
         "type": "int64",
@@ -2547,6 +2547,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/update_item",
   "update_log_list": [
     {
+      "date": "2026-12-14",
+      "content": "Clarify how to update tax_info.vat_rate for AR local shops."
+    },
+    {
       "date": "2026-06-24",
       "content": "deprecate logistics-related fields in the response"
     },
@@ -2561,10 +2565,6 @@
     {
       "date": "2025-11-17",
       "content": "add new request field \"has_promotion\""
-    },
-    {
-      "date": "2025-09-19",
-      "content": "The request field \"certification_type\" has been removed. If this field is still passed in the request, it will be ignored by the system."
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/update_item",

@@ -122,6 +122,76 @@ describe("VideoManager (Generated Tests)", () => {
     });
   });
 
+  describe("getAffiliatePdpVideoList", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        shop_id: 123,
+        page_no: 1,
+        page_size: 10,
+        video_list_type: ["product_page_videos"],
+        post_time_start: 1701200000000,
+        post_time_end: 1701300000000,
+        order_type: "placed_order",
+        item_id: 8,
+        item_name: "Running shoes",
+        user_name: "Ann",
+      };
+      const exampleResponse = {
+        total_count: 1,
+        has_more: false,
+        list: [
+          {
+            post_id: "YwOo_gZqCACXbM0UAAAAAA==",
+            caption: "Running shoes for everyday training",
+            cover_image_url: "https://cf.shopee.sg/file/example-cover",
+            post_time: "1701234567890",
+            duration: 4567,
+            views: 320,
+            likes: 21,
+            placed_orders: 5,
+            confirmed_orders: 4,
+            placed_sales: 98.7,
+            confirmed_sales: 75.25,
+            related_item_count: 1,
+            affiliate_info: {
+              user_id: 349006999,
+              affiliate_name: "Ann",
+              affiliate_avatar: "https://cf.shopee.sg/file/example-avatar",
+            },
+            item_list: [
+              {
+                shop_id: 123,
+                item_id: 8,
+                item_name: "Running shoes",
+                item_cover_image_url: "https://cf.shopee.sg/file/example-shoes",
+              },
+            ],
+            grass_date: "2024-12-11",
+            metrics_source: "candidate_snapshot",
+          },
+        ],
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.getAffiliatePdpVideoList(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/video/get_affiliate_pdp_video_list", {
+        method: "GET",
+        auth: "user",
+        params: exampleRequest,
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("getCoverList", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
@@ -328,6 +398,47 @@ describe("VideoManager (Generated Tests)", () => {
         auth: "user",
         params: exampleRequest,
       });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
+  describe("getProductPageVideoEligibility", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        shop_id: 123,
+        post_id: "YwOo_gZqCACXbM0UAAAAAA==",
+        action: "remove",
+      };
+      const exampleResponse = {
+        post_id: "YwOo_gZqCACXbM0UAAAAAA==",
+        action: "remove",
+        product_page_display_status: "available",
+        item_id_list: [8],
+        is_eligible: true,
+        reason_code: "test_string",
+        reason_message: "test_string",
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.getProductPageVideoEligibility(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(
+        mockConfig,
+        "/video/get_product_page_video_eligibility",
+        {
+          method: "GET",
+          auth: "user",
+          params: exampleRequest,
+        }
+      );
 
       expect(result.response).toEqual(exampleResponse);
     });
@@ -793,6 +904,46 @@ describe("VideoManager (Generated Tests)", () => {
         auth: "user",
         body: exampleRequest,
       });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
+  describe("updateProductPageVideoEligibility", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        shop_id: 123,
+        post_id: "YwOo_gZqCACXbM0UAAAAAA==",
+        action: "remove",
+      };
+      const exampleResponse = {
+        post_id: "YwOo_gZqCACXbM0UAAAAAA==",
+        action: "remove",
+        product_page_display_status: "removed",
+        item_id_list: [8],
+        operation_status: "succeeded",
+        update_time: 1734000000000,
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.updateProductPageVideoEligibility(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(
+        mockConfig,
+        "/video/update_product_page_video_eligibility",
+        {
+          method: "POST",
+          auth: "user",
+          body: exampleRequest,
+        }
+      );
 
       expect(result.response).toEqual(exampleResponse);
     });

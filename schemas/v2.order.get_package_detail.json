@@ -620,7 +620,7 @@
                     "key": "BNHwrsr"
                   },
                   {
-                    "description": "<p>To indicate if this item is a prescription item. Default false. Only for PH, TH, ID whitelist shops.</p>",
+                    "description": "<p>To indicate if this item is a prescription item. Default false. Only for PH, TH, ID, MY whitelisted shops.</p>",
                     "name": "is_prescription_item",
                     "sample": "",
                     "type": "boolean",
@@ -628,7 +628,7 @@
                     "key": "dYRdJFc"
                   },
                   {
-                    "description": "<p>To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed).&nbsp;Only for PH, TH, ID whitelist shops.</p>",
+                    "description": "<p>To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed).&nbsp;Only for PH, TH, ID, MY whitelisted shops.</p>",
                     "name": "error_in_fetching_is_prescription_item",
                     "sample": "",
                     "type": "boolean",
@@ -636,7 +636,7 @@
                     "key": "YDQtMnD"
                   },
                   {
-                    "description": "<p>Prescription check status. For ID, PH whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED</p><p>2: FAILED</p><p>For TH whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED</p>",
+                    "description": "<p>Prescription check status. For ID, PH, MY whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED</p><p>2: FAILED</p><p>For TH whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED</p>",
                     "name": "prescription_check_status",
                     "sample": "",
                     "type": "int32",
@@ -644,7 +644,7 @@
                     "key": "HeaFBBa"
                   },
                   {
-                    "description": "<p>Return the reason why a prescription is rejected. If no rejection reason, return empty. Only for ID and PH whitelist sellers.</p>",
+                    "description": "<p>Return the reason why a prescription is rejected. If no rejection reason, return empty. Only for ID, PH, and MY whitelisted sellers.</p>",
                     "name": "prescription_reject_reason",
                     "sample": "",
                     "type": "string",
@@ -876,12 +876,20 @@
                 "key": "NENybyQ"
               },
               {
-                "description": "<p>Return prescription images of this order, only for ID and PH whitelist sellers.</p><p><br /></p><p>Please add the prefix to review:</p><p>for ID:&nbsp;https://cf.shopee.co.id/file/+prescription_image</p><p>for PH: https://cf.shopee.ph/file/+prescription_image</p>",
+                "description": "<p>Return prescription images of this order, only for ID, PH, and MY whitelisted sellers.</p><p><br /></p><p>Please add the prefix to review:</p><p>for ID:&nbsp;https://cf.shopee.co.id/file/+prescription_image</p><p>for PH: https://cf.shopee.ph/file/+prescription_image</p><p><br /></p><p>For MY:</p><p>The URL returned is a full url which can be immediately used without adding a prefix.</p><p>The e-prescription will be returned in a HTML format.</p><p>The URL expires after a limited time. If it has expired, please call this API again to get a new URL.</p>",
                 "name": "prescription_images",
                 "sample": "",
                 "type": "string[]",
                 "required": null,
                 "key": "jaAYjxD"
+              },
+              {
+                "description": "<p>To indicate the prescription ID of this item. Only for MY whitelisted sellers.</p>",
+                "name": "prescription_id",
+                "sample": "10468",
+                "type": "string",
+                "required": null,
+                "key": "imtmesF"
               },
               {
                 "description": "<p>Time of when the prescription is approved.</p>",
@@ -1137,10 +1145,28 @@
                   "item_sku": "-",
                   "model_sku": "-",
                   "model_quantity": 1,
+                  "is_fulfillment_mapping": true,
+                  "bundle_sku_id": "-",
+                  "components": [
+                    {
+                      "parent_sku_id": "-",
+                      "barcode_upc": "-",
+                      "quantity": 0,
+                      "warehouse_id": "-",
+                      "mapping_type": "-"
+                    }
+                  ],
                   "order_item_id": 2200149592,
                   "promotion_group_id": 0,
                   "product_location_id": "-",
-                  "consultation_id": "-"
+                  "consultation_id": "-",
+                  "is_prescription_item": true,
+                  "error_in_fetching_is_prescription_item": true,
+                  "prescription_check_status": 0,
+                  "prescription_reject_reason": "-",
+                  "imei_list": [
+                    "-"
+                  ]
                 }
               ],
               "recipient_address": {
@@ -1171,27 +1197,37 @@
               "can_split_order": false,
               "can_unsplit_order": false,
               "is_pre_order": false,
+              "pharmacist_name": "-",
               "prescription_images": [
                 "-"
               ],
-              "pharmacist_name": "-",
-              "prescription_approval_time": 1767679728656,
-              "prescription_rejection_time": 1767679728656,
+              "prescription_id": "10468",
+              "prescription_approval_time": 1794534178004,
+              "prescription_rejection_time": 1794534178004,
               "is_buyer_shop_collection": true,
               "buyer_proof_of_collection": [
                 "-"
               ],
               "preparation_end_time": 1772276400,
               "driver_info": {
-                "driver_name": "",
-                "driver_phone": "",
-                "vehicle_type": "",
-                "license_plate": "",
-                "courier_photo": "",
+                "driver_name": "-",
+                "driver_phone": "-",
+                "vehicle_type": "-",
+                "license_plate": "-",
+                "courier_photo": "-",
                 "eta_start_time": 0,
                 "eta_end_time": 0,
                 "driver_status": "Driver is on the way"
-              }
+              },
+              "can_full_cancel_order": true,
+              "can_partial_cancel_order": false,
+              "buyer_preference_for_partial_cancellation": 1,
+              "invoice_pending": {
+                "status": "-",
+                "pending_reason": "-"
+              },
+              "latest_pickup_time_change_source": "seller",
+              "pickup_time": 1772276400
             }
           ]
         },
@@ -1203,6 +1239,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/get_package_detail",
   "update_log_list": [
+    {
+      "date": "2026-12-11",
+      "content": "Add prescription_id new response. Add new description to is_prescription_item, prescription_check_status, prescription_reject_reason, prescription_images for MY Teleconsultation"
+    },
     {
       "date": "2026-10-29",
       "content": "Add latest_pickup_time_change_source and pickup_time as response parameter"
@@ -1218,10 +1258,6 @@
     {
       "date": "2026-08-06",
       "content": "Add invoice pending object"
-    },
-    {
-      "date": "2026-06-17",
-      "content": "Add some new prescription fields including \"is_prescription_item\",\"error_in_fetching_is_prescription_item\",\"prescription_check_status\",\"prescription_reject_reason\" into item list"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/order/get_package_detail",
