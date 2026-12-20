@@ -26,7 +26,7 @@ const followPrize = await sdk.followPrize.addFollowPrize({
 
 // Get follow prize details
 const details = await sdk.followPrize.getFollowPrizeDetail({
-  campaign_id: followPrize.response.campagin_id,
+  campaign_id: followPrize.response.campaign_id,
 });
 
 // Get list of all follow prizes
@@ -81,7 +81,7 @@ const response = await sdk.followPrize.addFollowPrize({
   max_price: 20,
 });
 
-console.log('Follow prize created:', response.response.campagin_id);
+console.log('Follow prize created:', response.response.campaign_id);
 ```
 
 **Reward Types:**
@@ -481,7 +481,7 @@ try {
         console.error('Error:', result.error, result.message);
     }
   } else {
-    console.log('Success! Campaign ID:', result.response.campagin_id);
+    console.log('Success! Campaign ID:', result.response.campaign_id);
   }
 } catch (error) {
   console.error('Request failed:', error);
@@ -513,7 +513,7 @@ async function manageFollowPrize() {
       max_price: 50,
     });
     
-    const campaignId = newPrize.response.campagin_id;
+    const campaignId = newPrize.response.campaign_id;
     console.log('Created campaign:', campaignId);
     
     // Get details

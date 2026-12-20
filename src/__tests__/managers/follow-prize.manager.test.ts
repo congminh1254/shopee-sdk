@@ -43,7 +43,7 @@ describe("FollowPrizeManager", () => {
         error: "",
         message: "",
         response: {
-          campagin_id: 2365452,
+          campaign_id: 2365452,
         },
       };
 
@@ -74,7 +74,7 @@ describe("FollowPrizeManager", () => {
       });
 
       expect(result).toEqual(mockResponse);
-      expect(result.response.campagin_id).toBe(2365452);
+      expect(result.response.campaign_id).toBe(2365452);
     });
 
     it("should add a new follow prize with percentage discount", async () => {
@@ -83,7 +83,7 @@ describe("FollowPrizeManager", () => {
         error: "",
         message: "",
         response: {
-          campagin_id: 2365453,
+          campaign_id: 2365453,
         },
       };
 
@@ -124,7 +124,7 @@ describe("FollowPrizeManager", () => {
         error: "",
         message: "",
         response: {
-          campagin_id: 2365454,
+          campaign_id: 2365454,
         },
       };
 
@@ -141,7 +141,7 @@ describe("FollowPrizeManager", () => {
         max_price: 20,
       });
 
-      expect(result.response.campagin_id).toBe(2365454);
+      expect(result.response.campaign_id).toBe(2365454);
     });
   });
 
