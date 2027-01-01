@@ -254,533 +254,537 @@
     "request_params": [
       {
         "description": "<p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call. If empty, the default value is 1.<br /></p>",
+        "key": "kezCDCK",
         "name": "page_no",
-        "sample": "1",
-        "type": "int32",
         "required": "False",
-        "key": "kezCDCK"
+        "sample": "1",
+        "type": "int32"
       },
       {
         "description": "<p>Each result set is returned as a page of entries. Use the \"page_size\" filters to control the maximum number of entries to retrieve per page (i.e., per call), and the \"page_no\" to start next call. This integer value is used to specify the maximum number of entries to return in a single \"page\" of data.</p><p>If empty, the default value is 10. The value should be between 1 and 20.<br /></p>",
+        "key": "NtsNePD",
         "name": "page_size",
-        "sample": "10",
-        "type": "int32",
         "required": "False",
-        "key": "NtsNePD"
+        "sample": "10",
+        "type": "int32"
       },
       {
         "description": "<p>Start date in YYYY-MM-DD format. Only data within the past 1 year can be queried, and the time range must not exceed 90 days.<br /></p>",
+        "key": "nPQSQdN",
         "name": "start_time",
-        "sample": "2025-02-01",
-        "type": "string",
         "required": "True",
-        "key": "nPQSQdN"
+        "sample": "2025-02-01",
+        "type": "string"
       },
       {
         "description": "<p>End date in YYYY-MM-DD format. Only data within the past 1 year can be queried, and the time range must not exceed 90 days.<br /></p>",
+        "key": "kmMema",
         "name": "end_time",
-        "sample": "2025-02-24",
-        "type": "string",
         "required": "True",
-        "key": "kmMema"
+        "sample": "2025-02-24",
+        "type": "string"
       },
       {
         "description": "<p>Multiple warehouse_id values should be separated by commas.<br /></p>",
+        "key": "EYZXRPm",
         "name": "whs_ids",
-        "sample": "IDL,IDG",
-        "type": "string",
         "required": "False",
-        "key": "EYZXRPm"
+        "sample": "IDL,IDG",
+        "type": "string"
       },
       {
         "description": "<p>L1-level category_id. You need to call the get_category API to retrieve the first-level category_id.<br /></p>",
+        "key": "mRQJsXQ",
         "name": "category_id_l1",
+        "required": "False",
         "sample": "100002",
-        "type": "int64",
-        "required": "False",
-        "key": "mRQJsXQ"
+        "type": "int64"
       },
       {
         "description": "",
+        "key": "pWSBbpD",
         "name": "sku_id",
-        "sample": "900626944_15359986",
-        "type": "string",
         "required": "False",
-        "key": "pWSBbpD"
+        "sample": "900626944_15359986",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "xKKDMiF",
         "name": "item_id",
-        "sample": "900626944",
-        "type": "string",
         "required": "False",
-        "key": "xKKDMiF"
+        "sample": "900626944",
+        "type": "string"
       },
       {
         "description": "<p>Product Name Filter<br /></p>",
+        "key": "BmRpbBa",
         "name": "item_name",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "BmRpbBa"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "XrFktXH",
         "name": "variation",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "XrFktXH"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Warehouse Region. Enum values: BR, CN, ID, MY, MX, TH, TW, PH, VN, SG<br /></p><p><b>If do not pass, will get error \"block by gateway due to invalid cid\"</b></p>",
+        "key": "eQiwnyw",
         "name": "whs_region",
-        "sample": "CN",
-        "type": "string",
         "required": "True",
-        "key": "eQiwnyw"
+        "sample": "CN",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
-        "key": "DGCpXak"
+        "key": "DGCpXak",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error.&nbsp;Empty if no error happened.<br /></p>",
+        "key": "httbWfJ",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "httbWfJ"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "ZPzXcyt",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "ZPzXcyt"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "<p>Detail informations you are querying.<br /></p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "bFNSWPR",
         "children": [
           {
             "description": "",
+            "key": "xKFppib",
             "name": "total",
+            "required": null,
             "sample": "3",
-            "type": "int32",
-            "required": null,
-            "key": "xKFppib"
+            "type": "int32"
           },
           {
             "description": "",
+            "key": "kbzrPfc",
             "name": "start_time",
+            "required": null,
             "sample": "2025-02-01",
-            "type": "string",
-            "required": null,
-            "key": "kbzrPfc"
+            "type": "string"
           },
           {
             "description": "",
+            "key": "RZQJRQT",
             "name": "end_time",
-            "sample": "2025-02-24",
-            "type": "string",
             "required": null,
-            "key": "RZQJRQT"
+            "sample": "2025-02-24",
+            "type": "string"
           },
           {
             "description": "",
+            "key": "dteNPFh",
             "name": "query_end_time",
-            "sample": "2025-02-24",
-            "type": "string",
             "required": null,
-            "key": "dteNPFh"
+            "sample": "2025-02-24",
+            "type": "string"
           },
           {
-            "description": "<p>Data list of item sku<br /></p>",
-            "name": "item_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "nhiDypD",
             "children": [
               {
                 "description": "<p>Warehouse item id; To indicate an unique item in a warehouse<br /><br />one warehouse item id can match with multiple shop_item_id<br /></p>",
+                "key": "QYbXJRT",
                 "name": "warehouse_item_id",
-                "sample": "900626944",
-                "type": "string",
                 "required": null,
-                "key": "QYbXJRT"
+                "sample": "900626944",
+                "type": "string"
               },
               {
                 "description": "<p>item name<br /></p>",
+                "key": "rKRMtZ",
                 "name": "item_name",
-                "sample": "跨境商品测试00002 - 1666171567",
-                "type": "string",
                 "required": null,
-                "key": "rKRMtZ"
+                "sample": "跨境商品测试00002 - 1666171567",
+                "type": "string"
               },
               {
                 "description": "<p>item image<br /></p>",
+                "key": "cNjEGGK",
                 "name": "item_image",
-                "sample": "http://img.ws.mms.shopee.sg/08b3fc410c8eaa7e3f52b06b486a8658",
-                "type": "string",
                 "required": null,
-                "key": "cNjEGGK"
+                "sample": "http://img.ws.mms.shopee.sg/08b3fc410c8eaa7e3f52b06b486a8658",
+                "type": "string"
               },
               {
-                "description": "<p>Data list of mtsku<br /></p>",
-                "name": "sku_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "JdDYbZy",
                 "children": [
                   {
                     "description": "<p>mtsku id<br /></p>",
+                    "key": "jHzbSMX",
                     "name": "mtsku_id",
-                    "sample": "900626944_15359986",
-                    "type": "string",
                     "required": null,
-                    "key": "jHzbSMX"
+                    "sample": "900626944_15359986",
+                    "type": "string"
                   },
                   {
                     "description": "<p>model sku id<br /></p>",
+                    "key": "rFBMceS",
                     "name": "model_id",
-                    "sample": "15359986",
-                    "type": "string",
                     "required": null,
-                    "key": "rFBMceS"
+                    "sample": "15359986",
+                    "type": "string"
                   },
                   {
                     "description": "",
+                    "key": "Hxfiiwp",
                     "name": "variation",
-                    "sample": "Orange,Large",
-                    "type": "string",
                     "required": null,
-                    "key": "Hxfiiwp"
+                    "sample": "Orange,Large",
+                    "type": "string"
                   },
                   {
                     "description": "<p>0-Null；1-Bundle SKU；2-Parent SKU<br /></p>",
+                    "key": "SWMbjDG",
                     "name": "fulfill_mapping_mode",
-                    "sample": "0",
-                    "type": "int32",
                     "required": null,
-                    "key": "SWMbjDG"
+                    "sample": "0",
+                    "type": "int32"
                   },
                   {
                     "description": "",
+                    "key": "CEfYTX",
                     "name": "barcode",
-                    "sample": "11fsfsf",
-                    "type": "string",
                     "required": null,
-                    "key": "CEfYTX"
+                    "sample": "11fsfsf",
+                    "type": "string"
                   },
                   {
-                    "description": "<p>Info of whs<br /></p>",
-                    "name": "whs_list",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "xBzJrBS",
                     "children": [
                       {
                         "description": "<p>Whs id<br /></p>",
+                        "key": "cPtFkt",
                         "name": "whs_id",
-                        "sample": "CNN",
-                        "type": "string",
                         "required": null,
-                        "key": "cPtFkt"
+                        "sample": "CNN",
+                        "type": "string"
                       },
                       {
                         "description": "<p>Total warehouse inventory at the start time<br /></p>",
+                        "key": "GJmJHYH",
                         "name": "start_on_hand_total",
-                        "sample": "50",
-                        "type": "int64",
                         "required": null,
-                        "key": "GJmJHYH"
+                        "sample": "50",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Inbound quantity to the warehouse during the selected time period.<br /></p>",
+                        "key": "YxaRzPT",
                         "name": "inbound_total",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "YxaRzPT"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Outbound quantity from the warehouse during the selected time period<br /></p>",
+                        "key": "CsEHSTW",
                         "name": "outbound_total",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "CsEHSTW"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Inventory adjustment quantity in the warehouse during the selected time period<br /></p>",
+                        "key": "cRWCHTe",
                         "name": "adjust_total",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "cRWCHTe"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Total warehouse inventory at the end time.<br /></p>",
+                        "key": "iRNacpH",
                         "name": "end_on_hand_total",
-                        "sample": "50",
-                        "type": "int64",
                         "required": null,
-                        "key": "iRNacpH"
+                        "sample": "50",
+                        "type": "int64"
                       }
-                    ]
+                    ],
+                    "description": "<p>Info of whs<br /></p>",
+                    "key": "xBzJrBS",
+                    "name": "whs_list",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   },
                   {
-                    "description": "<p>Inventory information at the start time.<br /></p>",
-                    "name": "start_qty",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "CYBdcFC",
                     "children": [
                       {
                         "description": "<p>sku number at the start time<br /></p>",
+                        "key": "RNNfSE",
                         "name": "start_on_hand_total",
-                        "sample": "50",
-                        "type": "int64",
                         "required": null,
-                        "key": "RNNfSE"
+                        "sample": "50",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Number of sellable SKUs at the start time<br /></p>",
+                        "key": "HakZmTy",
                         "name": "start_sellable",
-                        "sample": "47",
-                        "type": "int64",
                         "required": null,
-                        "key": "HakZmTy"
+                        "sample": "47",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Number of reserved SKUs at the start time.<br /></p>",
+                        "key": "GpdpXzB",
                         "name": "start_reserved",
-                        "sample": "3",
-                        "type": "int64",
                         "required": null,
-                        "key": "GpdpXzB"
+                        "sample": "3",
+                        "type": "int64"
                       },
                       {
                         "description": "",
+                        "key": "APNXTsn",
                         "name": "start_unsellable",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "APNXTsn"
+                        "sample": "0",
+                        "type": "int64"
                       }
-                    ]
+                    ],
+                    "description": "<p>Inventory information at the start time.<br /></p>",
+                    "key": "CYBdcFC",
+                    "name": "start_qty",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "",
-                    "name": "end_qty",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "sBysKyK",
                     "children": [
                       {
                         "description": "<p>Total inventory at the end time.<br /></p>",
+                        "key": "YCHZDDw",
                         "name": "end_on_hand_total",
+                        "required": null,
                         "sample": "50",
-                        "type": "int64",
-                        "required": null,
-                        "key": "YCHZDDw"
+                        "type": "int64"
                       },
                       {
                         "description": "",
+                        "key": "bxSWeMQ",
                         "name": "end_sellable",
+                        "required": null,
                         "sample": "47",
-                        "type": "int64",
-                        "required": null,
-                        "key": "bxSWeMQ"
+                        "type": "int64"
                       },
                       {
                         "description": "",
+                        "key": "CWXWdeT",
                         "name": "end_reserved",
-                        "sample": "3",
-                        "type": "int64",
                         "required": null,
-                        "key": "CWXWdeT"
+                        "sample": "3",
+                        "type": "int64"
                       },
                       {
                         "description": "",
+                        "key": "pXmRyhE",
                         "name": "end_unsellable",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "pXmRyhE"
+                        "sample": "0",
+                        "type": "int64"
                       }
-                    ]
+                    ],
+                    "description": "",
+                    "key": "sBysKyK",
+                    "name": "end_qty",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "<p>Inbound information during the selected time period<br /></p>",
-                    "name": "inbound_qty",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "mQXTKca",
                     "children": [
                       {
                         "description": "<p>Total inbound quantity during the selected time period<br /></p>",
+                        "key": "CcecwKi",
                         "name": "inbound_total",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "CcecwKi"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Total merchant procurement quantity during the selected time period.<br /></p>",
+                        "key": "hyPwhaG",
                         "name": "inbound_my",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "hyPwhaG"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Total number of SKUs returned by buyers and received into the warehouse during the selected time period.<br /></p>",
+                        "key": "TtyPRCZ",
                         "name": "inbound_returned",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "TtyPRCZ"
+                        "sample": "0",
+                        "type": "int64"
                       }
-                    ]
+                    ],
+                    "description": "<p>Inbound information during the selected time period<br /></p>",
+                    "key": "mQXTKca",
+                    "name": "inbound_qty",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "",
-                    "name": "outbound_qty",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "PfWfsCk",
                     "children": [
                       {
                         "description": "<p>Total outbound quantity during the selected time period.</p>",
+                        "key": "PwjiPJS",
                         "name": "outbound_total",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "PwjiPJS"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>\"Total sold quantity during the selected time period.\"</p>",
+                        "key": "fwMyCtY",
                         "name": "outbound_sold",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "fwMyCtY"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Total merchant return quantity during the selected time period.</p>",
+                        "key": "wichmYZ",
                         "name": "outbound_returned",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "wichmYZ"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Total disposal quantity during the selected time period.</p>",
+                        "key": "ZNwtnwY",
                         "name": "outbound_disposed",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "ZNwtnwY"
+                        "sample": "0",
+                        "type": "int64"
                       }
-                    ]
+                    ],
+                    "description": "",
+                    "key": "PfWfsCk",
+                    "name": "outbound_qty",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "<p>\"SKU change information during the selected time period.\"</p><p>\n</p><p><br /></p>",
-                    "name": "adjust_qty",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "xhYYJs",
                     "children": [
                       {
                         "description": "<p>\"Total number of SKU changes during the selected time period.\"</p>",
+                        "key": "arzDrPK",
                         "name": "adjust_total",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "arzDrPK"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>\"Total quantity of lost or recovered items during the selected time period.\"</p>",
+                        "key": "whMEJsA",
                         "name": "adjust_lost_found",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "whMEJsA"
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>Total quantity of transfer orders created by the warehouse during the selected time period<br /></p>",
+                        "key": "nSbPisR",
                         "name": "adjust_trans_whs",
-                        "sample": "0",
-                        "type": "int64",
                         "required": null,
-                        "key": "nSbPisR"
+                        "sample": "0",
+                        "type": "int64"
                       }
-                    ]
+                    ],
+                    "description": "<p>\"SKU change information during the selected time period.\"</p><p>\n</p><p><br /></p>",
+                    "key": "xhYYJs",
+                    "name": "adjust_qty",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "",
-                    "name": "shop_sku_list",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "xjSjywp",
                     "children": [
                       {
                         "description": "<p>shop level sku_id  shop_sku_id=\"item_id\" _ \"model_id\"</p>",
+                        "key": "aDRscDD",
                         "name": "shop_sku_id",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "aDRscDD"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>shop_item_id=\"item_id\" in Product Module</p>",
+                        "key": "KCKZTJn",
                         "name": "shop_item_id",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "KCKZTJn"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>shop_model_id= item level model_id</p>",
+                        "key": "QkbZMzw",
                         "name": "shop_model_id",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "QkbZMzw"
+                        "sample": "",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "",
+                    "key": "xjSjywp",
+                    "name": "shop_sku_list",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
+                  },
+                  {
+                    "name": "nomination_type",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>Data list of mtsku<br /></p>",
+                "key": "JdDYbZy",
+                "name": "sku_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>Data list of item sku<br /></p>",
+            "key": "nhiDypD",
+            "name": "item_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.<br /></p>",
+        "key": "bFNSWPR",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1747279267,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80507,
@@ -971,6 +975,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/sbs/get_stock_movement",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-05-15",
       "content": "New API"

@@ -244,155 +244,199 @@
     "request_params": [
       {
         "description": "<p>Period Type. Applicable values:<br />Day<br />Week<br />Month<br />Last7d<br />Last30d<br /><br /></p><p>Note: The start date and end date must align with the Period Type.</p>",
+        "key": "ZwfheEN",
         "name": "period_type",
-        "sample": "Last30d",
-        "type": "string",
         "required": "True",
-        "key": "ZwfheEN"
+        "sample": "Last30d",
+        "type": "string"
       },
       {
         "description": "<p>The start_date must be:</p><p>- Any day in the past three calendar months for \"Day\" period type</p><p>- Sunday for \"Week\" period type</p><p>- The 1st day of a Month for \"Month\" period type</p><p>- The date that is 6 days prior to the latest data date for \"Last7d\" period type</p><p>- The date that is 29 days prior to the latest data date for \"Last30d\" period type</p><p><br /></p><p>Note: The latest data date can be obtained by using \"AmsMarker\" in the v2.ams.get_performance_data_update_time API.</p>",
+        "key": "ZwbckPH",
         "name": "start_date",
-        "sample": "20250801",
-        "type": "string",
         "required": "True",
-        "key": "ZwbckPH"
+        "sample": "20250801",
+        "type": "string"
       },
       {
         "description": "<p>The end_date must be:&nbsp;</p><p>- Equal to start_date for \"Day\" period type</p><p>- Saturday for \"Week\" period type</p><p>- The last day of a Month for \"Month\" period type. If the selected month is the current month, the end_date should be the latest data date</p><p>- The latest data date for \"Last7d\" period type</p><p>- The latest data date for \"Last30d\" period type</p><p><br /></p><p>Note:&nbsp;</p><p>- The end_date must be later than the start_date and earlier than the latest data date</p><p>- The latest data date can be obtained by using \"AmsMarker\" in the v2.ams.get_performance_data_update_time API.</p>",
+        "key": "WXKWXef",
         "name": "end_date",
-        "sample": "20250831",
-        "type": "string",
         "required": "True",
-        "key": "WXKWXef"
+        "sample": "20250831",
+        "type": "string"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "TTHeYYH",
         "name": "error",
-        "sample": "error_param",
-        "type": "string",
         "required": null,
-        "key": "TTHeYYH"
+        "sample": "error_param",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "cxmeYfJ",
         "name": "message",
-        "sample": "Invalid period type",
-        "type": "string",
         "required": null,
-        "key": "cxmeYfJ"
+        "sample": "Invalid period type",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "MGWhpTk",
         "name": "request_id",
-        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
-        "type": "string",
         "required": null,
-        "key": "MGWhpTk"
+        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "KYDjCfx",
         "children": [
           {
-            "description": "<p>Performance data of Open Campaign.</p>",
-            "name": "open_campaign_key_metircs",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "AJzftte",
             "children": [
               {
                 "description": "<p>Total number of affiliates who drove orders from Open Campaigns.</p>",
+                "key": "FpsPrw",
                 "name": "affiliates",
-                "sample": "34",
-                "type": "int64",
                 "required": null,
-                "key": "FpsPrw"
+                "sample": "34",
+                "type": "int64"
               },
               {
                 "description": "<p>Total number of items sold from Open Campaigns.</p>",
+                "key": "xrThP",
                 "name": "items_sold",
-                "sample": "44",
-                "type": "int64",
                 "required": null,
-                "key": "xrThP"
+                "sample": "44",
+                "type": "int64"
               },
               {
                 "description": "<p>Total value of orders from Open Campaigns.</p>",
+                "key": "WdHKTdC",
                 "name": "sales",
-                "sample": "3233454",
-                "type": "string",
                 "required": null,
-                "key": "WdHKTdC"
+                "sample": "3233454",
+                "type": "string"
               },
               {
                 "description": "<p>Total estimated commission for orders placed from Open Campaigns.</p>",
+                "key": "EamJhFG",
                 "name": "est_commission",
-                "sample": "5675675",
-                "type": "string",
                 "required": null,
-                "key": "EamJhFG"
+                "sample": "5675675",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Performance data of Open Campaign.</p>",
+            "key": "AJzftte",
+            "name": "open_campaign_key_metircs",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>Performance data of Target Campaign.</p>",
-            "name": "targeted_campaign_key_metircs",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "CApYSaW",
             "children": [
               {
                 "description": "<p>Total number of affiliates who drove orders from Targeted Campaigns.</p>",
+                "key": "iRZjtWy",
                 "name": "affiliates",
-                "sample": "34",
-                "type": "int64",
                 "required": null,
-                "key": "iRZjtWy"
+                "sample": "34",
+                "type": "int64"
               },
               {
                 "description": "<p>Total number of items sold from Targeted Campaigns.</p>",
+                "key": "wnEpNQa",
                 "name": "items_sold",
-                "sample": "56",
-                "type": "int64",
                 "required": null,
-                "key": "wnEpNQa"
+                "sample": "56",
+                "type": "int64"
               },
               {
                 "description": "<p>Total value of orders from Targeted Campaigns.</p>",
+                "key": "yzJFhPF",
                 "name": "sales",
-                "sample": "6767",
-                "type": "string",
                 "required": null,
-                "key": "yzJFhPF"
+                "sample": "6767",
+                "type": "string"
               },
               {
                 "description": "<p>Total estimated commission for orders placed from Targeted Campaigns.</p>",
+                "key": "fSNshCF",
                 "name": "est_commission",
-                "sample": "46775",
-                "type": "string",
                 "required": null,
-                "key": "fSNshCF"
+                "sample": "46775",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Performance data of Target Campaign.</p>",
+            "key": "CApYSaW",
+            "name": "targeted_campaign_key_metircs",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
             "description": "<p>Effective query date range. Invalid input ranges will be automatically shifted.</p>",
+            "key": "NeaZWtn",
             "name": "fetched_date_range",
-            "sample": "20250801-20250831",
-            "type": "string",
             "required": null,
-            "key": "NeaZWtn"
+            "sample": "20250801-20250831",
+            "type": "string"
+          },
+          {
+            "children": [
+              {
+                "name": "affiliates",
+                "type": "number"
+              },
+              {
+                "name": "est_commission",
+                "type": "string"
+              },
+              {
+                "name": "items_sold",
+                "type": "number"
+              },
+              {
+                "name": "sales",
+                "type": "string"
+              }
+            ],
+            "name": "open_campaign_key_metrics",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "name": "affiliates",
+                "type": "number"
+              },
+              {
+                "name": "est_commission",
+                "type": "string"
+              },
+              {
+                "name": "items_sold",
+                "type": "number"
+              },
+              {
+                "name": "sales",
+                "type": "string"
+              }
+            ],
+            "name": "targeted_campaign_key_metrics",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "",
+        "key": "KYDjCfx",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
@@ -450,8 +494,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/ams/get_campaign_key_metrics_performance",
   "update_log_list": [
     {
-      "date": "2025-10-15",
-      "content": "New API"
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/ams/get_campaign_key_metrics_performance",

@@ -69,6 +69,7 @@ describe("PushManager (Generated Tests)", () => {
         blocked_shop_id: [10010, 20020, 30030],
         push_config_on_list: [1, 2, 3],
         push_config_off_list: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        blocked_shop_id_list: [123],
       };
 
       mockFetch.mockResolvedValueOnce({

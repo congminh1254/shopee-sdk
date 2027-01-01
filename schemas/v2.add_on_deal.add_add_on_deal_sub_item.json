@@ -368,157 +368,165 @@
   "params": {
     "request_params": [
       {
-        "name": "add_on_deal_id",
+        "description": "Shopee's unique identifier for add on deal activity.",
+        "key": "NZTYtFi",
         "limits": "<1",
+        "name": "add_on_deal_id",
         "required": "True",
         "sample": "1",
-        "type": "int",
-        "description": "Shopee's unique identifier for add on deal activity.",
-        "key": "NZTYtFi"
+        "type": "int"
       },
       {
-        "name": "sub_item_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "item_id",
+            "description": "Shopee's unique identifier for an item.",
+            "key": "TBpdmrZ",
             "limits": "",
+            "name": "item_id",
             "required": "False",
             "sample": "3800024281",
-            "type": "int",
-            "description": "Shopee's unique identifier for an item.",
-            "key": "TBpdmrZ"
+            "type": "int"
           },
           {
-            "name": "model_id",
+            "description": "Shopee's unique identifier for a model.",
+            "key": "bSYsZH",
             "limits": "",
+            "name": "model_id",
             "required": "False",
             "sample": "2741736",
-            "type": "int",
-            "description": "Shopee's unique identifier for a model.",
-            "key": "bSYsZH"
+            "type": "int"
           },
           {
-            "name": "status",
+            "description": "The status of add on deal item：enable = 1；disable =2",
+            "key": "RAmYpEA",
             "limits": "",
+            "name": "status",
             "required": "False",
             "sample": "1",
-            "type": "int",
-            "description": "The status of add on deal item：enable = 1；disable =2",
-            "key": "RAmYpEA"
+            "type": "int"
           },
           {
-            "name": "sub_item_input_price",
+            "description": "Add-on discount price before tax",
+            "key": "Mftzkrh",
             "limits": "",
+            "name": "sub_item_input_price",
             "required": "False",
             "sample": "159293.0",
-            "type": "float",
-            "description": "Add-on discount price before tax",
-            "key": "Mftzkrh"
+            "type": "float"
           },
           {
-            "name": "sub_item_limit",
+            "description": "The purchase limit of sub item.",
+            "key": "CySPjHF",
             "limits": "",
+            "name": "sub_item_limit",
             "required": "False",
             "sample": "10",
-            "type": "int",
-            "description": "The purchase limit of sub item.",
-            "key": "CySPjHF"
+            "type": "int"
           }
         ],
         "description": "The sub items added in this add on deal promotion.",
-        "key": "WikCXfn"
+        "key": "WikCXfn",
+        "limits": "",
+        "name": "sub_item_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Error code",
-        "key": "MSZGHET"
+        "key": "MSZGHET",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "The description of error code",
-        "key": "XEDRQyf"
-      },
-      {
-        "sample": "976dbd715c1347bc84ec47fb5e5e5dc8",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking",
-        "key": "iJzyPfb"
-      },
-      {
+        "key": "XEDRQyf",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking",
+        "key": "iJzyPfb",
+        "name": "request_id",
+        "sample": "976dbd715c1347bc84ec47fb5e5e5dc8",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "The sub items added in this add on deal promotion.",
-            "name": "sub_item_list",
             "children": [
               {
-                "sample": "3800024281",
-                "type": "int",
-                "name": "item_id",
                 "description": "Shopee's unique identifier for an item.",
-                "key": "NcXWTAx"
+                "key": "NcXWTAx",
+                "name": "item_id",
+                "sample": "3800024281",
+                "type": "int"
               },
               {
-                "sample": "1",
-                "type": "int",
-                "name": "status",
                 "description": "The status of add on deal item：enable = 1；disable =2",
-                "key": "nfZHnQR"
+                "key": "nfZHnQR",
+                "name": "status",
+                "sample": "1",
+                "type": "int"
               },
               {
-                "sample": "2741743",
-                "type": "int",
-                "name": "model_id",
                 "description": "Shopee's unique identifier for a model.",
-                "key": "RWiesma"
+                "key": "RWiesma",
+                "name": "model_id",
+                "sample": "2741743",
+                "type": "int"
               },
               {
-                "sample": "error_unknown",
-                "type": "string",
+                "description": "",
+                "key": "cNiyCjS",
                 "name": "fail_error",
-                "description": "",
-                "key": "cNiyCjS"
+                "sample": "error_unknown",
+                "type": "string"
               },
               {
-                "sample": "Unkown error key ADD_ON_DEAL_PURCHASE_LIMIT_OVER",
-                "type": "string",
-                "name": "fail_message",
                 "description": "",
-                "key": "ZSksBsk"
+                "key": "ZSksBsk",
+                "name": "fail_message",
+                "sample": "Unkown error key ADD_ON_DEAL_PURCHASE_LIMIT_OVER",
+                "type": "string"
+              },
+              {
+                "name": "sub_item_input_price",
+                "type": "number"
+              },
+              {
+                "name": "sub_item_limit",
+                "type": "number"
               }
             ],
-            "key": "WahKtWF"
+            "description": "The sub items added in this add on deal promotion.",
+            "key": "WahKtWF",
+            "name": "sub_item_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "20141",
-            "type": "int",
-            "name": "add_on_deal_id",
             "description": "Shopee's unique identifier for add on deal activity.",
-            "key": "YFCfexi"
+            "key": "YFCfexi",
+            "name": "add_on_deal_id",
+            "sample": "20141",
+            "type": "int"
           }
         ],
-        "key": "RHRtsRW"
+        "description": "",
+        "key": "RHRtsRW",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621250545,
-  "perm_operator": "jianwen.zhong@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80278,
@@ -581,6 +589,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/add_on_deal/add_add_on_deal_sub_item",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-07-26",
       "content": "Add Error Example information"

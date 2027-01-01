@@ -276,109 +276,109 @@
     "request_params": [
       {
         "description": "<p>category id under this shop<br /></p>",
+        "key": "HBxfEQJ",
         "name": "category_id",
-        "sample": "100087",
-        "type": "string",
         "required": "True",
-        "key": "HBxfEQJ"
+        "sample": "100087",
+        "type": "string"
       },
       {
         "description": "<p>the size of one page.&nbsp;Max=50.<br /></p>",
+        "key": "SHBytXP",
         "name": "page_size",
-        "sample": "10",
-        "type": "string",
         "required": "True",
-        "key": "SHBytXP"
+        "sample": "10",
+        "type": "string"
       },
       {
         "description": "<p>Specifies the starting entry of data to return in the current call. Default is \"\". If data is more than one page, the cursor can be some entry to start next call.<br /></p>",
+        "key": "SHewzkc",
         "name": "cursor",
-        "sample": "1683255510",
-        "type": "string",
         "required": "False",
-        "key": "SHewzkc"
+        "sample": "1683255510",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "error_param",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
-        "key": "sZQzBfd"
+        "key": "sZQzBfd",
+        "name": "error",
+        "sample": "error_param",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "tpPQptN",
         "name": "message",
-        "sample": "parameter is invalid",
-        "type": "string",
         "required": null,
-        "key": "tpPQptN"
+        "sample": "parameter is invalid",
+        "type": "string"
       },
       {
         "description": "<p>Warning message.<br /></p>",
+        "key": "rRnyZzC",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "rRnyZzC"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "fHThymT",
         "name": "request_id",
-        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
-        "type": "string",
         "required": null,
-        "key": "fHThymT"
+        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "nekYQkG",
         "children": [
           {
-            "description": "",
-            "name": "size_chart_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "pctXnfF",
             "children": [
               {
                 "description": "<p>ID of new size chart<br /></p>",
+                "key": "THDXwSn",
                 "name": "size_chart_id",
-                "sample": "123456",
-                "type": "string",
                 "required": null,
-                "key": "THDXwSn"
+                "sample": "123456",
+                "type": "number"
               }
-            ]
+            ],
+            "description": "",
+            "key": "pctXnfF",
+            "name": "size_chart_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>total number of new size chart under requested category_id<br /></p>",
+            "key": "CnPThQs",
             "name": "total_count",
-            "sample": "10",
-            "type": "string",
             "required": null,
-            "key": "CnPThQs"
+            "sample": "10",
+            "type": "number"
           },
           {
             "description": "<p>if next_cursor has value, this value need set to next request.cursor<br /></p>",
+            "key": "BStyzTY",
             "name": "next_cursor",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "BStyzTY"
+            "sample": "",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "",
+        "key": "nekYQkG",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1685415658,
-  "perm_operator": "guanlin.ma@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 35,
@@ -431,6 +431,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_size_chart_list",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-07-01",
       "content": "chat拼写错误，改为chart"

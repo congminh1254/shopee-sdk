@@ -264,75 +264,79 @@
     "request_params": [
       {
         "description": "<p>The last notification_id returned on the page. When using the cursor, notifications will start with the one following this cursor notification. If no cursor is provided, the latest message from the shop will be returned.<br /></p>",
+        "key": "enfyZC",
         "name": "cursor",
-        "sample": "1",
-        "type": "int",
         "required": "False",
-        "key": "enfyZC"
+        "sample": "1",
+        "type": "int"
       },
       {
         "description": "<p>Default 10; maximum 50</p>",
+        "key": "MpHeHR",
         "name": "page_size",
-        "sample": "1",
-        "type": "int",
         "required": "False",
-        "key": "MpHeHR"
+        "sample": "1",
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "name": "cursor",
-        "type": "int",
-        "sample": "",
         "description": "<p>Last notification_id returned in the page</p>",
-        "key": "ytytiSF"
+        "key": "ytytiSF",
+        "name": "cursor",
+        "sample": "",
+        "type": "int"
       },
       {
-        "description": "",
-        "name": "data",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "pxskpFd",
         "children": [
           {
             "description": "<p>the notification create time</p>",
+            "key": "BRxmCpN",
             "name": "create_time",
-            "sample": "",
-            "type": "int",
             "required": null,
-            "key": "BRxmCpN"
+            "sample": "",
+            "type": "int"
           },
           {
             "description": "<p>The content of the notification</p>",
+            "key": "wSFyQxi",
             "name": "content",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "wSFyQxi"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>The content of the notification<br /></p>",
+            "key": "cWjJXtM",
             "name": "title",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "cWjJXtM"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Some notification may be attached with URL, it will redirect to seller center</p>",
+            "key": "JfmzKmj",
             "name": "url",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "JfmzKmj"
+            "sample": "",
+            "type": "string"
+          },
+          {
+            "name": "notification_id",
+            "type": "number"
           }
-        ]
+        ],
+        "description": "",
+        "key": "pxskpFd",
+        "name": "data",
+        "required": null,
+        "sample": "",
+        "type": "object[]"
       }
     ]
   },
   "perm_mtime": 1711697278,
-  "perm_operator": "songjian.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80388,
@@ -373,6 +377,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/shop/get_shop_notification",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-03-28",
       "content": "New API"

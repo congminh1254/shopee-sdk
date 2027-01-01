@@ -353,116 +353,116 @@
   "params": {
     "request_params": [
       {
-        "name": "bundle_deal_id",
+        "description": "Shopee's unique identifier for a bundle deal activity.",
+        "key": "JKaNktM",
         "limits": "",
+        "name": "bundle_deal_id",
         "required": "True",
         "sample": "11111324",
-        "type": "int64",
-        "description": "Shopee's unique identifier for a bundle deal activity.",
-        "key": "JKaNktM"
+        "type": "int64"
       },
       {
-        "name": "item_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "item_id",
+            "description": "Shopee's unique identifier for an item.",
+            "key": "EJcTxez",
             "limits": "",
+            "name": "item_id",
             "required": "True",
             "sample": "12341213",
-            "type": "int64",
-            "description": "Shopee's unique identifier for an item.",
-            "key": "EJcTxez"
+            "type": "int64"
           },
           {
-            "name": "status",
+            "description": "The status of bundle deal item：enable = 1；disable =0",
+            "key": "jPckyMK",
             "limits": "",
+            "name": "status",
             "required": "True",
             "sample": "1",
-            "type": "int32",
-            "description": "The status of bundle deal item：enable = 1；disable =0",
-            "key": "jPckyMK"
+            "type": "int32"
           }
         ],
         "description": "The items added in this bundle deal promotion.",
-        "key": "DFRafme"
+        "key": "DFRafme",
+        "limits": "",
+        "name": "item_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "yzNpxmn"
+        "key": "yzNpxmn",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "hZaMZwy"
-      },
-      {
-        "sample": "f4e022015c4ef214bc291257a2156958",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking",
-        "key": "hRzMeXG"
-      },
-      {
+        "key": "hZaMZwy",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": " Detail informations you are querying.",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking",
+        "key": "hRzMeXG",
+        "name": "request_id",
+        "sample": "f4e022015c4ef214bc291257a2156958",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Indicate error details.",
-            "name": "failed_list",
             "children": [
               {
-                "sample": "12341213",
-                "type": "int64",
-                "name": "item_id",
                 "description": "Shopee's unique identifier for an item.",
-                "key": "jGWBkm"
+                "key": "jGWBkm",
+                "name": "item_id",
+                "sample": "12341213",
+                "type": "int64"
               },
               {
-                "sample": "bundle.bundle_deal_no_shipping_channel",
-                "type": "string",
-                "name": "fail_error",
                 "description": "Indicate error type if one element hit error.",
-                "key": "NNhheMC"
+                "key": "NNhheMC",
+                "name": "fail_error",
+                "sample": "bundle.bundle_deal_no_shipping_channel",
+                "type": "string"
               },
               {
-                "sample": "This product does not set shipping channel.",
-                "type": "string",
-                "name": "fail_message",
                 "description": "Indicate error details if one element hit error.",
-                "key": "zkWDRf"
+                "key": "zkWDRf",
+                "name": "fail_message",
+                "sample": "This product does not set shipping channel.",
+                "type": "string"
               }
             ],
-            "key": "WdZBaYS"
+            "description": "Indicate error details.",
+            "key": "WdZBaYS",
+            "name": "failed_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "name": "success_list",
             "description": "The list of succeed added items",
-            "key": "JwkTEGm"
+            "key": "JwkTEGm",
+            "name": "success_list",
+            "sample": "",
+            "type": "number[]"
           }
         ],
-        "key": "AaXYef"
+        "description": " Detail informations you are querying.",
+        "key": "AaXYef",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80267.3125,
@@ -514,6 +514,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/bundle_deal/update_bundle_deal_item",
   "update_log_list": [
     {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-08",
       "content": "select type for some parameters"
     },
@@ -528,10 +532,6 @@
     {
       "date": "2021-04-25",
       "content": "update"
-    },
-    {
-      "date": "2021-04-09",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/bundle_deal/update_bundle_deal_item",

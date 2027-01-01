@@ -42,6 +42,11 @@
       "solution": null
     },
     {
+      "name": "product.error_busi_delete_global_model_falied",
+      "description": "Delete global model failed, please try later, . : The default model status should be normal for item {id} of shop whgirld8.th , this might be system issue, please contact shopee to fix it",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -313,103 +318,107 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "Shopee's unique identifier for an global item.",
+        "key": "rHkYzjd",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "2600141541",
-        "type": "int",
-        "description": "Shopee's unique identifier for an global item.",
-        "key": "rHkYzjd"
+        "type": "int"
       },
       {
-        "name": "global_model_id",
+        "description": "Shopee's unique identifier for an global model.",
+        "key": "itbtKin",
         "limits": "",
+        "name": "global_model_id",
         "required": "True",
         "sample": "10000548194",
-        "type": "int",
-        "description": "Shopee's unique identifier for an global model.",
-        "key": "itbtKin"
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "FZZCZnH"
+        "key": "FZZCZnH",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "KKBWdNE"
+        "key": "KKBWdNE",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning massage.",
-        "key": "zXmPhwn"
-      },
-      {
-        "sample": "23da5a97cbd24548ba2905a41118b3e5",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "kntfwQM"
-      },
-      {
+        "key": "zXmPhwn",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "kntfwQM",
+        "name": "request_id",
+        "sample": "23da5a97cbd24548ba2905a41118b3e5",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "2000278746",
-            "type": "int",
-            "name": "global_model_id",
             "description": "Global model id.",
-            "key": "JZjsNfG"
+            "key": "JZjsNfG",
+            "name": "global_model_id",
+            "sample": "2000278746",
+            "type": "int"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "",
-            "name": "failures",
             "children": [
               {
-                "sample": "103122",
-                "type": "int",
-                "name": "shop_id",
                 "description": "Failed shop id.",
-                "key": "STGRFXC"
+                "key": "STGRFXC",
+                "name": "shop_id",
+                "sample": "103122",
+                "type": "int"
               },
               {
-                "sample": "2334252323",
-                "type": "int",
-                "name": "item_id",
                 "description": "Failed item id.",
-                "key": "fFMisP"
+                "key": "fFMisP",
+                "name": "item_id",
+                "sample": "2334252323",
+                "type": "int"
               },
               {
-                "sample": "3234423353",
-                "type": "int",
-                "name": "model_id",
                 "description": "Failed model id.",
-                "key": "ahhkXtm"
+                "key": "ahhkXtm",
+                "name": "model_id",
+                "sample": "3234423353",
+                "type": "int"
               }
             ],
-            "key": "yxiinAG"
+            "description": "",
+            "key": "yxiinAG",
+            "name": "failures",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "EkEcEnR"
+        "description": "",
+        "key": "EkEcEnR",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 15,
@@ -446,6 +455,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/delete_global_model",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2021-05-17",
       "content": "Add CNSC introduction in API description"

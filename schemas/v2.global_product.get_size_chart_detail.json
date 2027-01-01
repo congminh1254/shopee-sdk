@@ -234,179 +234,179 @@
     "request_params": [
       {
         "description": "",
+        "key": "NKfXaHp",
         "name": "size_chart_id",
-        "sample": "700024639",
-        "type": "int32",
         "required": "True",
-        "key": "NKfXaHp"
+        "sample": "700024639",
+        "type": "int32"
       },
       {
         "description": "<p>language should be in the list: [\"en\", \"zh-Hans\"]<br /></p>",
+        "key": "ZGiTkb",
         "name": "language",
-        "sample": "\"en\"",
-        "type": "string",
         "required": "False",
-        "key": "ZGiTkb"
+        "sample": "\"en\"",
+        "type": "string[]"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
-        "key": "fxbnWsF"
+        "key": "fxbnWsF",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "HPaaabT",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "HPaaabT"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Warning message.<br /></p>",
+        "key": "Bykcpxc",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "Bykcpxc"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "SNaYphp",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "SNaYphp"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "kJGewfT",
         "children": [
           {
             "description": "<p>ID of new size chart<br /></p>",
+            "key": "AXEsDst",
             "name": "size_chart_id",
-            "sample": "",
-            "type": "int",
             "required": null,
-            "key": "AXEsDst"
+            "sample": "",
+            "type": "int"
           },
           {
             "description": "<p>name of new size chart<br /></p>",
+            "key": "RmPAReh",
             "name": "size_chart_name",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "RmPAReh"
+            "sample": "",
+            "type": "string"
           },
           {
-            "description": "<p>new size chart is a table format which include multiple columns. each column has column header (measurement) and multiple values (measurement value) of this column.<br /></p>",
-            "name": "size_chart_table",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "pGcGyJ",
             "children": [
               {
-                "description": "<p>column list of new size chart table. it include one column (measurement) and multiple values (measurement value)<br /></p>",
-                "name": "column_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "dtaSDyB",
                 "children": [
                   {
-                    "description": "<p>this is the column header which means a kind of measurement<br /></p>",
-                    "name": "measurement",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "bmihDHc",
                     "children": [
                       {
                         "description": "<p>there are 3 kinds of measurement type: Single Dropdown, Input Single Number, Input Range Number.<br /></p>",
+                        "key": "ZYbsxdP",
                         "name": "input_type",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "ZYbsxdP"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>the unit of this size measurement.<br /></p>",
+                        "key": "hmyrMNP",
                         "name": "unit",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "hmyrMNP"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>name of column header (measurement)<br /></p>",
+                        "key": "asjjBHk",
                         "name": "display_name",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "asjjBHk"
+                        "sample": "",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "<p>this is the column header which means a kind of measurement<br /></p>",
+                    "key": "bmihDHc",
+                    "name": "measurement",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "<p>the list of measurement value<br /></p>",
-                    "name": "measurement_value_list",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "pMPjWny",
                     "children": [
                       {
                         "description": "<p>if the input_type of measurement is single input number, measurement will have one value which is returned by this field.<br /></p>",
+                        "key": "awCSJBj",
                         "name": "value",
-                        "sample": "",
-                        "type": "float",
                         "required": null,
-                        "key": "awCSJBj"
+                        "sample": "",
+                        "type": "float"
                       },
                       {
                         "description": "<p>if the input_type of measurement is input range number, measurement will be a range which is returned by 2 fields: min_value and max_value.<br /></p>",
+                        "key": "YCbMjkR",
                         "name": "min_value",
-                        "sample": "",
-                        "type": "float",
                         "required": null,
-                        "key": "YCbMjkR"
+                        "sample": "",
+                        "type": "float"
                       },
                       {
                         "description": "<p>if the input_type of measurement is input range number, measurement will be a range which is returned by 2 fields: min_value and max_value.<br /></p>",
+                        "key": "PrxyCPF",
                         "name": "max_value",
-                        "sample": "",
-                        "type": "float",
                         "required": null,
-                        "key": "PrxyCPF"
+                        "sample": "",
+                        "type": "float"
                       },
                       {
                         "description": "<p>if the input_type of measurement is single dropdown, measurement will have one value which is returned by this field.<br /></p>",
+                        "key": "yXEEAnr",
                         "name": "option",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "yXEEAnr"
+                        "sample": "",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "<p>the list of measurement value<br /></p>",
+                    "key": "pMPjWny",
+                    "name": "measurement_value_list",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   }
-                ]
+                ],
+                "description": "<p>column list of new size chart table. it include one column (measurement) and multiple values (measurement value)<br /></p>",
+                "key": "dtaSDyB",
+                "name": "column_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>new size chart is a table format which include multiple columns. each column has column header (measurement) and multiple values (measurement value) of this column.<br /></p>",
+            "key": "pGcGyJ",
+            "name": "size_chart_table",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "",
+        "key": "kJGewfT",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1732873276,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80470,
@@ -523,6 +523,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_size_chart_detail",
   "update_log_list": [
+    {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-11-14",
       "content": "New API"

@@ -37,6 +37,21 @@
   "define": "Delete item model.",
   "error_list": [
     {
+      "name": "product.error_model_remove_model_in_promotion",
+      "description": "The variation Blue cannot be deleted because the product has promotion",
+      "solution": null
+    },
+    {
+      "name": "product.error_busi_cannot_delete_default_model",
+      "description": "Can't delete default model.",
+      "solution": null
+    },
+    {
+      "name": "product.error_auth_model_is_pff",
+      "description": "The variation Vạch cam Tràm trà cannot be deleted because the model has joined FBS business",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -363,57 +378,61 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id",
+        "description": "ID of item.",
+        "key": "ywWJpps",
         "limits": "",
+        "name": "item_id",
         "required": "True",
         "sample": "1000",
-        "type": "int64",
-        "description": "ID of item.",
-        "key": "ywWJpps"
+        "type": "int64"
       },
       {
-        "name": "model_id",
+        "description": "ID of model.",
+        "key": "ZKRAGmE",
         "limits": "",
+        "name": "model_id",
         "required": "True",
         "sample": "3456",
-        "type": "int64",
-        "description": "ID of model.",
-        "key": "ZKRAGmE"
+        "type": "int64"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "ZRNDAMr"
+        "key": "ZRNDAMr",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "tnnRyDF"
+        "key": "tnnRyDF",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "ZnbYmXA"
+        "key": "ZnbYmXA",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "xCeNtj"
+        "key": "xCeNtj",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591813,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 17,
@@ -440,7 +459,12 @@
   "status": 1,
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/delete_model",
-  "update_log_list": [],
+  "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    }
+  ],
   "url": "https://partner.shopeemobile.com/api/v2/product/delete_model",
   "version": "",
   "error_example": [

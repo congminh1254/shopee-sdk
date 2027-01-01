@@ -212,6 +212,11 @@
       "solution": null
     },
     {
+      "name": "common.error_param",
+      "description": "Wrong parameters, detail: {msg}.",
+      "solution": null
+    },
+    {
       "name": "error_server",
       "description": "Something wrong. Please try later.\t",
       "solution": null
@@ -433,186 +438,190 @@
   "params": {
     "request_params": [
       {
-        "name": "discount_id",
+        "description": "Shopee's unique identifier for a discount activity.",
+        "key": "XZaMjDd",
         "limits": "",
+        "name": "discount_id",
         "required": "True",
         "sample": "665123666665499",
-        "type": "int64",
-        "description": "Shopee's unique identifier for a discount activity.",
-        "key": "XZaMjDd"
+        "type": "int64"
       },
       {
-        "name": "item_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "item_id",
+            "description": "Shopee's unique identifier for an item.",
+            "key": "HGtbrpc",
             "limits": "",
+            "name": "item_id",
             "required": "True",
             "sample": "1776783",
-            "type": "int64",
-            "description": "Shopee's unique identifier for an item.",
-            "key": "HGtbrpc"
+            "type": "int64"
           },
           {
-            "name": "item_promotion_price",
+            "description": "The discount price of the item. If the item has no variation, this param is necessary.",
+            "key": "NYpepxc",
             "limits": "",
+            "name": "item_promotion_price",
             "required": "False",
             "sample": "11.0",
-            "type": "float",
-            "description": "The discount price of the item. If the item has no variation, this param is necessary.",
-            "key": "NYpepxc"
+            "type": "float"
           },
           {
-            "name": "item_promotion_stock",
+            "description": "The reserved stock of the item.",
+            "key": "bYFEtsk",
             "limits": "",
+            "name": "item_promotion_stock",
             "required": "False",
             "sample": "22",
-            "type": "int32",
-            "description": "The reserved stock of the item.",
-            "key": "bYFEtsk"
+            "type": "int32"
           },
           {
-            "name": "model_list",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "object[]",
             "children": [
               {
-                "name": "model_id",
+                "description": "Shopee's unique identifier for a variation of an item. If there is no variation of this item, you don't need to input this param. Dafault is 0.",
+                "key": "dFzrZB",
                 "limits": "",
+                "name": "model_id",
                 "required": "True",
                 "sample": "1776782",
-                "type": "int64",
-                "description": "Shopee's unique identifier for a variation of an item. If there is no variation of this item, you don't need to input this param. Dafault is 0.",
-                "key": "dFzrZB"
+                "type": "int64"
               },
               {
-                "name": "model_promotion_price",
+                "description": "The discount price of the item.",
+                "key": "HBfecbn",
                 "limits": "",
+                "name": "model_promotion_price",
                 "required": "True",
                 "sample": "11.0",
-                "type": "float",
-                "description": "The discount price of the item.",
-                "key": "HBfecbn"
+                "type": "float"
               },
               {
-                "name": "model_promotion_stock",
+                "description": "<p>The reserved stock of the model, default is no limit, and can not update. To edit the promotion stock, you need to delete the exist discount and re-add again.</p>",
+                "key": "jjSheBP",
                 "limits": "",
+                "name": "model_promotion_stock",
                 "required": "False",
                 "sample": "22",
-                "type": "int32",
-                "description": "<p>The reserved stock of the model, default is no limit, and can not update. To edit the promotion stock, you need to delete the exist discount and re-add again.</p>",
-                "key": "jjSheBP"
+                "type": "int32"
               }
             ],
             "description": "The models which belongs to this item.",
-            "key": "TxQXTST"
+            "key": "TxQXTST",
+            "limits": "",
+            "name": "model_list",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "name": "purchase_limit",
-            "limits": "",
-            "required": "True",
-            "sample": "2",
-            "type": "int32",
             "description": "The max number of this product in the promotion price. If it's No Limit, please input the 0 for this request data.",
-            "key": "jsimYDY"
+            "key": "jsimYDY",
+            "limits": "",
+            "name": "purchase_limit",
+            "required": "No",
+            "sample": "2",
+            "type": "int32"
           }
         ],
         "description": "The items added in this discount promotion.",
-        "key": "JyBSfhn"
+        "key": "JyBSfhn",
+        "limits": "",
+        "name": "item_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "xntpDZH"
+        "key": "xntpDZH",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "mMsWPne"
-      },
-      {
-        "sample": "da6b348a4a5e4162b885ecc73c85297f",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking",
-        "key": "ZQJfSEE"
-      },
-      {
+        "key": "mMsWPne",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "Detail informations you are querying.",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking",
+        "key": "ZQJfSEE",
+        "name": "request_id",
+        "sample": "da6b348a4a5e4162b885ecc73c85297f",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "665123666665499",
-            "type": "int64",
-            "name": "discount_id",
             "description": "Shopee's unique identifier for a discount activity.",
-            "key": "myxRNDy"
+            "key": "myxRNDy",
+            "name": "discount_id",
+            "sample": "665123666665499",
+            "type": "int64"
           },
           {
-            "sample": "1",
-            "type": "int32",
-            "name": "count",
             "description": "The number of items that add successfully.",
-            "key": "mQdEfBS"
+            "key": "mQdEfBS",
+            "name": "count",
+            "sample": "1",
+            "type": "int32"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Indicate error details.",
-            "name": "error_list",
             "children": [
               {
-                "sample": "1776783",
-                "type": "int64",
-                "name": "item_id",
                 "description": " Shopee's unique identifier for an item.",
-                "key": "siSKNzi"
+                "key": "siSKNzi",
+                "name": "item_id",
+                "sample": "1776783",
+                "type": "int64"
               },
               {
-                "sample": "1776782",
-                "type": "int64",
-                "name": "model_id",
                 "description": "Shopee's unique identifier for a variation of an item. If there is no variation of this item, you don't need to input this param. Dafault is 0.",
-                "key": "MFWzEcM"
+                "key": "MFWzEcM",
+                "name": "model_id",
+                "sample": "1776782",
+                "type": "int64"
               },
               {
-                "sample": "time error",
-                "type": "string",
-                "name": "fail_message",
                 "description": "Indicate error details if one element hit error.",
-                "key": "xzFMApN"
+                "key": "xzFMApN",
+                "name": "fail_message",
+                "sample": "time error",
+                "type": "string"
               },
               {
-                "sample": "discount.error_time",
-                "type": "string",
-                "name": "fail_error",
                 "description": "Indicate error type if one element hit error.",
-                "key": "XDsbDPN"
+                "key": "XDsbDPN",
+                "name": "fail_error",
+                "sample": "discount.error_time",
+                "type": "string"
               }
             ],
-            "key": "szbXKWH"
+            "description": "Indicate error details.",
+            "key": "szbXKWH",
+            "name": "error_list",
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "name": "warning",
+            "type": "string"
           }
         ],
-        "key": "sQPtiMf"
+        "description": "Detail informations you are querying.",
+        "key": "sQPtiMf",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80145,
@@ -672,6 +681,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/discount/add_discount_item",
   "update_log_list": [
     {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2022-07-19",
       "content": "Add the Error Example information"
     },
@@ -686,10 +699,6 @@
     {
       "date": "2021-08-12",
       "content": "update the description of purchase_limit"
-    },
-    {
-      "date": "2021-07-07",
-      "content": "update the item_promotion_stock description"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/discount/add_discount_item",

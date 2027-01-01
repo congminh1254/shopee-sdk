@@ -9,6 +9,8 @@ import {
   GetAffiliatePdpVideoListResponse,
   GetCoverListRequest,
   GetCoverListResponse,
+  GetEligibleVideoListRequest,
+  GetEligibleVideoListResponse,
   GetMetricTrendRequest,
   GetMetricTrendResponse,
   GetOverviewPerformanceRequest,
@@ -121,6 +123,29 @@ export class VideoManager extends BaseManager {
       params: params,
       request: options,
     });
+  }
+  /**
+   * Returns the authorized user’s published Shopee Videos that are eligible for cross-posting to Meta, newest first. Eligibility data is delayed by at least one day. Use the cursor to retrieve the next page. The response does not include a total count.
+   *
+   * @param {GetEligibleVideoListRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<GetEligibleVideoListResponse>} Promise resolving to the response
+   */
+  public async getEligibleVideoList(
+    params: GetEligibleVideoListRequest,
+    options?: RequestOptions
+  ): Promise<GetEligibleVideoListResponse> {
+    return ShopeeFetch.fetch<GetEligibleVideoListResponse>(
+      this.config,
+      "/video/get_eligible_video_list",
+      {
+        method: "GET",
+        auth: "user",
+        params: params,
+        request: options,
+        timestampPaths: ["response.list.post_time", "response.list.update_time"],
+      }
+    );
   }
   /**
    * Query video data indicator trends.

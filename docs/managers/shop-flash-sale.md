@@ -141,7 +141,7 @@ const response = await sdk.shopFlashSale.getShopFlashSaleList({
 });
 
 console.log('Total flash sales:', response.response.total_count);
-console.log('Flash sales:', response.flash_sale_list);
+console.log('Flash sales:', response.response.flash_sale_list);
 
 // Optional: Filter by time range
 const filtered = await sdk.shopFlashSale.getShopFlashSaleList({
@@ -516,7 +516,7 @@ async function monitorFlashSales() {
   console.log(`${ongoing.response.total_count} ongoing flash sales`);
   
   // Get details for each ongoing sale
-  for (const sale of ongoing.flash_sale_list) {
+  for (const sale of ongoing.response.flash_sale_list) {
     const details = await sdk.shopFlashSale.getShopFlashSale({
       flash_sale_id: sale.flash_sale_id,
     });

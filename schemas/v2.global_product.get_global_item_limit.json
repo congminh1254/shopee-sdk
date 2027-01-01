@@ -37,6 +37,11 @@
   "define": "Get global item upload control.",
   "error_list": [
     {
+      "name": "product.error_invalid_category",
+      "description": "Invalid category ID ",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -284,394 +289,416 @@
     "request_params": [
       {
         "description": "",
+        "key": "QbSjQrY",
         "name": "category_id",
-        "sample": "",
-        "type": "int64",
         "required": "False",
-        "key": "QbSjQrY"
+        "sample": "",
+        "type": "int64"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "XQCdnB"
+        "key": "XQCdnB",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "rhQrkjQ"
+        "key": "rhQrkjQ",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning massage.",
-        "key": "jMjKpdF"
-      },
-      {
-        "sample": "d91449353c5243e6ad8b51b5491e372b",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "XXPEAfk"
-      },
-      {
+        "key": "jMjKpdF",
+        "name": "warning",
         "sample": "",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "XXPEAfk",
+        "name": "request_id",
+        "sample": "d91449353c5243e6ad8b51b5491e372b",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
             "children": [
               {
-                "sample": "0.0",
-                "type": "float",
-                "name": "min_limit",
                 "description": "Global item price min limit.",
-                "key": "EztjCRC"
+                "key": "EztjCRC",
+                "name": "min_limit",
+                "sample": "0.0",
+                "type": "float"
               },
               {
-                "sample": "99.99",
-                "type": "float",
-                "name": "max_limit",
                 "description": "Global item price max limit.",
-                "key": "iHfjeRf"
+                "key": "iHfjeRf",
+                "name": "max_limit",
+                "sample": "99.99",
+                "type": "float"
               }
             ],
-            "type": "object",
+            "description": "",
+            "key": "whGDtdF",
             "name": "price_limit",
-            "description": "",
-            "key": "whGDtdF"
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
             "children": [
               {
-                "sample": "0",
-                "type": "int64",
-                "name": "min_limit",
                 "description": "Global item stock min limit.",
-                "key": "DRcaMdi"
+                "key": "DRcaMdi",
+                "name": "min_limit",
+                "sample": "0",
+                "type": "int64"
               },
               {
-                "sample": "50",
-                "type": "int64",
-                "name": "max_limit",
                 "description": "Global item stock max limit.",
-                "key": "yjYdKSx"
+                "key": "yjYdKSx",
+                "name": "max_limit",
+                "sample": "50",
+                "type": "int64"
               }
             ],
-            "type": "object",
+            "description": "",
+            "key": "sesjfJ",
             "name": "stock_limit",
-            "description": "",
-            "key": "sesjfJ"
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
             "children": [
               {
-                "sample": "1",
-                "type": "int64",
-                "name": "min_limit",
                 "description": "Global item name length min limit.",
-                "key": "aEGTWpT"
+                "key": "aEGTWpT",
+                "name": "min_limit",
+                "sample": "1",
+                "type": "int64"
               },
               {
-                "sample": "41",
-                "type": "int64",
-                "name": "max_limit",
                 "description": "Global item name length max limit.",
-                "key": "BSrPtYR"
+                "key": "BSrPtYR",
+                "name": "max_limit",
+                "sample": "41",
+                "type": "int64"
               }
             ],
-            "type": "object",
+            "description": "",
+            "key": "hBnaPK",
             "name": "global_item_name_length_limit",
-            "description": "",
-            "key": "hBnaPK"
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
             "children": [
               {
-                "sample": "1",
-                "type": "int64",
-                "name": "min_limit",
                 "description": "Global item image count min limit.",
-                "key": "rBfbCxB"
+                "key": "rBfbCxB",
+                "name": "min_limit",
+                "sample": "1",
+                "type": "int64"
               },
               {
-                "sample": "5",
-                "type": "int64",
-                "name": "max_limit",
                 "description": "Global item image count max limit.",
-                "key": "TEEpdnF"
+                "key": "TEEpdnF",
+                "name": "max_limit",
+                "sample": "5",
+                "type": "int64"
               }
             ],
-            "type": "object",
+            "description": "",
+            "key": "eEWKxK",
             "name": "global_item_image_count_limit",
-            "description": "",
-            "key": "eEWKxK"
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
             "children": [
               {
-                "sample": "1",
-                "type": "int64",
-                "name": "min_limit",
                 "description": "Global item description length min limit.",
-                "key": "MjjNGwK"
+                "key": "MjjNGwK",
+                "name": "min_limit",
+                "sample": "1",
+                "type": "int64"
               },
               {
-                "sample": "100",
-                "type": "int64",
-                "name": "max_limit",
                 "description": "Global item description length max limit.",
-                "key": "nrkYehM"
+                "key": "nrkYehM",
+                "name": "max_limit",
+                "sample": "100",
+                "type": "int64"
               }
             ],
-            "type": "object",
+            "description": "",
+            "key": "yFAxmEW",
             "name": "global_item_description_length_limit",
-            "description": "",
-            "key": "yFAxmEW"
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
             "children": [
               {
-                "sample": "1",
-                "type": "int64",
-                "name": "min_limit",
                 "description": "Global item tier variation name length min limit.",
-                "key": "xnXGERt"
-              },
-              {
-                "sample": "20",
-                "type": "int64",
-                "name": "max_limit",
-                "description": "Global item tier variation name length max limit.",
-                "key": "APDGNNP"
-              }
-            ],
-            "type": "object",
-            "name": "tier_variation_name_length_limit",
-            "description": "",
-            "key": "pEtWhKy"
-          },
-          {
-            "sample": "",
-            "children": [
-              {
-                "sample": "1",
-                "type": "int64",
+                "key": "xnXGERt",
                 "name": "min_limit",
-                "description": "Global item tier variation option length min limit.",
-                "key": "QRzyJA"
+                "sample": "1",
+                "type": "int64"
               },
               {
-                "sample": "20",
-                "type": "int64",
+                "description": "Global item tier variation name length max limit.",
+                "key": "APDGNNP",
                 "name": "max_limit",
+                "sample": "20",
+                "type": "int64"
+              }
+            ],
+            "description": "",
+            "key": "pEtWhKy",
+            "name": "tier_variation_name_length_limit",
+            "sample": "",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "description": "Global item tier variation option length min limit.",
+                "key": "QRzyJA",
+                "name": "min_limit",
+                "sample": "1",
+                "type": "int64"
+              },
+              {
                 "description": "Global item tier variation option length max limit.",
-                "key": "KbxjAKj"
+                "key": "KbxjAKj",
+                "name": "max_limit",
+                "sample": "20",
+                "type": "int64"
               }
             ],
-            "type": "object",
+            "description": "",
+            "key": "QzrdDPB",
             "name": "tier_variation_option_length_limit",
-            "description": "",
-            "key": "QzrdDPB"
-          },
-          {
-            "sample": "1.43",
-            "type": "float",
-            "name": "text_length_multiplier",
-            "description": "Length ratio of Chinese characters to English characters in parameter verification. len(text)=len(Chinese characters)*text_length_multiplier+len(English characters )",
-            "key": "nMmxTEz"
-          },
-          {
             "sample": "",
+            "type": "object"
+          },
+          {
+            "description": "Length ratio of Chinese characters to English characters in parameter verification. len(text)=len(Chinese characters)*text_length_multiplier+len(English characters )",
+            "key": "nMmxTEz",
+            "name": "text_length_multiplier",
+            "sample": "1.43",
+            "type": "float"
+          },
+          {
             "children": [
               {
-                "sample": "",
-                "type": "int",
-                "name": "description_text_length_min",
                 "description": "length min limit for item extended description text part",
-                "key": "AfNwJCn"
+                "key": "AfNwJCn",
+                "name": "description_text_length_min",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "int",
-                "name": "description_text_length_max",
                 "description": "length max limit for item extended description text part",
-                "key": "GAiwMX"
+                "key": "GAiwMX",
+                "name": "description_text_length_max",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "int",
-                "name": "description_image_num_min",
                 "description": "length min limit for item extended description image num",
-                "key": "WfNxErB"
+                "key": "WfNxErB",
+                "name": "description_image_num_min",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "int",
-                "name": "description_image_num_max",
                 "description": "length max limit for item extended description image num",
-                "key": "ahWaQTX"
+                "key": "ahWaQTX",
+                "name": "description_image_num_max",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "int",
-                "name": "description_image_width_min",
                 "description": "length min limit for item extended description image width",
-                "key": "GaSKWAz"
+                "key": "GaSKWAz",
+                "name": "description_image_width_min",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "int",
-                "name": "description_image_height_min",
                 "description": "length min limit for item extended description image hight",
-                "key": "HzSpHR"
+                "key": "HzSpHR",
+                "name": "description_image_height_min",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "float",
-                "name": "description_image_aspect_ratio_min",
                 "description": "length min limit for item extended description image aspect (image width / image hight )",
-                "key": "HxEmyBe"
+                "key": "HxEmyBe",
+                "name": "description_image_aspect_ratio_min",
+                "sample": "",
+                "type": "float"
               },
               {
-                "sample": "",
-                "type": "float",
-                "name": "description_image_aspect_ratio_max",
                 "description": "length max limit for item extended description image aspect (image width / image hight )",
-                "key": "JxnsEzb"
+                "key": "JxnsEzb",
+                "name": "description_image_aspect_ratio_max",
+                "sample": "",
+                "type": "float"
               }
             ],
-            "type": "object",
-            "name": "extended_description_limit",
             "description": "",
-            "key": "tfkpfAz"
+            "key": "tfkpfAz",
+            "name": "extended_description_limit",
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "",
-            "name": "dts_limit",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "fzCjWnr",
             "children": [
               {
-                "description": "<p>Allowed limit scope for Pre order</p>",
-                "name": "days_to_ship_range_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "PJBCfiM",
                 "children": [
                   {
                     "description": "",
+                    "key": "bWpXasA",
                     "name": "min_limit",
-                    "sample": "",
-                    "type": "int64",
                     "required": null,
-                    "key": "bWpXasA"
+                    "sample": "",
+                    "type": "int64"
                   },
                   {
                     "description": "",
+                    "key": "QFGbjJe",
                     "name": "max_limit",
-                    "sample": "",
-                    "type": "int64",
                     "required": null,
-                    "key": "QFGbjJe"
+                    "sample": "",
+                    "type": "int64"
                   }
-                ]
+                ],
+                "description": "<p>Allowed limit scope for Pre order</p>",
+                "key": "PJBCfiM",
+                "name": "days_to_ship_range_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "",
+            "key": "fzCjWnr",
+            "name": "dts_limit",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "",
-            "name": "weight_limit",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "hBSHTXj",
             "children": [
               {
                 "description": "<p>weight is mandatory or not<br /></p>",
+                "key": "FnXSWeM",
                 "name": "weight_mandatory",
-                "sample": "",
-                "type": "boolean",
                 "required": null,
-                "key": "FnXSWeM"
+                "sample": "",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "",
+            "key": "hBSHTXj",
+            "name": "weight_limit",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "",
-            "name": "dimension_limit",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "MCmHyCR",
             "children": [
               {
                 "description": "<p>dimension is mandatory or not for the category<br /></p>",
+                "key": "ppBkhdT",
                 "name": "dimension_mandatory",
-                "sample": "",
-                "type": "boolean",
                 "required": null,
-                "key": "ppBkhdT"
+                "sample": "",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "",
+            "key": "MCmHyCR",
+            "name": "dimension_limit",
+            "required": null,
+            "sample": "",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "name": "support_image_size_chart",
+                "type": "boolean"
+              },
+              {
+                "name": "support_template_size_chart",
+                "type": "boolean"
+              },
+              {
+                "name": "size_chart_mandatory",
+                "type": "boolean"
+              }
+            ],
+            "name": "size_chart_limit",
+            "type": "object"
           }
         ],
-        "type": "object",
-        "name": "response",
         "description": "",
-        "key": "hkTWPXF"
+        "key": "hkTWPXF",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       },
       {
-        "description": "",
-        "name": "size_chart_limit",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "Asnijts",
         "children": [
           {
             "description": "",
+            "key": "mmNMmbB",
             "name": "size_chart_mandatory",
-            "sample": "",
-            "type": "boolean",
             "required": null,
-            "key": "mmNMmbB"
+            "sample": "",
+            "type": "boolean"
           },
           {
             "description": "",
+            "key": "YdKfRC",
             "name": "support_image_size_chart",
-            "sample": "",
-            "type": "boolean",
             "required": null,
-            "key": "YdKfRC"
+            "sample": "",
+            "type": "boolean"
           },
           {
             "description": "",
+            "key": "iZkjtTW",
             "name": "support_template_size_chart",
-            "sample": "",
-            "type": "boolean",
             "required": null,
-            "key": "iZkjtTW"
+            "sample": "",
+            "type": "boolean"
           }
-        ]
+        ],
+        "description": "",
+        "key": "Asnijts",
+        "name": "size_chart_limit",
+        "required": null,
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 4,
@@ -704,6 +731,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_global_item_limit",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-01-08",
       "content": "Add size_chart_limit to decide if size_chart is mandatory"
     },
@@ -718,10 +749,6 @@
     {
       "date": "2022-02-21",
       "content": "add extended_description_limit"
-    },
-    {
-      "date": "2021-06-17",
-      "content": "update path"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/global_product/get_global_item_limit",

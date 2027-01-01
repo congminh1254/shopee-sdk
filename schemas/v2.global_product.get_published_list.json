@@ -37,6 +37,11 @@
   "define": "Get published item list of global item. Only for China mainland sellers and Korean sellers.\n",
   "error_list": [
     {
+      "name": "product.error_server",
+      "description": "mtsku no found",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -396,7 +401,7 @@
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 22,
@@ -444,6 +449,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_published_list",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-02-02",
       "content": "add new request field \"shop_id_list\""

@@ -287,805 +287,1074 @@
     "response_params": [
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "XTKdrZH",
         "name": "request_id",
-        "sample": "3dad66f43b8447d282ae6da36626c6b7",
-        "type": "string",
         "required": null,
-        "key": "XTKdrZH"
+        "sample": "3dad66f43b8447d282ae6da36626c6b7",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "CjWEMmN",
         "name": "error",
-        "sample": "error_auth",
-        "type": "string",
         "required": null,
-        "key": "CjWEMmN"
+        "sample": "error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "rrbwRRh",
         "name": "message",
-        "sample": "Invalid access_token.",
-        "type": "string",
         "required": null,
-        "key": "rrbwRRh"
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "repsonse",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "YFPEjcX",
         "children": [
           {
-            "name": "regular_operating_hour",
-            "type": "object",
-            "sample": "",
+            "children": [
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Monday</p>",
+                    "key": "jeTWEcB",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Monday</p>",
+                    "key": "PnSRxcs",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for Monday</p>",
+                "key": "AJMbeix",
+                "name": "monday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Tuesday</p>",
+                    "key": "sijkyaS",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Tuesday</p>",
+                    "key": "rEJbYRz",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for Tuesday</p>",
+                "key": "ejJraSC",
+                "name": "tuesday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Wednesday</p>",
+                    "key": "CTEBhyS",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Wednesday</p>",
+                    "key": "ifHXYzJ",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for Wednesday</p>",
+                "key": "ZJwZHMB",
+                "name": "wednesday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Thursday</p>",
+                    "key": "NBZQpCD",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Thursday</p>",
+                    "key": "DzeSpWS",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for Thursday</p>",
+                "key": "PbkeReH",
+                "name": "thursday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Friday</p>",
+                    "key": "yHrkmJn",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Friday</p>",
+                    "key": "KZdzSED",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for&nbsp;Friday</p>",
+                "key": "hjJiTNm",
+                "name": "friday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Saturday</p>",
+                    "key": "kGSCmdh",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Saturday</p>",
+                    "key": "YSXHysH",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for&nbsp;<span style=\"font-size:14px;\">Saturday</span></p>",
+                "key": "TjDbxxR",
+                "name": "saturday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Sunday</p>",
+                    "key": "dyGnzKK",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Sunday</p>",
+                    "key": "zWBHJMy",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for&nbsp;Sunday</p>",
+                "key": "hbarMky",
+                "name": "sunday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "<p>Start time for Public Holiday</p>",
+                    "key": "MHaJmCe",
+                    "name": "start_time",
+                    "required": null,
+                    "sample": "09:00",
+                    "type": "string"
+                  },
+                  {
+                    "description": "<p>End time for Public Holiday</p>",
+                    "key": "WpwYczZ",
+                    "name": "end_time",
+                    "required": null,
+                    "sample": "18:30",
+                    "type": "string"
+                  }
+                ],
+                "description": "<p>The Operating hours for&nbsp;Public Holiday</p>",
+                "key": "NhJahKt",
+                "name": "public_holiday",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              }
+            ],
             "description": "<p>The details of Pickup Operating Hours/Preferred Pickup Hours</p>",
             "key": "QxdjaFf",
+            "name": "regular_operating_hour",
+            "sample": "",
+            "type": "object"
+          },
+          {
             "children": [
               {
-                "description": "<p>The Operating hours for Monday</p>",
-                "name": "monday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "AJMbeix",
                 "children": [
                   {
                     "description": "<p>Start time for Monday</p>",
+                    "key": "efaWRyJ",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "jeTWEcB"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Monday</p>",
+                    "key": "jeFMCwX",
                     "name": "end_time",
+                    "required": null,
                     "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "PnSRxcs"
+                    "type": "string"
                   }
-                ]
-              },
-              {
-                "description": "<p>The Operating hours for Tuesday</p>",
-                "name": "tuesday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "ejJraSC",
-                "children": [
-                  {
-                    "description": "<p>Start time for Tuesday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "sijkyaS"
-                  },
-                  {
-                    "description": "<p>End time for Tuesday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "rEJbYRz"
-                  }
-                ]
-              },
-              {
-                "description": "<p>The Operating hours for Wednesday</p>",
-                "name": "wednesday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "ZJwZHMB",
-                "children": [
-                  {
-                    "description": "<p>Start time for Wednesday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "CTEBhyS"
-                  },
-                  {
-                    "description": "<p>End time for Wednesday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "ifHXYzJ"
-                  }
-                ]
-              },
-              {
-                "description": "<p>The Operating hours for Thursday</p>",
-                "name": "thursday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "PbkeReH",
-                "children": [
-                  {
-                    "description": "<p>Start time for Thursday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "NBZQpCD"
-                  },
-                  {
-                    "description": "<p>End time for Thursday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "DzeSpWS"
-                  }
-                ]
-              },
-              {
-                "description": "<p>The Operating hours for&nbsp;Friday</p>",
-                "name": "friday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "hjJiTNm",
-                "children": [
-                  {
-                    "description": "<p>Start time for Friday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "yHrkmJn"
-                  },
-                  {
-                    "description": "<p>End time for Friday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "KZdzSED"
-                  }
-                ]
-              },
-              {
-                "description": "<p>The Operating hours for&nbsp;<span style=\"font-size:14px;\">Saturday</span></p>",
-                "name": "saturday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "TjDbxxR",
-                "children": [
-                  {
-                    "description": "<p>Start time for Saturday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "kGSCmdh"
-                  },
-                  {
-                    "description": "<p>End time for Saturday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "YSXHysH"
-                  }
-                ]
-              },
-              {
-                "description": "<p>The Operating hours for&nbsp;Sunday</p>",
-                "name": "sunday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "hbarMky",
-                "children": [
-                  {
-                    "description": "<p>Start time for Sunday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "dyGnzKK"
-                  },
-                  {
-                    "description": "<p>End time for Sunday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "zWBHJMy"
-                  }
-                ]
-              },
-              {
-                "description": "<p>The Operating hours for&nbsp;Public Holiday</p>",
-                "name": "public_holiday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "NhJahKt",
-                "children": [
-                  {
-                    "description": "<p>Start time for Public Holiday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "MHaJmCe"
-                  },
-                  {
-                    "description": "<p>End time for Public Holiday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "WpwYczZ"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "description": "<p>The details of Instant Operating Hours</p>",
-            "name": "instant_operating_hour",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "ppyrjsS",
-            "children": [
-              {
+                ],
                 "description": "<p>The Operating hours for Monday</p>",
-                "name": "monday",
-                "sample": "",
-                "type": "object",
-                "required": null,
                 "key": "tpnZEbC",
-                "children": [
-                  {
-                    "description": "<p>Start time for Monday</p>",
-                    "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
-                    "required": null,
-                    "key": "efaWRyJ"
-                  },
-                  {
-                    "description": "<p>End time for Monday</p>",
-                    "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
-                    "required": null,
-                    "key": "jeFMCwX"
-                  }
-                ]
+                "name": "monday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Tuesday</p>",
-                "name": "tuesday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "djNmDWH",
                 "children": [
                   {
                     "description": "<p>Start time for Tuesday</p>",
+                    "key": "cmpbcCS",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "cmpbcCS"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Tuesday</p>",
+                    "key": "bRxYDBf",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "bRxYDBf"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Tuesday</p>",
+                "key": "djNmDWH",
+                "name": "tuesday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Wednesday</p>",
-                "name": "wednesday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "pYEPmdz",
                 "children": [
                   {
                     "description": "<p>Start time for Wednesday</p>",
+                    "key": "GhDziw",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "GhDziw"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Wednesday</p>",
+                    "key": "yhKeyjD",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "yhKeyjD"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Wednesday</p>",
+                "key": "pYEPmdz",
+                "name": "wednesday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Thursday</p>",
-                "name": "thursday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "WeaxBHB",
                 "children": [
                   {
                     "description": "<p>Start time for Thursday</p>",
+                    "key": "heDNNpz",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "heDNNpz"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Thursday</p>",
+                    "key": "FRcnBHx",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "FRcnBHx"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Thursday</p>",
+                "key": "WeaxBHB",
+                "name": "thursday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for&nbsp;Friday</p>",
-                "name": "friday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "tXMbzEQ",
                 "children": [
                   {
                     "description": "<p>Start time for Friday</p>",
+                    "key": "RexkGXQ",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "RexkGXQ"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Friday</p>",
+                    "key": "KcsRMnM",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "KcsRMnM"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for&nbsp;Friday</p>",
+                "key": "tXMbzEQ",
+                "name": "friday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for&nbsp;Saturday</p>",
-                "name": "saturday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "FfWpxpZ",
                 "children": [
                   {
                     "description": "<p>Start time for Saturday</p>",
+                    "key": "SCDxCzJ",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "SCDxCzJ"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Saturday</p>",
+                    "key": "HyrJkiy",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "HyrJkiy"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for&nbsp;Saturday</p>",
+                "key": "FfWpxpZ",
+                "name": "saturday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for&nbsp;Sunday</p>",
-                "name": "sunday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "jnpwcre",
                 "children": [
                   {
                     "description": "<p>Start time for Sunday</p>",
+                    "key": "mpSKhEP",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "mpSKhEP"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Sunday</p>",
+                    "key": "pbdBfzp",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "pbdBfzp"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for&nbsp;Sunday</p>",
+                "key": "jnpwcre",
+                "name": "sunday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for&nbsp;Public Holiday</p>",
-                "name": "public_holiday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "yEEKZNW",
                 "children": [
                   {
                     "description": "<p>Start time for Public Holiday</p>",
+                    "key": "srEped",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "srEped"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Public Holiday</p>",
+                    "key": "wtHDwaG",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "wtHDwaG"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for&nbsp;Public Holiday</p>",
+                "key": "yEEKZNW",
+                "name": "public_holiday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>The details of Instant Operating Hours</p>",
+            "key": "ppyrjsS",
+            "name": "instant_operating_hour",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>The details of Special Operating Hours</p><p>&lt;path&gt;&lt;/path&gt;<br /></p>",
-            "name": "special_operating_hour",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "NcRnxJC",
             "children": [
               {
                 "description": "<p>The name of Special Operating Hours</p>",
+                "key": "BHehdZn",
                 "name": "name",
-                "sample": "9.9 Campaign",
-                "type": "string",
                 "required": null,
-                "key": "BHehdZn"
+                "sample": "9.9 Campaign",
+                "type": "string"
               },
               {
                 "description": "<p>The start date of special operating hours</p>",
+                "key": "sekThpK",
                 "name": "start_date",
-                "sample": "YYYY-MM-DD",
-                "type": "string",
                 "required": null,
-                "key": "sekThpK"
+                "sample": "YYYY-MM-DD",
+                "type": "string"
               },
               {
                 "description": "<p>The end date of special operating hours</p>",
+                "key": "BQYCmZR",
                 "name": "end_date",
-                "sample": "YYYY-MM-DD",
-                "type": "string",
                 "required": null,
-                "key": "BQYCmZR"
+                "sample": "YYYY-MM-DD",
+                "type": "string"
               },
               {
-                "description": "",
-                "name": "operating_hours",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "aHxserb",
                 "children": [
                   {
                     "description": "<p>Date: it should include all date from start_date until end_date</p>",
+                    "key": "csiTiib",
                     "name": "date",
-                    "sample": "YYYY-MM-DD",
-                    "type": "string",
                     "required": null,
-                    "key": "csiTiib"
+                    "sample": "YYYY-MM-DD",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Start time for that date</p><p>&lt;path&gt;&lt;/path&gt;<br /></p>",
+                    "key": "FYeNCtT",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "FYeNCtT"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for that date</p>",
+                    "key": "JJWeDYf",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "JJWeDYf"
+                    "sample": "18:30",
+                    "type": "string"
                   },
                   {
                     "description": "<p>True: If it is open on that date.</p><p>False: If it is closed on that date.</p>",
+                    "key": "KWxhPtE",
                     "name": "enable",
-                    "sample": "false",
-                    "type": "boolean",
                     "required": null,
-                    "key": "KWxhPtE"
+                    "sample": "false",
+                    "type": "boolean"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "aHxserb",
+                "name": "operating_hours",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>The details of Special Operating Hours</p><p>&lt;path&gt;&lt;/path&gt;<br /></p>",
+            "key": "NcRnxJC",
+            "name": "special_operating_hour",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>The details of Shop Collection Operating Hours</p>",
-            "name": "shop_collection_operating_hour",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "HAnkpGQ",
             "children": [
               {
-                "description": "<p>The Operating hours for Monday</p>",
-                "name": "monday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "irMkjhe",
                 "children": [
                   {
                     "description": "<p>Start time for Monday</p>",
+                    "key": "kxhNjzQ",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "kxhNjzQ"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Monday</p>",
+                    "key": "eprQcYs",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "eprQcYs"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Monday</p>",
+                "key": "irMkjhe",
+                "name": "monday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Tuesday</p>",
-                "name": "tuesday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "KtMcGTs",
                 "children": [
                   {
                     "description": "<p>Start time for Tuesday</p>",
+                    "key": "TMksiYm",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "TMksiYm"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Tuesday</p>",
+                    "key": "fsccYMt",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "fsccYMt"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Tuesday</p>",
+                "key": "KtMcGTs",
+                "name": "tuesday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Wednesday</p>",
-                "name": "wednesday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "czsdNnn",
                 "children": [
                   {
                     "description": "<p>Start time for Wednesday</p>",
+                    "key": "pxKwdKz",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "pxKwdKz"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Wednesday</p>",
+                    "key": "cahCzWp",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "cahCzWp"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Wednesday</p>",
+                "key": "czsdNnn",
+                "name": "wednesday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Thursday</p>",
-                "name": "thursday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "fHdQxST",
                 "children": [
                   {
                     "description": "<p>Start time for Thursday</p>",
+                    "key": "XcCFwje",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "XcCFwje"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Thursday</p>",
+                    "key": "CaDPMxw",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "CaDPMxw"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Thursday</p>",
+                "key": "fHdQxST",
+                "name": "thursday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Friday</p>",
-                "name": "friday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "ZtEaSrK",
                 "children": [
                   {
                     "description": "<p>Start time for Friday</p>",
+                    "key": "QPrFPkA",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "QPrFPkA"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Friday</p>",
+                    "key": "pTRTNJF",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "pTRTNJF"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Friday</p>",
+                "key": "ZtEaSrK",
+                "name": "friday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Saturday</p>",
-                "name": "saturday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "aKPbDpQ",
                 "children": [
                   {
                     "description": "<p>Start time for Saturday</p>",
+                    "key": "zfjKsWc",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "zfjKsWc"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Saturday</p>",
+                    "key": "EMSPDsW",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "EMSPDsW"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Saturday</p>",
+                "key": "aKPbDpQ",
+                "name": "saturday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Sunday</p>",
-                "name": "sunday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "rAdzMXb",
                 "children": [
                   {
                     "description": "<p>Start time for Sunday</p>",
+                    "key": "ydBwNCS",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "ydBwNCS"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Sunday</p>",
+                    "key": "KjaFtHt",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "KjaFtHt"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Sunday</p>",
+                "key": "rAdzMXb",
+                "name": "sunday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The Operating hours for Public Holiday</p>",
-                "name": "public_holiday",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "cWFkyMk",
                 "children": [
                   {
                     "description": "<p>Start time for Public Holiday</p>",
+                    "key": "BbdjyKr",
                     "name": "start_time",
-                    "sample": "09:00",
-                    "type": "string",
                     "required": null,
-                    "key": "BbdjyKr"
+                    "sample": "09:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>End time for Public Holiday</p>",
+                    "key": "MBEHXcX",
                     "name": "end_time",
-                    "sample": "18:30",
-                    "type": "string",
                     "required": null,
-                    "key": "MBEHXcX"
+                    "sample": "18:30",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The Operating hours for Public Holiday</p>",
+                "key": "cWFkyMk",
+                "name": "public_holiday",
+                "required": null,
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>The details of Shop Collection Operating Hours</p>",
+            "key": "HAnkpGQ",
+            "name": "shop_collection_operating_hour",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "",
-            "name": "instant_order_cutoff_time_buffer_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "ycQRBbe",
             "children": [
               {
                 "description": "<p>Unique identifier for a buffer group.&nbsp;</p>",
+                "key": "JWDCnkT",
                 "name": "id",
-                "sample": "instant_prio",
-                "type": "string",
                 "required": null,
-                "key": "JWDCnkT"
+                "sample": "instant_prio",
+                "type": "string"
               },
               {
                 "description": "<p>Display name for a buffer group.&nbsp;</p>",
+                "key": "XZwYftb",
                 "name": "display_name",
-                "sample": "Instant  Prio",
-                "type": "string",
                 "required": null,
-                "key": "XZwYftb"
+                "sample": "Instant  Prio",
+                "type": "string"
               },
               {
                 "description": "<p>Cutoff time, in minutes before the end of the shop's instant operating hour, after which new orders are no longer fulfilled on the same day for the given buffer group.</p>",
+                "key": "iwCsKar",
                 "name": "buffer",
-                "sample": "60",
-                "type": "int64",
                 "required": null,
-                "key": "iwCsKar"
+                "sample": "60",
+                "type": "int64"
               }
-            ]
+            ],
+            "description": "",
+            "key": "ycQRBbe",
+            "name": "instant_order_cutoff_time_buffer_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "YFPEjcX",
+        "name": "repsonse",
+        "required": null,
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "name": "regular_operating_hour",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "friday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "monday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "public_holiday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "saturday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "sunday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "thursday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "tuesday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "wednesday",
+                "type": "object"
+              }
+            ],
+            "name": "instant_operating_hour",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "name": "buffer",
+                "type": "number"
+              },
+              {
+                "name": "display_name",
+                "type": "string"
+              },
+              {
+                "name": "id",
+                "type": "string"
+              }
+            ],
+            "name": "instant_order_cutoff_time_buffer_list",
+            "type": "object[]"
+          },
+          {
+            "children": [
+              {
+                "name": "end_date",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "name": "start_date",
+                "type": "string"
+              }
+            ],
+            "name": "special_operating_hour",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "friday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "monday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "saturday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "sunday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "thursday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "tuesday",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "end_time",
+                    "type": "string"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string"
+                  }
+                ],
+                "name": "wednesday",
+                "type": "object"
+              }
+            ],
+            "name": "shop_collection_operating_hour",
+            "type": "object"
+          }
+        ],
+        "name": "response",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1742554146,
-  "perm_operator": "junji.yao@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 20,
@@ -1251,6 +1520,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_operating_hours",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-10-30",
       "content": "Add instant_order_cutoff_time_buffer_list"

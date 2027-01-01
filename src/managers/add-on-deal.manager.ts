@@ -210,7 +210,7 @@ export class AddOnDealManager extends BaseManager {
    * @returns {Promise<GetAddOnDealListResponse>} Promise resolving to the response
    */
   public async getAddOnDealList(
-    params: GetAddOnDealListRequest,
+    params?: GetAddOnDealListRequest,
     options?: RequestOptions
   ): Promise<GetAddOnDealListResponse> {
     return ShopeeFetch.fetch<GetAddOnDealListResponse>(

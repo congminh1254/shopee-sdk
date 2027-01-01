@@ -320,187 +320,191 @@
     "request_params": [
       {
         "description": "",
+        "key": "FXBFWxE",
         "name": "page_no",
-        "sample": "1",
-        "type": "int32",
         "required": "False",
-        "key": "FXBFWxE"
+        "sample": "1",
+        "type": "int32"
       },
       {
         "description": "<p>max: 100</p>",
+        "key": "EBhSHmz",
         "name": "page_size",
-        "sample": "10",
-        "type": "int32",
         "required": "False",
-        "key": "EBhSHmz"
+        "sample": "10",
+        "type": "int32"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "GbzeZZ",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "GbzeZZ"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "WGfKdFf",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "WGfKdFf"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "nDDKNeH",
         "children": [
           {
             "description": "",
+            "key": "bjnpeRB",
             "name": "total",
-            "sample": "",
-            "type": "int64",
             "required": null,
-            "key": "bjnpeRB"
+            "sample": "",
+            "type": "int64"
           },
           {
-            "description": "",
-            "name": "list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "yPicDSm",
             "children": [
               {
                 "description": "<p>Shopee's unique identifier for a shop.</p>",
+                "key": "wRBWxfB",
                 "name": "shop_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "wRBWxfB"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>1: Inbound</p><p>2: Return From Warehouse</p><p>3:&nbsp;Sales order invoice</p><p>4: Move Transfer</p><p>5：IA</p>",
+                "key": "mYkRczc",
                 "name": "biz_request_type",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "mYkRczc"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>Return by default. The business FBS request order ID.</p>",
+                "key": "dRbGBwX",
                 "name": "biz_request_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "dRbGBwX"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Invoice issuance failed reason.</p>",
+                "key": "AahRmDm",
                 "name": "fail_reason",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "AahRmDm"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>1: sku tax info error</p><p>2: seller tax info error</p>",
+                "key": "TBmQHWF",
                 "name": "fail_type",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "TBmQHWF"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>The expired time of this failed invoice. If expired, then this request order would be cancelled.</p>",
+                "key": "sixExtM",
                 "name": "invoice_deadline_time",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "sixExtM"
+                "sample": "",
+                "type": "int64"
               },
               {
-                "description": "",
-                "name": "shop_sku_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "DhTPFni",
                 "children": [
                   {
                     "description": "<p>ID of item</p>",
+                    "key": "NATWxym",
                     "name": "shop_item_id",
-                    "sample": "",
-                    "type": "int64",
                     "required": null,
-                    "key": "NATWxym"
+                    "sample": "",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>ID of model</p>",
+                    "key": "ZjJwKaf",
                     "name": "shop_model_id",
-                    "sample": "",
-                    "type": "int64",
                     "required": null,
-                    "key": "ZjJwKaf"
+                    "sample": "",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>Name of item</p>",
+                    "key": "BZdeKDP",
                     "name": "shop_item_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "BZdeKDP"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Name of model</p>",
+                    "key": "cBXQHYt",
                     "name": "shop_model_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "cBXQHYt"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Invoice issuance failed reason.</p>",
+                    "key": "cFZtXyr",
                     "name": "fail_reason",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "cFZtXyr"
+                    "sample": "",
+                    "type": "string"
+                  },
+                  {
+                    "name": "shop_sku_id",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "DhTPFni",
+                "name": "shop_sku_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
                 "description": "<p>Invoice ID</p>",
+                "key": "sBhttPn",
                 "name": "invoice_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "sBhttPn"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>remind seller if this block issue is not solved , it will block the shop or item</p>",
+                "key": "xpkzWwk",
                 "name": "reminder_desc",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "xpkzWwk"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "yPicDSm",
+            "name": "list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "nDDKNeH",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "snajNnK",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "snajNnK"
+        "sample": "",
+        "type": "string"
       }
     ]
   },
@@ -517,8 +521,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/fbs/query_br_shop_invoice_error",
   "update_log_list": [
     {
-      "date": "-",
-      "content": "New API"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/fbs/query_br_shop_invoice_error",

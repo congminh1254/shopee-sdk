@@ -42,6 +42,26 @@
       "solution": null
     },
     {
+      "name": "product.error_busi_cannot_update_model_for_no_tier_item",
+      "description": "Item without tier_variation. Please use init_tier_variation api to upgrade the structure.",
+      "solution": null
+    },
+    {
+      "name": "product.error_wrong_modelid",
+      "description": "The model_id is wrong or not related to this item, model_id: {id}",
+      "solution": null
+    },
+    {
+      "name": "product.error_busi",
+      "description": "Size Chart is required for selected category. Please fill in it or change the category.",
+      "solution": null
+    },
+    {
+      "name": "product.error_busi_global_model_not_found",
+      "description": "Global model no found.",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -308,137 +328,141 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
-        "limits": "",
-        "required": "True",
-        "sample": "28001436",
-        "type": "int64",
         "description": "ID of global item.",
-        "key": "HyCRXYm"
+        "key": "HyCRXYm",
+        "limits": "",
+        "name": "global_item_id",
+        "required": "No",
+        "sample": "28001436",
+        "type": "int64"
       },
       {
-        "name": "global_model",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "global_model_sku",
+            "description": "Sku of global model.",
+            "key": "CwtjwGR",
             "limits": "",
+            "name": "global_model_sku",
             "required": "True",
             "sample": "sku",
-            "type": "string",
-            "description": "Sku of global model.",
-            "key": "CwtjwGR"
+            "type": "string"
           },
           {
-            "name": "global_model_id",
+            "description": "ID of global model.",
+            "key": "KCMhGCS",
             "limits": "",
+            "name": "global_model_id",
             "required": "True",
             "sample": "234431",
-            "type": "int64",
-            "description": "ID of global model.",
-            "key": "KCMhGCS"
+            "type": "int64"
           },
           {
             "description": "<p>The weight of this global model, the unit is KG.</p><p>If don't set the weight of this global model, will use the weight of global item by default.</p><p>If set the dimension of this global model, them must set the weight of this global model.</p>",
+            "key": "FtdFsMh",
             "name": "weight",
-            "sample": "1.1",
-            "type": "float",
             "required": "False",
-            "key": "FtdFsMh"
+            "sample": "1.1",
+            "type": "float"
           },
           {
-            "description": "<p>The dimension of this global model.</p><p>If don't set the dimension of this global model, will use the dimension of global item by default.</p>",
-            "name": "dimension",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "WEAZnmB",
             "children": [
               {
                 "description": "<p>The height of package for this global model, the unit is CM.</p>",
+                "key": "GZYBHKQ",
                 "name": "package_height",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "GZYBHKQ"
+                "sample": "11",
+                "type": "int32"
               },
               {
                 "description": "<p>The length of package for this global model, the unit is CM.<br /></p>",
+                "key": "YnACSzc",
                 "name": "package_length",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "YnACSzc"
+                "sample": "11",
+                "type": "int32"
               },
               {
                 "description": "<p>The width of package for this global model, the unit is CM.<br /></p>",
+                "key": "rCsTRFY",
                 "name": "package_width",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "rCsTRFY"
+                "sample": "11",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>The dimension of this global model.</p><p>If don't set the dimension of this global model, will use the dimension of global item by default.</p>",
+            "key": "WEAZnmB",
+            "name": "dimension",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>",
-            "name": "pre_order",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "eCNEDdt",
             "children": [
               {
                 "description": "<p>Days to ship. Please get the days_to_ship range from the get_dts_limit API.</p>",
+                "key": "mQMPCNJ",
                 "name": "days_to_ship",
-                "sample": "2",
-                "type": "int32",
                 "required": "True",
-                "key": "mQMPCNJ"
+                "sample": "2",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>",
+            "key": "eCNEDdt",
+            "name": "pre_order",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
         ],
         "description": "Sku setting for global model. Limit is [1,50].",
-        "key": "nZaPDpn"
+        "key": "nZaPDpn",
+        "limits": "",
+        "name": "global_model",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "wfzfyZH"
+        "key": "wfzfyZH",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "YJKtaNd"
-      },
-      {
+        "key": "YJKtaNd",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Warning message.",
-        "key": "rfwCPZM"
+        "type": "string"
       },
       {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
+        "description": "Warning message.",
+        "key": "rfwCPZM",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier of the API request for error tracking.",
-        "key": "ajBbErm"
+        "key": "ajBbErm",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 14,
@@ -476,6 +500,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/update_global_model",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-06-21",
       "content": "add model level DTS"

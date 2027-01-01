@@ -37,6 +37,11 @@
   "define": "Get the standardized tier variation defined by Shopee, which is currently a three-layer tree structure. \nThe top layer is variations, the second layer is groups, groups are used to divide options, and the third layer is options.",
   "error_list": [
     {
+      "name": "product.error_incalid_attribute",
+      "description": "Invalid attribute,invalid field|field_name=get_category_sale_attrs_request.global_cat_id|field_value=0|err=value must different to 0|: ERROR_PARAM",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -394,7 +399,7 @@
     ]
   },
   "perm_mtime": 1711440757,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80386,
@@ -614,6 +619,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_variation_tree",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-03-26",
       "content": "New API"

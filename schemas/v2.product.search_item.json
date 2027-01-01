@@ -37,6 +37,11 @@
   "define": "Use this call to search item.",
   "error_list": [
     {
+      "name": "product.error_param_item_status",
+      "description": "Item status error.",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -323,134 +328,134 @@
   "params": {
     "request_params": [
       {
-        "name": "offset",
+        "description": "Specifies the starting entry of data to return in the current call. Default is empty. if data is more than one page, the offset can be some entry to start next call.",
+        "key": "BfeidPD",
         "limits": "",
+        "name": "offset",
         "required": "False",
         "sample": "0",
-        "type": "string",
-        "description": "Specifies the starting entry of data to return in the current call. Default is empty. if data is more than one page, the offset can be some entry to start next call.",
-        "key": "BfeidPD"
+        "type": "string"
       },
       {
-        "name": "page_size",
+        "description": "the size of one page.",
+        "key": "FfWWDXj",
         "limits": [
           1,
           100
         ],
-        "required": "True",
+        "name": "page_size",
+        "required": "No",
         "sample": "10",
-        "type": "int",
-        "description": "the size of one page.",
-        "key": "FfWWDXj"
+        "type": "int"
       },
       {
-        "name": "item_name",
+        "description": "name of item.",
+        "key": "XwiMynJ",
         "limits": "",
+        "name": "item_name",
         "required": "False",
         "sample": "apple",
-        "type": "string",
-        "description": "name of item.",
-        "key": "XwiMynJ"
+        "type": "string"
       },
       {
-        "name": "attribute_status",
+        "description": "1:get item lack of requires attribute.   2:get item lack of optional attribute.",
+        "key": "EEydXtf",
         "limits": "",
+        "name": "attribute_status",
         "required": "False",
         "sample": "2",
-        "type": "int",
-        "description": "1:get item lack of requires attribute.   2:get item lack of optional attribute.",
-        "key": "EEydXtf"
+        "type": "int"
       },
       {
         "description": "<p>sku. If you search for item_sku and item_name at the same time, only the results that match item_sku will be returned. If you search for item_sku and attribute_status at the same time, the results that match both item_sku and attribute_status will be returned.<br /></p>",
+        "key": "NryPEPK",
         "name": "item_sku",
-        "sample": "sku",
-        "type": "string",
         "required": "False",
-        "key": "NryPEPK"
+        "sample": "sku",
+        "type": "string"
       },
       {
         "description": "<p>NORMAL/BANNED/UNLIST/<b><font color=\"#c24f4a\">REVIEWING/SELLER_DELETE/SHOPEE_DELETE</font></b></p><p>If you want to search multiple status, please upload the url like this: item_status=NORMAL&amp;item_status=BANNED<br /></p>",
+        "key": "CnaeCx",
         "name": "item_status",
+        "required": "False",
         "sample": [
           "NORMAL"
         ],
-        "type": "string[]",
-        "required": "False",
-        "key": "CnaeCx"
+        "type": "string[]"
       },
       {
         "description": "<p>If deboost_only is true, then API will return items whose deboost is true, if deboost_only is empty or false, then API will return items whose deboost is true and false simultaneously<br /></p>",
+        "key": "bRitrmN",
         "name": "deboost_only",
-        "sample": "true",
-        "type": "boolean",
         "required": "False",
-        "key": "bRitrmN"
+        "sample": "true",
+        "type": "boolean"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": " Indicate error type if hit error. Empty if no error happened.",
-        "key": "nrJFmER"
+        "key": "nrJFmER",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": " Indicate error details if hit error. Empty if no error happened.",
-        "key": "jzAmywy"
+        "key": "jzAmywy",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": " Indicate waring details if hit waring. Empty if no waring happened.",
-        "key": "CyttjhZ"
+        "key": "CyttjhZ",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking",
-        "key": "xAcNaDE"
+        "key": "xAcNaDE",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
         "children": [
           {
-            "sample": "",
-            "type": "int[]",
-            "name": "item_id_list",
             "description": "List of  item ID.",
-            "key": "zQCTKD"
+            "key": "zQCTKD",
+            "name": "item_id_list",
+            "sample": "",
+            "type": "int[]"
           },
           {
-            "sample": "",
-            "type": "int",
-            "name": "total_count",
             "description": "Total num of items match condation.",
-            "key": "CSiprdD"
+            "key": "CSiprdD",
+            "name": "total_count",
+            "sample": "",
+            "type": "int"
           },
           {
-            "sample": "",
-            "type": "string",
-            "name": "next_offset",
             "description": "If has_next_page is true, this value need set to next request.offset",
-            "key": "cPDwQKc"
+            "key": "cPDwQKc",
+            "name": "next_offset",
+            "sample": "",
+            "type": "string"
           }
         ],
-        "key": "fExpFxs"
+        "description": "",
+        "key": "fExpFxs",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1682591734,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 27,
@@ -487,6 +492,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/search_item",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-01-19",
       "content": "add item_status and deboost_only request parameter"

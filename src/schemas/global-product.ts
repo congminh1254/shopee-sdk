@@ -170,7 +170,7 @@ export interface AddGlobalItemRequest {
   /**
    * Description of global item.
    */
-  description: string;
+  description?: string;
   /**
    * Sku of global item.
    */
@@ -202,7 +202,7 @@ export interface AddGlobalItemRequest {
   /**
    * Condition of global item, USED、Used and used will be mapped to Used; NEW、New and new will be mapped to New.
    */
-  condition: string;
+  condition?: string;
   /**
    * Video upload id of global item. Only accept one video_upload_id at most.
    */
@@ -340,6 +340,7 @@ export interface AddGlobalModelResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for add_global_model
@@ -561,7 +562,7 @@ export interface CreatePublishTaskRequest {
   /**
    * Id of shop to publish to.
    */
-  shop_id: number;
+  shop_id?: number;
   /**
    * Region of shop.
    */
@@ -724,7 +725,7 @@ export interface GetAttributeTreeAttributeValue {
   /**
    * Translate results for value name display
    */
-  multi_lang?: GetAttributeTreeMultiLang;
+  multi_lang?: GetAttributeTreeMultiLang[];
 }
 /**
  * GetAttributeTreeAttributeInfo sub-interface for GetAttributeTreeAttributeTree
@@ -767,6 +768,7 @@ export interface GetAttributeTreeAttributeInfo {
    * Indicates whether this attribute has searchable values.If yes, please call v2.global_product.search_global_attribute_value_list to get the default values
    */
   support_search_value?: boolean;
+  is_key_attribute?: boolean;
 }
 /**
  * GetAttributeTreeAttributeTree sub-interface for GetAttributeTreeList
@@ -1230,7 +1232,7 @@ export interface GetGlobalItemInfoGlobalItem {
   /**
    * The weight of this global item, the unit is KG.If set the weight of global models under this item, will return the max weight of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the weight of models.
    */
-  weight?: string;
+  weight?: number;
   /**
    * The dimension of this global item.If set the dimension of global models under this global item, will return the dimension with largest volume calculated by height*length*width during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the dimension of models.
    */
@@ -1251,7 +1253,7 @@ export interface GetGlobalItemInfoGlobalItem {
    * Does it contain model.
    */
   has_model?: boolean;
-  video?: GetGlobalItemInfoVideo;
+  video?: GetGlobalItemInfoVideo[];
   /**
    * Shopee's unique identifier for a category.
    */
@@ -1265,7 +1267,7 @@ export interface GetGlobalItemInfoGlobalItem {
   /**
    * Type of description : values: See Data Definition- description_type (normal , extended).
    */
-  description_type?: any;
+  description_type?: string;
   /**
    * whether item is fulfillment by shopee
    */
@@ -1274,6 +1276,7 @@ export interface GetGlobalItemInfoGlobalItem {
    * size_chart 模板ID
    */
   size_chart_id?: number;
+  confirm_anvisa_exemption?: boolean;
 }
 /**
  * GetGlobalItemInfoResponseData sub-interface for GetGlobalItemInfoResponse
@@ -1458,6 +1461,14 @@ export interface GetGlobalItemLimitDimensionLimit {
   dimension_mandatory?: boolean;
 }
 /**
+ * GetGlobalItemLimitSizeChartLimit sub-interface for GetGlobalItemLimitResponseData
+ */
+export interface GetGlobalItemLimitSizeChartLimit {
+  support_image_size_chart?: boolean;
+  support_template_size_chart?: boolean;
+  size_chart_mandatory?: boolean;
+}
+/**
  * GetGlobalItemLimitResponseData sub-interface for GetGlobalItemLimitResponse
  */
 export interface GetGlobalItemLimitResponseData {
@@ -1476,14 +1487,7 @@ export interface GetGlobalItemLimitResponseData {
   dts_limit?: GetGlobalItemLimitDtsLimit;
   weight_limit?: GetGlobalItemLimitWeightLimit;
   dimension_limit?: GetGlobalItemLimitDimensionLimit;
-}
-/**
- * GetGlobalItemLimitSizeChartLimit sub-interface for GetGlobalItemLimitResponse
- */
-export interface GetGlobalItemLimitSizeChartLimit {
-  size_chart_mandatory?: boolean;
-  support_image_size_chart?: boolean;
-  support_template_size_chart?: boolean;
+  size_chart_limit?: GetGlobalItemLimitSizeChartLimit;
 }
 /**
  * Response payload for get_global_item_limit
@@ -1609,6 +1613,7 @@ export interface GetGlobalModelListPriceInfo {
    * Original price of global model.
    */
   original_price?: number;
+  currency?: string;
 }
 /**
  * GetGlobalModelListStockInfo sub-interface for GetGlobalModelListGlobalModel
@@ -1815,11 +1820,11 @@ export interface GetPublishTaskResultSucces {
   /**
    * The shop id of published item.
    */
-  shop_id?: string;
+  shop_id?: number;
   /**
    * The id of published item.
    */
-  item_id?: string;
+  item_id?: number;
 }
 /**
  * GetPublishTaskResultFailed sub-interface for GetPublishTaskResultResponseData
@@ -2042,6 +2047,7 @@ export interface GetShopPublishableStatusShopPublishableStatus {
    * Return the unpublishable reason. If the shop is publishable, will return empty for this field.
    */
   unpublishable_reason?: string;
+  warning_msg?: string;
 }
 /**
  * GetShopPublishableStatusResponseData sub-interface for GetShopPublishableStatusResponse
@@ -2169,7 +2175,7 @@ export type GetSizeChartDetailResponse = FetchResponse<GetSizeChartDetailRespons
 export interface GetSizeChartListRequest {
   category_id: number;
   page_size: number;
-  cursor: string;
+  cursor?: string;
 }
 /**
  * GetSizeChartListSizeChart sub-interface for GetSizeChartListResponseData
@@ -2321,7 +2327,7 @@ export interface InitTierVariationVariationOption {
   /**
    * standardise tier variation option ID
    */
-  variation_option_id: number;
+  variation_option_id?: number;
   /**
    * standardise tier variation option value
    */
@@ -2338,7 +2344,7 @@ export interface InitTierVariationStandardiseTierVariation {
   /**
    * standardise tier variation ID
    */
-  variation_id: number;
+  variation_id?: number;
   /**
    * standardise tier variation name
    */
@@ -2379,6 +2385,8 @@ export interface InitTierVariationResponseData {
    * Warning message.
    */
   warning?: string;
+  global_item_id?: number;
+  debug_message?: string;
 }
 /**
  * Response payload for init_tier_variation
@@ -2470,7 +2478,7 @@ export interface SetSyncFieldRequest {
   /**
    * Length limit is [1,50].
    */
-  shop_sync_list: SetSyncFieldShopSync[];
+  shop_sync_list?: SetSyncFieldShopSync[];
 }
 /**
  * Response data payload for set_sync_field
@@ -2506,6 +2514,7 @@ export interface SupportSizeChartResponseData {
    * If category support size chart.
    */
   support_size_chart?: boolean;
+  support_new_size_chart?: boolean;
 }
 /**
  * Response payload for support_size_chart
@@ -2650,7 +2659,7 @@ export interface UpdateGlobalItemRequest {
   /**
    * Id of global item.
    */
-  global_item_id: number;
+  global_item_id?: number;
   /**
    * Category id of global item.
    */
@@ -2781,7 +2790,7 @@ export interface UpdateGlobalModelRequest {
   /**
    * ID of global item.
    */
-  global_item_id: number;
+  global_item_id?: number;
   /**
    * Sku setting for global model. Limit is [1,50].
    */
@@ -2795,6 +2804,7 @@ export interface UpdateGlobalModelResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for update_global_model
@@ -2838,6 +2848,7 @@ export interface UpdatePriceResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for update_price
@@ -2868,6 +2879,7 @@ export interface UpdateSizeChartResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for update_size_chart
@@ -2914,13 +2926,26 @@ export interface UpdateStockRequest {
   stock_list: UpdateStockStock[];
 }
 /**
- * Response data payload for update_stock
+ * UpdateStockSuccess sub-interface for UpdateStockResponseData
+ */
+export interface UpdateStockSuccess {
+  global_model_id?: number;
+  location_id?: string;
+  stock?: number;
+}
+/**
+ * UpdateStockFailure sub-interface for UpdateStockResponseData
+ */
+export interface UpdateStockFailure {
+  failed_reason?: string;
+  global_model_id?: number;
+}
+/**
+ * UpdateStockResponseData sub-interface for UpdateStockResponse
  */
 export interface UpdateStockResponseData {
-  /**
-   * Warning message.
-   */
-  warning?: string;
+  success_list?: UpdateStockSuccess[];
+  failure_list?: UpdateStockFailure[];
 }
 /**
  * Response payload for update_stock
@@ -2939,7 +2964,7 @@ export interface UpdateTierVariationModel {
   /**
    * Model's tier_variation
    */
-  tier_index: number;
+  tier_index: number[];
 }
 /**
  * UpdateTierVariationVariationOption sub-interface for UpdateTierVariationStandardiseTierVariation
@@ -2956,7 +2981,7 @@ export interface UpdateTierVariationStandardiseTierVariation {
   /**
    * standardise tier variation ID
    */
-  variation_id: number;
+  variation_id?: number;
   /**
    * standardise tier variation name
    */
@@ -2994,6 +3019,7 @@ export interface UpdateTierVariationResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for update_tier_variation

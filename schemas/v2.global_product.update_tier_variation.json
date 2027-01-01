@@ -42,6 +42,11 @@
       "solution": null
     },
     {
+      "name": "product.error_busi_delete_global_model_falied",
+      "description": "Delete global model failed, please try later, . : The default model status should be normal for item {id} of shop whgirld8.th , this might be system issue, please contact shopee to fix it",
+      "solution": null
+    },
+    {
       "name": "error_tier_index",
       "description": "The tier_index is not exist",
       "solution": null
@@ -338,142 +343,146 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "ID of global item.",
+        "key": "ZzCBBaC",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "2200146923",
-        "type": "int64",
-        "description": "ID of global item.",
-        "key": "ZzCBBaC"
+        "type": "int64"
       },
       {
-        "description": "",
-        "name": "model_list",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "swRWyxF",
         "children": [
           {
             "description": "<p>ID of model<br /></p>",
+            "key": "yKEZbiS",
             "name": "model_id",
-            "sample": "1002066586922",
-            "type": "int64",
             "required": "True",
-            "key": "yKEZbiS"
+            "sample": "1002066586922",
+            "type": "int64"
           },
           {
             "description": "<p>Model's tier_variation<br /></p>",
+            "key": "hNCmhJa",
             "name": "tier_index",
-            "sample": "",
-            "type": "int32",
             "required": "True",
-            "key": "hNCmhJa"
+            "sample": "",
+            "type": "number[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "swRWyxF",
+        "name": "model_list",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       },
       {
-        "description": "<p>item standardise tier variation&nbsp;</p><p>There is at least one standardise_tier_variation and&nbsp;tier_variation<br /></p>",
-        "name": "standardise_tier_variation",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "iKGeNtc",
         "children": [
           {
             "description": "<p>standardise tier variation ID<br /></p>",
+            "key": "JXSekGf",
             "name": "variation_id",
+            "required": "No",
             "sample": "",
-            "type": "int",
-            "required": "True",
-            "key": "JXSekGf"
+            "type": "int"
           },
           {
             "description": "<p>standardise tier variation name<br /></p>",
+            "key": "zkJPxXj",
             "name": "variation_name",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "zkJPxXj"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>standardise tier variation group ID<br /></p>",
+            "key": "rHnewSd",
             "name": "variation_group_id",
-            "sample": "",
-            "type": "int",
             "required": "False",
-            "key": "rHnewSd"
+            "sample": "",
+            "type": "int"
           },
           {
-            "description": "<p>standardise tier variation option list<br /></p>",
-            "name": "variation_option_list",
-            "sample": "",
-            "type": "object[]",
-            "required": "True",
-            "key": "rnkMsJK",
             "children": [
               {
                 "description": "",
+                "key": "yzypbyj",
                 "name": "variation_option_id",
-                "sample": "",
-                "type": "int",
                 "required": "True",
-                "key": "yzypbyj"
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "",
+                "key": "tSFWijd",
                 "name": "variation_option_name",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "tSFWijd"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "",
+                "key": "FHiKynF",
                 "name": "image_id",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "FHiKynF"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>standardise tier variation option list<br /></p>",
+            "key": "rnkMsJK",
+            "name": "variation_option_list",
+            "required": "True",
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>item standardise tier variation&nbsp;</p><p>There is at least one standardise_tier_variation and&nbsp;tier_variation<br /></p>",
+        "key": "iKGeNtc",
+        "name": "standardise_tier_variation",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "imWYxfj"
+        "key": "imWYxfj",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "CxZQhen"
-      },
-      {
+        "key": "CxZQhen",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Warning message.",
-        "key": "wdmSSxM"
+        "type": "string"
       },
       {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
+        "description": "Warning message.",
+        "key": "wdmSSxM",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier for an API request for error tracking.",
-        "key": "EDRyJGi"
+        "key": "EDRyJGi",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 12,
@@ -504,6 +513,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/update_tier_variation",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-15",
       "content": "The tier_variation structure in the documentation has been deprecated. Please use the standardise_tier_variation structure when uploading variations."
     },
@@ -518,10 +531,6 @@
     {
       "date": "2022-01-27",
       "content": "update define and tier_variation description"
-    },
-    {
-      "date": "2021-09-14",
-      "content": "update image type and request example"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/global_product/update_tier_variation",

@@ -288,349 +288,357 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "The id of global item.",
+        "key": "JwDeTth",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "28001461",
-        "type": "int64",
-        "description": "The id of global item.",
-        "key": "JwDeTth"
+        "type": "int64"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "aKGMydN"
+        "key": "aKGMydN",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "jEsbkbN"
+        "key": "jEsbkbN",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "hShCnfx"
-      },
-      {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier for an API request for error tracking.",
-        "key": "RmFwNpX"
-      },
-      {
+        "key": "hShCnfx",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking.",
+        "key": "RmFwNpX",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Tier variation information of global item.",
-            "name": "tier_variation",
             "children": [
               {
-                "sample": "tier name 1",
-                "type": "string",
-                "name": "name",
                 "description": "Tier name.",
-                "key": "RTciYHE"
+                "key": "RTciYHE",
+                "name": "name",
+                "sample": "tier name 1",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "Tier option list for corresponding tier name.",
-                "name": "option_list",
                 "children": [
                   {
-                    "sample": "tier option 1",
-                    "type": "string",
-                    "name": "option",
                     "description": "Tier option.",
-                    "key": "WmZXfdS"
+                    "key": "WmZXfdS",
+                    "name": "option",
+                    "sample": "tier option 1",
+                    "type": "string"
                   },
                   {
-                    "sample": "",
-                    "type": "object",
-                    "description": "Image information of tier.",
-                    "name": "image",
                     "children": [
                       {
-                        "sample": "https://cf.shopee.sg/file/c54265d475b85e00ffb2404585e32b6f",
-                        "type": "string",
-                        "name": "image_url",
                         "description": "Image url.",
-                        "key": "cspJYwp"
+                        "key": "cspJYwp",
+                        "name": "image_url",
+                        "sample": "https://cf.shopee.sg/file/c54265d475b85e00ffb2404585e32b6f",
+                        "type": "string"
                       },
                       {
-                        "sample": "c54265d475b85e00ffb2404585e32b6f",
-                        "type": "string",
-                        "name": "image_id",
                         "description": "Id of image.",
-                        "key": "EGeWCMy"
+                        "key": "EGeWCMy",
+                        "name": "image_id",
+                        "sample": "c54265d475b85e00ffb2404585e32b6f",
+                        "type": "string"
                       }
                     ],
-                    "key": "XFbYpwy"
+                    "description": "Image information of tier.",
+                    "key": "XFbYpwy",
+                    "name": "image",
+                    "sample": "",
+                    "type": "object"
                   }
                 ],
-                "key": "dCdBFh"
+                "description": "Tier option list for corresponding tier name.",
+                "key": "dCdBFh",
+                "name": "option_list",
+                "sample": "",
+                "type": "object[]"
               }
             ],
-            "key": "SwzzJiQ"
+            "description": "Tier variation information of global item.",
+            "key": "SwzzJiQ",
+            "name": "tier_variation",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Global models.",
-            "name": "global_model",
             "children": [
               {
-                "sample": "20004490",
-                "type": "int64",
-                "name": "global_model_id",
                 "description": "Id of global model.",
-                "key": "dfGppjy"
+                "key": "dfGppjy",
+                "name": "global_model_id",
+                "sample": "20004490",
+                "type": "int64"
               },
               {
-                "sample": "model sku",
-                "type": "string",
-                "name": "global_model_sku",
                 "description": "Sku of global model.",
-                "key": "akPtKCj"
+                "key": "akPtKCj",
+                "name": "global_model_sku",
+                "sample": "model sku",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "Price info of global model.",
-                "name": "price_info",
                 "children": [
                   {
-                    "sample": "100.5",
-                    "type": "float",
-                    "name": "original_price",
                     "description": "Original price of global model.",
-                    "key": "ihFCiWh"
+                    "key": "ihFCiWh",
+                    "name": "original_price",
+                    "sample": "100.5",
+                    "type": "float"
+                  },
+                  {
+                    "name": "currency",
+                    "type": "string"
                   }
                 ],
-                "key": "HstwZsW"
+                "description": "Price info of global model.",
+                "key": "HstwZsW",
+                "name": "price_info",
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "Stock info of global model.",
-                "name": "stock_info",
                 "children": [
                   {
-                    "sample": "1",
-                    "type": "int32",
-                    "name": "stock_type",
                     "description": "Stock type. \"1\" means wms on hand, \"2\" means seller on hand.",
-                    "key": "kfcEyPC"
+                    "key": "kfcEyPC",
+                    "name": "stock_type",
+                    "sample": "1",
+                    "type": "int32"
                   },
                   {
-                    "sample": "1020",
-                    "type": "string",
-                    "name": "stock_location_id",
                     "description": "Stock location id.",
-                    "key": "rzztMtx"
+                    "key": "rzztMtx",
+                    "name": "stock_location_id",
+                    "sample": "1020",
+                    "type": "string"
                   },
                   {
-                    "sample": "10",
-                    "type": "int32",
-                    "name": "current_stock",
                     "description": "Current stock.",
-                    "key": "ajDCByi"
+                    "key": "ajDCByi",
+                    "name": "current_stock",
+                    "sample": "10",
+                    "type": "int32"
                   },
                   {
-                    "sample": "10",
-                    "type": "int32",
-                    "name": "normal_stock",
                     "description": "Normal stock.",
-                    "key": "eCxyDds"
+                    "key": "eCxyDds",
+                    "name": "normal_stock",
+                    "sample": "10",
+                    "type": "int32"
                   },
                   {
-                    "sample": "10",
-                    "type": "int32",
-                    "name": "reserved_stock",
                     "description": "Reserved stock.",
-                    "key": "rfQXabK"
+                    "key": "rfQXabK",
+                    "name": "reserved_stock",
+                    "sample": "10",
+                    "type": "int32"
                   }
                 ],
-                "key": "kjfkWSx"
+                "description": "Stock info of global model.",
+                "key": "kjfkWSx",
+                "name": "stock_info",
+                "sample": "",
+                "type": "object[]"
               },
               {
+                "description": "Tier index of global model.",
+                "key": "MdWpnGf",
+                "name": "tier_index",
                 "sample": [
                   0,
                   1
                 ],
-                "type": "int32[]",
-                "name": "tier_index",
-                "description": "Tier index of global model.",
-                "key": "MdWpnGf"
+                "type": "int32[]"
               },
               {
                 "description": "<p>The weight of this global model, the unit is KG.</p><p>If don't set the weight of this global model, will use the weight of global item by default.</p>",
+                "key": "YHyDwXR",
                 "name": "weight",
-                "sample": "\"1.1\"",
-                "type": "string",
                 "required": null,
-                "key": "YHyDwXR"
+                "sample": "\"1.1\"",
+                "type": "string"
               },
               {
-                "description": "<p>The dimension of this global model.</p><p>If don't set the dimension of this global model, will use the dimension of global item by default.</p>",
-                "name": "dimension",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "tYCpNee",
                 "children": [
                   {
                     "description": "<p>The height of package for this global model, the unit is CM.<br /></p>",
+                    "key": "neKWaRK",
                     "name": "package_height",
-                    "sample": "11",
-                    "type": "int32",
                     "required": null,
-                    "key": "neKWaRK"
+                    "sample": "11",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The length of package for this global model, the unit is CM.<br /></p>",
+                    "key": "JxNFRXB",
                     "name": "package_length",
-                    "sample": "11",
-                    "type": "int32",
                     "required": null,
-                    "key": "JxNFRXB"
+                    "sample": "11",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The width of package for this global model, the unit is CM.<br /></p>",
+                    "key": "hQbPdCc",
                     "name": "package_width",
-                    "sample": "11",
-                    "type": "int32",
                     "required": null,
-                    "key": "hQbPdCc"
+                    "sample": "11",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>The dimension of this global model.</p><p>If don't set the dimension of this global model, will use the dimension of global item by default.</p>",
+                "key": "tYCpNee",
+                "name": "dimension",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>",
-                "name": "pre_order",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "jYBNjDR",
                 "children": [
                   {
                     "description": "<p>Days to ship.</p>",
+                    "key": "DXdxtTP",
                     "name": "days_to_ship",
-                    "sample": "2",
-                    "type": "int32",
                     "required": null,
-                    "key": "DXdxtTP"
+                    "sample": "2",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>",
+                "key": "jYBNjDR",
+                "name": "pre_order",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>If it it a FBS model</p>",
+                "key": "bzTHPBx",
                 "name": "is_fulfillment_by_shopee",
-                "sample": "",
-                "type": "boolean",
                 "required": null,
-                "key": "bzTHPBx"
+                "sample": "",
+                "type": "boolean"
               }
             ],
-            "key": "iXcRxJM"
+            "description": "Global models.",
+            "key": "iXcRxJM",
+            "name": "global_model",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Standardise Tier variation information of global item.<br /></p>",
-            "name": "standardise_tier_variation",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "QPBeMXD",
             "children": [
               {
                 "description": "<p>Standardise Tier variation ID.<br /></p>",
+                "key": "pFbJtkw",
                 "name": "variation_id",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "pFbJtkw"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>Standardise Tier variation Name.<br /></p>",
+                "key": "RBDFeG",
                 "name": "variation_name",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "RBDFeG"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Standardise Tier variation Group ID.<br /></p>",
+                "key": "hQNwfMr",
                 "name": "variation_group_id",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "hQNwfMr"
+                "sample": "",
+                "type": "int32"
               },
               {
-                "description": "<p>Standardise Tier variation Options List.<br /></p>",
-                "name": "variation_option_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "KSFAiGW",
                 "children": [
                   {
                     "description": "<p>Standardise Tier variation Option ID.<br /></p>",
+                    "key": "fwBFapp",
                     "name": "variation_option_id",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "fwBFapp"
+                    "sample": "",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>Standardise Tier variation Option Name.<br /></p>",
+                    "key": "tryTJWQ",
                     "name": "variation_option_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "tryTJWQ"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>ID of image<br /></p>",
+                    "key": "mQTNJmt",
                     "name": "image_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "mQTNJmt"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>URL of image<br /></p>",
+                    "key": "xektDAX",
                     "name": "image_url",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "xektDAX"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>Standardise Tier variation Options List.<br /></p>",
+                "key": "KSFAiGW",
+                "name": "variation_option_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>Standardise Tier variation information of global item.<br /></p>",
+            "key": "QPBeMXD",
+            "name": "standardise_tier_variation",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "GbRBMBB"
+        "description": "",
+        "key": "GbRBMBB",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 16,
@@ -797,6 +805,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_global_model_list",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-02-17",
       "content": "add is_fulfillment_by_shopee"
     },
@@ -811,10 +823,6 @@
     {
       "date": "2024-03-26",
       "content": "Add standard variation fields"
-    },
-    {
-      "date": "2021-05-17",
-      "content": "Add CNSC introduction in API description"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/global_product/get_global_model_list",

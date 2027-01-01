@@ -450,7 +450,8 @@ describe("GlobalProductManager", () => {
         error: "",
         message: "",
         response: {
-          warning: "",
+          success_list: [{ global_model_id: 789, location_id: "CNZ", stock: 100 }],
+          failure_list: [],
         },
       };
 
@@ -489,7 +490,8 @@ describe("GlobalProductManager", () => {
       });
 
       expect(result.error).toBe("");
-      expect(result.response.warning).toBe("");
+      expect(result.response.success_list).toHaveLength(1);
+      expect(result.response.failure_list).toHaveLength(0);
     });
   });
 
@@ -708,8 +710,8 @@ describe("GlobalProductManager", () => {
         response: {
           publish_status: "SUCCESS",
           success: {
-            shop_id: "67890",
-            item_id: "999",
+            shop_id: 67890,
+            item_id: 999,
             region: "SG",
           },
         },
@@ -735,7 +737,7 @@ describe("GlobalProductManager", () => {
 
       expect(result.error).toBe("");
       expect(result.response.publish_status).toBe("SUCCESS");
-      expect(result.response.success?.item_id).toBe("999");
+      expect(result.response.success?.item_id).toBe(999);
     });
   });
 

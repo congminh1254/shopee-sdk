@@ -233,294 +233,294 @@
   "params": {
     "request_params": [
       {
-        "description": "<p>// how to use DoubleSidedCursor</p><p>// Get data for the first page: Please pass next_id = 0 or nil, page_size = {your page size}.</p><p>// Get data for the next page: Please pass the Cursor from the previous response, and set prev_id=nil;</p><p>// Get data for the prev page: Please pass the Cursor from the previous response, and set next_id=nil;</p><p>// Stop fetching next data: The Cursor.next_id in the previous response is nil.</p><p>// Stop fetching prev data: The Cursor.prev_id in the previous response is nil.<br /></p>",
-        "name": "cursor",
-        "sample": "",
-        "type": "object",
-        "required": "True",
-        "key": "kpZPCkc",
         "children": [
           {
             "description": "",
+            "key": "myySkey",
             "name": "next_id",
-            "sample": "",
-            "type": "int",
             "required": "False",
-            "key": "myySkey"
+            "sample": "",
+            "type": "int"
           },
           {
             "description": "",
+            "key": "wtSjfjk",
             "name": "prev_id",
-            "sample": "",
-            "type": "int",
             "required": "False",
-            "key": "wtSjfjk"
+            "sample": "",
+            "type": "int"
           },
           {
             "description": "<p>The size of one page. Limit is [1,30].<br /></p>",
+            "key": "caZRYRB",
             "name": "page_size",
+            "required": "No",
             "sample": "",
-            "type": "int",
-            "required": "True",
-            "key": "caZRYRB"
+            "type": "int"
           }
-        ]
+        ],
+        "description": "<p>// how to use DoubleSidedCursor</p><p>// Get data for the first page: Please pass next_id = 0 or nil, page_size = {your page size}.</p><p>// Get data for the next page: Please pass the Cursor from the previous response, and set prev_id=nil;</p><p>// Get data for the prev page: Please pass the Cursor from the previous response, and set next_id=nil;</p><p>// Stop fetching next data: The Cursor.next_id in the previous response is nil.</p><p>// Stop fetching prev data: The Cursor.prev_id in the previous response is nil.<br /></p>",
+        "key": "kpZPCkc",
+        "name": "cursor",
+        "required": "True",
+        "sample": "",
+        "type": "object"
       },
       {
         "description": "<p>1 means pickup warehouse</p><p>2 means return warehouse<br /></p>",
+        "key": "RkFftX",
         "name": "warehouse_type",
-        "sample": "",
-        "type": "int",
         "required": "True",
-        "key": "RkFftX"
+        "sample": "",
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "",
         "description": "<p>The identifier of the API request for error tracking.<br /></p>",
-        "key": "ZxSQkPQ"
+        "key": "ZxSQkPQ",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "JDhHsXK",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "JDhHsXK"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "ZthXZhB",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "ZthXZhB"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "nKtRXn",
         "children": [
           {
             "description": "<p>Total count of all warehouses.<br /></p>",
+            "key": "BywfrRT",
             "name": "total_count",
-            "sample": "",
-            "type": "int",
             "required": null,
-            "key": "BywfrRT"
+            "sample": "",
+            "type": "int"
           },
           {
-            "description": "",
-            "name": "warehouse_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "dpCFcrE",
             "children": [
               {
                 "description": "<p>Warehouse address identifier.<br /></p>",
+                "key": "fmJNwZa",
                 "name": "warehouse_id",
-                "sample": "",
-                "type": "int",
                 "required": null,
-                "key": "fmJNwZa"
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "<p>The warehouse name filled in when creating the warehouse.<br /></p>",
+                "key": "Bfsrmdn",
                 "name": "warehouse_name",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "Bfsrmdn"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>1 means pickup warehouse</p><p>2 means return warehouse<br /></p>",
+                "key": "JmJdBKf",
                 "name": "warehouse_type",
-                "sample": "",
-                "type": "int",
                 "required": null,
-                "key": "JmJdBKf"
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "<p>Region of your warehouse.<br /></p>",
+                "key": "tydkGNk",
                 "name": "warehouse_region",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "tydkGNk"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Location identifier for stocks. Different location_ids represent that your addresses are in different item stocks.<br /></p>",
+                "key": "ZjFpern",
                 "name": "location_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "ZjFpern"
+                "sample": "",
+                "type": "string"
               },
               {
-                "description": "",
-                "name": "address",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "TiYznJd",
                 "children": [
                   {
                     "description": "<p>The address name filled in when creating the warehouse.<br /></p>",
+                    "key": "GPFRddR",
                     "name": "address_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "GPFRddR"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Region of your warehouse address.<br /></p>",
+                    "key": "eiphNEa",
                     "name": "region",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "eiphNEa"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Detail address of your warehouse address.<br /></p>",
+                    "key": "bzWZsyi",
                     "name": "address",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "bzWZsyi"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>City of your warehouse address.<br /></p>",
+                    "key": "hzyhyBb",
                     "name": "city",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "hzyhyBb"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Distinct of your warehouse address.<br /></p>",
+                    "key": "seeeYET",
                     "name": "district",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "seeeYET"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>State of your warehouse address.<br /></p>",
+                    "key": "yssiYTw",
                     "name": "state",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "yssiYTw"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Town of your warehouse address.<br /></p>",
+                    "key": "fcdDJY",
                     "name": "town",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "fcdDJY"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Zipcode of your warehouse address.<br /></p>",
+                    "key": "HPtmmdW",
                     "name": "zip_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "HPtmmdW"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "TiYznJd",
+                "name": "address",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "",
-                "name": "enterprise_info",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "CakpbJb",
                 "children": [
                   {
                     "description": "",
+                    "key": "iiQWCMF",
                     "name": "company_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "iiQWCMF"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "",
+                    "key": "ebyYiHB",
                     "name": "cnpj",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "ebyYiHB"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "",
+                    "key": "ZnzMRZS",
                     "name": "state_registration_number",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "ZnzMRZS"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "",
+                    "key": "FrzyGjQ",
                     "name": "is_freight_payer",
-                    "sample": "",
-                    "type": "boolean",
                     "required": null,
-                    "key": "FrzyGjQ"
+                    "sample": "",
+                    "type": "boolean"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "CakpbJb",
+                "name": "enterprise_info",
+                "required": null,
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "",
+            "key": "dpCFcrE",
+            "name": "warehouse_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "",
-            "name": "cursor",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "whxbZcc",
             "children": [
               {
                 "description": "",
+                "key": "GrCpkdi",
                 "name": "next_id",
-                "sample": "",
-                "type": "int",
                 "required": null,
-                "key": "GrCpkdi"
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "",
+                "key": "DxNeDdb",
                 "name": "prev_id",
-                "sample": "",
-                "type": "int",
                 "required": null,
-                "key": "DxNeDdb"
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "",
+                "key": "mcYTYS",
                 "name": "page_size",
-                "sample": "",
-                "type": "int",
                 "required": null,
-                "key": "mcYTYS"
+                "sample": "",
+                "type": "int"
               }
-            ]
+            ],
+            "description": "",
+            "key": "whxbZcc",
+            "name": "cursor",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "",
+        "key": "nKtRXn",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1702552100,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80352,
@@ -799,7 +799,23 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/merchant/get_merchant_warehouse_list",
   "update_log_list": [
     {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2023-12-14",
+      "content": "New API"
+    },
+    {
+      "date": "-",
+      "content": "New API"
+    },
+    {
+      "date": "-",
+      "content": "New API"
+    },
+    {
+      "date": "-",
       "content": "New API"
     }
   ],

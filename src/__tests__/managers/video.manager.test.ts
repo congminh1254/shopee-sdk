@@ -175,9 +175,9 @@ describe("VideoManager", () => {
             scheduled_info: {
               scheduled_post: false,
             },
+            aigc_label: false,
           },
         ],
-        aigc_label: false,
       });
 
       expect(mockShopeeFetch).toHaveBeenCalledWith(mockConfig, "/video/edit_video_info", {
@@ -196,9 +196,9 @@ describe("VideoManager", () => {
               scheduled_info: {
                 scheduled_post: false,
               },
+              aigc_label: false,
             },
           ],
-          aigc_label: false,
         },
       });
 
@@ -239,9 +239,9 @@ describe("VideoManager", () => {
               scheduled_post: false,
               scheduled_post_time: 123456789,
             },
+            aigc_label: false,
           },
         ],
-        aigc_label: false,
       });
 
       expect(mockShopeeFetch).toHaveBeenCalledWith(mockConfig, "/video/edit_video_info", {
@@ -267,9 +267,9 @@ describe("VideoManager", () => {
                 scheduled_post: false,
                 scheduled_post_time: 123456789,
               },
+              aigc_label: false,
             },
           ],
-          aigc_label: false,
         },
       });
 
@@ -307,9 +307,9 @@ describe("VideoManager", () => {
             scheduled_info: {
               scheduled_post: false,
             },
+            aigc_label: false,
           },
         ],
-        aigc_label: false,
       });
 
       expect(result.response.failure_list).toHaveLength(1);
@@ -944,7 +944,7 @@ describe("VideoManager", () => {
         response: {
           list: [
             {
-              item_id: 123456,
+              item_id: "123456",
               placed_orders: 10,
               placed_sales: 100,
             },

@@ -102,7 +102,7 @@ describe("auditRepositorySpecs", () => {
         params: {
           request_params: [
             { name: "item_id", type: "int64", required: "True" },
-            { name: "query", type: "string", required: "False" },
+            { name: "query", type: "string", required: "No" },
           ],
           response_params: [
             {

@@ -90,6 +90,7 @@ describe("ReturnsManager (Generated Tests)", () => {
       };
       const exampleResponse = {
         return_sn: "200203171852695",
+        msg: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -292,6 +293,7 @@ describe("ReturnsManager (Generated Tests)", () => {
             item_sku: "USB",
             variation_sku: "RED",
             refund_amount: 12.34,
+            hot_listing_item: true,
           },
         ],
         order_sn: "220614T9XV8JTN",
@@ -299,7 +301,7 @@ describe("ReturnsManager (Generated Tests)", () => {
         return_seller_due_date: 1655438205,
         activity: [
           {
-            activity_id: "123456789",
+            activity_id: 123456789,
             activity_type: "BUNDLE",
             original_price: "12.34",
             discounted_price: "12.34",
@@ -309,6 +311,7 @@ describe("ReturnsManager (Generated Tests)", () => {
                 variation_id: 12345678,
                 quantity_purchased: 2,
                 original_price: "12.34",
+                amount: 123,
               },
             ],
             refund_amount: '"12.34"',
@@ -373,12 +376,14 @@ describe("ReturnsManager (Generated Tests)", () => {
             current_status: 2,
             related_order_sn_list: ["test_string"],
             resell_failed_next_step: '""',
+            resell_failed_next_step_enum: 123,
           },
         ],
         is_partial_quantity_return: true,
         is_refund_amount_adjusted: true,
         shipping_fee_responsibility: "SHOPEE",
         shipping_fee_responsibility_reason: "SHIPPING_FEE_RESPONSIBILITY_REASON_1",
+        hot_listing_order: true,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -419,7 +424,7 @@ describe("ReturnsManager (Generated Tests)", () => {
       const exampleResponse = {
         dispute_reason_list: [
           {
-            dispute_reason: "50",
+            dispute_reason: 50,
             dispute_requirement:
               "Regarding to your refund request, Shopee would like to request more information as follows :",
             sample_evidence: [
@@ -514,6 +519,8 @@ describe("ReturnsManager (Generated Tests)", () => {
                 item_id: 2147533133,
                 item_sku: "USB",
                 variation_sku: "RED",
+                hot_listing_item: true,
+                refund_amount: 123,
               },
             ],
             order_sn: "200203C6W0AR27",
@@ -537,11 +544,23 @@ describe("ReturnsManager (Generated Tests)", () => {
                 current_status: 2,
                 related_order_sn_list: ["test_string"],
                 resell_failed_next_step: '""',
+                resell_failed_next_step_enum: 123,
               },
             ],
             is_partial_quantity_return: true,
             is_refund_amount_adjusted: true,
             shipping_fee_responsibility: "SHOPEE",
+            hot_listing_order: true,
+            negotiation: {
+              latest_solution: "test_string",
+            },
+            seller_evidence_deadline: 123,
+            buyer_videos: [
+              {
+                thumbnail_url: "test_string",
+                video_url: "test_string",
+              },
+            ],
           },
         ],
       };
@@ -667,6 +686,10 @@ describe("ReturnsManager (Generated Tests)", () => {
           {
             reverse_logistics_carrier_id: 0,
             reverse_logistics_carrier_name: "test_reverse_logistics_carrier_name",
+            shipping_proof: {
+              is_shipping_image_file_mandatory: true,
+              is_tracking_number_required: true,
+            },
           },
         ],
       };

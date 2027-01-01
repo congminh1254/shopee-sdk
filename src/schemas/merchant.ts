@@ -140,7 +140,7 @@ export interface GetMerchantWarehouseListCursor {
   /**
    * The size of one page. Limit is [1,30].
    */
-  page_size: number;
+  page_size?: number;
 }
 /**
  * Request parameters for get_merchant_warehouse_list
@@ -231,14 +231,6 @@ export interface GetMerchantWarehouseListWarehouse {
   enterprise_info?: GetMerchantWarehouseListEnterpriseInfo;
 }
 /**
- * GetMerchantWarehouseList_GetMerchantWarehouseListCursor sub-interface for GetMerchantWarehouseListResponseData
- */
-export interface GetMerchantWarehouseList_GetMerchantWarehouseListCursor {
-  next_id?: number;
-  prev_id?: number;
-  page_size?: number;
-}
-/**
  * GetMerchantWarehouseListResponseData sub-interface for GetMerchantWarehouseListResponse
  */
 export interface GetMerchantWarehouseListResponseData {
@@ -247,7 +239,7 @@ export interface GetMerchantWarehouseListResponseData {
    */
   total_count?: number;
   warehouse_list?: GetMerchantWarehouseListWarehouse[];
-  cursor?: GetMerchantWarehouseList_GetMerchantWarehouseListCursor;
+  cursor?: GetMerchantWarehouseListCursor;
 }
 /**
  * Response payload for get_merchant_warehouse_list

@@ -1002,6 +1002,14 @@ describe("AdsManager (Generated Tests)", () => {
             suggested_bid: 12.34,
           },
         ],
+        suggested_keyword_list: [
+          {
+            keyword: "test_string",
+            quality_score: 123,
+            search_volume: 123,
+            suggested_bid: 123,
+          },
+        ],
       };
 
       mockFetch.mockResolvedValueOnce({

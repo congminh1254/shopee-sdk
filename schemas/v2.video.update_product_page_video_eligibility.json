@@ -809,7 +809,9 @@
       }
     }
   ],
-  "api_permission": [],
+  "api_permission": [
+    "Shopee Video Management"
+  ],
   "path": "/api/v2/video/update_product_page_video_eligibility",
   "related_documents": {
     "developer_guides": [],

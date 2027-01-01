@@ -62,7 +62,7 @@ export interface CompleteVideoUploadReportData {
   /**
    * Time used for uploading the video file via upload_video_part api, in milliseconds. For video upload performance tracking purpose.
    */
-  upload_cost: any;
+  upload_cost: number;
 }
 /**
  * Request parameters for complete_video_upload
@@ -144,7 +144,7 @@ export interface GetVideoUploadResultVideoInfo {
   /**
    * Duration of this video, in seconds.
    */
-  duration?: any;
+  duration?: number;
 }
 /**
  * GetVideoUploadResultResponseData sub-interface for GetVideoUploadResultResponse
@@ -217,6 +217,10 @@ export interface UploadImageRequest {
    * only applicable to whitelisted sellers.only support 1:1 and 3:4; 1:1 by default.
    */
   ratio?: string;
+  /**
+   * padding / crop, if not pass, will use platform default value.
+   */
+  proc_mode?: string;
 }
 /**
  * UploadImageImageUrl sub-interface for UploadImageImageInfo
@@ -243,6 +247,10 @@ export interface UploadImageImageInfo {
    * Image URL of each region
    */
   image_url_list?: UploadImageImageUrl[];
+  /**
+   * image actually proc mode, padding / crop
+   */
+  proc_mode?: string;
 }
 /**
  * UploadImage_UploadImageImageInfo sub-interface for UploadImageResponseData

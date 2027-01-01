@@ -311,377 +311,423 @@
     "request_params": [],
     "response_params": [
       {
-        "sample": "error_auth",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "ZKKShsP"
+        "key": "ZKKShsP",
+        "name": "error",
+        "sample": "error_auth",
+        "type": "string"
       },
       {
-        "sample": "Invalid access_token.",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "ianPaWR"
+        "key": "ianPaWR",
+        "name": "message",
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "Detail informations you are querying.",
-        "name": "response",
         "children": [
           {
-            "sample": "",
-            "description": "The list of logistics channel.",
-            "type": "object[]",
             "children": [
               {
-                "sample": "28016",
-                "type": "int64",
-                "name": "logistics_channel_id",
                 "description": "The identity of logistic channel.",
-                "key": "HzJmAs"
+                "key": "HzJmAs",
+                "name": "logistics_channel_id",
+                "sample": "28016",
+                "type": "int64"
               },
               {
-                "sample": "VNPost Nhanh_product",
-                "type": "string",
-                "name": "logistics_channel_name",
                 "description": "The name of logistic channel.",
-                "key": "dTpeskh"
+                "key": "dTpeskh",
+                "name": "logistics_channel_name",
+                "sample": "VNPost Nhanh_product",
+                "type": "string"
               },
               {
-                "sample": "true",
-                "type": "boolean",
-                "name": "cod_enabled",
                 "description": "This is to indicate whether this logistic channel supports COD",
-                "key": "tdXwpEW"
-              },
-              {
+                "key": "tdXwpEW",
+                "name": "cod_enabled",
                 "sample": "true",
-                "type": "boolean",
-                "name": "enabled",
+                "type": "boolean"
+              },
+              {
                 "description": "Whether this logistic channel is enabled on shop level.",
-                "key": "kTSpDbK"
+                "key": "kTSpDbK",
+                "name": "enabled",
+                "sample": "true",
+                "type": "boolean"
               },
               {
-                "sample": "SIZE_INPUT",
-                "type": "string",
-                "name": "fee_type",
                 "description": "<p>SIZE_SELECTION</p><p>SIZE_INPUT</p><p>FIXED_DEFAULT_PRICE</p><p>CUSTOM_PRICE<br /></p>",
-                "key": "hadYeBk"
+                "key": "hadYeBk",
+                "name": "fee_type",
+                "sample": "SIZE_INPUT",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "Only for fee_type is SIZE_SELECTION",
-                "name": "size_list",
                 "children": [
                   {
-                    "sample": "0",
-                    "type": "string",
-                    "name": "size_id",
                     "description": "The identity of size.",
-                    "key": "FPxppdb"
+                    "key": "FPxppdb",
+                    "name": "size_id",
+                    "sample": "0",
+                    "type": "string"
                   },
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "name",
                     "description": "The name of size.",
-                    "key": "ismTDFa"
-                  },
-                  {
+                    "key": "ismTDFa",
+                    "name": "name",
                     "sample": "",
-                    "type": "float",
-                    "name": "default_price",
+                    "type": "string"
+                  },
+                  {
                     "description": "The pre-defined shipping fee for the specific size.",
-                    "key": "tXHYRSx"
+                    "key": "tXHYRSx",
+                    "name": "default_price",
+                    "sample": "",
+                    "type": "float"
                   }
                 ],
-                "key": "GjidTfy"
+                "description": "Only for fee_type is SIZE_SELECTION",
+                "key": "GjidTfy",
+                "name": "size_list",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "The weight limit for this logistic channel.",
-                "name": "weight_limit",
                 "children": [
                   {
-                    "sample": "10.0",
-                    "type": "float",
-                    "name": "item_max_weight",
                     "description": "The max weight for an item on this logistic channel.If the value is 0 or null, that means there is no limit.",
-                    "key": "mQeXcKb"
-                  },
-                  {
-                    "sample": "0.01",
-                    "type": "float",
-                    "name": "item_min_weight",
-                    "description": "The min weight for an item on this logistic channel. If the value is 0 or null, that means there is no limit.",
-                    "key": "dxtCXPf"
-                  }
-                ],
-                "key": "PwHSRcs"
-              },
-              {
-                "sample": "",
-                "type": "object",
-                "description": "The dimension limit for this logistic channel.",
-                "name": "item_max_dimension",
-                "children": [
-                  {
-                    "sample": "100.0",
-                    "type": "float",
-                    "name": "height",
-                    "description": "The max height limit.",
-                    "key": "PwYcCZj"
-                  },
-                  {
-                    "sample": "100.0",
-                    "type": "float",
-                    "name": "width",
-                    "description": "The max width limit.",
-                    "key": "XRykaEY"
-                  },
-                  {
-                    "sample": "100.0",
-                    "type": "float",
-                    "name": "length",
-                    "description": "The max length limit.",
-                    "key": "fWTmEcm"
-                  },
-                  {
-                    "sample": "cm",
-                    "type": "string",
-                    "name": "unit",
-                    "description": "The unit for the limit.",
-                    "key": "eASpbcB"
-                  },
-                  {
-                    "sample": "280.0",
-                    "type": "float",
-                    "name": "dimension_sum",
-                    "description": "The sum of the item's dimension",
-                    "key": "dTSJCbH"
-                  }
-                ],
-                "key": "NBKYedj"
-              },
-              {
-                "sample": "",
-                "type": "object",
-                "description": "The limit of item volume.",
-                "name": "volume_limit",
-                "children": [
-                  {
+                    "key": "mQeXcKb",
+                    "name": "item_max_weight",
                     "sample": "10.0",
-                    "type": "float",
-                    "name": "item_max_volume",
-                    "description": "The max volume for an item on this logistic channel.If the value is 0 or null, that means there is no limit for the item weight.",
-                    "key": "NSAETmx"
+                    "type": "float"
                   },
                   {
-                    "sample": "1.0",
-                    "type": "float",
-                    "name": "item_min_volume",
-                    "description": "The min volume for an item on this logistic channel. If the value is 0 or null, that means there is no limit for the item weight.",
-                    "key": "wQeBDBe"
+                    "description": "The min weight for an item on this logistic channel. If the value is 0 or null, that means there is no limit.",
+                    "key": "dxtCXPf",
+                    "name": "item_min_weight",
+                    "sample": "0.01",
+                    "type": "float"
                   }
                 ],
-                "key": "GzRsTRx"
+                "description": "The weight limit for this logistic channel.",
+                "key": "PwHSRcs",
+                "name": "weight_limit",
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": " ",
-                "type": "string",
-                "name": "logistics_description",
+                "children": [
+                  {
+                    "description": "The max height limit.",
+                    "key": "PwYcCZj",
+                    "name": "height",
+                    "sample": "100.0",
+                    "type": "float"
+                  },
+                  {
+                    "description": "The max width limit.",
+                    "key": "XRykaEY",
+                    "name": "width",
+                    "sample": "100.0",
+                    "type": "float"
+                  },
+                  {
+                    "description": "The max length limit.",
+                    "key": "fWTmEcm",
+                    "name": "length",
+                    "sample": "100.0",
+                    "type": "float"
+                  },
+                  {
+                    "description": "The unit for the limit.",
+                    "key": "eASpbcB",
+                    "name": "unit",
+                    "sample": "cm",
+                    "type": "string"
+                  },
+                  {
+                    "description": "The sum of the item's dimension",
+                    "key": "dTSJCbH",
+                    "name": "dimension_sum",
+                    "sample": "280.0",
+                    "type": "float"
+                  }
+                ],
+                "description": "The dimension limit for this logistic channel.",
+                "key": "NBKYedj",
+                "name": "item_max_dimension",
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "description": "The max volume for an item on this logistic channel.If the value is 0 or null, that means there is no limit for the item weight.",
+                    "key": "NSAETmx",
+                    "name": "item_max_volume",
+                    "sample": "10.0",
+                    "type": "float"
+                  },
+                  {
+                    "description": "The min volume for an item on this logistic channel. If the value is 0 or null, that means there is no limit for the item weight.",
+                    "key": "wQeBDBe",
+                    "name": "item_min_volume",
+                    "sample": "1.0",
+                    "type": "float"
+                  }
+                ],
+                "description": "The limit of item volume.",
+                "key": "GzRsTRx",
+                "name": "volume_limit",
+                "sample": "",
+                "type": "object"
+              },
+              {
                 "description": "For checkout channels, this field indicates its corresponding fulfillment channels.",
-                "key": "GtXScdN"
+                "key": "GtXScdN",
+                "name": "logistics_description",
+                "sample": " ",
+                "type": "string"
               },
               {
-                "sample": "false",
-                "type": "boolean",
-                "name": "force_enable",
                 "description": "Indicates whether the logistic channel is force enabled on Shop Level. If true, sellers cannot close this channel.",
-                "key": "QmdpWhr"
+                "key": "QmdpWhr",
+                "name": "force_enable",
+                "sample": "false",
+                "type": "boolean"
               },
               {
-                "sample": "0",
-                "type": "int64",
-                "name": "mask_channel_id",
                 "description": "Indicate the parent logistic channel ID. If it’s 0, it indicates the channel is a checkout(masked) channel; if it’s not 0, indicate the channel is a fulfillment channel and has a checkout channel(checkout channel’s channel_id equals this mask_channel_id) on top of it. Multiple channels may share the same mask_channel_id.",
-                "key": "BKppjnn"
+                "key": "BKppjnn",
+                "name": "mask_channel_id",
+                "sample": "0",
+                "type": "int64"
               },
               {
                 "description": "<p>Indicate whether the channel is blocked to use seller cover shipping fee function.<br /></p><p>if the channel does not allow sellers to cover shipping fee, then the block_seller_cover_shipping_fee field will return true, otherwise it will return false.<br /></p>",
+                "key": "QmPJFrK",
                 "name": "block_seller_cover_shipping_fee",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "QmPJFrK"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>Indicate whether this channel support cross border shipping.<br /></p>",
+                "key": "Ydmjiay",
                 "name": "support_cross_border",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "Ydmjiay"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>Indicate If seller has set the Seller logistics configuration if set will return true, otherwise it will return false or null.<br /></p>",
+                "key": "eCQcEpB",
                 "name": "seller_logistic_has_configuration",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "eCQcEpB"
+                "sample": "false",
+                "type": "boolean"
               },
               {
-                "description": "<p>The capability of one logistic channel.</p>",
-                "name": "logistics_capability",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "XpSGGAs",
                 "children": [
                   {
                     "description": "<p>Indicate If it's a Seller logistics channel, if it's a Seller logistics channel will return true, otherwise it will return false.<br /></p>",
+                    "key": "EQwahfy",
                     "name": "seller_logistics",
-                    "sample": "false",
-                    "type": "boolean",
                     "required": null,
-                    "key": "EQwahfy"
+                    "sample": "false",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "direct_delivery",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "spx_instant",
+                    "type": "boolean"
                   }
-                ]
+                ],
+                "description": "<p>The capability of one logistic channel.</p>",
+                "key": "XpSGGAs",
+                "name": "logistics_capability",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>Indicate whether this channel support pre-print AWB</p>",
+                "key": "GYNQbWW",
                 "name": "preprint",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "GYNQbWW"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>This parameter specifies the delivery service type of logistics channel. Applicable values:&nbsp;</p><p>- instant</p><p>- same_day</p><p>- null</p>",
+                "key": "ZSBRaSH",
                 "name": "service_type_identifier",
-                "sample": "instant",
-                "type": "string",
                 "required": null,
-                "key": "ZSBRaSH"
+                "sample": "instant",
+                "type": "string"
               },
               {
-                "description": "",
-                "name": "auto_call_driver_setting",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "RbxFDmC",
                 "children": [
                   {
                     "description": "<p>Indicate whether this channel is eligible for Auto Call Driver.</p>",
+                    "key": "bDBsRxT",
                     "name": "auto_call_driver_eligible",
-                    "sample": "true",
-                    "type": "boolean",
                     "required": null,
-                    "key": "bDBsRxT"
+                    "sample": "true",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>Indicate whether Auto Call Driver is currently enabled for this channel</p>",
+                    "key": "QPWFKGf",
                     "name": "auto_call_driver_enabled",
-                    "sample": "true",
-                    "type": "boolean",
                     "required": null,
-                    "key": "QPWFKGf"
+                    "sample": "true",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>The current valid preparation time for this channel, in minutes.</p>",
+                    "key": "HzHtrRY",
                     "name": "preparation_time",
-                    "sample": "10",
-                    "type": "int32",
                     "required": null,
-                    "key": "HzHtrRY"
+                    "sample": "10",
+                    "type": "int32"
                   },
                   {
-                    "description": "<p>The preparation time range allowed for this channel.<br /><br /></p><p>Note: When calling v2.logistics.update_channel to set the Preparation Time for the channel, the time must not exceed this range.</p>",
-                    "name": "preparation_time_limit",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "htZyzey",
                     "children": [
                       {
                         "description": "<p>The minimum allowable preparation time, in minutes.</p>",
+                        "key": "mTbhiJF",
                         "name": "min_preparation_time",
-                        "sample": "10",
-                        "type": "int32",
                         "required": null,
-                        "key": "mTbhiJF"
+                        "sample": "10",
+                        "type": "int32"
                       },
                       {
                         "description": "<p>The maximum allowable preparation time, in minutes.</p>",
+                        "key": "QwCYEpy",
                         "name": "max_preparation_time",
-                        "sample": "30",
-                        "type": "int32",
                         "required": null,
-                        "key": "QwCYEpy"
+                        "sample": "30",
+                        "type": "int32"
                       }
-                    ]
+                    ],
+                    "description": "<p>The preparation time range allowed for this channel.<br /><br /></p><p>Note: When calling v2.logistics.update_channel to set the Preparation Time for the channel, the time must not exceed this range.</p>",
+                    "key": "htZyzey",
+                    "name": "preparation_time_limit",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "RbxFDmC",
+                "name": "auto_call_driver_setting",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>Indicates whether this channel supports the pause operation (Pausing allows the shop to temporarily prevent buyers from placing orders through this logistics channel).</p><p>- true: This channel is affected by the pause function.<br />- false: This channel is not affected by the pause function.<br /><br />Note: Please first call v2.logistics.get_pause_status to get the current pause status of logistics channels under the shop. If is_paused = true, then call v2.logistics.get_channel_list and identify the range of channels affected by the pause function through support_pause = true.</p>",
+                "key": "aQFcnBn",
                 "name": "support_pause",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "aQFcnBn"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>Indicates if the channel is compulsory. If the value is true, at least one such channel must be enabled.</p>",
+                "key": "WfPdHck",
                 "name": "compulsory_channel",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "WfPdHck"
+                "sample": "true",
+                "type": "boolean"
               },
               {
-                "description": "<p>Indicate the related rules &amp; channels of this logistic channel.</p>",
-                "name": "channel_relation_rules",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "sGJJdkN",
                 "children": [
                   {
                     "description": "<p>Channels that will be auto-enabled in the same request if this channel is enabled.</p>",
+                    "key": "ixNfsy",
                     "name": "related_enabled_channels",
-                    "sample": "",
-                    "type": "int64[]",
                     "required": null,
-                    "key": "ixNfsy"
+                    "sample": "",
+                    "type": "int64[]"
                   },
                   {
                     "description": "<p>Channels that must be disabled before or while disabling this parent channel.</p>",
+                    "key": "JykCYsT",
                     "name": "related_dependent_block_channels",
-                    "sample": "",
-                    "type": "int64[]",
                     "required": null,
-                    "key": "JykCYsT"
+                    "sample": "",
+                    "type": "int64[]"
+                  },
+                  {
+                    "name": "related_disabled_channels",
+                    "type": "number[]"
                   }
-                ]
+                ],
+                "description": "<p>Indicate the related rules &amp; channels of this logistic channel.</p>",
+                "key": "sGJJdkN",
+                "name": "channel_relation_rules",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "dimension_sum",
+                    "type": "number"
+                  },
+                  {
+                    "name": "height",
+                    "type": "number"
+                  },
+                  {
+                    "name": "length",
+                    "type": "number"
+                  },
+                  {
+                    "name": "unit",
+                    "type": "string"
+                  },
+                  {
+                    "name": "width",
+                    "type": "number"
+                  }
+                ],
+                "name": "item_min_dimension",
+                "type": "object"
+              },
+              {
+                "name": "support_direct",
+                "type": "boolean"
+              },
+              {
+                "name": "support_pre_order",
+                "type": "boolean"
               }
             ],
+            "description": "The list of logistics channel.",
+            "key": "ewNstYH",
             "name": "logistics_channel_list",
-            "key": "ewNstYH"
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "hYQBck"
+        "description": "Detail informations you are querying.",
+        "key": "hYQBck",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 18,
@@ -924,6 +970,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_channel_list",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2026-05-22",
       "content": "Add compulsory_channel and channel_relation_rules response parameters"
     },
@@ -938,10 +988,6 @@
     {
       "date": "2025-09-08",
       "content": "add new response field \"preprint\""
-    },
-    {
-      "date": "2023-12-15",
-      "content": "add new response field \"support_cross_border\""
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/logistics/get_channel_list",

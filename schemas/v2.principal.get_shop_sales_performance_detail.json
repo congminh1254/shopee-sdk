@@ -1461,6 +1461,11 @@
           }
         ]
       }
+    },
+    {
+      "name": "invalid_principal_id",
+      "description": "The principal_id does not exist.",
+      "solution": null
     }
   ],
   "common_error_list": [
@@ -2080,7 +2085,7 @@
     ]
   },
   "perm_mtime": 1783596331,
-  "perm_operator": "junji.yao@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80722,
@@ -2193,6 +2198,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/principal/get_shop_sales_performance_detail",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-07-09",
       "content": "New API"

@@ -1203,79 +1203,79 @@
   "params": {
     "request_params": [
       {
-        "name": "order_sn",
+        "description": "Shopee's unique identifier for an order.",
+        "key": "FGxQmNJ",
         "limits": "",
+        "name": "order_sn",
         "required": "True",
         "sample": "201214JASXYXY6",
-        "type": "string",
-        "description": "Shopee's unique identifier for an order.",
-        "key": "FGxQmNJ"
+        "type": "string"
       },
       {
-        "name": "package_number",
+        "description": "Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there is't a package number.",
+        "key": "EewDzMe",
         "limits": "",
+        "name": "package_number",
         "required": "False",
         "sample": "",
-        "type": "string",
-        "description": "Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there is't a package number.",
-        "key": "EewDzMe"
+        "type": "string"
       },
       {
-        "name": "pickup",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object",
         "children": [
           {
-            "name": "address_id",
+            "description": "The identity of address. Retrieved from get_shipping_parameter.",
+            "key": "PtNwbfW",
             "limits": "",
+            "name": "address_id",
             "required": "True",
             "sample": "126194",
-            "type": "int64",
-            "description": "The identity of address. Retrieved from get_shipping_parameter.",
-            "key": "PtNwbfW"
+            "type": "int64"
           },
           {
-            "name": "pickup_time_id",
-            "limits": "",
-            "required": "True",
-            "sample": "439291",
-            "type": "string",
             "description": "The pickup time id. Retrieved from get_shipping_parameter.",
-            "key": "djSDwyn"
+            "key": "djSDwyn",
+            "limits": "",
+            "name": "pickup_time_id",
+            "required": "No",
+            "sample": "439291",
+            "type": "string"
           }
         ],
         "description": "Required parameter ONLY if GetParameterForInit returns \"pickup\" or if GetLogisticsInfo returns \"pickup\" under \"info_needed\" for the same order. Developer should still include \"pickup\" field in the call even if \"pickup\" has empty value.",
-        "key": "BMsaWaw"
+        "key": "BMsaWaw",
+        "limits": "",
+        "name": "pickup",
+        "required": "True",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "sample": "3dad66f43b8447d282ae6da36626c6b7",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "fsRGxSd"
+        "key": "fsRGxSd",
+        "name": "request_id",
+        "sample": "3dad66f43b8447d282ae6da36626c6b7",
+        "type": "string"
       },
       {
-        "sample": "error_auth",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "AHJihGN"
+        "key": "AHJihGN",
+        "name": "error",
+        "sample": "error_auth",
+        "type": "string"
       },
       {
-        "sample": "Invalid access_token.",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "FEybcPn"
+        "key": "FEybcPn",
+        "name": "message",
+        "sample": "Invalid access_token.",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "yan.su@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 4,
@@ -1327,6 +1327,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/update_shipping_order",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-03-13",
       "content": "Support reschedule pickup for instant order"

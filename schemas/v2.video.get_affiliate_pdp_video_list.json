@@ -1151,7 +1151,9 @@
       }
     }
   ],
-  "api_permission": [],
+  "api_permission": [
+    "Shopee Video Management"
+  ],
   "path": "/api/v2/video/get_affiliate_pdp_video_list",
   "related_documents": {
     "developer_guides": [],

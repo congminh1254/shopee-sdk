@@ -582,6 +582,7 @@ describe("LogisticsManager (Generated Tests)", () => {
             district: "test_string",
             town: "test_string",
             address_type: "DEFAULT_ADDRESS",
+            vn_data_version: "test_string",
           },
         ],
       };
@@ -624,10 +625,12 @@ describe("LogisticsManager (Generated Tests)", () => {
         ],
       };
       const exampleResponse = {
-        recipient_address_info: {
-          key: "name",
-          image: "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
-        },
+        recipient_address_info: [
+          {
+            key: "name",
+            image: "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
+          },
+        ],
         shipping_document_info: {
           booking_weight: 500,
           logistics_channel_id: 28016,
@@ -814,6 +817,7 @@ describe("LogisticsManager (Generated Tests)", () => {
             },
           ],
         },
+        dropoff: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -952,6 +956,8 @@ describe("LogisticsManager (Generated Tests)", () => {
             seller_logistic_has_configuration: false,
             logistics_capability: {
               seller_logistics: false,
+              direct_delivery: true,
+              spx_instant: true,
             },
             preprint: false,
             service_type_identifier: "instant",
@@ -966,12 +972,20 @@ describe("LogisticsManager (Generated Tests)", () => {
             },
             support_pause: false,
             compulsory_channel: true,
-            channel_relation_rules: [
-              {
-                related_enabled_channels: [123],
-                related_dependent_block_channels: [123],
-              },
-            ],
+            channel_relation_rules: {
+              related_enabled_channels: [123],
+              related_dependent_block_channels: [123],
+              related_disabled_channels: [123],
+            },
+            item_min_dimension: {
+              dimension_sum: 123,
+              height: 123,
+              length: 123,
+              unit: "test_string",
+              width: 123,
+            },
+            support_direct: true,
+            support_pre_order: true,
           },
         ],
       };
@@ -1249,6 +1263,7 @@ describe("LogisticsManager (Generated Tests)", () => {
               operating_24_hour_toggle: false,
             },
           },
+          minimum_working_days: 123,
         },
         instant_operating_hour_restrictions: {
           minimum_working_days_in_week: 5,
@@ -1326,6 +1341,7 @@ describe("LogisticsManager (Generated Tests)", () => {
               operating_24_hour_toggle: false,
             },
           },
+          minimum_working_days: 123,
         },
         special_operating_hour_restrictions: {
           special_day: {
@@ -1445,132 +1461,82 @@ describe("LogisticsManager (Generated Tests)", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {};
       const exampleResponse = {
-        request_id: "3dad66f43b8447d282ae6da36626c6b7",
-        error: "error_auth",
-        message: "Invalid access_token.",
-        repsonse: {
-          regular_operating_hour: {
-            monday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            tuesday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            wednesday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            thursday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            friday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            saturday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            sunday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            public_holiday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
+        regular_operating_hour: "test_string",
+        instant_operating_hour: {
+          friday: {
+            end_time: "test_string",
+            start_time: "test_string",
           },
-          instant_operating_hour: {
-            monday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            tuesday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            wednesday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            thursday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            friday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            saturday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            sunday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            public_holiday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
+          monday: {
+            end_time: "test_string",
+            start_time: "test_string",
           },
-          special_operating_hour: {
-            name: "9.9 Campaign",
-            start_date: "YYYY-MM-DD",
-            end_date: "YYYY-MM-DD",
-            operating_hours: [
-              {
-                date: "YYYY-MM-DD",
-                start_time: "09:00",
-                end_time: "18:30",
-                enable: false,
-              },
-            ],
+          public_holiday: {
+            end_time: "test_string",
+            start_time: "test_string",
           },
-          shop_collection_operating_hour: {
-            monday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            tuesday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            wednesday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            thursday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            friday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            saturday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            sunday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
-            public_holiday: {
-              start_time: "09:00",
-              end_time: "18:30",
-            },
+          saturday: {
+            end_time: "test_string",
+            start_time: "test_string",
           },
-          instant_order_cutoff_time_buffer_list: [
-            {
-              id: "instant_prio",
-              display_name: "Instant  Prio",
-              buffer: 60,
-            },
-          ],
+          sunday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          thursday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          tuesday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          wednesday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+        },
+        instant_order_cutoff_time_buffer_list: [
+          {
+            buffer: 123,
+            display_name: "test_string",
+            id: "test_string",
+          },
+        ],
+        special_operating_hour: {
+          end_date: "test_string",
+          name: "test_string",
+          start_date: "test_string",
+        },
+        shop_collection_operating_hour: {
+          friday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          monday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          saturday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          sunday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          thursday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          tuesday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
+          wednesday: {
+            end_time: "test_string",
+            start_time: "test_string",
+          },
         },
       };
 
@@ -1675,10 +1641,12 @@ describe("LogisticsManager (Generated Tests)", () => {
         ],
       };
       const exampleResponse = {
-        recipient_address_info: {
-          key: "name",
-          image: "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
-        },
+        recipient_address_info: [
+          {
+            key: "name",
+            image: "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
+          },
+        ],
         shipping_document_info: {
           cod: true,
           cod_amount: "185",
@@ -1709,7 +1677,7 @@ describe("LogisticsManager (Generated Tests)", () => {
           third_party_logistic_info: {
             service_description: "test_string",
             barcode: "test_string",
-            purchase_time: "test_string",
+            purchase_time: 123,
             return_time: "test_string",
             manufacturers_name: "test_string",
             manufacturers_website: "test_string",
@@ -1746,7 +1714,7 @@ describe("LogisticsManager (Generated Tests)", () => {
             barcode_pr: "test_string",
             first_pick_barcode: "test_string",
             second_pick_barcode: "test_string",
-            is_cod_bool: "test_string",
+            is_cod_bool: true,
             receiver_name: "test_string",
             rcv_store_name: "test_string",
             branch_code: "test_string",
@@ -1774,6 +1742,9 @@ describe("LogisticsManager (Generated Tests)", () => {
               end_time: "17:00",
               description: "住家：本人收货",
             },
+            lmhub_station_code: "test_string",
+            lmhub_station_name: "test_string",
+            order_no: "test_string",
           },
           tracking_number: "MY200448706479IT",
           shopee_tracking_number: "MY200448706479IT",
@@ -2404,6 +2375,7 @@ describe("LogisticsManager (Generated Tests)", () => {
         request_id: "3dad66f43b8447d282ae6da36626c6b7",
         error: "error_auth",
         message: "Invalid access_token.",
+        warning: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -2491,6 +2463,12 @@ describe("LogisticsManager (Generated Tests)", () => {
               {
                 warehouse_id: 78,
                 warehouse_name: "ID_WHS_03",
+              },
+            ],
+            unsupported_warehouse_addresses: [
+              {
+                warehouse_id: 123,
+                warehouse_name: "test_string",
               },
             ],
           },

@@ -514,11 +514,11 @@ describe("ReturnsManager", () => {
         response: {
           dispute_reason_list: [
             {
-              dispute_reason: "Product not as described",
+              dispute_reason: 50,
               dispute_requirement: "Proof required",
             },
             {
-              dispute_reason: "Product damaged in transit",
+              dispute_reason: 51,
               dispute_requirement: "Proof required",
             },
           ],
@@ -545,9 +545,7 @@ describe("ReturnsManager", () => {
 
       expect(result).toEqual(mockResponse);
       expect(result.response.dispute_reason_list).toHaveLength(2);
-      expect(result.response.dispute_reason_list![0].dispute_reason).toBe(
-        "Product not as described"
-      );
+      expect(result.response.dispute_reason_list![0].dispute_reason).toBe(50);
     });
   });
 

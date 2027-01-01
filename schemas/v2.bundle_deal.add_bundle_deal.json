@@ -393,171 +393,171 @@
   "params": {
     "request_params": [
       {
-        "name": "rule_type",
-        "limits": "",
-        "required": "True",
-        "sample": "1",
-        "type": "int32",
         "description": "The bundle deal rule type：FIX_PRICE = 1 ；DISCOUNT_PERCENTAGE = 2； DISCOUNT_VALUE = 3",
-        "key": "nDwZtYs"
-      },
-      {
-        "name": "discount_value",
+        "key": "nDwZtYs",
         "limits": "",
-        "required": "True",
-        "sample": "11.0",
-        "type": "float",
-        "description": "The deducted price when when buying a bundle deal. Need to input it when the bundle deal rule type is 3",
-        "key": "JTxBbpN"
-      },
-      {
-        "name": "fix_price",
-        "limits": "",
-        "required": "True",
-        "sample": "11.0",
-        "type": "float",
-        "description": "The amount of the buyer needs to spend to purchase a bundle deal. Need to input it when the bundle deal rule type is 1",
-        "key": "pmNQmZw"
-      },
-      {
-        "name": "discount_percentage",
-        "limits": "",
-        "required": "True",
-        "sample": "33",
-        "type": "int32",
-        "description": "The discount that the buyer can get when buying a bundle deal. Need to input it when the bundle deal rule type is 2",
-        "key": "RJZSzpK"
-      },
-      {
-        "name": "min_amount",
-        "limits": "",
+        "name": "rule_type",
         "required": "True",
         "sample": "1",
-        "type": "int32",
-        "description": "The quantity of items that need buyer to combine purchased",
-        "key": "GHJJDXt"
+        "type": "int32"
       },
       {
-        "name": "start_time",
+        "description": "The deducted price when when buying a bundle deal. Need to input it when the bundle deal rule type is 3",
+        "key": "JTxBbpN",
         "limits": "",
+        "name": "discount_value",
+        "required": "No",
+        "sample": "11.0",
+        "type": "float"
+      },
+      {
+        "description": "The amount of the buyer needs to spend to purchase a bundle deal. Need to input it when the bundle deal rule type is 1",
+        "key": "pmNQmZw",
+        "limits": "",
+        "name": "fix_price",
+        "required": "No",
+        "sample": "11.0",
+        "type": "float"
+      },
+      {
+        "description": "The discount that the buyer can get when buying a bundle deal. Need to input it when the bundle deal rule type is 2",
+        "key": "RJZSzpK",
+        "limits": "",
+        "name": "discount_percentage",
+        "required": "No",
+        "sample": "33",
+        "type": "int32"
+      },
+      {
+        "description": "The quantity of items that need buyer to combine purchased",
+        "key": "GHJJDXt",
+        "limits": "",
+        "name": "min_amount",
+        "required": "True",
+        "sample": "1",
+        "type": "int32"
+      },
+      {
+        "description": "The time when bundle deal activity start.The start time must be later than current time.",
+        "key": "eKSaKnG",
+        "limits": "",
+        "name": "start_time",
         "required": "True",
         "sample": "1600000000",
-        "type": "timestamp",
-        "description": "The time when bundle deal activity start.The start time must be later than current time.",
-        "key": "eKSaKnG"
+        "type": "timestamp"
       },
       {
-        "name": "end_time",
+        "description": "The time when bundle deal activity end. The end time must be 1 hour later than start time.",
+        "key": "KxSfJGR",
         "limits": "",
+        "name": "end_time",
         "required": "True",
         "sample": "1610000000",
-        "type": "timestamp",
-        "description": "The time when bundle deal activity end. The end time must be 1 hour later than start time.",
-        "key": "KxSfJGR"
+        "type": "timestamp"
       },
       {
-        "name": "name",
+        "description": "Title of the bundle deal",
+        "key": "esMsyXn",
         "limits": "",
+        "name": "name",
         "required": "True",
         "sample": "bundle name",
-        "type": "string",
-        "description": "Title of the bundle deal",
-        "key": "esMsyXn"
+        "type": "string"
       },
       {
-        "name": "purchase_limit",
+        "description": "Maximum number of bundle deals that can be bought by a buyer.",
+        "key": "CzPDisD",
         "limits": "",
+        "name": "purchase_limit",
         "required": "True",
         "sample": "3",
-        "type": "int32",
-        "description": "Maximum number of bundle deals that can be bought by a buyer.",
-        "key": "CzPDisD"
+        "type": "int32"
       },
       {
-        "description": "<p>Use to create tiered discount for bundle deals, a max of 2 additional tiers are allowed to create.</p><p>the rule of multiple tiers needs to follow this faq&nbsp;<a href=\"https://open.shopee.com/faq/53\" target=\"_blank\" style=\"font-size:14px;\">https://open.shopee.com/faq/53</a></p><p>For additional tiers, the fix price, discount_percentage, discount_value should be consistent with tier 1</p>",
-        "name": "additional_tiers",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "YWeSNyD",
         "children": [
           {
             "description": "<p>The quantity of items that the buyers need to purchase for additional tier<br /></p>",
+            "key": "PztGDZD",
             "name": "min_amount",
-            "sample": "100",
-            "type": "int32",
             "required": "True",
-            "key": "PztGDZD"
+            "sample": "100",
+            "type": "int32"
           },
           {
             "description": "<p>The bundle price when the buyers purchase a bundle deal for additional tiers. Need to input it when the bundle deal rule type is 1.<br /></p>",
+            "key": "JRWcRCy",
             "name": "fix_price",
-            "sample": "100.00",
-            "type": "float",
             "required": "False",
-            "key": "JRWcRCy"
+            "sample": "100.00",
+            "type": "float"
           },
           {
             "description": "<p>The bundle deal discount amount the buyer can save when purchasing a bundle deal. Need to input it when the bundle deal rule type is 3<br /></p>",
+            "key": "jczbJAt",
             "name": "discount_value",
-            "sample": "20.00",
-            "type": "float",
             "required": "False",
-            "key": "jczbJAt"
+            "sample": "20.00",
+            "type": "float"
           },
           {
             "description": "<p>The bundle deal discount% that the buyer can get when buying a bundle deal for additional tiers. Need to input it when the bundle deal rule type is 2<br /></p>",
+            "key": "BMfwtkx",
             "name": "discount_percentage",
-            "sample": "20",
-            "type": "int32",
             "required": "False",
-            "key": "BMfwtkx"
+            "sample": "20",
+            "type": "int32"
           }
-        ]
+        ],
+        "description": "<p>Use to create tiered discount for bundle deals, a max of 2 additional tiers are allowed to create.</p><p>the rule of multiple tiers needs to follow this faq&nbsp;<a href=\"https://open.shopee.com/faq/53\" target=\"_blank\" style=\"font-size:14px;\">https://open.shopee.com/faq/53</a></p><p>For additional tiers, the fix price, discount_percentage, discount_value should be consistent with tier 1</p>",
+        "key": "YWeSNyD",
+        "name": "additional_tiers",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "eXNNXTb"
+        "key": "eXNNXTb",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "GzHTyde"
-      },
-      {
-        "sample": "b41cb9d4eff03a708347d69abcd4c63d",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking",
-        "key": "MZscSjm"
-      },
-      {
+        "key": "GzHTyde",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking",
+        "key": "MZscSjm",
+        "name": "request_id",
+        "sample": "b41cb9d4eff03a708347d69abcd4c63d",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "11111",
-            "type": "int32",
-            "name": "bundle_deal_id",
             "description": "Shopee's unique identifier for a bundle deal activity.",
-            "key": "YFcXZDR"
+            "key": "YFcXZDR",
+            "name": "bundle_deal_id",
+            "sample": "11111",
+            "type": "int32"
           }
         ],
-        "key": "MXTbNKa"
+        "description": "",
+        "key": "MXTbNKa",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80260,
@@ -624,6 +624,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/bundle_deal/add_bundle_deal",
   "update_log_list": [
     {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-08",
       "content": "select type for some parameters"
     },
@@ -638,10 +642,6 @@
     {
       "date": "2022-06-29",
       "content": "Optimize the Sample information of Request Parameter and Response Parameter"
-    },
-    {
-      "date": "2021-04-25",
-      "content": "update"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/bundle_deal/add_bundle_deal",

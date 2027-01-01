@@ -299,127 +299,127 @@
     "request_params": [
       {
         "description": "",
+        "key": "RbTaYQd",
         "name": "flash_sale_id",
-        "sample": "",
-        "type": "int64",
         "required": "True",
-        "key": "RbTaYQd"
+        "sample": "",
+        "type": "number"
       },
       {
         "description": "<p>if you delete a item, will delete all models of the item</p>",
+        "key": "xktmmrD",
         "name": "item_ids",
-        "sample": "",
-        "type": "int64[]",
         "required": "True",
-        "key": "xktmmrD"
+        "sample": "",
+        "type": "number[]"
       }
     ],
     "response_params": [
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "",
         "description": "<p>The identifier for an API request for error tracking.</p>",
-        "key": "bsseWh"
+        "key": "bsseWh",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "PtaHKh",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "PtaHKh"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "PXYFxAe",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "PXYFxAe"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "Abbkpy",
         "children": [
           {
-            "description": "",
-            "name": "failed_items",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "btKEhWY",
             "children": [
               {
                 "description": "",
+                "key": "pRDEZst",
                 "name": "item_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "pRDEZst"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>If the item has no variation, this field will be empty</p>",
+                "key": "wtKrnfG",
                 "name": "model_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "wtKrnfG"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "",
+                "key": "RGGWGtY",
                 "name": "err_code",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "RGGWGtY"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>the reason why the model cannot be added</p>",
+                "key": "DXycNXS",
                 "name": "err_msg",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "DXycNXS"
+                "sample": "",
+                "type": "string"
               },
               {
-                "description": "<p>if the model doesn't meet a criteria, will show the detail in this field<br /></p>",
-                "name": "unqualified_conditions",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "sCEYYZm",
                 "children": [
                   {
                     "description": "",
+                    "key": "TwAXJYN",
                     "name": "unqualified_code",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "TwAXJYN"
+                    "sample": "",
+                    "type": "int32"
                   },
                   {
                     "description": "",
+                    "key": "hGGrKJk",
                     "name": "unqualified_msg",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "hGGrKJk"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>if the model doesn't meet a criteria, will show the detail in this field<br /></p>",
+                "key": "sCEYYZm",
+                "name": "unqualified_conditions",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "",
+            "key": "btKEhWY",
+            "name": "failed_items",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "Abbkpy",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1727257961,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 10,
@@ -440,6 +440,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/shop_flash_sale/delete_shop_flash_sale_items",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-01-10",
       "content": "Support single item"

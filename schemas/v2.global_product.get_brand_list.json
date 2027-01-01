@@ -298,145 +298,149 @@
   "params": {
     "request_params": [
       {
-        "name": "offset",
+        "description": "Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.",
+        "key": "PrkMSaQ",
         "limits": "",
+        "name": "offset",
         "required": "True",
         "sample": "1",
-        "type": "int",
-        "description": "Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.",
-        "key": "PrkMSaQ"
+        "type": "int"
       },
       {
-        "name": "page_size",
+        "description": "the size of one page.",
+        "key": "eZDetSe",
         "limits": [
           1,
           100
         ],
+        "name": "page_size",
         "required": "True",
         "sample": "10",
-        "type": "int",
-        "description": "the size of one page.",
-        "key": "eZDetSe"
+        "type": "int"
       },
       {
-        "name": "category_id",
+        "description": "ID of category.",
+        "key": "Mxasbwj",
         "limits": "",
+        "name": "category_id",
         "required": "True",
         "sample": "12345",
-        "type": "int",
-        "description": "ID of category.",
-        "key": "Mxasbwj"
+        "type": "int"
       },
       {
-        "name": "status",
+        "description": "Brand status , 1: normal brand, 2: pending brand.",
+        "key": "nnTiFtQ",
         "limits": "",
+        "name": "status",
         "required": "True",
         "sample": "1",
-        "type": "int",
-        "description": "Brand status , 1: normal brand, 2: pending brand.",
-        "key": "nnTiFtQ"
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": " Indicate error type if hit error. Empty if no error happened.",
-        "key": "hGwiEAW"
+        "key": "hGwiEAW",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "tTKfJM"
+        "key": "tTKfJM",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Indicate waring details if hit waring. Empty if no waring happened.",
-        "key": "wZRRnWG"
-      },
-      {
-        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier for an API request for error tracking",
-        "key": "ttkyGNs"
-      },
-      {
+        "key": "wZRRnWG",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking",
+        "key": "ttkyGNs",
+        "name": "request_id",
+        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "",
-            "name": "brand_list",
             "children": [
               {
-                "sample": "0",
-                "type": "int",
-                "name": "brand_id",
                 "description": " Id of brand.",
-                "key": "Tykiisd"
+                "key": "Tykiisd",
+                "name": "brand_id",
+                "sample": "0",
+                "type": "int"
               },
               {
-                "sample": "nike",
-                "type": "string",
-                "name": "original_brand_name",
                 "description": "Original name of brand",
-                "key": "haGHGQk"
+                "key": "haGHGQk",
+                "name": "original_brand_name",
+                "sample": "nike",
+                "type": "string"
               },
               {
-                "sample": "nike",
-                "type": "string",
-                "name": "display_brand_name",
                 "description": " Display name of brand",
-                "key": "YfNKsyz"
+                "key": "YfNKsyz",
+                "name": "display_brand_name",
+                "sample": "nike",
+                "type": "string"
               }
             ],
-            "key": "DSZkAYM"
+            "description": "",
+            "key": "DSZkAYM",
+            "name": "brand_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "boolean",
-            "name": "has_next_page",
             "description": " This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.",
-            "key": "NEHBdbd"
+            "key": "NEHBdbd",
+            "name": "has_next_page",
+            "sample": "",
+            "type": "boolean"
           },
           {
-            "sample": "",
-            "type": "int",
-            "name": "next_offset",
             "description": "If has_next_page is true, this value need set to next request.offset",
-            "key": "NAWZGnP"
+            "key": "NAWZGnP",
+            "name": "next_offset",
+            "sample": "",
+            "type": "int"
           },
           {
-            "sample": "",
-            "type": "boolean",
-            "name": "is_mandatory",
             "description": "Whether is mandatory.",
-            "key": "FDepzSn"
+            "key": "FDepzSn",
+            "name": "is_mandatory",
+            "sample": "",
+            "type": "boolean"
           },
           {
-            "sample": "",
-            "type": "string",
-            "name": "input_type",
             "description": "<p>Input type: DROP_DOWN</p>",
-            "key": "cNSAHGj"
+            "key": "cNSAHGj",
+            "name": "input_type",
+            "sample": "",
+            "type": "string"
           }
         ],
-        "key": "YnXfrds"
+        "description": "",
+        "key": "YnXfrds",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 3,
@@ -491,6 +495,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_brand_list",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2021-05-19",
       "content": "update brand"

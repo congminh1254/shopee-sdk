@@ -37,6 +37,11 @@
   "define": "[Only for ID mart seller] The API allows sellers to retrieve their current packaging fee settings.",
   "error_list": [
     {
+      "name": "error_permission",
+      "description": "You are not authorized to access or modify packaging fee details. Please use the Mart Shop instead.",
+      "solution": null
+    },
+    {
       "name": "logistics.invalid_address_version",
       "description": "Some addresses are no longer supported per new regulation, please update to avoid wrong fulfilment",
       "solution": null
@@ -364,7 +369,7 @@
     ]
   },
   "perm_mtime": 1759027532,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 41,
@@ -395,6 +400,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_mart_packaging_info",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-07-03",
       "content": "New API"

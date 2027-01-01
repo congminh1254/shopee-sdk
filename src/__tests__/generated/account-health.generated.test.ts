@@ -140,6 +140,7 @@ describe("AccountHealthManager (Generated Tests)", () => {
             shipping_channel: "test_string",
             first_mile_type: "test_string",
             diagnosis_scenario: ["test_string"],
+            last_fail_pick_up_reason: "test_string",
           },
         ],
         fhr_order_list: [
@@ -156,6 +157,8 @@ describe("AccountHealthManager (Generated Tests)", () => {
             first_mile_type: "test_string",
             first_mile_tracking_no: "test_string",
             diagnosis_scenario: ["test_string"],
+            actual_pick_up_time: 123,
+            last_fail_pick_up_reason: "test_string",
           },
         ],
         opfr_day_detail_data_list: [
@@ -243,6 +246,7 @@ describe("AccountHealthManager (Generated Tests)", () => {
           },
         ],
         total_count: 123,
+        metrics_id: 123,
       };
 
       mockFetch.mockResolvedValueOnce({

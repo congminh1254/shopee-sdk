@@ -1608,6 +1608,7 @@ export interface QueryBrShopInvoiceErrorShopSku {
    * Invoice issuance failed reason.
    */
   fail_reason?: string;
+  shop_sku_id?: string;
 }
 /**
  * QueryBrShopInvoiceErrorList sub-interface for QueryBrShopInvoiceErrorResponseData
@@ -1696,6 +1697,7 @@ export interface QueryBrSkuBlockStatusResponseData {
    * Name of model
    */
   shop_model_name?: string;
+  shop_id?: number;
 }
 /**
  * Response payload for query_br_sku_block_status

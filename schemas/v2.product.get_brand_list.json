@@ -37,6 +37,11 @@
   "define": "Get the brand data of a leaf category. More detail please check: https://open.shopee.com/developer-guide/209",
   "error_list": [
     {
+      "name": "product.error_invalid_category",
+      "description": "Invalid category ID ",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -348,154 +353,158 @@
   "params": {
     "request_params": [
       {
-        "name": "offset",
+        "description": "Specifies the starting entry of data to return in the current call. Default is 0. If data is more than one page,this field needs to be replaced with \"next_offset\" to request,and the offset can be some entry to start next call.",
+        "key": "GaTmdt",
         "limits": "",
+        "name": "offset",
         "required": "True",
         "sample": "0",
-        "key": "GaTmdt",
-        "type": "int64",
-        "description": "Specifies the starting entry of data to return in the current call. Default is 0. If data is more than one page,this field needs to be replaced with \"next_offset\" to request,and the offset can be some entry to start next call."
+        "type": "int64"
       },
       {
-        "name": "page_size",
+        "description": "the size of one page.Max=100",
+        "key": "WHkckP",
         "limits": [
           1,
           100
         ],
+        "name": "page_size",
         "required": "True",
         "sample": "10",
-        "key": "WHkckP",
-        "type": "int64",
-        "description": "the size of one page.Max=100"
+        "type": "int64"
       },
       {
-        "name": "category_id",
+        "description": "ID of category.",
+        "key": "XDKnPWW",
         "limits": "",
+        "name": "category_id",
         "required": "True",
         "sample": "12345",
-        "key": "XDKnPWW",
-        "type": "int64",
-        "description": "ID of category."
+        "type": "int64"
       },
       {
-        "name": "status",
+        "description": "Brand status , 1: normal brand, 2: pending brand",
+        "key": "FMFfTrB",
         "limits": "",
+        "name": "status",
         "required": "True",
         "sample": "1",
-        "key": "FMFfTrB",
-        "type": "int64",
-        "description": "Brand status , 1: normal brand, 2: pending brand"
+        "type": "int64"
       },
       {
-        "name": "language",
+        "description": "<p>If language is not uploaded, the default language=en, the following are the languages supported by different markets SG: en ; MY: en / ms-my / zh-hans ; TH: en / th ; VN: en / vi ; PH: en ; TW: en / zh-hant ; ID: en / id ;  BR: en / pt-br ;  MX: en / es-mx ; CO: en/es-CO ; CL: en/es-CL. Note: For markets that have already launched global tree, Crossboard shop only support returning en and zh-hans language data</p>",
+        "key": "YQFCjWQ",
         "limits": "",
+        "name": "language",
         "required": "False",
         "sample": "zh-hans",
-        "key": "YQFCjWQ",
-        "type": "string",
-        "description": "<p>If language is not uploaded, the default language=en, the following are the languages supported by different markets SG: en ; MY: en / ms-my / zh-hans ; TH: en / th ; VN: en / vi ; PH: en ; TW: en / zh-hant ; ID: en / id ;  BR: en / pt-br ;  MX: en / es-mx ; CO: en/es-CO ; CL: en/es-CL. Note: For markets that have already launched global tree, Crossboard shop only support returning en and zh-hans language data</p>"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
+        "description": " Indicate error type if hit error. Empty if no error happened.",
         "key": "FhYpfzY",
-        "description": " Indicate error type if hit error. Empty if no error happened."
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
+        "description": "Indicate error details if hit error. Empty if no error happened.",
         "key": "FBtDJsW",
-        "description": "Indicate error details if hit error. Empty if no error happened."
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
+        "description": "Indicate waring details if hit waring. Empty if no waring happened.",
         "key": "KHWYynf",
-        "description": "Indicate waring details if hit waring. Empty if no waring happened."
-      },
-      {
-        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
-        "type": "string",
-        "name": "request_id",
-        "key": "QbQkJtN",
-        "description": "The identifier for an API request for error tracking"
-      },
-      {
-        "name": "response",
+        "name": "warning",
         "sample": "",
-        "key": "BExrmBE",
-        "type": "object",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking",
+        "key": "QbQkJtN",
+        "name": "request_id",
+        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "name": "brand_list",
-            "sample": "",
-            "key": "EEjQnfr",
-            "type": "object[]",
             "children": [
               {
-                "sample": "nike",
-                "type": "string",
-                "name": "original_brand_name",
+                "description": "Original name of brand",
                 "key": "Jceexfd",
-                "description": "Original name of brand"
-              },
-              {
-                "sample": "",
-                "type": "int64",
-                "name": "brand_id",
-                "key": "kQtPhmc",
-                "description": ""
-              },
-              {
+                "name": "original_brand_name",
                 "sample": "nike",
-                "type": "string",
-                "name": "display_brand_name",
+                "type": "string"
+              },
+              {
+                "description": "",
+                "key": "kQtPhmc",
+                "name": "brand_id",
+                "sample": "",
+                "type": "int64"
+              },
+              {
+                "description": "Display name of brand",
                 "key": "sHkabRD",
-                "description": "Display name of brand"
+                "name": "display_brand_name",
+                "sample": "nike",
+                "type": "string"
               }
             ],
-            "description": ""
+            "description": "",
+            "key": "EEjQnfr",
+            "name": "brand_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "boolean",
-            "name": "has_next_page",
+            "description": " This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.",
             "key": "FPYNeiF",
-            "description": " This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items."
+            "name": "has_next_page",
+            "sample": "",
+            "type": "boolean"
           },
           {
-            "sample": "",
-            "type": "int64",
-            "name": "next_offset",
+            "description": "If has_next_page is true, this value need set to next request.offset",
             "key": "dsWzDhC",
-            "description": "If has_next_page is true, this value need set to next request.offset"
+            "name": "next_offset",
+            "sample": "",
+            "type": "int64"
           },
           {
-            "sample": "",
-            "type": "boolean",
-            "name": "is_mandatory",
+            "description": "Whether is mandatory.",
             "key": "eARNFMZ",
-            "description": "Whether is mandatory."
+            "name": "is_mandatory",
+            "sample": "",
+            "type": "boolean"
           },
           {
-            "sample": "",
-            "type": "string",
-            "name": "input_type",
+            "description": "<p>Input type: DROP_DOWN</p>",
             "key": "mAZbwAz",
-            "description": "<p>Input type: DROP_DOWN</p>"
+            "name": "input_type",
+            "sample": "",
+            "type": "string"
           }
         ],
-        "description": ""
+        "description": "",
+        "key": "BExrmBE",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591708,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 3,
@@ -551,6 +560,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_brand_list",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2021-10-29",
       "content": "update language description"
     },
@@ -565,10 +578,6 @@
     {
       "date": "2021-08-27",
       "content": "add language parameters"
-    },
-    {
-      "date": "2021-05-17",
-      "content": "update offset description"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/get_brand_list",

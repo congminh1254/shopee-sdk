@@ -67,6 +67,11 @@
       "solution": null
     },
     {
+      "name": "common.error_param",
+      "description": "The Wrong parameters, detail: {msg}.",
+      "solution": null
+    },
+    {
       "name": "error_server",
       "description": "Something wrong. Please try later.\t",
       "solution": null
@@ -535,7 +540,7 @@
     ]
   },
   "perm_mtime": 1624948479,
-  "perm_operator": "jianwen.zhong@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80290,
@@ -583,6 +588,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/voucher/add_voucher",
   "update_log_list": [
     {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2022-07-27",
       "content": "Add Error Example information"
     },
@@ -597,10 +606,6 @@
     {
       "date": "2021-12-15",
       "content": "Request Parameter add new field display_start_time"
-    },
-    {
-      "date": "2021-06-24",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/voucher/add_voucher",

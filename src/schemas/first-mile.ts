@@ -178,7 +178,7 @@ export interface BindFirstMileTrackingNumberRequest {
   /**
    * The identity of first-mile logistic channel.If you using "dropoff" or "pickup" as shipment method, please call v2.first_mile.get_channel_list to get the logsitc_channel_id then fill it.If you using "self_deliver"as shipment method then the logistics_channel_id should be "null".
    */
-  logistics_channel_id: number;
+  logistics_channel_id?: number;
   /**
    * The volume of the parcel.
    */
@@ -220,6 +220,7 @@ export interface BindFirstMileTrackingNumberWarning {
    * Shopee's unique identifier for an order.
    */
   order_sn?: string;
+  package_number?: string;
 }
 /**
  * BindFirstMileTrackingNumber_BindFirstMileTrackingNumberOrder sub-interface for BindFirstMileTrackingNumberResponseData

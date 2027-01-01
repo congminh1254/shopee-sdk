@@ -1790,6 +1790,7 @@ export interface GetRecommendedKeywordListResponseData {
    * Suggested keywords recommended from product.
    */
   suggested_keywords?: GetRecommendedKeywordListSuggestedKeyword[];
+  suggested_keyword_list?: GetRecommendedKeywordListSuggestedKeyword[];
 }
 /**
  * Response payload for get_recommended_keyword_list

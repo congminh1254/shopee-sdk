@@ -37,6 +37,11 @@
   "define": "Get global item info.Only for China mainland sellers and Korean sellers.",
   "error_list": [
     {
+      "name": "product.error_invalid_global_item_id",
+      "description": "Invalid global_item_id.",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -343,492 +348,500 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id_list",
+        "description": "Global item id list. Length limit is [1,20].",
+        "key": "XZThCEB",
         "limits": "",
+        "name": "global_item_id_list",
         "required": "True",
         "sample": "",
-        "type": "int64",
-        "description": "Global item id list. Length limit is [1,20].",
-        "key": "XZThCEB"
+        "type": "string[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "aFcGktb"
+        "key": "aFcGktb",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "XtQDixe"
+        "key": "XtQDixe",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning massage.",
-        "key": "KNHnPpm"
-      },
-      {
-        "sample": "6f235f4a343e4feb8a9ed74c439f6663",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "YbKBZPk"
-      },
-      {
+        "key": "KNHnPpm",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "YbKBZPk",
+        "name": "request_id",
+        "sample": "6f235f4a343e4feb8a9ed74c439f6663",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "",
-            "name": "global_item_list",
             "children": [
               {
-                "sample": "27001415",
-                "type": "int64",
-                "name": "global_item_id",
                 "description": "Shopee's unique identifier for an global item.",
-                "key": "zabyTfT"
+                "key": "zabyTfT",
+                "name": "global_item_id",
+                "sample": "27001415",
+                "type": "int64"
               },
               {
-                "sample": "MY OLD NEW two tier model item 5",
-                "type": "string",
-                "name": "global_item_name",
                 "description": "Name of the global item.",
-                "key": "xjWsxBG"
+                "key": "xjWsxBG",
+                "name": "global_item_name",
+                "sample": "MY OLD NEW two tier model item 5",
+                "type": "string"
               },
               {
-                "sample": "MY OLD NEW default no model itemMY OLD NEW default no model itemMY OLD NEW default no model item",
-                "type": "string",
-                "name": "description",
                 "description": "Description of the global item.",
-                "key": "xDKBxGz"
+                "key": "xDKBxGz",
+                "name": "description",
+                "sample": "MY OLD NEW default no model itemMY OLD NEW default no model itemMY OLD NEW default no model item",
+                "type": "string"
               },
               {
-                "sample": "sku1",
-                "type": "string",
-                "name": "global_item_sku",
                 "description": "An global item SKU (stock keeping unit) is an identifier defined by a seller, sometimes called parent SKU. Item SKU can be assigned to an item in Shopee Listings.",
-                "key": "DrPanzi"
+                "key": "DrPanzi",
+                "name": "global_item_sku",
+                "sample": "sku1",
+                "type": "string"
               },
               {
-                "sample": "NORMAL",
-                "type": "string",
-                "name": "global_item_status",
                 "description": "The current status of the item. You can only query global product with normal status, otherwise api will return error.",
-                "key": "jmHakWN"
+                "key": "jmHakWN",
+                "name": "global_item_status",
+                "sample": "NORMAL",
+                "type": "string"
               },
               {
-                "sample": "1605247451",
-                "type": "timestamp",
-                "name": "create_time",
                 "description": "Timestamp that indicates the date and time that the global item was created.",
-                "key": "Pzcebk"
-              },
-              {
+                "key": "Pzcebk",
+                "name": "create_time",
                 "sample": "1605247451",
-                "type": "timestamp",
-                "name": "update_time",
+                "type": "timestamp"
+              },
+              {
                 "description": "Timestamp that indicates the last time that there was a change in value of the global item.",
-                "key": "QMhTXNQ"
+                "key": "QMhTXNQ",
+                "name": "update_time",
+                "sample": "1605247451",
+                "type": "timestamp"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "If the item has models, this field will not be returned, please get it through get_model_list api.",
-                "name": "stock_info",
                 "children": [
                   {
-                    "sample": "2",
-                    "type": "int32",
-                    "name": "stock_type",
                     "description": "The stock type.",
-                    "key": "sKeMdRZ"
+                    "key": "sKeMdRZ",
+                    "name": "stock_type",
+                    "sample": "2",
+                    "type": "int32"
                   },
                   {
-                    "sample": "KRZ",
-                    "type": "string",
-                    "name": "stock_location_id",
                     "description": "location_id of the stock.",
-                    "key": "pGBXdXB"
+                    "key": "pGBXdXB",
+                    "name": "stock_location_id",
+                    "sample": "KRZ",
+                    "type": "string"
                   },
                   {
-                    "sample": "44",
-                    "type": "int32",
-                    "name": "normal_stock",
                     "description": "The normal stock quantity of the variation in the listing currency.",
-                    "key": "AsdKrmG"
+                    "key": "AsdKrmG",
+                    "name": "normal_stock",
+                    "sample": "44",
+                    "type": "int32"
                   },
                   {
-                    "sample": "0",
-                    "type": "int32",
-                    "name": "reserved_stock",
                     "description": "The reserved stock quantity of the variation in the listing currency.",
-                    "key": "NhXxdms"
+                    "key": "NhXxdms",
+                    "name": "reserved_stock",
+                    "sample": "0",
+                    "type": "int32"
                   }
                 ],
-                "key": "MnBWBpn"
+                "description": "If the item has models, this field will not be returned, please get it through get_model_list api.",
+                "key": "MnBWBpn",
+                "name": "stock_info",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "If the item has models, price_info will not be returned. Please get the price of each model through the get_global_model_list api.",
-                "name": "price_info",
                 "children": [
                   {
-                    "sample": "CNY",
-                    "type": "string",
-                    "name": "currency",
                     "description": "The three-digit code representing the currency unit used for the item in Shopee Listings.",
-                    "key": "rsrBYmd"
+                    "key": "rsrBYmd",
+                    "name": "currency",
+                    "sample": "CNY",
+                    "type": "string"
                   },
                   {
-                    "sample": "100.1",
-                    "type": "float",
-                    "name": "original_price",
                     "description": "The original price of the item in the listing currency.",
-                    "key": "cRNcNfH"
+                    "key": "cRNcNfH",
+                    "name": "original_price",
+                    "sample": "100.1",
+                    "type": "float"
                   },
                   {
-                    "sample": "11.11",
-                    "type": "float",
-                    "name": "sip_item_price",
                     "description": "SIP item price.",
-                    "key": "xWzTapt"
+                    "key": "xWzTapt",
+                    "name": "sip_item_price",
+                    "sample": "11.11",
+                    "type": "float"
                   },
                   {
-                    "sample": "auto",
-                    "type": "string",
-                    "name": "sip_item_price_source",
                     "description": "source of sip' price. ( auto or manual).",
-                    "key": "ihTzxyZ"
+                    "key": "ihTzxyZ",
+                    "name": "sip_item_price_source",
+                    "sample": "auto",
+                    "type": "string"
                   }
                 ],
-                "key": "mPSaWir"
+                "description": "If the item has models, price_info will not be returned. Please get the price of each model through the get_global_model_list api.",
+                "key": "mPSaWir",
+                "name": "price_info",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "",
-                "name": "image",
                 "children": [
                   {
+                    "description": "List of image url.",
+                    "key": "XAxEbE",
+                    "name": "image_id_list",
                     "sample": [
                       "bf5a022e4624ff6c01ef151001762db7",
                       "1a689fb0124a6d8762761f3ae13815ed"
                     ],
-                    "type": "string[]",
-                    "name": "image_id_list",
-                    "description": "List of image url.",
-                    "key": "XAxEbE"
+                    "type": "string[]"
                   },
                   {
+                    "description": "List of image id.",
+                    "key": "WBSPwS",
+                    "name": "image_url_list",
                     "sample": [
                       "https://s-cf-tw.shopeesz.com/file/bf5a022e4624ff6c01ef151001762db7",
                       "https://s-cf-tw.shopeesz.com/file/1a689fb0124a6d8762761f3ae13815ed"
                     ],
-                    "type": "string[]",
-                    "name": "image_url_list",
-                    "description": "List of image id.",
-                    "key": "WBSPwS"
+                    "type": "string[]"
                   }
                 ],
-                "key": "apcRZRG"
+                "description": "",
+                "key": "apcRZRG",
+                "name": "image",
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": "\"1.1\"",
-                "type": "string",
-                "name": "weight",
                 "description": "<p>The weight of this global item, the unit is KG.</p><p>If set the weight of global models under this item, will return the max weight of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the weight of models.</p>",
-                "key": "sHXxRb"
+                "key": "sHXxRb",
+                "name": "weight",
+                "sample": "\"1.1\"",
+                "type": "number"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "<p>The dimension of this global item.</p><p>If set the dimension of global models under this global item, will return the dimension with largest volume calculated by height*length*width during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the dimension of models.</p>",
-                "name": "dimension",
                 "children": [
                   {
-                    "sample": "11",
-                    "type": "int32",
-                    "name": "package_length",
                     "description": "<p>The length of package for this global item, the unit is CM.</p>",
-                    "key": "QemCYmy"
+                    "key": "QemCYmy",
+                    "name": "package_length",
+                    "sample": "11",
+                    "type": "int32"
                   },
                   {
-                    "sample": "11",
-                    "type": "int32",
-                    "name": "package_width",
                     "description": "<p>The width of package for this global item, the unit is CM.</p>",
-                    "key": "imTwmBB"
-                  },
-                  {
+                    "key": "imTwmBB",
+                    "name": "package_width",
                     "sample": "11",
-                    "type": "int32",
-                    "name": "package_height",
+                    "type": "int32"
+                  },
+                  {
                     "description": "<p>The height of package for this global item, the unit is CM.</p>",
-                    "key": "wWPywRi"
+                    "key": "wWPywRi",
+                    "name": "package_height",
+                    "sample": "11",
+                    "type": "int32"
                   }
                 ],
-                "key": "bpNETdJ"
+                "description": "<p>The dimension of this global item.</p><p>If set the dimension of global models under this global item, will return the dimension with largest volume calculated by height*length*width during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the dimension of models.</p>",
+                "key": "bpNETdJ",
+                "name": "dimension",
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "<p>If set the DTS of global models under this item, will return the max DTS of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the DTS of models.<br /></p>",
-                "name": "pre_order",
                 "children": [
                   {
-                    "sample": "3",
-                    "type": "int32",
-                    "name": "days_to_ship",
                     "description": "Days to ship.",
-                    "key": "emBHYTM"
+                    "key": "emBHYTM",
+                    "name": "days_to_ship",
+                    "sample": "3",
+                    "type": "int32"
                   }
                 ],
-                "key": "tzxjEch"
+                "description": "<p>If set the DTS of global models under this item, will return the max DTS of all global models during the switching period to ensure system compatibility, please switch to call v2.global_product.get_global_model_list to get the DTS of models.<br /></p>",
+                "key": "tzxjEch",
+                "name": "pre_order",
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": "1a689fb0124a6d8762761f3ae13815ed",
-                "type": "string",
-                "name": "size_chart",
                 "description": "Url of size chart image.",
-                "key": "RwtyESA"
+                "key": "RwtyESA",
+                "name": "size_chart",
+                "sample": "1a689fb0124a6d8762761f3ae13815ed",
+                "type": "string"
               },
               {
-                "sample": "NEW",
-                "type": "string",
-                "name": "condition",
                 "description": "Is it second-hand.",
-                "key": "taBhraQ"
+                "key": "taBhraQ",
+                "name": "condition",
+                "sample": "NEW",
+                "type": "string"
               },
               {
-                "sample": "true",
-                "type": "boolean",
-                "name": "has_model",
                 "description": "Does it contain model.",
-                "key": "JCWzeNY"
+                "key": "JCWzeNY",
+                "name": "has_model",
+                "sample": "true",
+                "type": "boolean"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "",
-                "name": "video",
                 "children": [
                   {
-                    "sample": "1a689fb0124a6d8762761f3ae13815ed",
-                    "type": "string",
-                    "name": "video_url",
                     "description": "Url of video.",
-                    "key": "CxCshm"
+                    "key": "CxCshm",
+                    "name": "video_url",
+                    "sample": "1a689fb0124a6d8762761f3ae13815ed",
+                    "type": "string"
                   },
                   {
-                    "sample": "7432bfa3713715bc1f88f4025241eb6d",
-                    "type": "string",
-                    "name": "thumbnail_url",
                     "description": "Thumbnail of video.",
-                    "key": "FrSFbpf"
+                    "key": "FrSFbpf",
+                    "name": "thumbnail_url",
+                    "sample": "7432bfa3713715bc1f88f4025241eb6d",
+                    "type": "string"
                   },
                   {
-                    "sample": "100",
-                    "type": "int32",
-                    "name": "duration",
                     "description": "Duration of video.",
-                    "key": "hmsYiTW"
+                    "key": "hmsYiTW",
+                    "name": "duration",
+                    "sample": "100",
+                    "type": "int32"
                   }
                 ],
-                "key": "HFiTPjY"
+                "description": "",
+                "key": "HFiTPjY",
+                "name": "video",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "sample": "2347462",
-                "type": "int32",
-                "name": "category_id",
                 "description": "Shopee's unique identifier for a category.",
-                "key": "skAfQhd"
+                "key": "skAfQhd",
+                "name": "category_id",
+                "sample": "2347462",
+                "type": "int32"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "",
-                "name": "brand",
                 "children": [
                   {
-                    "sample": "6238",
-                    "type": "int32",
-                    "name": "brand_id",
                     "description": "Id of brand.",
-                    "key": "QpnJtBb"
+                    "key": "QpnJtBb",
+                    "name": "brand_id",
+                    "sample": "6238",
+                    "type": "int32"
                   },
                   {
-                    "sample": "Nike",
-                    "type": "string",
-                    "name": "original_brand_name",
                     "description": "Original name of brand.",
-                    "key": "EfcYan"
+                    "key": "EfcYan",
+                    "name": "original_brand_name",
+                    "sample": "Nike",
+                    "type": "string"
                   }
                 ],
-                "key": "rkRsFYm"
+                "description": "",
+                "key": "rkRsFYm",
+                "name": "brand",
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "",
-                "name": "attribute_list",
                 "children": [
                   {
-                    "sample": "4811",
-                    "type": "int32",
-                    "name": "attribute_id",
                     "description": "The Identify of each category.",
-                    "key": "DkswxhC"
+                    "key": "DkswxhC",
+                    "name": "attribute_id",
+                    "sample": "4811",
+                    "type": "int32"
                   },
                   {
-                    "sample": "Brand: L2 Default [14644]",
-                    "type": "string",
-                    "name": "original_attribute_name",
                     "description": "The name of each attribute.",
-                    "key": "SGxjwzy"
+                    "key": "SGxjwzy",
+                    "name": "original_attribute_name",
+                    "sample": "Brand: L2 Default [14644]",
+                    "type": "string"
                   },
                   {
-                    "sample": "",
-                    "type": "object[]",
-                    "description": "",
-                    "name": "attribute_value_list",
                     "children": [
                       {
-                        "sample": "1047251",
-                        "type": "int32",
-                        "name": "value_id",
                         "description": "Unique identifier for value of this item attribute.",
-                        "key": "irFXrcR"
+                        "key": "irFXrcR",
+                        "name": "value_id",
+                        "sample": "1047251",
+                        "type": "int32"
                       },
                       {
-                        "sample": "10",
-                        "type": "string",
-                        "name": "original_value_name",
                         "description": "Value name of this item attribute.",
-                        "key": "DKsfkYT"
+                        "key": "DKsfkYT",
+                        "name": "original_value_name",
+                        "sample": "10",
+                        "type": "string"
                       },
                       {
-                        "sample": "kg",
-                        "type": "string",
-                        "name": "value_unit",
                         "description": "Value unit of this item attribute.",
-                        "key": "rjFDsKf"
+                        "key": "rjFDsKf",
+                        "name": "value_unit",
+                        "sample": "kg",
+                        "type": "string"
                       }
                     ],
-                    "key": "pMtWRwn"
+                    "description": "",
+                    "key": "pMtWRwn",
+                    "name": "attribute_value_list",
+                    "sample": "",
+                    "type": "object[]"
                   }
                 ],
-                "key": "bzbJZaS"
+                "description": "",
+                "key": "bzbJZaS",
+                "name": "attribute_list",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "sample": "",
-                "type": "object",
-                "description": "New description field.New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal",
-                "name": "description_info",
                 "children": [
                   {
-                    "sample": "",
-                    "type": "object",
-                    "description": "If description_type is extended , Description information will be returned through this field.",
-                    "name": "extended_description",
                     "children": [
                       {
-                        "sample": "",
-                        "type": "object[]",
-                        "description": "Field of extended description",
-                        "name": "field_list",
                         "children": [
                           {
-                            "sample": "",
-                            "type": "string",
-                            "name": "field_type",
                             "description": "Type of extended description field: values: See Data Definition- description_field_type (text , image).",
-                            "key": "EFQkSAs"
+                            "key": "EFQkSAs",
+                            "name": "field_type",
+                            "sample": "",
+                            "type": "string"
                           },
                           {
-                            "sample": "",
-                            "type": "string",
-                            "name": "text",
                             "description": "If field_type is text, text information will be returned through this field.",
-                            "key": "HEFJmnP"
+                            "key": "HEFJmnP",
+                            "name": "text",
+                            "sample": "",
+                            "type": "string"
                           },
                           {
-                            "sample": "",
-                            "type": "object",
-                            "description": "If field_type is image, image url will be returned through this field.",
-                            "name": "image_info",
                             "children": [
                               {
-                                "sample": "",
-                                "type": "string",
-                                "name": "image_id",
                                 "description": "Image id.",
-                                "key": "nMBzDGQ"
+                                "key": "nMBzDGQ",
+                                "name": "image_id",
+                                "sample": "",
+                                "type": "string"
                               },
                               {
-                                "sample": "",
-                                "type": "string",
-                                "name": "image_url",
                                 "description": "Image url.",
-                                "key": "tsfhaCn"
+                                "key": "tsfhaCn",
+                                "name": "image_url",
+                                "sample": "",
+                                "type": "string"
                               }
                             ],
-                            "key": "syxDRzi"
+                            "description": "If field_type is image, image url will be returned through this field.",
+                            "key": "syxDRzi",
+                            "name": "image_info",
+                            "sample": "",
+                            "type": "object"
                           }
                         ],
-                        "key": "xpdRCPP"
+                        "description": "Field of extended description",
+                        "key": "xpdRCPP",
+                        "name": "field_list",
+                        "sample": "",
+                        "type": "object[]"
                       }
                     ],
-                    "key": "DCfckNA"
+                    "description": "If description_type is extended , Description information will be returned through this field.",
+                    "key": "DCfckNA",
+                    "name": "extended_description",
+                    "sample": "",
+                    "type": "object"
                   }
                 ],
-                "key": "dEaEyN"
+                "description": "New description field.New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal",
+                "key": "dEaEyN",
+                "name": "description_info",
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": "",
-                "type": "object",
-                "name": "description_type",
                 "description": "Type of description : values: See Data Definition- description_type (normal , extended).",
-                "key": "snFFTmR"
+                "key": "snFFTmR",
+                "name": "description_type",
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>whether item is fulfillment by shopee</p>",
+                "key": "dRKGMap",
                 "name": "is_fulfillment_by_shopee",
-                "sample": "",
-                "type": "boolean",
                 "required": null,
-                "key": "dRKGMap"
+                "sample": "",
+                "type": "boolean"
               },
               {
                 "description": "<p>size_chart 模板ID</p>",
+                "key": "dAPmDj",
                 "name": "size_chart_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "dAPmDj"
+                "sample": "",
+                "type": "int64"
+              },
+              {
+                "name": "confirm_anvisa_exemption",
+                "type": "boolean"
               }
             ],
-            "key": "PNfYixi"
+            "description": "",
+            "key": "PNfYixi",
+            "name": "global_item_list",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "FZSZAXx"
+        "description": "",
+        "key": "FZSZAXx",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 7,
@@ -1266,6 +1279,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_global_item_info",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-02-18",
       "content": "add size_chart_id"
     },
@@ -1280,10 +1297,6 @@
     {
       "date": "2024-05-29",
       "content": "update the description of weight and dimension"
-    },
-    {
-      "date": "2022-03-09",
-      "content": "update global_status description"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/global_product/get_global_item_info",

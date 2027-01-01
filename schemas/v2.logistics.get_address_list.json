@@ -294,121 +294,125 @@
     "request_params": [],
     "response_params": [
       {
-        "sample": "675015f4f59943a39f2f69c22da431f8",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "HZZXcmM"
+        "key": "HZZXcmM",
+        "name": "request_id",
+        "sample": "675015f4f59943a39f2f69c22da431f8",
+        "type": "string"
       },
       {
-        "sample": "error_auth",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "cGPXkHH"
+        "key": "cGPXkHH",
+        "name": "error",
+        "sample": "error_auth",
+        "type": "string"
       },
       {
-        "sample": "Invalid access_token.",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "ftjcnSm"
+        "key": "ftjcnSm",
+        "name": "message",
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "Detail informations you are querying.",
-        "name": "response",
         "children": [
           {
-            "sample": "false",
-            "type": "boolean",
-            "name": "show_pickup_address",
             "description": "Show pickup address or not.",
-            "key": "TSnNmXf"
+            "key": "TSnNmXf",
+            "name": "show_pickup_address",
+            "sample": "false",
+            "type": "boolean"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "The address list of you shop",
-            "name": "address_list",
             "children": [
               {
-                "sample": "1173",
-                "type": "int64",
-                "name": "address_id",
                 "description": "The identity of address.",
-                "key": "hpwXXap"
+                "key": "hpwXXap",
+                "name": "address_id",
+                "sample": "1173",
+                "type": "int64"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "region",
                 "description": "The region of specify address.",
-                "key": "BBmSzWT"
+                "key": "BBmSzWT",
+                "name": "region",
+                "sample": "",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "state",
                 "description": "The state of specify address.",
-                "key": "crEKzsc"
+                "key": "crEKzsc",
+                "name": "state",
+                "sample": "",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "city",
                 "description": "The city of specify address.",
-                "key": "KmSnRdX"
+                "key": "KmSnRdX",
+                "name": "city",
+                "sample": "",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "address",
                 "description": "The address description of specify address.",
-                "key": "iERtdFJ"
+                "key": "iERtdFJ",
+                "name": "address",
+                "sample": "",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "zipcode",
                 "description": "The zipcode of specify address.",
-                "key": "kwwzZDZ"
+                "key": "kwwzZDZ",
+                "name": "zipcode",
+                "sample": "",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "district",
                 "description": "The district of specify address.",
-                "key": "NJKdjCG"
-              },
-              {
+                "key": "NJKdjCG",
+                "name": "district",
                 "sample": "",
-                "type": "string",
-                "name": "town",
-                "description": "The town of specify address.",
-                "key": "DeGCiza"
+                "type": "string"
               },
               {
+                "description": "The town of specify address.",
+                "key": "DeGCiza",
+                "name": "town",
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "description": "<p>The flag of shop address.Available values: DEFAULT_ADDRESS, PICK_UP_ADDRESS, RETURN_ADDRESS, INBOUND_PICKUP_ADDRESS.</p>",
+                "key": "TiyYEz",
+                "name": "address_type",
                 "sample": [
                   "DEFAULT_ADDRESS",
                   "PICK_UP_ADDRESS"
                 ],
-                "type": "string[]",
-                "name": "address_type",
-                "description": "<p>The flag of shop address.Available values: DEFAULT_ADDRESS, PICK_UP_ADDRESS, RETURN_ADDRESS, INBOUND_PICKUP_ADDRESS.</p>",
-                "key": "TiyYEz"
+                "type": "string[]"
+              },
+              {
+                "name": "vn_data_version",
+                "type": "string"
               }
             ],
-            "key": "fjzYxGR"
+            "description": "The address list of you shop",
+            "key": "fjzYxGR",
+            "name": "address_list",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "SCRedXP"
+        "description": "Detail informations you are querying.",
+        "key": "SCRedXP",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 14,
@@ -490,6 +494,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_address_list",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-03-27",
       "content": "Add INBOUND_PICKUP_ADDRESS option for address_type"

@@ -317,10 +317,12 @@ describe("ShopFlashSaleManager (Generated Tests)", () => {
             campaign_stock: 123,
             stock: 123,
             reject_reason: "test_string",
-            unqualified_conditions: {
-              unqualified_code: 123,
-              unqualified_msg: "test_string",
-            },
+            unqualified_conditions: [
+              {
+                unqualified_code: 123,
+                unqualified_msg: "test_string",
+              },
+            ],
           },
         ],
         item_info: [
@@ -337,10 +339,12 @@ describe("ShopFlashSaleManager (Generated Tests)", () => {
             campaign_stock: 123,
             stock: 123,
             reject_reason: "test_string",
-            unqualified_conditions: {
-              unqualified_code: 123,
-              unqualified_msg: "test_string",
-            },
+            unqualified_conditions: [
+              {
+                unqualified_code: 123,
+                unqualified_msg: "test_string",
+              },
+            ],
           },
         ],
       };
@@ -380,6 +384,20 @@ describe("ShopFlashSaleManager (Generated Tests)", () => {
       };
       const exampleResponse = {
         total_count: 10,
+        flash_sale_list: [
+          {
+            timeslot_id: 123,
+            flash_sale_id: 123,
+            status: 1,
+            start_time: 1721978628,
+            end_time: 1727335428,
+            enabled_item_count: 10,
+            item_count: 20,
+            type: 1,
+            remindme_count: 100,
+            click_count: 200,
+          },
+        ],
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -399,7 +417,10 @@ describe("ShopFlashSaleManager (Generated Tests)", () => {
           method: "GET",
           auth: true,
           params: exampleRequest,
-          timestampPaths: ["flash_sale_list.start_time", "flash_sale_list.end_time"],
+          timestampPaths: [
+            "response.flash_sale_list.start_time",
+            "response.flash_sale_list.end_time",
+          ],
         }
       );
 

@@ -37,6 +37,11 @@
   "define": "This API support to let sellers to update the shop name, shop logo, and shop description.",
   "error_list": [
     {
+      "name": "error_shop_name_exists",
+      "description": "Shop Name Already Exist",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -323,89 +328,89 @@
   "params": {
     "request_params": [
       {
-        "name": "shop_name",
+        "description": "The new shop name",
+        "key": "aGscTJA",
         "limits": "",
+        "name": "shop_name",
         "required": "False",
         "sample": "Shopee 24h Offical Shop",
-        "type": "string",
-        "description": "The new shop name",
-        "key": "aGscTJA"
+        "type": "string"
       },
       {
-        "name": "shop_logo",
+        "description": "The new shop logo url. Recommend to use images ",
+        "key": "ZFDkJzx",
         "limits": "",
+        "name": "shop_logo",
         "required": "False",
         "sample": "https://cf.shopee.sg/file/8424390be4677b0b3c37ce6499ce261a",
-        "type": "string",
-        "description": "The new shop logo url. Recommend to use images ",
-        "key": "ZFDkJzx"
+        "type": "string"
       },
       {
-        "name": "description",
+        "description": "The new shop description.",
+        "key": "EYfNdih",
         "limits": "",
+        "name": "description",
         "required": "False",
         "sample": "Welcome to our shop. All checp prices while good quality",
-        "type": "string",
-        "description": "The new shop description.",
-        "key": "EYfNdih"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "Failed to change Shop Description for characters exceeds 500 characters. Please correct and try it again.",
-        "type": "string",
-        "name": "message",
         "description": "Messages about the error and it's cause if there're errors. It will be just return the updated information if there's no error.",
-        "key": "daCBRS"
+        "key": "daCBRS",
+        "name": "message",
+        "sample": "Failed to change Shop Description for characters exceeds 500 characters. Please correct and try it again.",
+        "type": "string"
       },
       {
-        "sample": "0b8f39a76e6ada92247b416c768363ee",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "PypBSxx"
+        "key": "PypBSxx",
+        "name": "request_id",
+        "sample": "0b8f39a76e6ada92247b416c768363ee",
+        "type": "string"
       },
       {
-        "sample": " \"shop_logo\":\"https://cf.shopee.sg/file/4d4f2e34c6d27cd3838a49a575f251bf\"",
-        "type": "string",
-        "description": "If update successfully, the information is about shop logo, shop name, shop description.",
-        "name": "response",
         "children": [
           {
-            "sample": "https://cf.shopee.sg/file/4d4f2e34c6d27cd3838a49a575f251bf",
-            "type": "string",
-            "name": "shop_logo",
             "description": "The Image URL of the shop logo after updated.",
-            "key": "yzwwyfr"
+            "key": "yzwwyfr",
+            "name": "shop_logo",
+            "sample": "https://cf.shopee.sg/file/4d4f2e34c6d27cd3838a49a575f251bf",
+            "type": "string"
           },
           {
-            "sample": "不错的shop，物美价廉",
-            "type": "string",
-            "name": "description",
             "description": "The content of the shop description after updated.",
-            "key": "KzmRTNN"
+            "key": "KzmRTNN",
+            "name": "description",
+            "sample": "不错的shop，物美价廉",
+            "type": "string"
           },
           {
-            "sample": "OpenAPIChange",
-            "type": "string",
-            "name": "shop_name",
             "description": "The content of the shop name after updated.",
-            "key": "XFDZjf"
+            "key": "XFDZjf",
+            "name": "shop_name",
+            "sample": "OpenAPIChange",
+            "type": "string"
           }
         ],
-        "key": "mipGdhh"
+        "description": "If update successfully, the information is about shop logo, shop name, shop description.",
+        "key": "mipGdhh",
+        "name": "response",
+        "sample": " \"shop_logo\":\"https://cf.shopee.sg/file/4d4f2e34c6d27cd3838a49a575f251bf\"",
+        "type": "object"
       },
       {
-        "sample": "shop.data_data_check",
-        "type": "string",
-        "name": "error",
         "description": "The error key if there's error.",
-        "key": "DEiXmyZ"
+        "key": "DEiXmyZ",
+        "name": "error",
+        "sample": "shop.data_data_check",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80160,
@@ -438,7 +443,12 @@
   "status": 1,
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/shop/update_profile",
-  "update_log_list": [],
+  "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    }
+  ],
   "url": "https://partner.shopeemobile.com/api/v2/shop/update_profile",
   "version": "",
   "error_example": [

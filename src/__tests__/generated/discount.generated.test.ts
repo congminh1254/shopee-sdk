@@ -85,6 +85,7 @@ describe("DiscountManager (Generated Tests)", () => {
             fail_error: "discount.error_time",
           },
         ],
+        warning: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -284,6 +285,7 @@ describe("DiscountManager (Generated Tests)", () => {
         discount_id: 1000029882,
         end_time: 1605276000,
         more: false,
+        source: 123,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -501,6 +503,7 @@ describe("DiscountManager (Generated Tests)", () => {
             fail_error: "discount.error_time",
           },
         ],
+        warning: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({

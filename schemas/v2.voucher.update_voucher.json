@@ -57,12 +57,12 @@
       "solution": null
     },
     {
-      "name": "error_param",
+      "name": "common.error_not_found",
       "description": "The information you queried is not found.",
       "solution": null
     },
     {
-      "name": "common.error_not_found",
+      "name": "error_param",
       "description": "The information you queried is not found.",
       "solution": null
     },
@@ -99,6 +99,11 @@
     {
       "name": "voucher.operate_voucher_permission_error",
       "description": "The Voucher created in Shopee admin/Shop Game/Follow Prize/Member ship/Voucher campaign can't be updated",
+      "solution": null
+    },
+    {
+      "name": "voucher.update_end_voucher_error",
+      "description": "Cannot update status for expired voucher.",
       "solution": null
     },
     {
@@ -533,7 +538,7 @@
     ]
   },
   "perm_mtime": 1624948519,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80293,
@@ -580,6 +585,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/voucher/update_voucher",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-08",
       "content": "select type for some parameters"
     },
@@ -594,10 +603,6 @@
     {
       "date": "2021-12-15",
       "content": "Request Parameter add new field display_start_time"
-    },
-    {
-      "date": "2021-06-24",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/voucher/update_voucher",

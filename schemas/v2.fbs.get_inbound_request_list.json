@@ -65,6 +65,11 @@
   },
   "error_list": [
     {
+      "name": "api_not_enabled",
+      "description": "The inbound OpenAPI is not enabled for this shop under the current business scope.",
+      "solution": null
+    },
+    {
       "name": "deep_paging_not_supported",
       "description": "The requested page exceeds the maximum result window of %d. Please narrow the time window.",
       "solution": null
@@ -668,7 +673,7 @@
     ]
   },
   "perm_mtime": 1796701412,
-  "perm_operator": "junji.yao@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80758,
@@ -743,7 +748,12 @@
   "status": 1,
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/fbs/get_inbound_request_list",
-  "update_log_list": [],
+  "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    }
+  ],
   "url": "https://partner.shopeemobile.com/api/v2/fbs/get_inbound_request_list",
   "version": "",
   "error_example": [

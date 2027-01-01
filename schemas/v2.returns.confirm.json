@@ -598,57 +598,61 @@
   "params": {
     "request_params": [
       {
-        "name": "return_sn",
+        "description": "The serial number of return.",
+        "key": "WSiSEcx",
         "limits": "",
+        "name": "return_sn",
         "required": "True",
         "sample": "200203171852695",
-        "type": "string",
-        "description": "The serial number of return.",
-        "key": "WSiSEcx"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "33e099960cdf420393ca5d5c35016f6d",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking",
-        "key": "AQtzdnw"
+        "key": "AQtzdnw",
+        "name": "request_id",
+        "sample": "33e099960cdf420393ca5d5c35016f6d",
+        "type": "string"
       },
       {
-        "sample": " ",
-        "type": "string",
-        "name": "error",
         "description": "error code",
-        "key": "NiTMRwN"
-      },
-      {
+        "key": "NiTMRwN",
+        "name": "error",
         "sample": " ",
-        "type": "string",
-        "name": "message",
-        "description": "error description",
-        "key": "yWQRAxM"
+        "type": "string"
       },
       {
-        "sample": "",
-        "description": "",
-        "type": "object",
-        "name": "response",
+        "description": "error description",
+        "key": "yWQRAxM",
+        "name": "message",
+        "sample": " ",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "200203171852695",
-            "type": "string",
-            "name": "return_sn",
             "description": "The identifier for an API request for error tracking",
-            "key": "wMNTpPj"
+            "key": "wMNTpPj",
+            "name": "return_sn",
+            "sample": "200203171852695",
+            "type": "string"
+          },
+          {
+            "name": "msg",
+            "type": "string"
           }
         ],
-        "key": "bcCcsXG"
+        "description": "",
+        "key": "bcCcsXG",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 2,
@@ -698,6 +702,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/returns/confirm",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-02-23",
       "content": "update example"

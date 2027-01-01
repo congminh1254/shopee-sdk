@@ -264,226 +264,240 @@
     "request_params": [
       {
         "description": "<p>Name of the item in local language.<br /></p>",
+        "key": "jEZfHiG",
         "name": "item_name",
-        "sample": "paper",
-        "type": "string",
         "required": "True",
-        "key": "jEZfHiG"
+        "sample": "paper",
+        "type": "string"
       },
       {
         "description": "<p>Image id of first product image.&nbsp;<br /></p>",
+        "key": "KibizcF",
         "name": "cover_image_id",
-        "sample": "e9a76cf159c3e7f12510a7017e120467",
-        "type": "string",
         "required": "True",
-        "key": "KibizcF"
+        "sample": "e9a76cf159c3e7f12510a7017e120467",
+        "type": "string"
       },
       {
         "description": "<p>Shopee's unique identifier for a category.<br /></p>",
+        "key": "CaiwQyD",
         "name": "category_id",
-        "sample": "100061",
-        "type": "int",
         "required": "True",
-        "key": "CaiwQyD"
+        "sample": "100061",
+        "type": "int"
       },
       {
-        "description": "",
-        "name": "attribute_list",
-        "sample": "",
-        "type": "object[]",
-        "required": "True",
-        "key": "SXpGiTa",
         "children": [
           {
             "description": "<p>The Identify of each attribute.<br /></p>",
+            "key": "CwMbzBa",
             "name": "attribute_id",
-            "sample": "100019",
-            "type": "int",
             "required": "True",
-            "key": "CwMbzBa"
+            "sample": "100019",
+            "type": "int"
           },
           {
-            "description": "",
-            "name": "attribute_value_list",
-            "sample": "",
-            "type": "object[]",
-            "required": "True",
-            "key": "CGJYcet",
             "children": [
               {
                 "description": "<p>Unique identifier for value of this item attribute.<br /></p>",
+                "key": "jssHpcY",
                 "name": "value_id",
-                "sample": "1009",
-                "type": "int",
                 "required": "True",
-                "key": "jssHpcY"
+                "sample": "1009",
+                "type": "int"
               },
               {
                 "description": "<p>Value name of this item attribute.<br /></p>",
+                "key": "jbxRiCK",
                 "name": "original_value_name",
-                "sample": "value",
-                "type": "string",
                 "required": "False",
-                "key": "jbxRiCK"
+                "sample": "value",
+                "type": "string"
               },
               {
                 "description": "<p>Value unit of this item attribute.<br /></p>",
+                "key": "iFknmiM",
                 "name": "value_unit",
-                "sample": "kg",
-                "type": "string",
                 "required": "False",
-                "key": "iFknmiM"
+                "sample": "kg",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "CGJYcet",
+            "name": "attribute_value_list",
+            "required": "True",
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "SXpGiTa",
+        "name": "attribute_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       },
       {
         "description": "<p>Id of brand.<br /></p>",
+        "key": "ZxMZAAa",
         "name": "brand_id",
-        "sample": "100021",
-        "type": "int",
         "required": "True",
-        "key": "ZxMZAAa"
+        "sample": "100021",
+        "type": "int"
       },
       {
         "description": "<p>Type of description, values: See Data Definition- description_type (normal , extended).<br /></p>",
+        "key": "yDBCmAY",
         "name": "description_type",
-        "sample": "extended",
-        "type": "string",
         "required": "True",
-        "key": "yDBCmAY"
+        "sample": "extended",
+        "type": "string"
       },
       {
         "description": "<p>If description_type is normal , Description information should be set by this field.<br /></p>",
+        "key": "pBBRyec",
         "name": "description",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "pBBRyec"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "<p>New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended.<br /></p>",
-        "name": "description_info",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "zaZtKWm",
         "children": [
           {
-            "description": "<p>If description_type is extended , Description information should be set by this field.<br /></p>",
-            "name": "extended_description",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "CWWysjn",
             "children": [
               {
-                "description": "<p>Field of extended description.<br /></p>",
-                "name": "field_list",
-                "sample": "",
-                "type": "object[]",
-                "required": "False",
-                "key": "nDEFsX",
                 "children": [
                   {
                     "description": "<p>Type of extended description field, values: See Data Definition- description_field_type (text , image).<br /></p>",
+                    "key": "mJxfGjt",
                     "name": "field_type",
-                    "sample": "text",
-                    "type": "string",
                     "required": "False",
-                    "key": "mJxfGjt"
+                    "sample": "text",
+                    "type": "string"
                   },
                   {
                     "description": "<p>If field_type is text, text information will be set by this field.<br /></p>",
+                    "key": "ccshATW",
                     "name": "text",
-                    "sample": "desc text",
-                    "type": "string",
                     "required": "False",
-                    "key": "ccshATW"
+                    "sample": "desc text",
+                    "type": "string"
                   },
                   {
-                    "description": "<p>If field_type is image, image information will be set by this field.<br /></p>",
-                    "name": "image_info",
-                    "sample": "",
-                    "type": "object",
-                    "required": "False",
-                    "key": "pFMaTSt",
                     "children": [
                       {
                         "description": "<p>Image id.<br /></p>",
+                        "key": "FGdhHQY",
                         "name": "image_id",
-                        "sample": "564d29618a333337fa1798f20476c4f5",
-                        "type": "string",
                         "required": "False",
-                        "key": "FGdhHQY"
+                        "sample": "564d29618a333337fa1798f20476c4f5",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "<p>If field_type is image, image information will be set by this field.<br /></p>",
+                    "key": "pFMaTSt",
+                    "name": "image_info",
+                    "required": "False",
+                    "sample": "",
+                    "type": "object"
                   }
-                ]
+                ],
+                "description": "<p>Field of extended description.<br /></p>",
+                "key": "nDEFsX",
+                "name": "field_list",
+                "required": "False",
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>If description_type is extended , Description information should be set by this field.<br /></p>",
+            "key": "CWWysjn",
+            "name": "extended_description",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended.<br /></p>",
+        "key": "zaZtKWm",
+        "name": "description_info",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "name": "message",
-        "type": "string",
-        "sample": "",
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
-        "key": "rSWDJfs"
+        "key": "rSWDJfs",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate waring details if hit waring. Empty if no waring happened.<br /></p>",
+        "key": "TDjQAbB",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "TDjQAbB"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking<br /></p>",
+        "key": "EcNHnkh",
         "name": "request_id",
-        "sample": "41b0c8c1c414ed0624bf1c9ebdb21d20",
-        "type": "string",
         "required": null,
-        "key": "EcNHnkh"
+        "sample": "41b0c8c1c414ed0624bf1c9ebdb21d20",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "HMzBNTt",
         "children": [
           {
             "description": "<p>Recommended weight range, in kg. If there are no recommended results, return empty.<br /></p>",
+            "key": "CwksfHf",
             "name": "normal_weight_range",
+            "required": null,
             "sample": [
               0.1,
               0.5
             ],
-            "type": "float[]",
-            "required": null,
-            "key": "CwksfHf"
+            "type": "float[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "HMzBNTt",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "GrhSwNy",
         "name": "error",
-        "sample": "error_param",
-        "type": "string",
         "required": null,
-        "key": "GrhSwNy"
+        "sample": "error_param",
+        "type": "string"
+      },
+      {
+        "children": [
+          {
+            "name": "normal_weight_range",
+            "type": "number[]"
+          }
+        ],
+        "name": "data",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1684895626,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 34,
@@ -531,6 +545,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_weight_recommendation",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2023-05-24",
       "content": "New API"

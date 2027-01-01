@@ -26,11 +26,11 @@ export interface AddTopPicksItem {
   /**
    * The price before tax of item.
    */
-  current_price?: number;
+  current_price?: string;
   /**
    * The price after tax of item.
    */
-  inflated_price_of_current_price?: number;
+  inflated_price_of_current_price?: string;
   /**
    * The sales of item.
    */
@@ -61,9 +61,6 @@ export interface AddTopPicksCollection {
  * AddTopPicksResponseData sub-interface for AddTopPicksResponse
  */
 export interface AddTopPicksResponseData {
-  /**
-   * The top picks list in this shop.
-   */
   collection_list?: AddTopPicksCollection[];
 }
 /**
@@ -119,11 +116,11 @@ export interface GetTopPicksListItem {
   /**
    * The price before tax of item.
    */
-  current_price?: number;
+  current_price?: string;
   /**
    * The price after tax of item.
    */
-  inflated_price_of_current_price?: number;
+  inflated_price_of_current_price?: string;
   /**
    * The sales of  item.
    */
@@ -203,11 +200,11 @@ export interface UpdateTopPicksItem {
   /**
    * The price before tax of item.
    */
-  current_price?: number;
+  current_price?: string;
   /**
    * The price after tax of item.
    */
-  inflated_price_of_current_price?: number;
+  inflated_price_of_current_price?: string;
   /**
    * The sales of item.
    */
@@ -218,13 +215,13 @@ export interface UpdateTopPicksItem {
  */
 export interface UpdateTopPicksCollection {
   /**
-   * whether is activated
-   */
-  is_activated?: boolean;
-  /**
    * a list of item
    */
   item_list?: UpdateTopPicksItem[];
+  /**
+   * whether is activated
+   */
+  is_activated?: boolean;
   /**
    * collection id
    */
@@ -238,9 +235,6 @@ export interface UpdateTopPicksCollection {
  * UpdateTopPicksResponseData sub-interface for UpdateTopPicksResponse
  */
 export interface UpdateTopPicksResponseData {
-  /**
-   * The top picks list in this shop.
-   */
   collection_list?: UpdateTopPicksCollection[];
 }
 /**

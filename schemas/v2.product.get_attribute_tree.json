@@ -37,6 +37,11 @@
   "define": "Get the attribute tree for categories",
   "error_list": [
     {
+      "name": "product.error_invalid_language",
+      "description": "Invalid language.",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -274,303 +279,311 @@
     "request_params": [
       {
         "description": "<p>max count is 20</p>",
+        "key": "XsdniWw",
         "name": "category_id_list",
-        "sample": "",
-        "type": "int[]",
         "required": "True",
-        "key": "XsdniWw"
+        "sample": "",
+        "type": "int[]"
       },
       {
         "description": "<p>Language<br />Support Lanuage:<br />\"SG\": [        \"en\",        \"zh-Hans\",        \"ms\"      ],&nbsp;</p><p>\"MY\": [        \"en\",        \"zh-Hans\",        \"ms\"      ], <br />\"PH\": [        \"en\",        \"zh-Hans\"      ], <br />\"VN\": [        \"vn\",        \"en\"      ], <br />\"ID\": [        \"id\",        \"en\"      ], <br />\"TH\": [        \"th\",        \"en\"      ], <br />\"BR\": [        \"pt-BR\",        \"en\"      ], <br />\"MX\": [        \"es-MX\",        \"en\"      ], <br />\"CO\": [        \"es-CO\",        \"en\"      ], <br />\"CL\": [        \"es-CL\",        \"en\"      ], <br />\"TW\": [        \"zh-Hant\",        \"zh-Hans\",        \"en\"      ],<br />\"IN\": [        \"en\",        \"hi\"      ]<br /></p>",
+        "key": "mzpnwtQ",
         "name": "language",
-        "sample": "\"en\"",
-        "type": "string",
         "required": "False",
-        "key": "mzpnwtQ"
+        "sample": "\"en\"",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "",
         "description": "<p>Error</p>",
-        "key": "pibPbPY"
+        "key": "pibPbPY",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Message</p>",
+        "key": "RxnJNzF",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "RxnJNzF"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Warning</p>",
+        "key": "smmfBBX",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "smmfBBX"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Request ID</p>",
+        "key": "hmSBrDK",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "hmSBrDK"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "<p>Resopnse</p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "ZbKjWCw",
         "children": [
           {
-            "description": "<p>Each result corresponds to one category in category_ids<br /></p>",
-            "name": "list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "ExGWBer",
             "children": [
               {
-                "description": "<p>One category's attribute trees</p>",
-                "name": "attribute_tree",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "iEGrnjc",
                 "children": [
                   {
                     "description": "<p>Attribute ID</p>",
+                    "key": "eHTBJND",
                     "name": "attribute_id",
-                    "sample": "",
-                    "type": "int",
                     "required": null,
-                    "key": "eHTBJND"
+                    "sample": "",
+                    "type": "int"
                   },
                   {
                     "description": "<p>Is mandatory or not</p>",
+                    "key": "cinxHnB",
                     "name": "mandatory",
-                    "sample": "true",
-                    "type": "boolean",
                     "required": null,
-                    "key": "cinxHnB"
+                    "sample": "true",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>Attribute Name</p>",
+                    "key": "npkBtDB",
                     "name": "name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "npkBtDB"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
-                    "description": "<p>All available values for this attribute<br /></p>",
-                    "name": "attribute_value_list",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "zExwYbj",
                     "children": [
                       {
                         "description": "<p>Value ID</p>",
+                        "key": "fYWrRyK",
                         "name": "value_id",
-                        "sample": "",
-                        "type": "int",
                         "required": null,
-                        "key": "fYWrRyK"
+                        "sample": "",
+                        "type": "int"
                       },
                       {
                         "description": "<p>Value name</p>",
+                        "key": "MxmKHrh",
                         "name": "name",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "MxmKHrh"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>Value unit</p>",
+                        "key": "BdQwZrD",
                         "name": "value_unit",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "BdQwZrD"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>Child attributes for the value of parent attribute<br />The structure content is the same as attribute_tree<br /></p>",
+                        "key": "syHBbdM",
                         "name": "child_attribute_list",
-                        "sample": "",
-                        "type": "object[]",
                         "required": null,
-                        "key": "syHBbdM"
+                        "sample": "",
+                        "type": "object[]"
                       },
                       {
-                        "description": "<p>Translate results for display</p>",
-                        "name": "multi_lang",
-                        "sample": "",
-                        "type": "object[]",
-                        "required": null,
-                        "key": "DzYZQF",
                         "children": [
                           {
                             "description": "<p>Language</p>",
+                            "key": "xTzkGiX",
                             "name": "language",
-                            "sample": "",
-                            "type": "string",
                             "required": null,
-                            "key": "xTzkGiX"
+                            "sample": "",
+                            "type": "string"
                           },
                           {
                             "description": "<p>Translate result</p>",
+                            "key": "kDSBhET",
                             "name": "value",
-                            "sample": "",
-                            "type": "string",
                             "required": null,
-                            "key": "kDSBhET"
+                            "sample": "",
+                            "type": "string"
                           }
-                        ]
+                        ],
+                        "description": "<p>Translate results for display</p>",
+                        "key": "DzYZQF",
+                        "name": "multi_lang",
+                        "required": null,
+                        "sample": "",
+                        "type": "object[]"
                       }
-                    ]
+                    ],
+                    "description": "<p>All available values for this attribute<br /></p>",
+                    "key": "zExwYbj",
+                    "name": "attribute_value_list",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   },
                   {
-                    "description": "<p>Attribute extra info</p>",
-                    "name": "attribute_info",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "hWHDeJB",
                     "children": [
                       {
                         "description": "<p>SINGLE_DROP_DOWN = 1 <br />SINGLE_COMBO_BOX = 2 <br />FREE_TEXT_FILED&nbsp; &nbsp; &nbsp; &nbsp; = 3 <br />MULTI_DROP_DOWN&nbsp; &nbsp;= 4 <br />MULTI_COMBO_BOX&nbsp; &nbsp;= 5&nbsp;<br /></p>",
+                        "key": "GyEyNsi",
                         "name": "input_type",
-                        "sample": "",
-                        "type": "int",
                         "required": null,
-                        "key": "GyEyNsi"
+                        "sample": "",
+                        "type": "int"
                       },
                       {
                         "description": "<p>VALIDATOR_NO_VALIDATE_TYPE =&nbsp; 0 <br />VALIDATOR_INT_TYPE = 1&nbsp;</p><p>VALIDATOR_STRING_TYPE = 2</p><p>VALIDATOR_FLOAT_TYPE = 3&nbsp;</p><p>VALIDATOR_DATE_TYPE = 4<br /></p>",
+                        "key": "dxGMxfN",
                         "name": "input_validation_type",
-                        "sample": "",
-                        "type": "int",
                         "required": null,
-                        "key": "dxGMxfN"
+                        "sample": "",
+                        "type": "int"
                       },
                       {
                         "description": "<p>FORMAT_NORMAL = 1</p><p>FORMAT_QUANTITATIVE_WITH_UNIT = 2<br /></p>",
+                        "key": "QwPbKDf",
                         "name": "format_type",
-                        "sample": "",
-                        "type": "int",
                         "required": null,
-                        "key": "QwPbKDf"
+                        "sample": "",
+                        "type": "int"
                       },
                       {
                         "description": "<p>YEAR_MONTH_DATE = 0 (DD/MM/YYYY)</p><p>YEAR_MONTH = 1 (MM/YYYY)<br /></p>",
+                        "key": "PfmQKME",
                         "name": "date_format_type",
-                        "sample": "",
-                        "type": "int",
                         "required": null,
-                        "key": "PfmQKME"
+                        "sample": "",
+                        "type": "int"
                       },
                       {
                         "description": "<p>Attribute's available units list</p>",
+                        "key": "ezfymnX",
                         "name": "attribute_unit_list",
-                        "sample": "",
-                        "type": "string[]",
                         "required": null,
-                        "key": "ezfymnX"
+                        "sample": "",
+                        "type": "string[]"
                       },
                       {
                         "description": "<p>Max selected value count&nbsp;</p>",
+                        "key": "xXCSiWW",
                         "name": "max_value_count",
-                        "sample": "",
-                        "type": "int",
                         "required": null,
-                        "key": "xXCSiWW"
+                        "sample": "",
+                        "type": "int"
                       },
                       {
                         "description": "<p>Introduction for special Attribute</p>",
+                        "key": "iwXXiHz",
                         "name": "introduction",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "iwXXiHz"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "",
+                        "key": "ZGMFQwd",
                         "name": "is_oem",
-                        "sample": "",
-                        "type": "boolean",
                         "required": null,
-                        "key": "ZGMFQwd"
+                        "sample": "",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Indicates whether this attribute has searchable values.</p><p>If yes, please call <b>v2.product.search_attribute_value_list</b> to get the default values</p>",
+                        "key": "nbyWpWF",
                         "name": "support_search_value",
-                        "sample": "",
-                        "type": "boolean",
                         "required": null,
-                        "key": "nbyWpWF"
+                        "sample": "",
+                        "type": "boolean"
+                      },
+                      {
+                        "name": "is_key_attribute",
+                        "type": "boolean"
                       }
-                    ]
+                    ],
+                    "description": "<p>Attribute extra info</p>",
+                    "key": "hWHDeJB",
+                    "name": "attribute_info",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "<p>Attribute translate info</p>",
-                    "name": "multi_lang",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "iFzXeee",
                     "children": [
                       {
                         "description": "<p>Language</p>",
+                        "key": "KWiXzrr",
                         "name": "language",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "KWiXzrr"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>Translate result</p>",
+                        "key": "HFeDFh",
                         "name": "value",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "HFeDFh"
+                        "sample": "",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "<p>Attribute translate info</p>",
+                    "key": "iFzXeee",
+                    "name": "multi_lang",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   }
-                ]
+                ],
+                "description": "<p>One category's attribute trees</p>",
+                "key": "iEGrnjc",
+                "name": "attribute_tree",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
                 "description": "<p>Category ID</p>",
+                "key": "fibnZFw",
                 "name": "category_id",
-                "sample": "",
-                "type": "int",
                 "required": null,
-                "key": "fibnZFw"
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "<p>Warning msg</p>",
+                "key": "wikdekR",
                 "name": "warning",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "wikdekR"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Each result corresponds to one category in category_ids<br /></p>",
+            "key": "ExGWBer",
+            "name": "list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>Resopnse</p>",
+        "key": "ZbKjWCw",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1690449351,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 2,
@@ -654,6 +667,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_attribute_tree",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-01-13",
       "content": "Add new support_search_value field "

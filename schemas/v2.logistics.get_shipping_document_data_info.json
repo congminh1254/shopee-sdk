@@ -371,1165 +371,1177 @@
     "request_params": [
       {
         "description": "<p>Shopee's unique identifier for an order.<br /></p>",
+        "key": "DnwxYHz",
         "name": "order_sn",
-        "sample": "201224EM1FMFG1",
-        "type": "string",
         "required": "True",
-        "key": "DnwxYHz"
+        "sample": "201224EM1FMFG1",
+        "type": "string"
       },
       {
         "description": "<p>Shopee's unique identifier for the package under an order. You shouldn't fill the field with empty string when there isn't a package number.<br /></p>",
+        "key": "cBfbcm",
         "name": "package_number",
-        "sample": "9087129345",
-        "type": "string",
         "required": "False",
-        "key": "cBfbcm"
+        "sample": "9087129345",
+        "type": "string"
       },
       {
-        "description": "<p>recipient address to query as image</p>",
-        "name": "recipient_address_info",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "HQiFYHc",
         "children": [
           {
             "description": "<p>fields to query in the recipient address, should be <b>name</b>, <b>phone</b>, <b>full_address,&nbsp;</b><span style=\"font-size:14px;\"><b>town</b>,&nbsp;</span><span style=\"font-size:14px;\"><b>district</b>,&nbsp;</span><span style=\"font-size:14px;\"><b>city</b>,&nbsp;</span><span style=\"font-size:14px;\"><b>state</b>,&nbsp;</span><span style=\"font-size:14px;\"><b>region</b>,&nbsp;</span><span style=\"font-size:14px;\"><b>zipcode</b></span>.</p>",
+            "key": "MCNGQte",
             "name": "key",
-            "sample": "name",
-            "type": "string",
             "required": "True",
-            "key": "MCNGQte"
+            "sample": "name",
+            "type": "string"
           },
           {
-            "description": "<p>image style</p>",
-            "name": "style",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "pnkfNDb",
             "children": [
               {
                 "description": "<p>supports bold and italic<br /></p>",
+                "key": "SCxEpP",
                 "name": "text_style",
+                "required": "False",
                 "sample": [
                   "bold",
                   "italic"
                 ],
-                "type": "string[]",
-                "required": "False",
-                "key": "SCxEpP"
+                "type": "string[]"
               },
               {
                 "description": "<p>supports 1 - 108</p>",
+                "key": "KmTabnw",
                 "name": "font_size",
-                "sample": "12",
-                "type": "int32",
                 "required": "False",
-                "key": "KmTabnw"
+                "sample": "12",
+                "type": "int32"
               },
               {
                 "description": "<p>color string like \"#AbCd12\"</p>",
+                "key": "BJGewGm",
                 "name": "text_color",
-                "sample": "#39c5bb",
-                "type": "string",
                 "required": "False",
-                "key": "BJGewGm"
+                "sample": "#39c5bb",
+                "type": "string"
               },
               {
                 "description": "<p>supports 0.1-30, in centimeters</p>",
+                "key": "ZyMchGb",
                 "name": "image_width",
-                "sample": "3.0",
-                "type": "float",
                 "required": "False",
-                "key": "ZyMchGb"
+                "sample": "3.0",
+                "type": "float"
               },
               {
                 "description": "<p>text horizontal align, supports left, center and right.</p>",
+                "key": "ZnbZRtW",
                 "name": "h_align",
-                "sample": "center",
-                "type": "string",
                 "required": "False",
-                "key": "ZnbZRtW"
+                "sample": "center",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>image style</p>",
+            "key": "pnkfNDb",
+            "name": "style",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>recipient address to query as image</p>",
+        "key": "HQiFYHc",
+        "name": "recipient_address_info",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "862fc4d77de74edf9bf045c7650f1988",
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
-        "key": "btDZxiA"
+        "key": "btDZxiA",
+        "name": "request_id",
+        "sample": "862fc4d77de74edf9bf045c7650f1988",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "yzrTQNt",
         "name": "error",
-        "sample": "error_auth",
-        "type": "string",
         "required": null,
-        "key": "yzrTQNt"
+        "sample": "error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "NfGYjQ",
         "name": "message",
-        "sample": "Invalid access_token.",
-        "type": "string",
         "required": null,
-        "key": "NfGYjQ"
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "<p>Detail informations you are querying.<br /></p><p><br /></p><p>Note: For parcels that support pre-shipment printing, calling this API before shipment will only return the following fields:</p><p><br /></p><p>response</p><p style=\"padding-left:2em;\">recipient_address_info</p><p style=\"padding-left:4em;\">key</p><p style=\"padding-left:4em;\">image</p><p style=\"padding-left:2em;\">shipping_document_info</p><p style=\"padding-left:4em;\">cod</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">cod_amount</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">order_weight</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">logistics_channel_id</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">shipping_carrier</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">pickup_code</p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "PMrpnmQ",
         "children": [
           {
-            "description": "",
-            "name": "recipient_address_info",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "TrXBexP",
             "children": [
               {
                 "description": "<p>queried field in recipient address</p>",
+                "key": "jJfwCY",
                 "name": "key",
-                "sample": "name",
-                "type": "string",
                 "required": null,
-                "key": "jJfwCY"
+                "sample": "name",
+                "type": "string"
               },
               {
                 "description": "<p>&nbsp;base64 encoded png data string</p>",
+                "key": "BtHDiih",
                 "name": "image",
-                "sample": "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
-                "type": "string",
                 "required": null,
-                "key": "BtHDiih"
+                "sample": "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "TrXBexP",
+            "name": "recipient_address_info",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "",
-            "name": "shipping_document_info",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "NXGXkwG",
             "children": [
               {
                 "description": "<p>This value indicates whether the order was a COD (cash on delivery) order.<br /></p>",
+                "key": "HbXJFRX",
                 "name": "cod",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "HbXJFRX"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>Use this field to indicate cod amount.<br /></p>",
+                "key": "XKRQbGp",
                 "name": "cod_amount",
-                "sample": "185",
-                "type": "string",
                 "required": null,
-                "key": "XKRQbGp"
+                "sample": "185",
+                "type": "string"
               },
               {
                 "description": "<p>Use this field to indicate order weight when calculate the shipping fee. The unit of weigh is gram.<br /></p>",
+                "key": "PMaJPnc",
                 "name": "order_weight",
-                "sample": "500",
-                "type": "int32",
                 "required": null,
-                "key": "PMaJPnc"
+                "sample": "500",
+                "type": "int32"
               },
               {
                 "description": "<p>The identity of logistic channel.<br /></p>",
+                "key": "rjZJCNx",
                 "name": "logistics_channel_id",
-                "sample": "28016",
-                "type": "int32",
                 "required": null,
-                "key": "rjZJCNx"
+                "sample": "28016",
+                "type": "int32"
               },
               {
                 "description": "<p>The logistics service provider that the buyer selected for the order to deliver items.<br /></p>",
+                "key": "FibkXTw",
                 "name": "shipping_carrier",
-                "sample": "Standard Delivery",
-                "type": "string",
                 "required": null,
-                "key": "FibkXTw"
+                "sample": "Standard Delivery",
+                "type": "string"
               },
               {
                 "description": "<p>Only work for cross-border order. This code is required at some sorting hub. Please ensure the service_code is INCLUDED on your shipping label, otherwise the parcel cannot be processed by the warehouse. If you didn't retrieve service_code after you first called this API, please try few more times within 30 minutes.<br /></p>",
+                "key": "tFKHhep",
                 "name": "service_code",
-                "sample": "SHP",
-                "type": "string",
                 "required": null,
-                "key": "tFKHhep"
+                "sample": "SHP",
+                "type": "string"
               },
               {
                 "description": "<p>Only work for cross-border order.The name of the carrier ships cross country or region.<br /></p>",
+                "key": "wjkNCAT",
                 "name": "first_mile_name",
-                "sample": "MYF3",
-                "type": "string",
                 "required": null,
-                "key": "wjkNCAT"
+                "sample": "MYF3",
+                "type": "string"
               },
               {
                 "description": "<p>Only work for cross-border order.The name of the carrier delivers the parcels in local country or region.<br /></p>",
+                "key": "rJDTie",
                 "name": "last_mile_name",
-                "sample": "MYL1",
-                "type": "string",
                 "required": null,
-                "key": "rJDTie"
+                "sample": "MYL1",
+                "type": "string"
               },
               {
                 "description": "<p>Only work for cross-border order.This value indicates whether the order contains goods that are required to declare at customs. \"T\" means true and it will mark as \"T\" on the shipping label; \"F\" means false and it will mark as \"P\" on the shipping label. This value is accurate ONLY AFTER the order trackingNo is generated, please capture this value AFTER your retrieve the trackingNo.<br /></p>",
+                "key": "hxYDFji",
                 "name": "goods_to_declare",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "hxYDFji"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>Only work for cross-border order. The string use for waybill printing. The format is \"S - region_code and lane_number\". For example, S-TH01, S-TH02<br /></p>",
+                "key": "MMDzfn",
                 "name": "lane_code",
-                "sample": "S-MY03",
-                "type": "string",
                 "required": null,
-                "key": "MMDzfn"
+                "sample": "S-MY03",
+                "type": "string"
               },
               {
                 "description": "<p>Only work for cross-border order in some special shop. The address info of the warehouse.<br /></p>",
+                "key": "sPWSrAE",
                 "name": "warehouse_address",
-                "sample": "China Guangdong Shenzhen 1/F, Building 8,Tangtou industrial District ,Shiyan street ,baoan district",
-                "type": "string",
                 "required": null,
-                "key": "sPWSrAE"
+                "sample": "China Guangdong Shenzhen 1/F, Building 8,Tangtou industrial District ,Shiyan street ,baoan district",
+                "type": "string"
               },
               {
                 "description": "<p>Only work for cross-border order in some special shop. The ID of the warehouse.<br /></p>",
+                "key": "tApzXj",
                 "name": "warehouse_id",
-                "sample": "TWS01",
-                "type": "string",
                 "required": null,
-                "key": "tApzXj"
+                "sample": "TWS01",
+                "type": "string"
               },
               {
-                "description": "<p>The sort_code of recipient.<br /></p>",
-                "name": "recipient_sort_code",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "HiWDFPC",
                 "children": [
                   {
                     "description": "<p>The first-level sort_code of recipient.<br /></p>",
+                    "key": "TZYAnXC",
                     "name": "first_recipient_sort_code",
-                    "sample": "B-151-ATP-ATP-010",
-                    "type": "string",
                     "required": null,
-                    "key": "TZYAnXC"
+                    "sample": "B-151-ATP-ATP-010",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The second-level sort_code of recipient.<br /></p>",
+                    "key": "WmhPYpJ",
                     "name": "second_recipient_sort_code",
-                    "sample": " ",
-                    "type": "string",
                     "required": null,
-                    "key": "WmhPYpJ"
+                    "sample": " ",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The third-level sort_code of recipient.<br /></p>",
+                    "key": "CrSDrhY",
                     "name": "third_recipient_sort_code",
-                    "sample": "SAN ROQUE 009",
-                    "type": "string",
                     "required": null,
-                    "key": "CrSDrhY"
+                    "sample": "SAN ROQUE 009",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The sort_code of recipient.<br /></p>",
+                "key": "HiWDFPC",
+                "name": "recipient_sort_code",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The sort_code of sender.<br /></p>",
-                "name": "sender_sort_code",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "wKtmWMS",
                 "children": [
                   {
                     "description": "<p>The first-level sort_code of sender.<br /></p>",
+                    "key": "FYiHSec",
                     "name": "first_sender_sort_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "FYiHSec"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The second-level sort_code of sender.<br /></p>",
+                    "key": "RGSnbBY",
                     "name": "second_sender_sort_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "RGSnbBY"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The third-level sort_code of sender.<br /></p>",
+                    "key": "xJhhTaB",
                     "name": "third_sender_sort_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "xJhhTaB"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The sort_code of sender.<br /></p>",
+                "key": "wKtmWMS",
+                "name": "sender_sort_code",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The sort code for 3PL doing RTS.<br /></p>",
-                "name": "return_sort_code",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "nMxRTsK",
                 "children": [
                   {
                     "description": "<p>The first-level sort code for 3PL doing RTS.<br /></p>",
+                    "key": "GcwDZE",
                     "name": "return_first_sort_code",
-                    "sample": "RTS-FM-MAN",
-                    "type": "string",
                     "required": null,
-                    "key": "GcwDZE"
+                    "sample": "RTS-FM-MAN",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The sort code for 3PL doing RTS.<br /></p>",
+                "key": "nMxRTsK",
+                "name": "return_sort_code",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>Only used for TW sellers.<br /></p>",
-                "name": "third_party_logistic_info",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "KsJMefG",
                 "children": [
                   {
                     "description": "<p>Use this field to indicate the order category.<br /></p>",
+                    "key": "cXFXmHw",
                     "name": "service_description",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "cXFXmHw"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The manufacturer barcode.<br /></p>",
+                    "key": "StBZwZJ",
                     "name": "barcode",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "StBZwZJ"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The purchase_time of the store.<br /></p>",
+                    "key": "ECppkJY",
                     "name": "purchase_time",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "ECppkJY"
+                    "sample": "",
+                    "type": "number"
                   },
                   {
                     "description": "<p>The return_time of the store.<br /></p>",
+                    "key": "QdXaCzb",
                     "name": "return_time",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "QdXaCzb"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The name of manufacturers.<br /></p>",
+                    "key": "DbfhZXK",
                     "name": "manufacturers_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "DbfhZXK"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The website of manufacturers.<br /></p>",
+                    "key": "rTirhSX",
                     "name": "manufacturers_website",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "rTirhSX"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The identification of recipient area.<br /></p>",
+                    "key": "tGAwdRF",
                     "name": "recipient_area",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "tGAwdRF"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The route code of the waybill.<br /></p>",
+                    "key": "NippZFB",
                     "name": "route_step",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "NippZFB"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The tally code of the waybill.<br /></p>",
+                    "key": "rkMENnR",
                     "name": "suda5_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "rkMENnR"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The code of large logistics.<br /></p>",
+                    "key": "FbeFYZh",
                     "name": "large_logistics_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "FbeFYZh"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The parent code of the waybill.<br /></p>",
+                    "key": "bMhStTR",
                     "name": "parent_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "bMhStTR"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the return cycle.<br /></p>",
+                    "key": "icADNNC",
                     "name": "return_cycle",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "icADNNC"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the return mode.<br /></p>",
+                    "key": "QZDwTdM",
                     "name": "return_mode",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "QZDwTdM"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The reminder of stork work.<br /></p>",
+                    "key": "EkHmKPS",
                     "name": "prompt",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "EkHmKPS"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Shopee's unique identifier for an order.<br /></p>",
+                    "key": "xNfdmhr",
                     "name": "order_sn",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "xNfdmhr"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The QR code of the waybill.<br /></p>",
+                    "key": "KXAXJnb",
                     "name": "qrcode",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "KXAXJnb"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The supplier name of channel.<br /></p>",
+                    "key": "XDjmSeM",
                     "name": "ec_supplier_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "XDjmSeM"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the first barcode.<br /></p>",
+                    "key": "yzDYFXh",
                     "name": "ec_bar_code16",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "yzDYFXh"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The device code.<br /></p>",
+                    "key": "KKfxdkP",
                     "name": "equipment_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "KKfxdkP"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The child code for B2C Family-mart.<br /></p>",
+                    "key": "BaDFaRK",
                     "name": "eshop_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "BaDFaRK"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the pick barcode.<br /></p>",
+                    "key": "yFiRZmm",
                     "name": "ec_bar_code9",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "yFiRZmm"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The tracking number of Shopee Delivery.<br /></p>",
+                    "key": "TRXANwT",
                     "name": "pelican_tracking_no",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "TRXANwT"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The date of printing the wayBill.<br /></p>",
+                    "key": "pKfSbyE",
                     "name": "print_date",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "pKfSbyE"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The sort code of the order.<br /></p>",
+                    "key": "dBpGQCs",
                     "name": "pzip",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "dBpGQCs"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The barcode of the sort code.<br /></p>",
+                    "key": "BhfwWPe",
                     "name": "pzip_c",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "BhfwWPe"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The code of the delivery area.<br /></p>",
+                    "key": "FeDiRZG",
                     "name": "deliver_area_txt",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "FeDiRZG"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Expected delivery date of the order.<br /></p>",
+                    "key": "aKHJbrF",
                     "name": "deliver_date_ymd",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "aKHJbrF"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Lorry driver code of the order.<br /></p>",
+                    "key": "QmTrzit",
                     "name": "sd_driver_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "QmTrzit"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Motorcycle driver code of the order.<br /></p>",
+                    "key": "KWSMGGJ",
                     "name": "md_driver_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "KWSMGGJ"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Stacking area of the order.<br /></p>",
+                    "key": "BxFcBek",
                     "name": "putorder_stackzone_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "BxFcBek"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The customer code of Shopee.<br /></p>",
+                    "key": "wWJYQtP",
                     "name": "customer_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "wWJYQtP"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the delivery router.<br /></p>",
+                    "key": "bJybdDF",
                     "name": "deliver_router",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "bJybdDF"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the store type.<br /></p>",
+                    "key": "wWACxfj",
                     "name": "store_type",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "wWACxfj"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the pick router.<br /></p>",
+                    "key": "nXPGcfR",
                     "name": "pick_router",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "nXPGcfR"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The main logistic barcode of the waybill.<br /></p>",
+                    "key": "wXCPcRK",
                     "name": "barcode_dc",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "wXCPcRK"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the logistics order number.<br /></p>",
+                    "key": "rNYfzYp",
                     "name": "ec_order_number",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "rNYfzYp"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The sorting barcode of the waybill.<br /></p>",
+                    "key": "ZsNmxDb",
                     "name": "barcode_pr",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "ZsNmxDb"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The first pick barcode of the waybill.<br /></p>",
+                    "key": "sdkfTYi",
                     "name": "first_pick_barcode",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "sdkfTYi"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The second pick barcode of the waybill.<br /></p>",
+                    "key": "esnWaR",
                     "name": "second_pick_barcode",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "esnWaR"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the service type.<br /></p>",
+                    "key": "XsStkmh",
                     "name": "is_cod_bool",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "XsStkmh"
+                    "sample": "",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>Use this field to indicate the receiver name.<br /></p>",
+                    "key": "YmzrSZW",
                     "name": "receiver_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "YmzrSZW"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field to indicate the receiver store name.<br /></p>",
+                    "key": "yhWkRSY",
                     "name": "rcv_store_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "yhWkRSY"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field indicates destination service point code.<br /></p>",
+                    "key": "dSMRMDP",
                     "name": "branch_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "dSMRMDP"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field indicates destination service point name.<br /></p>",
+                    "key": "WjhfZQh",
                     "name": "branch_name",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "WjhfZQh"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field indicates buyer phone number (last 3 digits).<br /></p>",
+                    "key": "NccJkcW",
                     "name": "last_third_digits_recipient_phone",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "NccJkcW"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Use this field indicates seller phone number (last 3 digits).<br /></p>",
+                    "key": "EQniYZB",
                     "name": "last_third_digits_sender_phone",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "EQniYZB"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>First barcode no. sacnned when seller drop off<br /></p>",
+                    "key": "jpkAdCS",
                     "name": "barcode_no1",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "jpkAdCS"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Second barcode no. sacnned when seller drop off<br /></p>",
+                    "key": "wkmrnPp",
                     "name": "barcode_no2",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "wkmrnPp"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>AWB Print date and time<br /></p>",
+                    "key": "DDnTjZk",
                     "name": "print_datetime",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "DDnTjZk"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Middle type used in OK Mart SOC<br /></p>",
+                    "key": "aHFDzMT",
                     "name": "ok_mid_type",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "aHFDzMT"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Aisle no. used in OK Mart SOC<br /></p>",
+                    "key": "TFPKERi",
                     "name": "ok_aisle_no",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "TFPKERi"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Grid no used in OK Mart SOC<br /></p>",
+                    "key": "DAkhTEN",
                     "name": "ok_grid_no",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "DAkhTEN"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The tracking number of OK Mart.</p>",
+                    "key": "WbGApwW",
                     "name": "ok_tracking_number",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "WbGApwW"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>OK SOC received no.<br /></p>",
+                    "key": "MjcbaXf",
                     "name": "barcode_no3",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "MjcbaXf"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Ship type used by OK Mart<br /></p>",
+                    "key": "fcYpthw",
                     "name": "ship_type",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "fcYpthw"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The area of the collect OK branch used for OK sorting<br /></p>",
+                    "key": "ZEWSizc",
                     "name": "area",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "ZEWSizc"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>First barcode no. sacnned when buyer collect<br /></p>",
+                    "key": "iYrYmjT",
                     "name": "barcode_no4",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "iYrYmjT"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Second barcode no. sacnned when buyer collect<br /></p>",
+                    "key": "xsQSsnb",
                     "name": "barcode_no5",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "xsQSsnb"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for local TW orders]&nbsp;Last 3 digits of buyer's phone number, apply for channel_id: 30005, 30006, 30007,30014,30015<br /></p>",
+                    "key": "kctYafz",
                     "name": "tw_last_three_digits_buyer_phone",
-                    "sample": "678",
-                    "type": "string",
                     "required": null,
-                    "key": "kctYafz"
+                    "sample": "678",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for TW channel_id:30005 ]&nbsp;Store name for 7-ELEVEN orders.<br /></p>",
+                    "key": "JfiJcXh",
                     "name": "tw_store_name",
-                    "sample": "聯合門市",
-                    "type": "string",
                     "required": null,
-                    "key": "JfiJcXh"
+                    "sample": "聯合門市",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for TW channel_id:30005 ]Store number for 7-ELEVEN orders.<br /></p>",
+                    "key": "zxZFfdk",
                     "name": "tw_store_number",
-                    "sample": "214559",
-                    "type": "string",
                     "required": null,
-                    "key": "zxZFfdk"
+                    "sample": "214559",
+                    "type": "string"
                   },
                   {
-                    "description": "<p>[Only for TW channel:30017]&nbsp;The time buyer prefers to receive the packages.<br /></p>",
-                    "name": "buyer_prefer_delivery_time",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "WTQikDC",
                     "children": [
                       {
                         "description": "<p>The slot which buyer choose<br /></p>",
+                        "key": "GnCxfin",
                         "name": "slot_id",
-                        "sample": "4",
-                        "type": "string",
                         "required": null,
-                        "key": "GnCxfin"
+                        "sample": "4",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start time of a day buyer prefer to receive the packages<br /></p>",
+                        "key": "AThkkzS",
                         "name": "start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "AThkkzS"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end time of a day buyer prefer to receive the packages.<br /></p>",
+                        "key": "RFDYNpY",
                         "name": "end_time",
-                        "sample": "17:00",
-                        "type": "string",
                         "required": null,
-                        "key": "RFDYNpY"
+                        "sample": "17:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The detailed instructions of the package delivering.<br /></p>",
+                        "key": "iQbJBZE",
                         "name": "description",
-                        "sample": "住家：本人收货",
-                        "type": "string",
                         "required": null,
-                        "key": "iQbJBZE"
+                        "sample": "住家：本人收货",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "<p>[Only for TW channel:30017]&nbsp;The time buyer prefers to receive the packages.<br /></p>",
+                    "key": "WTQikDC",
+                    "name": "buyer_prefer_delivery_time",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "name": "lmhub_station_code",
+                    "type": "string"
+                  },
+                  {
+                    "name": "lmhub_station_name",
+                    "type": "string"
+                  },
+                  {
+                    "name": "order_no",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>Only used for TW sellers.<br /></p>",
+                "key": "KsJMefG",
+                "name": "third_party_logistic_info",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>The tracking number assigned by the shipping carrier for item shipment.<br /></p>",
+                "key": "sKDXwZE",
                 "name": "tracking_number",
-                "sample": "MY200448706479IT",
-                "type": "string",
                 "required": null,
-                "key": "sKDXwZE"
+                "sample": "MY200448706479IT",
+                "type": "string"
               },
               {
                 "description": "<p>First mile tracking NO. for CrossBoard BR seller can be used to self-design CB Brazil AWB.<br /></p>",
+                "key": "saBPtNc",
                 "name": "shopee_tracking_number",
-                "sample": "MY200448706479IT",
-                "type": "string",
                 "required": null,
-                "key": "saBPtNc"
+                "sample": "MY200448706479IT",
+                "type": "string"
               },
               {
                 "description": "<p>The last-mile tracking number. Only for Cross Board BR seller.<br /></p>",
+                "key": "eBJPsMS",
                 "name": "last_mile_tracking_number",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "eBJPsMS"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The name of pickup hub.<br /></p>",
+                "key": "MHYNby",
                 "name": "pickup_hub",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "MHYNby"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The name of delivery hub.<br /></p>",
+                "key": "ziXEASw",
                 "name": "delivery_hub",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "ziXEASw"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Zone name.<br /></p>",
+                "key": "TPitmDx",
                 "name": "deliver_area",
-                "sample": "SAN ROQUE 009",
-                "type": "string",
                 "required": null,
-                "key": "TPitmDx"
+                "sample": "SAN ROQUE 009",
+                "type": "string"
               },
               {
                 "description": "<p>The name of ec order.<br /></p>",
+                "key": "hRrfREx",
                 "name": "ec_order_no",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "hRrfREx"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The date of create shipment order.<br /></p>",
+                "key": "HPyhXYX",
                 "name": "create_date_ymd_sl",
-                "sample": "2022/12/05",
-                "type": "string",
                 "required": null,
-                "key": "HPyhXYX"
+                "sample": "2022/12/05",
+                "type": "string"
               },
               {
                 "description": "<p>The name of manufacturer.<br /></p>",
+                "key": "bDiRQmQ",
                 "name": "manufacturers_name",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "bDiRQmQ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The website of manufacturer.<br /></p>",
+                "key": "WGSbRXR",
                 "name": "manufacturers_website",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "WGSbRXR"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Use this field to indicate order contains dangerous goods or not.</p><p>0: Non-dangerous good</p><p>1: Dangerous good</p><p>2: Prohibited</p>",
+                "key": "TfEjfha",
                 "name": "is_lm_dg_bool",
-                "sample": "0",
-                "type": "int32",
                 "required": null,
-                "key": "TfEjfha"
+                "sample": "0",
+                "type": "int32"
               },
               {
                 "description": "<p>Use this field to indicate delivery address is residential or office address.<br /></p><p>0: not configured</p><p>1: office address</p><p>2:&nbsp;residential address</p>",
+                "key": "JNYmfBB",
                 "name": "preferred_delivery_option",
-                "sample": "1",
-                "type": "int32",
                 "required": null,
-                "key": "JNYmfBB"
+                "sample": "1",
+                "type": "int32"
               },
               {
                 "description": "<p>The sub-district of recipient's address.<br /></p>",
+                "key": "QyYiCzk",
                 "name": "spx_sub_district",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "QyYiCzk"
+                "sample": "",
+                "type": "string"
               },
               {
-                "description": "<p>The spx receive station.<br /></p>",
-                "name": "spx_receive_station",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "rmjMbpK",
                 "children": [
                   {
                     "description": "<p>The first pickup station.<br /></p>",
+                    "key": "ZywbaDx",
                     "name": "spx_first_receive_station",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "ZywbaDx"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The spx receive station.<br /></p>",
+                "key": "rmjMbpK",
+                "name": "spx_receive_station",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>The zone of this order.<br /></p>",
+                "key": "asrRQiY",
                 "name": "zone",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "asrRQiY"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Delivery Sub Zone.<br /></p>",
+                "key": "biCbNxY",
                 "name": "zone_code",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "biCbNxY"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Distribution Center Code.<br /></p>",
+                "key": "mjHekAd",
                 "name": "destination_base_code",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "mjHekAd"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Use this field indicates buyer phone number (last 3 digits). For non-TW local sellers<br /></p>",
+                "key": "iZmeeNR",
                 "name": "last_third_digits_buyer_phone",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "iZmeeNR"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>corresponding locker sizing for self-collection locker channels [only available for specific logistic channels: 148003 and 140006]<br /></p>",
+                "key": "cGKhjcJ",
                 "name": "parcel_size",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "cGKhjcJ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>this value indicates whether the buyer select \"scan on delivery\" payment channel at checkout.<br /></p>",
+                "key": "bTfxmDY",
                 "name": "sod",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "bTfxmDY"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>Buyer's CPF number for taxation and invoice purposes. Only for Brazil order.<br /></p>",
+                "key": "mSHzSND",
                 "name": "buyer_cpf_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "mSHzSND"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>only apply for ID/VN shops.</p><p>mutual_check indicates whether the parcel is eligible for Return-on-the-Spot (RoS) co-check.&nbsp;</p><p><br /></p><p>If mutual_check=1, then the parcel is RoS eligible, where drivers and buyers can co-check the parcel. Buyer can then choose to accept or reject the parcel on the spot.</p><p><br /></p><p>If mutual_check=0, then the parcel is ineligible for RoS.<br /></p>",
+                "key": "DWSwFty",
                 "name": "mutual_check",
-                "sample": "1",
-                "type": "int32",
                 "required": null,
-                "key": "DWSwFty"
+                "sample": "1",
+                "type": "int32"
               },
               {
                 "description": "<p>Probability of Successful Friday Delivery.</p><p>The value of L(low), M(medium), H(high) represent the chances of successful delivery attempts on Friday.<br /></p>",
+                "key": "cfitcdK",
                 "name": "dely_fri_label",
-                "sample": "L",
-                "type": "string",
                 "required": null,
-                "key": "cfitcdK"
+                "sample": "L",
+                "type": "string"
               },
               {
                 "description": "<p>Probability of Successful Saturday Delivery<br /></p><p>The value of L(low), M(medium), H(high) represent the chances of successful delivery attempts on Saturday.<br /></p>",
+                "key": "sctHFEw",
                 "name": "dely_sat_label",
-                "sample": "M",
-                "type": "string",
                 "required": null,
-                "key": "sctHFEw"
+                "sample": "M",
+                "type": "string"
               },
               {
                 "description": "<p>Probability of Successful Sunday Delivery.<br /></p><p>The value of L(low), M(medium), H(high) represent the chances of successful delivery attempts on Sunday.<br /></p>",
+                "key": "nHNxQwf",
                 "name": "dely_sun_label",
-                "sample": "H",
-                "type": "string",
                 "required": null,
-                "key": "nHNxQwf"
+                "sample": "H",
+                "type": "string"
               },
               {
                 "description": "<p>For drivers to quickly identify parcel to be picked up.&nbsp;Only returned for ID and TH local orders which use instant+sameday for delivery.</p>",
+                "key": "ZSSFJDe",
                 "name": "pickup_code",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "ZSSFJDe"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>[Only for TW 30029 channel]&nbsp;This field indicate the sorting group value of the package. Available values:&nbsp;<br />- North<br />- South</p>",
+                "key": "ybdEdXS",
                 "name": "sorting_group",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "ybdEdXS"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>[Only for TW 30029 channel] Please refer to this number instead of tracking number for this this channel. This field will be empty for other channels.</p>",
+                "key": "TrKCpAJ",
                 "name": "unpackaged_sku_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "TrKCpAJ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>[Only for TW 30029 channel] Please refer to this field to generate the QR code for the shipping document for this channel.&nbsp;This field will be empty for other channels.</p>",
+                "key": "zteZmf",
                 "name": "unpackaged_sku_id_qrcode",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "zteZmf"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>This value indicates whether the order is considered a “high value” item and requires special handling by the logistics provider. The threshold to be considered \"high value\" item differs by region, and is only applicable to SPX channels. For regions other than Malaysia and Thailand, this field will always return empty.</p>",
+                "key": "znYTwmE",
                 "name": "high_value",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "znYTwmE"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>Currently only applicable for&nbsp;Brazil, Indonesia, Vietnam, Philippines.</p><p>For orders with Dangerous Goods, this value indicates the severity of the danger and requires special handling by the logistics provider.&nbsp;</p><p><br /></p><p>0 = Not classified / no DG sub-type</p><p>1 = DG_A</p><p>2 = DG_B</p><p>3 = DG_C</p><p>4 = DG_D</p>",
+                "key": "mzbDXfa",
                 "name": "dg_specific_type",
-                "sample": "1",
-                "type": "int32",
                 "required": null,
-                "key": "mzbDXfa"
+                "sample": "1",
+                "type": "int32"
               },
               {
                 "description": "<p>This ID is used by 3PL to determine parcel routing. For regions other than Malaysia and Thailand, this field will always return empty.</p>",
+                "key": "tSTPpKJ",
                 "name": "hotspot_id",
-                "sample": "HS-BSC-01",
-                "type": "string",
                 "required": null,
-                "key": "tSTPpKJ"
+                "sample": "HS-BSC-01",
+                "type": "string"
               },
               {
                 "description": "<p>This value indicates whether an order has a high / medium / low delivery success rate on each weekend (e.g. sat and sun respectively).&nbsp;For regions other than Malaysia, this field will always return empty.</p><p>High = H</p><p>Medium = M</p><p>Low = L</p>",
+                "key": "QwfysiD",
                 "name": "weekend1_delivery_success_label",
-                "sample": "H",
-                "type": "string",
                 "required": null,
-                "key": "QwfysiD"
+                "sample": "H",
+                "type": "string"
               },
               {
                 "description": "<p><br />This value indicates whether an order has a high / medium / low delivery success rate on each weekend (e.g. sat and sun respectively).&nbsp;For regions other than Malaysia, this field will always return empty.</p><p>High = H</p><p>Medium = M</p><p>Low = L</p>",
+                "key": "zeHHKze",
                 "name": "weekend2_delivery_success_label",
-                "sample": "M",
-                "type": "string",
                 "required": null,
-                "key": "zeHHKze"
+                "sample": "M",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "NXGXkwG",
+            "name": "shipping_document_info",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.<br /></p><p><br /></p><p>Note: For parcels that support pre-shipment printing, calling this API before shipment will only return the following fields:</p><p><br /></p><p>response</p><p style=\"padding-left:2em;\">recipient_address_info</p><p style=\"padding-left:4em;\">key</p><p style=\"padding-left:4em;\">image</p><p style=\"padding-left:2em;\">shipping_document_info</p><p style=\"padding-left:4em;\">cod</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">cod_amount</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">order_weight</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">logistics_channel_id</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">shipping_carrier</p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\"></p><p style=\"padding-left:4em;\">pickup_code</p>",
+        "key": "PMrpnmQ",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
@@ -1836,24 +1848,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_shipping_document_data_info",
   "update_log_list": [
     {
-      "date": "2026-07-15",
-      "content": "Add response fields \" high_value\", \"dg_specific_type\", \"hotspot_id\", \"weekend1_delivery_success_label\", \"weekend2_delivery_success_label\""
-    },
-    {
-      "date": "2025-08-14",
-      "content": "Support for pre-shipment printing of self-designed AWBs for certain logistics channels"
-    },
-    {
-      "date": "2025-07-07",
-      "content": "Add new response fields \"sorting_group\", \"unpackaged_sku_id\", \"unpackaged_sku_id_qrcode\""
-    },
-    {
-      "date": "2024-04-15",
-      "content": "add new response fields \"dely_fri_label\", \"dely_sat_label\", \"dely_sun_label\"\n"
-    },
-    {
-      "date": "2023-05-12",
-      "content": "add is_mutual_check field for VN/ID shops\n"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/logistics/get_shipping_document_data_info",

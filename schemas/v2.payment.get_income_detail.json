@@ -254,202 +254,276 @@
     "request_params": [
       {
         "description": "<p>Start date (YYYY-MM-DD) of the income reference period. This field is only used for Income Status = Released, the other statuses will display all records currently in that status.<br /></p><p><br /></p><p>For income Status = Released,&nbsp;For Released → Payout released date:</p><p>1. date_to must be later than date_from</p><p>2. date range cannot exceed 14 days</p><p>3. Input must follow valid date format.</p>",
+        "key": "wwRNPSH",
         "name": "date_from",
+        "required": "No",
         "sample": "2025-09-25",
-        "type": "string",
-        "required": "True",
-        "key": "wwRNPSH"
+        "type": "string"
       },
       {
         "description": "<p>End date (YYYY-MM-DD) of the income reference period. Must be later than date_from. This field is only used for Income Status = Released, the other statuses will display all records currently in that status.<br /></p><p><br /></p><p>For income Status = Released,&nbsp;For Released → Payout released date:</p><p>1. date_to must be later than date_from</p><p>2. date range cannot exceed 14 days</p><p>3. Input must follow valid date format.</p>",
+        "key": "CaZpfMw",
         "name": "date_to",
+        "required": "No",
         "sample": "2025-09-30",
-        "type": "string",
-        "required": "True",
-        "key": "CaZpfMw"
+        "type": "string"
       },
       {
         "description": "<p>Status of Seller Income payout (Enum - Desc)</p><p><br /></p><p>Local</p><p>1 -Released</p><p>2 - Pending</p><p>CB</p><p>0 - To Release</p><p>1 -&nbsp;Released</p><p>2 - Pending</p>",
+        "key": "RWfcmph",
         "name": "income_status",
-        "sample": "1",
-        "type": "int32",
         "required": "True",
-        "key": "RWfcmph"
+        "sample": "1",
+        "type": "int32"
       },
       {
         "description": "<p>Pagination token for the next set of results. Use an empty string \"\" for the first request.</p>",
+        "key": "mtHfRXY",
         "name": "cursor",
-        "sample": "176714986216530",
-        "type": "string",
         "required": "False",
-        "key": "mtHfRXY"
+        "sample": "176714986216530",
+        "type": "string"
       },
       {
         "description": "<p>Number of income detail records to retrieve per page</p>",
+        "key": "DBcQGeT",
         "name": "page_size",
-        "sample": "30",
-        "type": "int64",
         "required": "True",
-        "key": "DBcQGeT"
+        "sample": "30",
+        "type": "int64"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "JRjAtDc",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "JRjAtDc"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "nmyScji",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "nmyScji"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p><p>&lt;path&gt;&lt;/path&gt;&lt;path&gt;&lt;/path&gt;<br /></p>",
+        "key": "SiyrGbz",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "SiyrGbz"
+        "sample": "",
+        "type": "string"
       },
       {
-        "name": "income_detail_list",
-        "type": "object",
-        "sample": "",
-        "description": "<p>List of income detail records returned for the specified time range and status.</p>",
-        "key": "wiQSWPp",
         "children": [
           {
-            "description": "<p>Contains pagination metadata for fetching the next page.</p>",
-            "name": "next_page",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "sDhYnCH",
             "children": [
               {
                 "description": "<p>Token to retrieve the next page of results. Returns empty if there is no more data.</p>",
+                "key": "hzcGGd",
                 "name": "cursor",
-                "sample": "176714986216530",
-                "type": "string",
                 "required": null,
-                "key": "hzcGGd"
+                "sample": "176714986216530",
+                "type": "string"
               },
               {
                 "description": "<p>Number of records returned per page.</p>",
+                "key": "adeWKTp",
                 "name": "page_size",
-                "sample": "30",
-                "type": "int32",
                 "required": null,
-                "key": "adeWKTp"
+                "sample": "30",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Contains pagination metadata for fetching the next page.</p>",
+            "key": "sDhYnCH",
+            "name": "next_page",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>List of income detail objects</p>",
-            "name": "income_detail_list_item",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "bssTwz",
             "children": [
               {
                 "description": "<p>Payment channel or method used for the order</p>",
+                "key": "dWNYCrd",
                 "name": "payment_method",
-                "sample": "ATM Payment",
-                "type": "string",
                 "required": null,
-                "key": "dWNYCrd"
+                "sample": "ATM Payment",
+                "type": "string"
               },
               {
                 "description": "<p>Unique order serial number associated with the income record.</p>",
+                "key": "BdXcmKx",
                 "name": "order_sn",
-                "sample": "2510102F4S56JW",
-                "type": "string",
                 "required": null,
-                "key": "BdXcmKx"
+                "sample": "2510102F4S56JW",
+                "type": "string"
               },
               {
                 "description": "<p>Type of income or billing item — e.g., Order Income, Adjustment etc</p>",
+                "key": "yMyMySB",
                 "name": "description",
-                "sample": "Order Income",
-                "type": "string",
                 "required": null,
-                "key": "yMyMySB"
+                "sample": "Order Income",
+                "type": "string"
               },
               {
                 "description": "<p>Status description of the order income or payout.</p>",
+                "key": "XyhEfhW",
                 "name": "status",
-                "sample": "The payment has been successfully transferred.",
-                "type": "string",
                 "required": null,
-                "key": "XyhEfhW"
+                "sample": "The payment has been successfully transferred.",
+                "type": "string"
               },
               {
                 "description": "<p>Currency in which the income was transacted.</p>",
+                "key": "dWapbb",
                 "name": "currency",
-                "sample": "Thai Baht",
-                "type": "string",
                 "required": null,
-                "key": "dWapbb"
+                "sample": "Thai Baht",
+                "type": "string"
               },
               {
                 "description": "<p>Estimated escrow amount pending release for the order.</p>",
+                "key": "wtTThzZ",
                 "name": "estimated_escrow_amount",
-                "sample": "4709353.87",
-                "type": "float",
                 "required": null,
-                "key": "wtTThzZ"
+                "sample": "4709353.87",
+                "type": "float"
               },
               {
                 "description": "<p>Estimated payout time (Unix timestamp). Applicable for Pending/To Release status.</p>",
+                "key": "bRXeQbp",
                 "name": "estimated_payout_time",
-                "sample": "1755584911",
-                "type": "int64",
                 "required": null,
-                "key": "bRXeQbp"
+                "sample": "1755584911",
+                "type": "int64"
               },
               {
                 "description": "<p>Amount that is queued for release to seller (Cross Border only).</p>",
+                "key": "BSePzt",
                 "name": "to_release_amount",
-                "sample": "4709353.87",
-                "type": "float",
                 "required": null,
-                "key": "BSePzt"
+                "sample": "4709353.87",
+                "type": "float"
               },
               {
                 "description": "<p>Order creation timestamp (Unix format).</p>",
+                "key": "HEdbWMP",
                 "name": "creation_date",
-                "sample": "1694753463",
-                "type": "int64",
                 "required": null,
-                "key": "HEdbWMP"
+                "sample": "1694753463",
+                "type": "int64"
               },
               {
                 "description": "<p>Amount successfully released to the seller.</p>",
+                "key": "tMwCtz",
                 "name": "released_amount",
-                "sample": "4709353.87",
-                "type": "float",
                 "required": null,
-                "key": "tMwCtz"
+                "sample": "4709353.87",
+                "type": "float"
               },
               {
                 "description": "<p>Actual payout time (Unix timestamp) when funds were transferred.</p>",
+                "key": "WHZTRab",
                 "name": "actual_payout_time",
-                "sample": "1755584911",
-                "type": "int64",
                 "required": null,
-                "key": "WHZTRab"
+                "sample": "1755584911",
+                "type": "int64"
               }
-            ]
+            ],
+            "description": "<p>List of income detail objects</p>",
+            "key": "bssTwz",
+            "name": "income_detail_list_item",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>List of income detail records returned for the specified time range and status.</p>",
+        "key": "wiQSWPp",
+        "name": "income_detail_list",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "name": "actual_payout_time",
+                "type": "number"
+              },
+              {
+                "name": "currency",
+                "type": "string"
+              },
+              {
+                "name": "order_sn",
+                "type": "string"
+              },
+              {
+                "name": "payment_method",
+                "type": "string"
+              },
+              {
+                "name": "released_amount",
+                "type": "number"
+              },
+              {
+                "name": "status",
+                "type": "string"
+              },
+              {
+                "name": "creation_date",
+                "type": "number"
+              },
+              {
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "name": "estimated_escrow_amount",
+                "type": "number"
+              },
+              {
+                "name": "estimated_payout_time",
+                "type": "number"
+              },
+              {
+                "name": "payee_id",
+                "type": "string"
+              },
+              {
+                "name": "to_release_amount",
+                "type": "number"
+              }
+            ],
+            "name": "list",
+            "type": "object[]"
+          },
+          {
+            "children": [
+              {
+                "name": "cursor",
+                "type": "string"
+              },
+              {
+                "name": "page_size",
+                "type": "number"
+              }
+            ],
+            "name": "next_page",
+            "type": "object"
+          }
+        ],
+        "name": "response",
+        "type": "object"
       }
     ]
   },
@@ -568,16 +642,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/payment/get_income_detail",
   "update_log_list": [
     {
-      "date": "2025-10-31",
-      "content": "-"
-    },
-    {
-      "date": "2025-10-21",
-      "content": "Update to add request and response example"
-    },
-    {
-      "date": "2025-10-14",
-      "content": "New API"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/payment/get_income_detail",

@@ -293,91 +293,95 @@
   "params": {
     "request_params": [
       {
-        "name": "shop_id",
+        "description": "Id of shop.",
+        "key": "zdaRYGW",
         "limits": "",
+        "name": "shop_id",
         "required": "True",
         "sample": "1889756",
-        "type": "int",
-        "description": "Id of shop.",
-        "key": "zdaRYGW"
+        "type": "int"
       },
       {
-        "name": "item_id_list",
+        "description": "Item id list. Length limit is [1,20].",
+        "key": "iNFtNdy",
         "limits": "",
+        "name": "item_id_list",
         "required": "True",
         "sample": [
           1003698
         ],
-        "type": "int[]",
-        "description": "Item id list. Length limit is [1,20].",
-        "key": "iNFtNdy"
+        "type": "int[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "hpWPaGC"
+        "key": "hpWPaGC",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "tKYBdzn"
+        "key": "tKYBdzn",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "KBPCGeF"
+        "key": "KBPCGeF",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "NEPahyc"
+        "key": "NEPahyc",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "",
-            "name": "item_id_map",
             "children": [
               {
-                "sample": "1003698",
-                "type": "int",
-                "name": "item_id",
                 "description": "Id of item.",
-                "key": "Tbeitzi"
+                "key": "Tbeitzi",
+                "name": "item_id",
+                "sample": "1003698",
+                "type": "int"
               },
               {
-                "sample": "2059890",
-                "type": "int",
-                "name": "global_item_id",
                 "description": "Id of global item.",
-                "key": "aGYmJGY"
+                "key": "aGYmJGY",
+                "name": "global_item_id",
+                "sample": "2059890",
+                "type": "int"
               }
             ],
-            "key": "MHkmSZp"
+            "description": "",
+            "key": "MHkmSZp",
+            "name": "item_id_map",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "iXYtQhZ"
+        "description": "",
+        "key": "iXYtQhZ",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 26,
@@ -427,6 +431,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_global_item_id",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-06-17",
       "content": "add code demo"

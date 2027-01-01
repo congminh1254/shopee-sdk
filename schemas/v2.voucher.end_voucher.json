@@ -62,18 +62,23 @@
       "solution": null
     },
     {
-      "name": "error_param",
-      "description": "The information you queried is not found.",
-      "solution": null
-    },
-    {
       "name": "common.error_not_found",
       "description": "The information you queried is not found.",
       "solution": null
     },
     {
       "name": "error_param",
+      "description": "The information you queried is not found.",
+      "solution": null
+    },
+    {
+      "name": "error_param",
       "description": "Wrong parameters, detail: {msg}.",
+      "solution": null
+    },
+    {
+      "name": "common.error_param",
+      "description": "The Wrong parameters, detail: {msg}.",
       "solution": null
     },
     {
@@ -348,7 +353,7 @@
     ]
   },
   "perm_mtime": 1624948509,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80292,
@@ -382,6 +387,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/voucher/end_voucher",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-09-08",
       "content": "select voucher_id as int64"

@@ -344,174 +344,174 @@
     "request_params": [
       {
         "description": "<p>Start time. Maximum time range is 15 days<br /></p>",
+        "key": "wTPQmAS",
         "name": "payout_time_from",
-        "sample": "1643365068",
-        "type": "timestamp",
         "required": "True",
-        "key": "wTPQmAS"
+        "sample": "1643365068",
+        "type": "timestamp"
       },
       {
         "description": "<p>Payout End time<br /></p>",
+        "key": "nzdPYYa",
         "name": "payout_time_to",
-        "sample": "1659003469",
-        "type": "timestamp",
         "required": "True",
-        "key": "nzdPYYa"
+        "sample": "1659003469",
+        "type": "timestamp"
       },
       {
         "description": "<p>Number of pages returned max:100<br /></p>",
+        "key": "eFkzHiM",
         "name": "page_size",
-        "sample": "10",
-        "type": "int",
         "required": "True",
-        "key": "eFkzHiM"
+        "sample": "10",
+        "type": "int"
       },
       {
         "description": "<p>Specifies the starting entry of data to return in the current call. Default is \"\". If data is more than one page, the offset can be some entry to start next call.<br /></p>",
+        "key": "SKJWJs",
         "name": "cursor",
-        "sample": "\"\"",
-        "type": "string",
         "required": "True",
-        "key": "SKJWJs"
+        "sample": "\"\"",
+        "type": "string"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "kkWshxQ",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "kkWshxQ"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "BBCwyRR",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "BBCwyRR"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "FbxhYky",
         "name": "request_id",
-        "sample": "10fff653c945a390f8e1323c6bdffff4",
-        "type": "string",
         "required": null,
-        "key": "FbxhYky"
+        "sample": "10fff653c945a390f8e1323c6bdffff4",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "WBdASjD",
         "children": [
           {
-            "description": "",
-            "name": "payout_list",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "iJEcxiR",
             "children": [
               {
                 "description": "<p>The settlement currency of orders.<br /></p>",
+                "key": "fSnmhfF",
                 "name": "from_currency",
-                "sample": "SGD",
-                "type": "string",
                 "required": null,
-                "key": "fSnmhfF"
+                "sample": "SGD",
+                "type": "string"
               },
               {
                 "description": "<p>The actual currency of payout.<br /></p>",
+                "key": "jEsCfhk",
                 "name": "payout_currency",
-                "sample": "USD",
-                "type": "string",
                 "required": null,
-                "key": "jEsCfhk"
+                "sample": "USD",
+                "type": "string"
               },
               {
                 "description": "<p>The settlement amount.<br /></p>",
+                "key": "yKadhbT",
                 "name": "from_amount",
-                "sample": "1769.01",
-                "type": "float",
                 "required": null,
-                "key": "yKadhbT"
+                "sample": "1769.01",
+                "type": "float"
               },
               {
                 "description": "<p>The actual amount of payout.<br /></p>",
+                "key": "raTCWJG",
                 "name": "payout_amount",
-                "sample": "1769.01",
-                "type": "float",
                 "required": null,
-                "key": "raTCWJG"
+                "sample": "1769.01",
+                "type": "float"
               },
               {
                 "description": "<p>The exchange rate.<br /></p>",
+                "key": "HJMZTtD",
                 "name": "exchange_rate",
-                "sample": "\"1\"",
-                "type": "string",
                 "required": null,
-                "key": "HJMZTtD"
+                "sample": "\"1\"",
+                "type": "string"
               },
               {
                 "description": "<p>The time of payout.<br /></p>",
+                "key": "BZEfrEF",
                 "name": "payout_time",
-                "sample": "1691050374",
-                "type": "timestamp",
                 "required": null,
-                "key": "BZEfrEF"
+                "sample": "1691050374",
+                "type": "timestamp"
               },
               {
                 "description": "<p>The service provider of seller. Available value: payoneer, pingpong, lianlian.<br /></p>",
+                "key": "RNSaHcN",
                 "name": "pay_service",
-                "sample": "Payoneer",
-                "type": "string",
                 "required": null,
-                "key": "RNSaHcN"
+                "sample": "Payoneer",
+                "type": "string"
               },
               {
                 "description": "<p>Seller's account to receive the payout.<br /></p>",
+                "key": "YEDtFk",
                 "name": "payee_id",
-                "sample": "\"279016275538\"",
-                "type": "string",
                 "required": null,
-                "key": "YEDtFk"
+                "sample": "\"279016275538\"",
+                "type": "string"
               },
               {
                 "description": "<p>payout id used to query API \"v2.get_billing_item_info\" as request parameters. User can get detailed billing items under current payout<br /></p>",
+                "key": "RiXhQFB",
                 "name": "encrypted_payout_id",
-                "sample": "\"16061973102097436445\"",
-                "type": "string",
                 "required": null,
-                "key": "RiXhQFB"
+                "sample": "\"16061973102097436445\"",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "iJEcxiR",
+            "name": "payout_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>True or False<br /></p>",
+            "key": "kznesKr",
             "name": "more",
-            "sample": "false",
-            "type": "boolean",
             "required": null,
-            "key": "kznesKr"
+            "sample": "false",
+            "type": "boolean"
           },
           {
             "description": "<p>used for next batch data query. will return empty when all data been returned<br /></p>",
+            "key": "KZEEZYM",
             "name": "next_cursor",
-            "sample": "\"\"",
-            "type": "string",
             "required": null,
-            "key": "KZEEZYM"
+            "sample": "\"\"",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "",
+        "key": "WBdASjD",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1704191290,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 9,
@@ -592,6 +592,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/payment/get_payout_info",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-01-02",
       "content": "New API"

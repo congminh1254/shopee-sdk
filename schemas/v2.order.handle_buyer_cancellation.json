@@ -67,6 +67,14 @@
       "solution": null
     },
     {
+      "name": "order.error_limit",
+      "description": "Can not cancel this order:{msg}",
+      "solution": {
+        "content": "",
+        "raw_content": []
+      }
+    },
+    {
       "name": "order.order_status_invalid",
       "description": "Invalid order_status.The order status should be IN_CANCEL.",
       "solution": null
@@ -362,7 +370,7 @@
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 8,
@@ -412,7 +420,12 @@
   "status": 1,
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/handle_buyer_cancellation",
-  "update_log_list": [],
+  "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    }
+  ],
   "url": "https://partner.shopeemobile.com/api/v2/order/handle_buyer_cancellation",
   "version": "",
   "error_example": [

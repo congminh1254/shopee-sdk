@@ -37,6 +37,11 @@
   "define": "Use this API to update one item_id for each call, but still can support updating multiple model_ids stock of the same item_id (If you need batch modification, please call multiple times)This API will update only \"seller_stock\".Whenever there is a promotion ongoing or upcoming, the total stock must be larger than or equal to real-time “reserved_stock” promotion stock (Please check v2.get_item_promotion API for more details). Items that are deleted will not be allowed to modify stock.",
   "error_list": [
     {
+      "name": "product.error_item_not_found",
+      "description": "Item_id is not found.",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -503,158 +508,162 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id",
+        "description": "ID of item.",
+        "key": "BkEPJyS",
         "limits": "",
+        "name": "item_id",
         "required": "True",
         "sample": "1000",
-        "type": "int64",
-        "description": "ID of item.",
-        "key": "BkEPJyS"
+        "type": "int64"
       },
       {
-        "name": "stock_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "model_id",
+            "description": "0 for no model item.",
+            "key": "jWkszd",
             "limits": "",
+            "name": "model_id",
             "required": "False",
             "sample": "",
-            "type": "int64",
-            "description": "0 for no model item.",
-            "key": "jWkszd"
+            "type": "int64"
           },
           {
-            "description": "<p>new stock info（Please notice that stock(including Seller Stock and Shopee Stock) should be larger than or equal to real-time reserved stock）<br /></p>",
-            "name": "seller_stock",
-            "sample": "",
-            "type": "object[]",
-            "required": "True",
-            "key": "ssPCPht",
             "children": [
               {
                 "description": "<p>location id, you can get the location id from v2.shop.get_warehouse_detail api, if seller don't have any warehouse, you don't need to upload this field.<br /></p>",
+                "key": "WGSxKia",
                 "name": "location_id",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "WGSxKia"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>stock</p>",
+                "key": "kscXkFK",
                 "name": "stock",
-                "sample": "",
-                "type": "int64",
                 "required": "True",
-                "key": "kscXkFK"
+                "sample": "",
+                "type": "int64"
               }
-            ]
+            ],
+            "description": "<p>new stock info（Please notice that stock(including Seller Stock and Shopee Stock) should be larger than or equal to real-time reserved stock）<br /></p>",
+            "key": "ssPCPht",
+            "name": "seller_stock",
+            "required": "True",
+            "sample": "",
+            "type": "object[]"
           }
         ],
         "description": "Length should be between 1 to 50.",
-        "key": "TXKfHxX"
+        "key": "TXKfHxX",
+        "limits": "",
+        "name": "stock_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "AxBTFzh"
+        "key": "AxBTFzh",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "zssrzsp"
+        "key": "zssrzsp",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "MfGshiy"
+        "key": "MfGshiy",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "NmSEFNe"
+        "key": "NmSEFNe",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Fail model list.",
-            "name": "failure_list",
             "children": [
               {
-                "sample": "",
-                "type": "int64",
-                "name": "model_id",
                 "description": "ID of model.",
-                "key": "QHmerSw"
+                "key": "QHmerSw",
+                "name": "model_id",
+                "sample": "",
+                "type": "int64"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "failed_reason",
                 "description": "Reason for failure.",
-                "key": "pdSeXAS"
+                "key": "pdSeXAS",
+                "name": "failed_reason",
+                "sample": "",
+                "type": "string"
               }
             ],
-            "key": "hNzEcrT"
+            "description": "Fail model list.",
+            "key": "hNzEcrT",
+            "name": "failure_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Success model list.",
-            "name": "success_list",
             "children": [
               {
-                "sample": "",
-                "type": "int64",
-                "name": "model_id",
                 "description": "ID of model.",
-                "key": "yBDmYdf"
+                "key": "yBDmYdf",
+                "name": "model_id",
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>location id; This field and the stock field are returned in pairs<br /></p>",
+                "key": "RMPzMfY",
                 "name": "location_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "RMPzMfY"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>stock;This field is returned if seller stock is used in the request, and normal stock fields are not returned.<br /></p>",
+                "key": "rZJpcif",
                 "name": "stock",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "rZJpcif"
+                "sample": "",
+                "type": "int64"
               }
             ],
-            "key": "PKrFmnj"
+            "description": "Success model list.",
+            "key": "PKrFmnj",
+            "name": "success_list",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "GnktDiN"
+        "description": "",
+        "key": "GnktDiN",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591808,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 22,
@@ -728,6 +737,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/update_stock",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-10-31",
       "content": "offline the normal_stock fields"

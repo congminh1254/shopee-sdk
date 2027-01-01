@@ -264,143 +264,143 @@
     "request_params": [
       {
         "description": "",
+        "key": "WYcDhDm",
         "name": "attribute_id",
+        "required": "No",
         "sample": "",
-        "type": "int32",
-        "required": "True",
-        "key": "WYcDhDm"
+        "type": "int32"
       },
       {
         "description": "<p>search the keywords of the attributes value</p>",
+        "key": "ZZwBmnz",
         "name": "value_name",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "ZZwBmnz"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "FkSAKZf",
         "name": "cursor",
+        "required": "No",
         "sample": "",
-        "type": "int64",
-        "required": "True",
-        "key": "FkSAKZf"
+        "type": "int64"
       },
       {
         "description": "<p>The range is 1 to 100</p>",
+        "key": "FtmSky",
         "name": "limit",
+        "required": "No",
         "sample": "100",
-        "type": "int64",
-        "required": "True",
-        "key": "FtmSky"
+        "type": "int64"
       }
     ],
     "response_params": [
       {
+        "description": "",
+        "key": "QckfrGJ",
         "name": "error",
-        "type": "string",
         "sample": "",
-        "description": "",
-        "key": "QckfrGJ"
+        "type": "string"
       },
       {
         "description": "",
+        "key": "DdfpQRG",
         "name": "msg",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "DdfpQRG"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "tJQdidk",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "tJQdidk"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "nYmDdzC",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "nYmDdzC"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "baxhypM",
         "name": "debug_message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "baxhypM"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "YNjiSBy",
         "children": [
           {
-            "description": "",
-            "name": "value_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "TJTaRNA",
             "children": [
               {
                 "description": "<p>The ID of the predefined attributes value.</p>",
+                "key": "XtwjkBH",
                 "name": "value_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "XtwjkBH"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>The name of the predefined attributes value.</p>",
+                "key": "FENdwTf",
                 "name": "value_name",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "FENdwTf"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "TJTaRNA",
+            "name": "value_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "",
-            "name": "page_info",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "PCypmxG",
             "children": [
               {
                 "description": "",
+                "key": "YCXTsnK",
                 "name": "cursor",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "YCXTsnK"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "",
+                "key": "sejhQnb",
                 "name": "has_next",
-                "sample": "",
-                "type": "boolean",
                 "required": null,
-                "key": "sejhQnb"
+                "sample": "",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "",
+            "key": "PCypmxG",
+            "name": "page_info",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "",
+        "key": "YNjiSBy",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1736780328,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80480,
@@ -411,6 +411,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/search_attribute_value_list",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-01-13",
       "content": "New API"

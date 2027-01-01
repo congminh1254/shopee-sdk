@@ -834,6 +834,7 @@ export interface GetStockMovementSku {
    */
   adjust_qty?: GetStockMovementAdjustQty;
   shop_sku_list?: GetStockMovementShopSku[];
+  nomination_type?: string;
 }
 /**
  * GetStockMovementItem sub-interface for GetStockMovementResponseData

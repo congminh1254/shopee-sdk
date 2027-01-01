@@ -1468,150 +1468,154 @@
   "params": {
     "request_params": [
       {
-        "name": "order_sn",
+        "description": "Shopee's unique identifier for an order.",
+        "key": "xccGdbP",
         "limits": "",
+        "name": "order_sn",
         "required": "True",
         "sample": "201212DCXHJUIKJ",
-        "type": "string",
-        "description": "Shopee's unique identifier for an order.",
-        "key": "xccGdbP"
+        "type": "string"
       },
       {
-        "name": "package_number",
-        "limits": "",
-        "required": "False",
-        "sample": "",
-        "type": "string",
         "description": "Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there is't a package number.",
-        "key": "XjwQTNZ"
-      },
-      {
-        "name": "pickup",
+        "key": "XjwQTNZ",
         "limits": "",
+        "name": "package_number",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "name": "address_id",
+            "description": "The identity of address. Retrieved from v2.logistics.get_shipping_parameter.",
+            "key": "FMihcyM",
             "limits": "",
+            "name": "address_id",
             "required": "True",
             "sample": "",
-            "type": "int64",
-            "description": "The identity of address. Retrieved from v2.logistics.get_shipping_parameter.",
-            "key": "FMihcyM"
+            "type": "int64"
           },
           {
-            "name": "pickup_time_id",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "string",
             "description": "<p>The pickup time id. Retrieved from v2.logistics.get_shipping_parameter, you can only select one from the time_slot_list.&nbsp;</p><p><br /></p><p>Some logistics channels may not return any date or time for pickup time slots. In such cases, sellers can arrange shipment without selecting any time slot, and Shopee will arrange a suitable timing for these situations.</p>",
-            "key": "kAeCDPf"
-          },
-          {
-            "name": "tracking_number",
+            "key": "kAeCDPf",
             "limits": "",
+            "name": "pickup_time_id",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "Need input this field when \"tracking_number\" is returned from \"info_need\". Please note that this tracking number is assigned by third-party shipping carrier for item shipment.\t",
-            "key": "breWEfr"
+            "key": "breWEfr",
+            "limits": "",
+            "name": "tracking_number",
+            "required": "False",
+            "sample": "",
+            "type": "string"
           }
         ],
         "description": "Required parameter ONLY if get_shipping_parameter returns \"pickup\" under \"info_needed\". Developer should still include \"pickup\" field in the call even if \"pickup\" has empty value.\t",
-        "key": "pYpkDWG"
-      },
-      {
-        "name": "dropoff",
+        "key": "pYpkDWG",
         "limits": "",
+        "name": "pickup",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object"
+      },
+      {
         "children": [
           {
-            "name": "branch_id",
+            "description": "The identity of branch. ",
+            "key": "HKbfwji",
             "limits": "",
+            "name": "branch_id",
             "required": "False",
             "sample": "0",
-            "type": "int64",
-            "description": "The identity of branch. ",
-            "key": "HKbfwji"
+            "type": "int64"
           },
           {
-            "name": "sender_real_name",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "string",
             "description": "The real name of sender.\t",
-            "key": "GYFipNd"
-          },
-          {
-            "name": "tracking_number",
+            "key": "GYFipNd",
             "limits": "",
+            "name": "sender_real_name",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "Need input this field when \"tracking_number\" is returned from \"info_need\". Please note that this tracking number is assigned by third-party shipping carrier for item shipment.\t",
-            "key": "cShQZtX"
-          },
-          {
-            "name": "slug",
+            "key": "cShQZtX",
             "limits": "",
+            "name": "tracking_number",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": " The selected 3PL partner to drop-off parcels with.",
-            "key": "adXmrGp"
+            "key": "adXmrGp",
+            "limits": "",
+            "name": "slug",
+            "required": "False",
+            "sample": "",
+            "type": "string"
           }
         ],
         "description": "Required parameter ONLY if get_shipping_parameter returns \"dropoff\" under \"info_needed\". Developer should still include \"dropoff\" field in the call even if \"dropoff\" has empty value. For logistic_id 80003 and 80004, both Regular and JOB shipping methods are supported. If you choose Regular shipping method, please use \"tracking_no\" to call Init API. If you choose JOB shipping method, please use \"sender_real_name\" to call Init API. Note that only one of \"tracking_no\" and \"sender_real_name\" can be selected.",
-        "key": "DKAeKcd"
-      },
-      {
-        "name": "non_integrated",
+        "key": "DKAeKcd",
         "limits": "",
+        "name": "dropoff",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object"
+      },
+      {
         "children": [
           {
-            "name": "tracking_number",
+            "description": "Optional parameter for non-integrated channel order. The tracking number assigned by the shipping carrier for item shipment.\t",
+            "key": "kwKRrPB",
             "limits": "",
+            "name": "tracking_number",
             "required": "False",
             "sample": "",
-            "type": "string",
-            "description": "Optional parameter for non-integrated channel order. The tracking number assigned by the shipping carrier for item shipment.\t",
-            "key": "kwKRrPB"
+            "type": "string"
           }
         ],
         "description": "Optional parameter when get_shipping_parameter returns \"non-integrated\" under \"info_needed\".\t",
-        "key": "bEyWNQT"
+        "key": "bEyWNQT",
+        "limits": "",
+        "name": "non_integrated",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "sample": "3dad66f43b8447d282ae6da36626c6b7",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "cKBGrBB"
+        "key": "cKBGrBB",
+        "name": "request_id",
+        "sample": "3dad66f43b8447d282ae6da36626c6b7",
+        "type": "string"
       },
       {
-        "sample": "error_auth",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "SFAiPDn"
+        "key": "SFAiPDn",
+        "name": "error",
+        "sample": "error_auth",
+        "type": "string"
       },
       {
-        "sample": "Invalid access_token.",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "nMHZexi"
+        "key": "nMHZexi",
+        "name": "message",
+        "sample": "Invalid access_token.",
+        "type": "string"
+      },
+      {
+        "name": "warning",
+        "type": "string"
       }
     ]
   },
@@ -1670,24 +1674,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/ship_order",
   "update_log_list": [
     {
-      "date": "2025-09-18",
-      "content": "Updated description to indicate the order_status logic of BR Seller Logistics channel (logistics_channel_id: 90021) and BR Instant Delivery channel (logistics_channel_id: 90026)"
-    },
-    {
-      "date": "2022-07-13",
-      "content": "update the pickup_time_id description"
-    },
-    {
-      "date": "2022-01-24",
-      "content": "update request parameters slug "
-    },
-    {
-      "date": "2022-01-20",
-      "content": "update dropoff slug for TW OK-SPX"
-    },
-    {
-      "date": "2021-12-08",
-      "content": "update the Request Example"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/logistics/ship_order",

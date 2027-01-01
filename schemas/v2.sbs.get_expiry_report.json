@@ -37,6 +37,11 @@
   "define": "Seller Center Expiry Report page data",
   "error_list": [
     {
+      "name": "INVALID_PARAM",
+      "description": "count must be greater than 0 and less than 40",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -546,7 +551,7 @@
     ]
   },
   "perm_mtime": 1747279277,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80505,
@@ -594,6 +599,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/sbs/get_expiry_report",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-05-15",
       "content": "New API"

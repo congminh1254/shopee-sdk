@@ -55,6 +55,11 @@
   },
   "error_list": [
     {
+      "name": "firstmile.shipment_pre_declare_permission",
+      "description": "The shop has no permission for first mile pre declare.",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -394,7 +399,7 @@
     ]
   },
   "perm_mtime": 1758275533,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80454,
@@ -447,6 +452,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/first_mile/get_courier_delivery_channel_list",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-10-30",
       "content": "add courier_code as response parameter"

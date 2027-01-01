@@ -99,6 +99,7 @@ export interface GetVideoUploadResultVideoInfo {
    * Video resolution, e.g., "1280x1280".
    */
   resolution?: string;
+  thumbnail_image_url?: string;
 }
 /**
  * GetVideoUploadResultResponseData sub-interface for GetVideoUploadResultResponse

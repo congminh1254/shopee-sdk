@@ -343,167 +343,171 @@
   "params": {
     "request_params": [
       {
-        "name": "offset",
+        "description": "Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.",
+        "key": "pWXBnBc",
         "limits": "",
+        "name": "offset",
         "required": "True",
         "sample": "0",
-        "type": "int64",
-        "description": "Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.",
-        "key": "pWXBnBc"
+        "type": "int64"
       },
       {
-        "name": "page_size",
+        "description": "the size of one page.Max=100",
+        "key": "EbyiCiz",
         "limits": [
           1,
           100
         ],
+        "name": "page_size",
         "required": "True",
         "sample": "10",
-        "type": "int64",
-        "description": "the size of one page.Max=100",
-        "key": "EbyiCiz"
+        "type": "int64"
       },
       {
-        "name": "update_time_from",
+        "description": " The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the item update time). The update_time_from field is the starting date range. ",
+        "key": "zpibwsb",
         "limits": "",
+        "name": "update_time_from",
         "required": "False",
         "sample": "1611311600",
-        "type": "timestamp",
-        "description": " The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the item update time). The update_time_from field is the starting date range. ",
-        "key": "zpibwsb"
+        "type": "timestamp"
       },
       {
-        "name": "update_time_to",
+        "description": "The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the item update time). The update_time_to field is the ending date range",
+        "key": "ExkJTSm",
         "limits": "",
+        "name": "update_time_to",
         "required": "False",
         "sample": "1611311631",
-        "type": "timestamp",
-        "description": "The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the item update time). The update_time_to field is the ending date range",
-        "key": "ExkJTSm"
+        "type": "timestamp"
       },
       {
-        "name": "item_status",
+        "description": "<p>NORMAL/BANNED/UNLIST/<b><font color=\"#c24f4a\">REVIEWING/SELLER_DELETE/SHOPEE_DELETE</font></b></p><p>If you want to search multiple status, please upload the url like this: item_status=NORMAL&amp;item_status=BANNED</p>",
+        "key": "DCaejsM",
         "limits": "",
+        "name": "item_status",
         "required": "True",
         "sample": [
           "NORMAL"
         ],
-        "type": "string[]",
-        "description": "<p>NORMAL/BANNED/UNLIST/<b><font color=\"#c24f4a\">REVIEWING/SELLER_DELETE/SHOPEE_DELETE</font></b></p><p>If you want to search multiple status, please upload the url like this: item_status=NORMAL&amp;item_status=BANNED</p>",
-        "key": "DCaejsM"
+        "type": "string[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "TJHjYep"
+        "key": "TJHjYep",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "mjHjbXy"
+        "key": "mjHjbXy",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": " Indicate waring details if hit waring. Empty if no waring happened.",
-        "key": "FXSzEHb"
-      },
-      {
-        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier for an API request for error tracking",
-        "key": "wFMAZan"
-      },
-      {
+        "key": "FXSzEHb",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking",
+        "key": "wFMAZan",
+        "name": "request_id",
+        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "list of item info with item_id/ item_status/ update_time",
-            "name": "item",
             "children": [
               {
-                "sample": "2500139861",
-                "type": "int64",
-                "name": "item_id",
                 "description": "Shopee's unique identifier for an item.",
-                "key": "zBNFYf"
+                "key": "zBNFYf",
+                "name": "item_id",
+                "sample": "2500139861",
+                "type": "int64"
               },
               {
-                "sample": "NORMAL",
-                "type": "string",
-                "name": "item_status",
                 "description": "<p>Enumerated type that defines the current status of the item. Applicable values: NORMAL,&nbsp;BANNED, UNLIST, <b><font color=\"#c24f4a\">REVIEWING, SELLER_DELETE, SHOPEE_DELETE</font></b>.<br /></p>",
-                "key": "StjaZFz"
+                "key": "StjaZFz",
+                "name": "item_status",
+                "sample": "NORMAL",
+                "type": "string"
               },
               {
-                "sample": "1608128470",
-                "type": "timestamp",
-                "name": "update_time",
                 "description": "The update time of item.",
-                "key": "xSmseGb"
+                "key": "xSmseGb",
+                "name": "update_time",
+                "sample": "1608128470",
+                "type": "timestamp"
               },
               {
-                "description": "",
-                "name": "tag",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "ZcdEXMC",
                 "children": [
                   {
                     "description": "<p>Indicate if the item is kit item.<br /></p>",
+                    "key": "PyWsbcB",
                     "name": "kit",
-                    "sample": "true",
-                    "type": "boolean",
                     "required": null,
-                    "key": "PyWsbcB"
+                    "sample": "true",
+                    "type": "boolean"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "ZcdEXMC",
+                "name": "tag",
+                "required": null,
+                "sample": "",
+                "type": "object"
               }
             ],
-            "key": "mKtiXBS"
+            "description": "list of item info with item_id/ item_status/ update_time",
+            "key": "mKtiXBS",
+            "name": "item",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "10",
-            "type": "int64",
-            "name": "total_count",
             "description": "total count of all items",
-            "key": "zEGxjb"
-          },
-          {
-            "sample": "true",
-            "type": "boolean",
-            "name": "has_next_page",
-            "description": "This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.",
-            "key": "yMGxZYP"
-          },
-          {
+            "key": "zEGxjb",
+            "name": "total_count",
             "sample": "10",
-            "type": "int64",
-            "name": "next_offset",
+            "type": "int64"
+          },
+          {
+            "description": "This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.",
+            "key": "yMGxZYP",
+            "name": "has_next_page",
+            "sample": "true",
+            "type": "boolean"
+          },
+          {
             "description": "if has_next_page is true, this value need set to next request.offset",
-            "key": "wHzWtJG"
+            "key": "wHzWtJG",
+            "name": "next_offset",
+            "sample": "10",
+            "type": "int64"
+          },
+          {
+            "name": "next",
+            "type": "string"
           }
         ],
-        "key": "EmCHNpF"
+        "description": "",
+        "key": "EmCHNpF",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1682591730,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 6,
@@ -561,6 +565,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_item_list",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2024-10-18",
       "content": "Add tag response parameter"
     },
@@ -574,10 +582,6 @@
     },
     {
       "date": "2021-09-17",
-      "content": "update request example"
-    },
-    {
-      "date": "2021-06-24",
       "content": "update request example"
     }
   ],

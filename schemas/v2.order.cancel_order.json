@@ -318,145 +318,145 @@
   "params": {
     "request_params": [
       {
-        "name": "order_sn",
+        "description": "Shopee's unique identifier for an order.",
+        "key": "BZNsbT",
         "limits": "",
+        "name": "order_sn",
         "required": "True",
         "sample": "201020SQQ5K2EP",
-        "key": "BZNsbT",
-        "type": "string",
-        "description": "Shopee's unique identifier for an order."
+        "type": "string"
       },
       {
-        "name": "cancel_reason",
+        "description": "<p>The reason seller want to cancel this order. Applicable values:&nbsp;</p><p>OUT_OF_STOCK</p><p>CUSTOMER_REQUEST</p><p>UNDELIVERABLE_AREA (Note: Only apply for TW and MY)</p><p>COD_NOT_SUPPORTED</p>",
+        "key": "CJrNKKk",
         "limits": "",
+        "name": "cancel_reason",
         "required": "True",
         "sample": "OUT_OF_STOCK",
-        "key": "CJrNKKk",
-        "type": "string",
-        "description": "<p>The reason seller want to cancel this order. Applicable values:&nbsp;</p><p>OUT_OF_STOCK</p><p>CUSTOMER_REQUEST</p><p>UNDELIVERABLE_AREA (Note: Only apply for TW and MY)</p><p>COD_NOT_SUPPORTED</p>"
+        "type": "string"
       },
       {
-        "name": "item_list",
-        "limits": "",
-        "required": "False",
-        "sample": "",
-        "key": "fEKpATZ",
-        "type": "object[]",
         "children": [
           {
-            "name": "item_id",
-            "limits": "",
-            "required": "True",
-            "sample": "",
+            "description": "Id of item. ",
             "key": "NZCbwsT",
-            "type": "int32",
-            "description": "Id of item. "
+            "limits": "",
+            "name": "item_id",
+            "required": "No",
+            "sample": "",
+            "type": "int32"
           },
           {
-            "name": "model_id",
-            "limits": "",
-            "required": "True",
-            "sample": "",
+            "description": "Id of the model that belongs to the same item.",
             "key": "EKskGen",
-            "type": "int64",
-            "description": "Id of the model that belongs to the same item."
+            "limits": "",
+            "name": "model_id",
+            "required": "No",
+            "sample": "",
+            "type": "int64"
           }
         ],
-        "description": "Required when cancel_reason is OUT_OF_STOCK. "
+        "description": "Required when cancel_reason is OUT_OF_STOCK. ",
+        "key": "fEKpATZ",
+        "limits": "",
+        "name": "item_list",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       },
       {
-        "description": "<p>The list of item models and quantities that the seller wants to partially cancel. This field should be provided when the seller intends to cancel only part of the order due to unavailable items while continuing to fulfill the remaining items.</p>",
-        "name": "partial_cancel_item_list",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "XrspzXh",
         "children": [
           {
             "description": "<p>The unique identifier of the item to be partially cancelled.</p>",
+            "key": "wYrHERW",
             "name": "item_id",
-            "sample": "1680783",
-            "type": "int64",
             "required": "True",
-            "key": "wYrHERW"
+            "sample": "1680783",
+            "type": "int64"
           },
           {
             "description": "<p>The unique identifier of the model to be partially cancelled.</p>",
+            "key": "rdMHGxZ",
             "name": "model_id",
-            "sample": "327890123",
-            "type": "int64",
             "required": "True",
-            "key": "rdMHGxZ"
+            "sample": "327890123",
+            "type": "int64"
           },
           {
             "description": "<p>The identify of order item. For items in one same bundle deal promotion, the order_item_id should share the same id, such as 1,2. For items not in bundle deal promotion, the order_item_id should be the same as item_id.</p>",
+            "key": "trMCWGk",
             "name": "order_item_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "trMCWGk"
+            "sample": "",
+            "type": "int64"
           },
           {
             "description": "<p>The identify of product promotion.It's required for add on deal and bundle deal items.<br />For items in one same add on deal or bundle deal promotion, the promotion_group_id should share the same id. For items not in add on deal or bundle deal promotion, the promotion_group_id should be 0. And the data is from promotion_group_id of v2,order.get_order_detail.</p>",
+            "key": "TaQKsnr",
             "name": "promotion_group_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "TaQKsnr"
+            "sample": "",
+            "type": "int64"
           },
           {
             "description": "<p>The quantity of the specified item model to be cancelled.</p>",
+            "key": "ddipjaN",
             "name": "model_quantity",
-            "sample": "2",
-            "type": "int64",
             "required": "True",
-            "key": "ddipjaN"
+            "sample": "2",
+            "type": "int64"
           }
-        ]
+        ],
+        "description": "<p>The list of item models and quantities that the seller wants to partially cancel. This field should be provided when the seller intends to cancel only part of the order due to unavailable items while continuing to fulfill the remaining items.</p>",
+        "key": "XrspzXh",
+        "name": "partial_cancel_item_list",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "2ead12d461c34e7c9275c42c2f70fa7d",
-        "type": "string",
-        "name": "request_id",
+        "description": "The identifier for an API request for error tracking.",
         "key": "YbxhsZj",
-        "description": "The identifier for an API request for error tracking."
+        "name": "request_id",
+        "sample": "2ead12d461c34e7c9275c42c2f70fa7d",
+        "type": "string"
       },
       {
-        "sample": "common.error_auth",
-        "type": "string",
-        "name": "error",
+        "description": "Indicate error type if hit error. Empty if no error happened.",
         "key": "saGWXKn",
-        "description": "Indicate error type if hit error. Empty if no error happened."
+        "name": "error",
+        "sample": "common.error_auth",
+        "type": "string"
       },
       {
-        "sample": " Invalid access_token.",
-        "type": "string",
-        "name": "message",
+        "description": "Indicate error details if hit error. Empty if no error happened.",
         "key": "jetyytt",
-        "description": "Indicate error details if hit error. Empty if no error happened."
+        "name": "message",
+        "sample": " Invalid access_token.",
+        "type": "string"
       },
       {
-        "name": "response",
-        "sample": "",
-        "key": "eiPHJDs",
-        "type": "object",
         "children": [
           {
-            "sample": "1603184533",
-            "type": "timestamp",
-            "name": "update_time",
+            "description": "<p>The time when the order is updated.</p>",
             "key": "DRJSGJn",
-            "description": "<p>The time when the order is updated.</p>"
+            "name": "update_time",
+            "sample": "1603184533",
+            "type": "timestamp"
           }
         ],
-        "description": "Detail informations you are querying."
+        "description": "Detail informations you are querying.",
+        "key": "eiPHJDs",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 7,
@@ -512,6 +512,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/cancel_order",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-05-22",
       "content": "Add partial_cancel_items_list request parameter"

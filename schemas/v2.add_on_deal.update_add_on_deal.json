@@ -408,171 +408,175 @@
   "params": {
     "request_params": [
       {
-        "name": "add_on_deal_id",
+        "description": "Shopee's unique identifier for an add on deal activity.",
+        "key": "fNmypyR",
         "limits": ">=1",
+        "name": "add_on_deal_id",
         "required": "True",
         "sample": "12069",
-        "type": "int",
-        "description": "Shopee's unique identifier for an add on deal activity.",
-        "key": "fNmypyR"
+        "type": "int"
       },
       {
-        "name": "start_time",
+        "description": "The time when bundle deal activity start.The start time must be 1 hour than current time.",
+        "key": "mjwTGZj",
         "limits": "",
+        "name": "start_time",
         "required": "False",
         "sample": "1656511212",
-        "type": "int",
-        "description": "The time when bundle deal activity start.The start time must be 1 hour than current time.",
-        "key": "mjwTGZj"
+        "type": "int"
       },
       {
-        "name": "end_time",
+        "description": "The time when bundle deal activity end. The end time must be later than start time.",
+        "key": "TGdaabn",
         "limits": "",
+        "name": "end_time",
         "required": "False",
         "sample": "1661868012",
-        "type": "int",
-        "description": "The time when bundle deal activity end. The end time must be later than start time.",
-        "key": "TGdaabn"
+        "type": "int"
       },
       {
-        "name": "purchase_min_spend",
+        "description": "The minimum purchase amount that needs to be met to buy the gift with min.Spend",
+        "key": "WeBMdHT",
         "limits": "",
+        "name": "purchase_min_spend",
         "required": "False",
         "sample": "0.0",
-        "type": "float",
-        "description": "The minimum purchase amount that needs to be met to buy the gift with min.Spend",
-        "key": "WeBMdHT"
+        "type": "float"
       },
       {
-        "name": "per_gift_num",
+        "description": "Number of gifts that buyers can get",
+        "key": "TGabCaH",
         "limits": "",
+        "name": "per_gift_num",
         "required": "False",
         "sample": "0",
-        "type": "int",
-        "description": "Number of gifts that buyers can get",
-        "key": "TGabCaH"
+        "type": "int"
       },
       {
-        "name": "promotion_purchase_limit",
+        "description": "Max. number of add-on products that a customer can purchase per order.",
+        "key": "TbGGkZx",
         "limits": "",
+        "name": "promotion_purchase_limit",
         "required": "False",
         "sample": "100",
-        "type": "int",
-        "description": "Max. number of add-on products that a customer can purchase per order.",
-        "key": "TbGGkZx"
+        "type": "int"
       },
       {
-        "name": "sub_item_priority",
+        "description": "The order of sub item",
+        "key": "YNEjHrm",
         "limits": "",
+        "name": "sub_item_priority",
         "required": "False",
         "sample": [
           100760424
         ],
-        "type": "int[]",
-        "description": "The order of sub item",
-        "key": "YNEjHrm"
+        "type": "int[]"
       },
       {
-        "name": "add_on_deal_name",
+        "description": "Title of the add on deal",
+        "key": "iEHSZah",
         "limits": "",
+        "name": "add_on_deal_name",
         "required": "False",
         "sample": "bundle deal test qweass",
-        "type": "string",
-        "description": "Title of the add on deal",
-        "key": "iEHSZah"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Error code",
-        "key": "wNsTAtD"
+        "key": "wNsTAtD",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "The description of error code",
-        "key": "zBEdyRD"
-      },
-      {
-        "sample": "a8a6c05ae225bef9e562c7b78a0b2677",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking",
-        "key": "aERkXpT"
-      },
-      {
+        "key": "zBEdyRD",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking",
+        "key": "aERkXpT",
+        "name": "request_id",
+        "sample": "a8a6c05ae225bef9e562c7b78a0b2677",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "1656601200",
-            "type": "int",
-            "name": "start_time",
             "description": "The time when add on deal activity start.",
-            "key": "aDEpiZs"
+            "key": "aDEpiZs",
+            "name": "start_time",
+            "sample": "1656601200",
+            "type": "int"
           },
           {
-            "sample": "1656604800",
-            "type": "int",
-            "name": "end_time",
             "description": "The time when add on deal activity end",
-            "key": "BJnYcNS"
+            "key": "BJnYcNS",
+            "name": "end_time",
+            "sample": "1656604800",
+            "type": "int"
           },
           {
-            "sample": "0",
-            "type": "int",
-            "name": "promotion_type",
             "description": "The type of add on deal：add on discount =0；gift with mini spend=1",
-            "key": "dNcwwGN"
-          },
-          {
-            "sample": "0.0",
-            "type": "float",
-            "name": "purchase_min_spend",
-            "description": "The minimum purchase amount that needs to be met to buy the gift with min.Spend",
-            "key": "tPyjCMp"
-          },
-          {
-            "sample": "12069",
-            "type": "int",
-            "name": "add_on_deal_id",
-            "description": "Shopee's unique identifier for an add on deal activity.",
-            "key": "YjzfEkb"
-          },
-          {
+            "key": "dNcwwGN",
+            "name": "promotion_type",
             "sample": "0",
-            "type": "int",
-            "name": "per_gift_num",
+            "type": "int"
+          },
+          {
+            "description": "The minimum purchase amount that needs to be met to buy the gift with min.Spend",
+            "key": "tPyjCMp",
+            "name": "purchase_min_spend",
+            "sample": "0.0",
+            "type": "float"
+          },
+          {
+            "description": "Shopee's unique identifier for an add on deal activity.",
+            "key": "YjzfEkb",
+            "name": "add_on_deal_id",
+            "sample": "12069",
+            "type": "int"
+          },
+          {
             "description": "Number of gifts that buyers can get",
-            "key": "ZRkdhGi"
+            "key": "ZRkdhGi",
+            "name": "per_gift_num",
+            "sample": "0",
+            "type": "int"
           },
           {
-            "sample": "100",
-            "type": "int",
-            "name": "promotion_purchase_limit",
             "description": "Max. number of add-on products that a customer can purchase per order.",
-            "key": "JZwGDxK"
+            "key": "JZwGDxK",
+            "name": "promotion_purchase_limit",
+            "sample": "100",
+            "type": "int"
           },
           {
-            "sample": "bundle deal test qweass",
-            "type": "string",
-            "name": "add_on_deal_name",
             "description": "Title of the add on deal",
-            "key": "yxEeWFf"
+            "key": "yxEeWFf",
+            "name": "add_on_deal_name",
+            "sample": "bundle deal test qweass",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "number"
           }
         ],
-        "key": "apFhCkh"
+        "description": "",
+        "key": "apFhCkh",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621250650,
-  "perm_operator": "jianwen.zhong@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80288,
@@ -620,6 +624,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/add_on_deal/update_add_on_deal",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-07-26",
       "content": "Add Error Example information"

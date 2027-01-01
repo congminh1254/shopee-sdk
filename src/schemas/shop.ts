@@ -104,6 +104,8 @@ export interface GetBrShopOnboardingInfoBillingAddress {
    * Neighborhood of the billing address.
    */
   neighborhood?: string;
+  name?: string;
+  phone?: string;
 }
 /**
  * GetBrShopOnboardingInfoResponseData sub-interface for GetBrShopOnboardingInfoResponse
@@ -226,6 +228,16 @@ export type GetProfileResponse = FetchResponse<GetProfileResponseData>;
  */
 export type GetShopHolidayModeRequest = Record<string, never>;
 /**
+ * GetShopHolidayModePartialQuota sub-interface for GetShopHolidayModeResponseData
+ */
+export interface GetShopHolidayModePartialQuota {
+  annual_limit?: number;
+  available_days?: number;
+  reserved_days?: number;
+  used_days?: number;
+  year?: number;
+}
+/**
  * GetShopHolidayModeResponseData sub-interface for GetShopHolidayModeResponse
  */
 export interface GetShopHolidayModeResponseData {
@@ -257,6 +269,8 @@ export interface GetShopHolidayModeResponseData {
    * Debug message.
    */
   debug_msg?: string;
+  partial_quota?: GetShopHolidayModePartialQuota;
+  partial_vacation_available?: boolean;
 }
 /**
  * Response payload for get_shop_holiday_mode
@@ -435,6 +449,7 @@ export interface GetShopNotificationData {
    * Some notification may be attached with URL, it will redirect to seller center
    */
   url?: string;
+  notification_id?: number;
 }
 /**
  * Response data payload for get_shop_notification
@@ -444,7 +459,7 @@ export interface GetShopNotificationResponseData {
    * Last notification_id returned in the page
    */
   cursor?: number;
-  data?: GetShopNotificationData;
+  data?: GetShopNotificationData[];
 }
 /**
  * Response payload for get_shop_notification

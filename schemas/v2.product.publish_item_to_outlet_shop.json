@@ -264,252 +264,252 @@
     "request_params": [
       {
         "description": "<p>The item ID of the product in the Mart shop to be published to the outlet shop.</p><p>\n\n</p>",
+        "key": "KDsfyGQ",
         "name": "mart_item_id",
-        "sample": "",
-        "type": "int64",
         "required": "True",
-        "key": "KDsfyGQ"
+        "sample": "",
+        "type": "int64"
       },
       {
         "description": "<p>The shop ID of the outlet shop where the product will be published.</p><p>\n\n</p><p><br /></p><p>\n\n</p><p><br /></p>",
+        "key": "hGffjGm",
         "name": "outlet_shop_id",
-        "sample": "",
-        "type": "int64",
         "required": "True",
-        "key": "hGffjGm"
+        "sample": "",
+        "type": "int64"
       },
       {
-        "description": "<p>Configuration details for publishing the product to the outlet shop, including model mapping, pricing, stock, logistics, and purchase limits.</p>",
-        "name": "publish_item",
-        "sample": "",
-        "type": "object",
-        "required": "True",
-        "key": "rJbWTYr",
         "children": [
           {
             "description": "",
+            "key": "xtEFpTj",
             "name": "outlet_item_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "xtEFpTj"
+            "sample": "",
+            "type": "int64"
           },
           {
-            "description": "<p>A list of models to be published to the outlet shop, mapped from the corresponding Mart shop models.</p><p>\n\n</p><p><br /></p>",
-            "name": "model",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "ddzwbDB",
             "children": [
               {
                 "description": "<p>The model ID in the Mart shop that this outlet model is associated with.</p><p>model_id=0 for items with only the default model(no variations)<br /><br /></p>",
+                "key": "ppCcFRi",
                 "name": "relate_mart_model_id",
-                "sample": "",
-                "type": "int64",
                 "required": "True",
-                "key": "ppCcFRi"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>The status of model.</p>",
+                "key": "QNAFiTh",
                 "name": "model_status",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "QNAFiTh"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The original price of the model.</p>",
+                "key": "sWGsNaQ",
                 "name": "original_price",
-                "sample": "",
-                "type": "float",
                 "required": "False",
-                "key": "sWGsNaQ"
+                "sample": "",
+                "type": "float"
               },
               {
-                "description": "<p>Stock information for the model, set in outlet sku level.</p>",
-                "name": "seller_stock",
-                "sample": "",
-                "type": "object[]",
-                "required": "False",
-                "key": "QEmNTbQ",
                 "children": [
                   {
                     "description": "<p>The location ID where the stock is stored.</p><p>\n\n</p><p><br /></p>",
+                    "key": "drcBQKt",
                     "name": "location_id",
-                    "sample": "",
-                    "type": "string",
                     "required": "False",
-                    "key": "drcBQKt"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The available stock quantity for the model.</p><p>\n\n</p><p><br /></p>",
+                    "key": "snPxrSr",
                     "name": "stock",
-                    "sample": "",
-                    "type": "int32",
                     "required": "True",
-                    "key": "snPxrSr"
+                    "sample": "",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>Stock information for the model, set in outlet sku level.</p>",
+                "key": "QEmNTbQ",
+                "name": "seller_stock",
+                "required": "False",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "description": "<p>set in outlet sku level</p>",
-                "name": "pre_order",
-                "sample": "",
-                "type": "object",
-                "required": "False",
-                "key": "cMWtphW",
                 "children": [
                   {
                     "description": "<p>Indicates whether the model is sold as a pre-order item.</p>",
+                    "key": "izNTnBj",
                     "name": "is_pre_order",
-                    "sample": "",
-                    "type": "boolean",
                     "required": "True",
-                    "key": "izNTnBj"
+                    "sample": "",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>The number of days required to ship the item after an order is placed.</p>",
+                    "key": "YExHQmQ",
                     "name": "days_to_ship",
-                    "sample": "",
-                    "type": "int32",
                     "required": "False",
-                    "key": "YExHQmQ"
+                    "sample": "",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>set in outlet sku level</p>",
+                "key": "cMWtphW",
+                "name": "pre_order",
+                "required": "False",
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>A list of models to be published to the outlet shop, mapped from the corresponding Mart shop models.</p><p>\n\n</p><p><br /></p>",
+            "key": "ddzwbDB",
+            "name": "model",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Logistic channel setting; can set for each outlet shop.<br /></p>",
-            "name": "logistic_info",
-            "sample": "",
-            "type": "object[]",
-            "required": "False",
-            "key": "yfERThE",
             "children": [
               {
                 "description": "<p>The logistics channel ID used for shipping the item.</p><p>\n\n</p><p><br /></p>",
+                "key": "DPwSnih",
                 "name": "logistic_id",
-                "sample": "",
-                "type": "int64",
                 "required": "True",
-                "key": "DPwSnih"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Indicates whether the logistics channel is enabled for the item.</p><p>\n\n</p><p><br /></p>",
+                "key": "cazRPWn",
                 "name": "enabled",
-                "sample": "",
-                "type": "boolean",
                 "required": "True",
-                "key": "cazRPWn"
+                "sample": "",
+                "type": "boolean"
               },
               {
                 "description": "<p>The shipping fee charged to the buyer for this logistics channel.</p><p>\n\n</p><p><br /></p>",
+                "key": "ZCYBCeX",
                 "name": "shipping_fee",
-                "sample": "",
-                "type": "float",
                 "required": "False",
-                "key": "ZCYBCeX"
+                "sample": "",
+                "type": "float"
               },
               {
                 "description": "<p>The parcel size ID used to calculate shipping fees.&nbsp;</p><p>\n\n</p><p><br /></p>",
+                "key": "DizEHDM",
                 "name": "size_id",
-                "sample": "",
-                "type": "int64",
                 "required": "False",
-                "key": "DizEHDM"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Indicates whether free shipping is applied for this logistics channel.</p>",
+                "key": "ZscdiTY",
                 "name": "is_free",
-                "sample": "",
-                "type": "boolean",
                 "required": "False",
-                "key": "ZscdiTY"
+                "sample": "",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "<p>Logistic channel setting; can set for each outlet shop.<br /></p>",
+            "key": "yfERThE",
+            "name": "logistic_info",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Purchase quantity limits applied to the item in the outlet shop.</p>",
-            "name": "purchase_limit_info",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "ZsZyixR",
             "children": [
               {
                 "description": "<p>The minimum quantity that a buyer is allowed to purchase per order.</p><p>\n\n</p><p><br /></p>",
+                "key": "dHAhcJp",
                 "name": "min_purchase_limit",
-                "sample": "",
-                "type": "int32",
                 "required": "True",
-                "key": "dHAhcJp"
+                "sample": "",
+                "type": "int32"
               },
               {
-                "description": "<p>The maximum purchase quantity configuration for the item.</p><p>\n\n</p><p><br /></p>",
-                "name": "max_purchase_limit",
-                "sample": "",
-                "type": "object",
-                "required": "True",
-                "key": "tFNxQnR",
                 "children": [
                   {
                     "description": "<p>The maximum quantity that a buyer is allowed to purchase per order.</p>",
+                    "key": "BkReWTb",
                     "name": "purchase_limit",
-                    "sample": "",
-                    "type": "int32",
                     "required": "True",
-                    "key": "BkReWTb"
+                    "sample": "",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>The maximum purchase quantity configuration for the item.</p><p>\n\n</p><p><br /></p>",
+                "key": "tFNxQnR",
+                "name": "max_purchase_limit",
+                "required": "True",
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>Purchase quantity limits applied to the item in the outlet shop.</p>",
+            "key": "ZsZyixR",
+            "name": "purchase_limit_info",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>Configuration details for publishing the product to the outlet shop, including model mapping, pricing, stock, logistics, and purchase limits.</p>",
+        "key": "rJbWTYr",
+        "name": "publish_item",
+        "required": "True",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "name": "message",
-        "type": "string",
-        "sample": "",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
-        "key": "TCXcxYR"
+        "key": "TCXcxYR",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Warning message.</p>",
+        "key": "wfcaYNx",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "wfcaYNx"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "wwBSbTS",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "wwBSbTS"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "YimQsTz",
         "children": [
           {
             "description": "<p>The outlet item ID.</p>",
+            "key": "FsxYWF",
             "name": "item_id",
-            "sample": "",
-            "type": "int64",
             "required": null,
-            "key": "FsxYWF"
+            "sample": "",
+            "type": "int64"
           }
-        ]
+        ],
+        "description": "",
+        "key": "YimQsTz",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
@@ -617,12 +617,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/publish_item_to_outlet_shop",
   "update_log_list": [
     {
-      "date": "2025-12-26",
-      "content": "add \"purchase limit info\" request field"
-    },
-    {
-      "date": "2025-05-15",
-      "content": "New API"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/publish_item_to_outlet_shop",

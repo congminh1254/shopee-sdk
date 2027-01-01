@@ -414,6 +414,7 @@ describe("SbsManager (Generated Tests)", () => {
                     shop_model_id: "test_string",
                   },
                 ],
+                nomination_type: "test_string",
               },
             ],
           },

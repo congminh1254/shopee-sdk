@@ -23,6 +23,52 @@ describe("OrderManager (Generated Tests)", () => {
     manager = new OrderManager(mockConfig);
   });
 
+  describe("batchGetNewOrdersnFromOldOrdersn", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        order_list: ["test_string"],
+      };
+      const exampleResponse = {
+        success_list: [
+          {
+            old_order_sn: "test_string",
+            new_order_sn: "test_string",
+            reason: "test_string",
+          },
+        ],
+        fail_list: [
+          {
+            order_sn: "test_string",
+            reason: "test_string",
+            failure_reason: "test_string",
+          },
+        ],
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.batchGetNewOrdersnFromOldOrdersn(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(
+        mockConfig,
+        "/order/batch_get_new_ordersn_from_old_ordersn",
+        {
+          method: "POST",
+          auth: true,
+          body: exampleRequest,
+        }
+      );
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("cancelOrder", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
@@ -78,10 +124,12 @@ describe("OrderManager (Generated Tests)", () => {
           },
         ],
       };
-      const exampleResponse = {
-        request_id: 123,
-        file_link: "test_string",
-      };
+      const exampleResponse = [
+        {
+          request_id: 123,
+          file_link: "test_string",
+        },
+      ];
 
       mockFetch.mockResolvedValueOnce({
         request_id: "test-request-id",
@@ -195,8 +243,13 @@ describe("OrderManager (Generated Tests)", () => {
             request_id: 123,
             fail_error: "test_string",
             fail_message: "test_string",
+            download_part: 123,
+            file_name: "test_string",
+            is_split: true,
+            status: "test_string",
           },
         ],
+        timestamp: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -319,6 +372,7 @@ describe("OrderManager (Generated Tests)", () => {
             next_cursor: "20",
           },
         ],
+        next_cursor: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -371,6 +425,8 @@ describe("OrderManager (Generated Tests)", () => {
                 detailed_address: "GieŁdowa 4b",
                 additional_info: "PIĄTE PIĘTRO",
                 full_address: "GieŁdowa 4b, Łęki, 17200, PIĄTE PIĘTRO",
+                barangay: "test_string",
+                district: "test_string",
               },
               company_head_office: "yes",
               company_name: "Michal Orwinski S.C.",
@@ -390,6 +446,8 @@ describe("OrderManager (Generated Tests)", () => {
                 company_detailed_address: "GieŁdowa 4b",
                 company_additional_info: "PIĄTE PIĘTRO",
                 company_full_address: "GieŁdowa 4b, Łęki, 17200, PIĄTE PIĘTRO",
+                company_barangay: "test_string",
+                company_province: "test_string",
               },
               household_address_breakdown: {
                 household_region: "test_string",
@@ -405,6 +463,8 @@ describe("OrderManager (Generated Tests)", () => {
                 household_full_address: "test_string",
               },
               national_id: "test_string",
+              title: "test_string",
+              company_phone_number: "test_string",
             },
             error: "order not found",
             is_requested: false,
@@ -490,8 +550,11 @@ describe("OrderManager (Generated Tests)", () => {
             request_id: 123,
             file_name: "test.xlsx",
             status: "Available",
+            is_split: true,
+            download_part: 123,
           },
         ],
+        timestamp: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -596,7 +659,7 @@ describe("OrderManager (Generated Tests)", () => {
                 image_info: {
                   image_url: "test_string",
                 },
-                product_location_id: "test_string",
+                product_location_id: ["test_string"],
                 is_prescription_item: true,
                 error_in_fetching_is_prescription_item: true,
                 consultation_id: "test_string",
@@ -614,6 +677,15 @@ describe("OrderManager (Generated Tests)", () => {
                 return_requested_qty: 123,
                 returned_qty: 123,
                 imei_list: ["test_string"],
+                item_replaced_info: {
+                  original_item_id: 2600144043,
+                  original_item_name: "backpack",
+                  original_item_sku: "sku",
+                  original_model_id: 3000000001,
+                  original_model_name: "Red",
+                  original_model_sku: "model_sku",
+                  original_model_quantity_purchased: 1,
+                },
               },
             ],
             pay_time: 1607930885,
@@ -649,6 +721,7 @@ describe("OrderManager (Generated Tests)", () => {
                 virtual_contact_number: "0928000886",
                 package_query_number: "66668888",
                 sorting_group: "North",
+                parcel_chargeable_weight_gram: 123,
               },
             ],
             invoice_data: {
@@ -694,6 +767,15 @@ describe("OrderManager (Generated Tests)", () => {
             can_partial_cancel_order: false,
             buyer_preference_for_partial_cancellation: 1,
             affiliate_sample_type: 1,
+            is_modifying: true,
+            item_replacement_enabled: true,
+            old_order_sn: "2404098R48U37G",
+          },
+        ],
+        fail_list: [
+          {
+            order_sn: "2404098R48U37G",
+            failed_reason: "the order has been replaced by order_sn 2404098R48U37H",
           },
         ],
       };
@@ -827,6 +909,13 @@ describe("OrderManager (Generated Tests)", () => {
                 prescription_check_status: 123,
                 prescription_reject_reason: "test_string",
                 imei_list: ["test_string"],
+                item_replaced_info: {
+                  original_item_id: 2200149592,
+                  original_item_sku: "SKU-ORIGINAL-001",
+                  original_model_id: 3500241100,
+                  original_model_sku: "SKU-ORIGINAL-001-RED",
+                  original_model_quantity: 1,
+                },
               },
             ],
             recipient_address: {
@@ -884,6 +973,7 @@ describe("OrderManager (Generated Tests)", () => {
             },
             latest_pickup_time_change_source: "seller",
             pickup_time: 1772276400,
+            item_replacement_enabled: true,
           },
         ],
       };
@@ -1101,6 +1191,56 @@ describe("OrderManager (Generated Tests)", () => {
     });
   });
 
+  describe("modifyOrder", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        order_sn: "test_string",
+        partial_cancel_item_list: [
+          {
+            item_id: 123,
+            model_id: 123,
+            order_item_id: 123,
+            promotion_group_id: 123,
+          },
+        ],
+        replace_item_list: [
+          {
+            item_id: 123,
+            model_id: 123,
+            order_item_id: 123,
+            promotion_group_id: 123,
+            replacement_item_id: 123,
+            replacement_model_id: 123,
+            replacement_quantity: 123,
+          },
+        ],
+      };
+      const exampleResponse = {
+        update_time: 123,
+        is_modifying: true,
+        new_order_sn: "test_string",
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.modifyOrder(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/order/modify_order", {
+        method: "POST",
+        auth: true,
+        body: exampleRequest,
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("searchPackageList", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
@@ -1143,6 +1283,7 @@ describe("OrderManager (Generated Tests)", () => {
         sort: {
           sort_type: 1,
           is_asc: false,
+          ascending: true,
         },
       };
 

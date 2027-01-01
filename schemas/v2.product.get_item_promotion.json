@@ -395,189 +395,193 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id_list",
+        "description": "Item ID list, can send 1 to 50 items.",
+        "key": "BnQnyik",
         "limits": "",
+        "name": "item_id_list",
         "required": "True",
         "sample": "13233406680,17924576533",
-        "type": "int64[]",
-        "description": "Item ID list, can send 1 to 50 items.",
-        "key": "BnQnyik"
+        "type": "int64[]"
       }
     ],
     "response_params": [
       {
-        "sample": " product.error_param",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "FrcWRpB"
+        "key": "FrcWRpB",
+        "name": "error",
+        "sample": " product.error_param",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "CmKkkjr"
+        "key": "CmKkkjr",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Waring message.",
-        "key": "kpRGPna"
+        "key": "kpRGPna",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "eKjHmRm"
+        "key": "eKjHmRm",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Success item promotion info.",
-            "name": "success_list",
             "children": [
               {
-                "sample": "",
-                "type": "int",
-                "name": "item_id",
                 "description": "The identity of product item.",
-                "key": "JTmQaca"
+                "key": "JTmQaca",
+                "name": "item_id",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "Item promotion info list",
-                "name": "promotion",
                 "children": [
                   {
-                    "sample": "Campaign",
-                    "type": "string",
-                    "name": "promotion_type",
                     "description": "Promotion type, Applicable values: See Data Definition- PromotionType.",
-                    "key": "fmzPFck"
+                    "key": "fmzPFck",
+                    "name": "promotion_type",
+                    "sample": "Campaign",
+                    "type": "string"
                   },
                   {
-                    "sample": "",
-                    "type": "uint64",
-                    "name": "promotion_id",
                     "description": "The identity of item promotion.",
-                    "key": "rrymGFA"
+                    "key": "rrymGFA",
+                    "name": "promotion_id",
+                    "sample": "",
+                    "type": "uint64"
                   },
                   {
-                    "sample": "",
-                    "type": "int64",
-                    "name": "model_id",
                     "description": "The identity of product model.",
-                    "key": "zbRJpNS"
+                    "key": "zbRJpNS",
+                    "name": "model_id",
+                    "sample": "",
+                    "type": "int64"
                   },
                   {
-                    "sample": "",
-                    "type": "timestamp",
-                    "name": "start_time",
                     "description": "Promotion start tiem.",
-                    "key": "wMNGaGC"
+                    "key": "wMNGaGC",
+                    "name": "start_time",
+                    "sample": "",
+                    "type": "timestamp"
                   },
                   {
-                    "sample": "",
-                    "type": "timestamp",
-                    "name": "end_time",
                     "description": "Promotion end item.",
-                    "key": "hYrwQaB"
+                    "key": "hYrwQaB",
+                    "name": "end_time",
+                    "sample": "",
+                    "type": "timestamp"
                   },
                   {
-                    "sample": "",
-                    "type": "object[]",
-                    "description": "Promotion price info.",
-                    "name": "promotion_price_info",
                     "children": [
                       {
-                        "sample": "",
-                        "type": "float",
-                        "name": "promotion_price",
                         "description": "Promotion price.",
-                        "key": "yNneDBW"
+                        "key": "yNneDBW",
+                        "name": "promotion_price",
+                        "sample": "",
+                        "type": "float"
                       }
                     ],
-                    "key": "SSeamGQ"
+                    "description": "Promotion price info.",
+                    "key": "SSeamGQ",
+                    "name": "promotion_price_info",
+                    "sample": "",
+                    "type": "object[]"
                   },
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "promotion_staging",
                     "description": "Could be ongoing/upcoming",
-                    "key": "ZYCbFZj"
+                    "key": "ZYCbFZj",
+                    "name": "promotion_staging",
+                    "sample": "",
+                    "type": "string"
                   },
                   {
-                    "description": "<p>new promotion stock<br /></p>",
-                    "name": "promotion_stock_info_v2",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "ctFdhWa",
                     "children": [
                       {
                         "description": "<p>stock summary info<br /></p>",
+                        "key": "WAdzkbR",
                         "name": "summary_info",
-                        "sample": "",
-                        "type": "object",
                         "required": null,
-                        "key": "WAdzkbR"
+                        "sample": "",
+                        "type": "object"
                       },
                       {
                         "description": "<p>Total Stock reserved for promotion<br /></p>",
+                        "key": "dSczGSS",
                         "name": "total_reserved_stock",
-                        "sample": "10",
-                        "type": "int32",
                         "required": null,
-                        "key": "dSczGSS"
+                        "sample": "10",
+                        "type": "int32"
                       }
-                    ]
+                    ],
+                    "description": "<p>new promotion stock<br /></p>",
+                    "key": "ctFdhWa",
+                    "name": "promotion_stock_info_v2",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   }
                 ],
-                "key": "XXxdHhs"
+                "description": "Item promotion info list",
+                "key": "XXxdHhs",
+                "name": "promotion",
+                "sample": "",
+                "type": "object[]"
               }
             ],
-            "key": "YtxiwD"
+            "description": "Success item promotion info.",
+            "key": "YtxiwD",
+            "name": "success_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Fail item promotion info.",
-            "name": "failure_list",
             "children": [
               {
-                "sample": "",
-                "type": "int64",
-                "name": "item_id",
                 "description": "The identity of item.",
-                "key": "NGJpin"
+                "key": "NGJpin",
+                "name": "item_id",
+                "sample": "",
+                "type": "int64"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "failed_reason",
                 "description": "Fail reason.",
-                "key": "zRrtCac"
+                "key": "zRrtCac",
+                "name": "failed_reason",
+                "sample": "",
+                "type": "string"
               }
             ],
-            "key": "xQaJwTm"
+            "description": "Fail item promotion info.",
+            "key": "xQaJwTm",
+            "name": "failure_list",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "WCynjsW"
+        "description": "",
+        "key": "WCynjsW",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591753,
-  "perm_operator": "guanlin.ma@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 25,
@@ -682,6 +686,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_item_promotion",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-07-31",
       "content": "promotion_id type change to  uint64"

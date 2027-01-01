@@ -37,6 +37,11 @@
   "define": "Use this api to get shop discount activity list",
   "error_list": [
     {
+      "name": "1074",
+      "description": "json: cannot unmarshal number into Go struct field OpenGetDiscountListRequest.page_no of type string",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -278,145 +283,145 @@
   "params": {
     "request_params": [
       {
-        "name": "discount_status",
+        "description": "The status filter for retriveing discount list. Available value: upcoming/ongoing/expired/all.",
+        "key": "xsajKXT",
         "limits": "",
+        "name": "discount_status",
         "required": "True",
         "sample": "ongoing",
-        "type": "string",
-        "description": "The status filter for retriveing discount list. Available value: upcoming/ongoing/expired/all.",
-        "key": "xsajKXT"
+        "type": "string"
       },
       {
-        "name": "page_no",
-        "limits": "",
-        "required": "True",
-        "sample": "1",
-        "type": "int",
         "description": "<p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.</p>",
-        "key": "njtBbXf"
+        "key": "njtBbXf",
+        "limits": "",
+        "name": "page_no",
+        "required": "No",
+        "sample": "1",
+        "type": "int"
       },
       {
-        "name": "page_size",
-        "limits": "",
-        "required": "True",
-        "sample": "100",
-        "type": "int",
         "description": "If many items are available to retrieve, you may need to call GetDiscountsList multiple times to retrieve all the data. Each result set is returned as a page of entries. Use the Pagination filters to control the maximum number of entries (<= 100) to retrieve per page (i.e., per call), the offset number to start next call. This integer value is used to specify the maximum number of entries to return in a single \"page\" of data.",
-        "key": "BmESbTa"
+        "key": "BmESbTa",
+        "limits": "",
+        "name": "page_size",
+        "required": "No",
+        "sample": "100",
+        "type": "int"
       },
       {
-        "name": "update_time_from",
+        "description": "The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the discount update time). The maximum date range that may be specified with the update_time_from and update_time_to fields is 30 days.",
+        "key": "aTzPzXi",
         "limits": "",
+        "name": "update_time_from",
         "required": "False",
         "sample": "1643860467",
-        "type": "timestamp",
-        "description": "The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the discount update time). The maximum date range that may be specified with the update_time_from and update_time_to fields is 30 days.",
-        "key": "aTzPzXi"
+        "type": "timestamp"
       },
       {
-        "name": "update_time_to",
+        "description": "The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the discount update time). The maximum date range that may be specified with the update_time_from and update_time_to fields is 30 days.",
+        "key": "scaFWTx",
         "limits": "",
+        "name": "update_time_to",
         "required": "False",
         "sample": "1646020467",
-        "type": "timestamp",
-        "description": "The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the discount update time). The maximum date range that may be specified with the update_time_from and update_time_to fields is 30 days.",
-        "key": "scaFWTx"
+        "type": "timestamp"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "jxFSbEd"
+        "key": "jxFSbEd",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "tfNFDDs"
-      },
-      {
-        "sample": "da6b348a4a5e4162b885ecc73c85297f",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "wFjFFrB"
-      },
-      {
+        "key": "tfNFDDs",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "Detail informations you are querying.",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "wFjFFrB",
+        "name": "request_id",
+        "sample": "da6b348a4a5e4162b885ecc73c85297f",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "The discounts created in this shop.",
-            "name": "discount_list",
             "children": [
               {
-                "sample": "ongoing",
-                "type": "string",
-                "name": "status",
                 "description": "The status of discount.",
-                "key": "kMJTpxm"
+                "key": "kMJTpxm",
+                "name": "status",
+                "sample": "ongoing",
+                "type": "string"
               },
               {
-                "sample": "testqwert001",
-                "type": "string",
-                "name": "discount_name",
                 "description": "Title of the discount.",
-                "key": "WfyJXYE"
+                "key": "WfyJXYE",
+                "name": "discount_name",
+                "sample": "testqwert001",
+                "type": "string"
               },
               {
-                "sample": "1644910200",
-                "type": "timestamp",
-                "name": "start_time",
                 "description": "The time when discount activity start.",
-                "key": "JhHxnyc"
+                "key": "JhHxnyc",
+                "name": "start_time",
+                "sample": "1644910200",
+                "type": "timestamp"
               },
               {
-                "sample": "1645864200",
-                "type": "timestamp",
-                "name": "end_time",
                 "description": "The time when discount activity end.",
-                "key": "cXBEzCG"
+                "key": "cXBEzCG",
+                "name": "end_time",
+                "sample": "1645864200",
+                "type": "timestamp"
               },
               {
-                "sample": "665270257590299",
-                "type": "int",
-                "name": "discount_id",
                 "description": "Shopee's unique identifier for a discount activity.",
-                "key": "AEXfepK"
+                "key": "AEXfepK",
+                "name": "discount_id",
+                "sample": "665270257590299",
+                "type": "int"
               },
               {
-                "sample": "0",
-                "type": "int",
-                "name": "source",
                 "description": "Source of the discount. 7: live stream, 1: admin, 0: others",
-                "key": "neWiEHh"
+                "key": "neWiEHh",
+                "name": "source",
+                "sample": "0",
+                "type": "int"
               }
             ],
-            "key": "MyhHPCJ"
+            "description": "The discounts created in this shop.",
+            "key": "MyhHPCJ",
+            "name": "discount_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.<br /></p>",
+            "key": "sWJYMXQ",
             "name": "more",
-            "sample": "false",
-            "type": "boolean",
             "required": null,
-            "key": "sWJYMXQ"
+            "sample": "false",
+            "type": "boolean"
           }
         ],
-        "key": "YkJDsQs"
+        "description": "Detail informations you are querying.",
+        "key": "YkJDsQs",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80150,
@@ -478,6 +483,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/discount/get_discount_list",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-07-19",
       "content": "Add Error Example information"

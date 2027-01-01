@@ -142,23 +142,23 @@
       "solution": null
     },
     {
-      "name": "error_param",
-      "description": "The information you queried is not found.",
-      "solution": null
-    },
-    {
       "name": "common.error_not_found",
       "description": "The information you queried is not found.",
       "solution": null
     },
     {
-      "name": "common.error_param",
-      "description": "The Wrong parameters, detail: {msg}.",
+      "name": "error_param",
+      "description": "The information you queried is not found.",
       "solution": null
     },
     {
       "name": "error_param",
       "description": "Wrong parameters, detail: {msg}.",
+      "solution": null
+    },
+    {
+      "name": "common.error_param",
+      "description": "The Wrong parameters, detail: {msg}.",
       "solution": null
     },
     {
@@ -373,104 +373,108 @@
   "params": {
     "request_params": [
       {
-        "name": "follow_prize_name",
+        "description": "<p>The name of the follow prize,The follow prize name length max limit is 20.<br /></p>",
+        "key": "tXZAieS",
         "limits": "",
+        "name": "follow_prize_name",
         "required": "False",
         "sample": "shop_follow_prize",
-        "type": "string",
-        "description": "<p>The name of the follow prize,The follow prize name length max limit is 20.<br /></p>",
-        "key": "tXZAieS"
+        "type": "string"
       },
       {
-        "name": "campaign_id",
+        "description": "<p>The unique identifier for the created follow prize.<br /></p>",
+        "key": "HFCDzPA",
         "limits": "",
+        "name": "campaign_id",
         "required": "True",
         "sample": "123344",
-        "type": "int32",
-        "description": "<p>The unique identifier for the created follow prize.<br /></p>",
-        "key": "HFCDzPA"
+        "type": "int32"
       },
       {
-        "name": "start_time",
+        "description": "<p>The timing from when the follow prize is valid,the start time later than the current time.If the start time and end time passed in by the seller overlap with other upcoming/ongoing activities, it will prompt \"Another Follow Prize voucher already exists during this time period, please set another period.\"<br /></p>",
+        "key": "rSSbizW",
         "limits": "",
+        "name": "start_time",
         "required": "False",
         "sample": "1655341211",
-        "type": "timestamp",
-        "description": "<p>The timing from when the follow prize is valid,the start time later than the current time.If the start time and end time passed in by the seller overlap with other upcoming/ongoing activities, it will prompt \"Another Follow Prize voucher already exists during this time period, please set another period.\"<br /></p>",
-        "key": "rSSbizW"
+        "type": "timestamp"
       },
       {
-        "name": "end_time",
+        "description": "<p>The timing until when the follow prize is still valid,the end time must be greater than the start time by at least 1 day and end time cannot exceed 3 months after start time.If the start time and end time passed in by the seller overlap with other upcoming/ongoing activities, it will prompt \"Another Follow Prize voucher already exists during this time period, please set another period.\"<br /></p>",
+        "key": "wkkKjWC",
         "limits": "",
+        "name": "end_time",
         "required": "False",
         "sample": "1657760411",
-        "type": "timestamp",
-        "description": "<p>The timing until when the follow prize is still valid,the end time must be greater than the start time by at least 1 day and end time cannot exceed 3 months after start time.If the start time and end time passed in by the seller overlap with other upcoming/ongoing activities, it will prompt \"Another Follow Prize voucher already exists during this time period, please set another period.\"<br /></p>",
-        "key": "wkkKjWC"
+        "type": "timestamp"
       },
       {
-        "name": "usage_quantity",
+        "description": "<p>Please enter a value between 1 and 200000.</p>",
+        "key": "BKyGGEH",
         "limits": "",
+        "name": "usage_quantity",
         "required": "False",
         "sample": "2000",
-        "type": "int32",
-        "description": "<p>Please enter a value between 1 and 200000.</p>",
-        "key": "BKyGGEH"
+        "type": "int32"
       },
       {
-        "name": "min_spend",
+        "description": "<p>The minimum spend required for using this follow prize.<br /></p>",
+        "key": "WtTRdYZ",
         "limits": "",
+        "name": "min_spend",
         "required": "False",
         "sample": "",
-        "type": "float",
-        "description": "<p>The minimum spend required for using this follow prize.<br /></p>",
-        "key": "WtTRdYZ"
+        "type": "float"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "object",
-        "name": "response",
-        "description": "<p>Detailed informations you are querying.<br /></p>",
-        "key": "nerPEDD",
         "children": [
           {
             "description": "<p>The unique identifier for the created follow prize.<br /></p>",
+            "key": "BSmajSw",
             "name": "campagin_id",
-            "sample": "123344",
-            "type": "int32",
             "required": null,
-            "key": "BSmajSw"
+            "sample": "123344",
+            "type": "int32"
+          },
+          {
+            "name": "campaign_id",
+            "type": "number"
           }
-        ]
+        ],
+        "description": "<p>Detailed informations you are querying.<br /></p>",
+        "key": "nerPEDD",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
-        "key": "FHKabPZ"
+        "key": "FHKabPZ",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
-        "key": "YYaQNkk"
+        "key": "YYaQNkk",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier of the API request for error tracking.<br /></p>",
+        "key": "kGXxZJj",
         "name": "request_id",
-        "sample": "bf3197ba056a884119dd8aea3d89dcb5",
-        "type": "string",
         "required": null,
-        "key": "kGXxZJj"
+        "sample": "bf3197ba056a884119dd8aea3d89dcb5",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1624948599,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80299,
@@ -510,6 +514,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/follow_prize/update_follow_prize",
   "update_log_list": [
     {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-08",
       "content": "select type for some parameters"
     },
@@ -524,10 +532,6 @@
     {
       "date": "2022-06-14",
       "content": "Optimize the request parameters and response parameters information"
-    },
-    {
-      "date": "2021-06-24",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/follow_prize/update_follow_prize",

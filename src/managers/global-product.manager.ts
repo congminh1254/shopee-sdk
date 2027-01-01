@@ -627,7 +627,7 @@ export class GlobalProductManager extends BaseManager {
    * @returns {Promise<SetSyncFieldResponse>} Promise resolving to the response
    */
   public async setSyncField(
-    params: SetSyncFieldRequest,
+    params?: SetSyncFieldRequest,
     options?: RequestOptions
   ): Promise<SetSyncFieldResponse> {
     return ShopeeFetch.fetch<SetSyncFieldResponse>(this.config, "/global_product/set_sync_field", {
@@ -667,7 +667,7 @@ export class GlobalProductManager extends BaseManager {
    * @returns {Promise<UpdateGlobalItemResponse>} Promise resolving to the response
    */
   public async updateGlobalItem(
-    params: UpdateGlobalItemRequest,
+    params?: UpdateGlobalItemRequest,
     options?: RequestOptions
   ): Promise<UpdateGlobalItemResponse> {
     return ShopeeFetch.fetch<UpdateGlobalItemResponse>(

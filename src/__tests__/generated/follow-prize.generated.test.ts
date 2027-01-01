@@ -67,6 +67,7 @@ describe("FollowPrizeManager (Generated Tests)", () => {
       };
       const exampleResponse = {
         campagin_id: 24255,
+        campaign_id: 123,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -216,6 +217,7 @@ describe("FollowPrizeManager (Generated Tests)", () => {
       };
       const exampleResponse = {
         campagin_id: 123344,
+        campaign_id: 123,
       };
 
       mockFetch.mockResolvedValueOnce({

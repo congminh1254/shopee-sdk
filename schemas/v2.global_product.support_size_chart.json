@@ -288,64 +288,68 @@
   "params": {
     "request_params": [
       {
-        "name": "category_id",
+        "description": "Id of category.",
+        "key": "xNeQsw",
         "limits": "",
+        "name": "category_id",
         "required": "True",
         "sample": "11364",
-        "type": "int",
-        "description": "Id of category.",
-        "key": "xNeQsw"
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "kyniyma"
+        "key": "kyniyma",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "eteFRBz"
+        "key": "eteFRBz",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning massage.",
-        "key": "KtJTZpK"
-      },
-      {
-        "sample": "fb2a1488b90c4a26a2dcd62da761ad48",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "eNRByXS"
-      },
-      {
+        "key": "KtJTZpK",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "eNRByXS",
+        "name": "request_id",
+        "sample": "fb2a1488b90c4a26a2dcd62da761ad48",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "true",
-            "type": "boolean",
-            "name": "support_size_chart",
             "description": "If category support size chart.",
-            "key": "HWHTWnM"
+            "key": "HWHTWnM",
+            "name": "support_size_chart",
+            "sample": "true",
+            "type": "boolean"
+          },
+          {
+            "name": "support_new_size_chart",
+            "type": "boolean"
           }
         ],
-        "key": "jkjhPBP"
+        "description": "",
+        "key": "jkjhPBP",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 17,
@@ -390,6 +394,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/support_size_chart",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2021-05-17",
       "content": "Add CNSC introduction in API description"

@@ -276,165 +276,165 @@
     "request_params": [
       {
         "description": "<p>The start time of creation time. Format YYYY-MM-DD, in the shop region's local time. Required when from_timestamp and to_timestamp are not passed. Ignored when they are passed.</p>",
+        "key": "mABBrZd",
         "name": "from_date",
-        "sample": "2024-10-01",
-        "type": "string",
         "required": "False",
-        "key": "mABBrZd"
+        "sample": "2024-10-01",
+        "type": "string"
       },
       {
         "description": "<p>The end time of creation time. Format YYYY-MM-DD, in the shop region's local time. The whole day is included (until 23:59:59). Required when from_timestamp and to_timestamp are not passed. Ignored when they are passed.</p>",
+        "key": "ynPkYHM",
         "name": "to_date",
-        "sample": "2024-10-28",
-        "type": "string",
         "required": "False",
-        "key": "ynPkYHM"
+        "sample": "2024-10-28",
+        "type": "string"
       },
       {
         "description": "<p>The time field that the query range applies to and that results are sorted by. Available values: create_time, update_time. Defaults to create_time when not passed.</p>",
+        "key": "dhdGTZs",
         "name": "time_range_type",
-        "sample": "update_time",
-        "type": "string",
         "required": "False",
-        "key": "dhdGTZs"
+        "sample": "update_time",
+        "type": "string"
       },
       {
         "description": "<p>Start of the query range, Unix timestamp in seconds. Must be passed together with to_timestamp. When passed, from_date and to_date are ignored.</p>",
+        "key": "aCfEXDz",
         "name": "from_timestamp",
-        "sample": "1761696000",
-        "type": "int64",
         "required": "False",
-        "key": "aCfEXDz"
+        "sample": "1761696000",
+        "type": "int64"
       },
       {
         "description": "<p>End of the query range, Unix timestamp in seconds. Must be passed together with from_timestamp and must not be earlier than from_timestamp.</p>",
+        "key": "fjrjaZW",
         "name": "to_timestamp",
-        "sample": "1761782399",
-        "type": "int64",
         "required": "False",
-        "key": "fjrjaZW"
+        "sample": "1761782399",
+        "type": "int64"
       },
       {
         "description": "<p>Each result set is returned as a page of entries. Use the \"page_size\" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single \"page\" of data. limit [1, 50]<br /></p>",
+        "key": "KsKtTaH",
         "name": "page_size",
-        "sample": "10",
-        "type": "int64",
         "required": "False",
-        "key": "KsKtTaH"
+        "sample": "10",
+        "type": "string"
       },
       {
         "description": "<p>Specifies the starting entry of data to return in the current call. Default is \"\". If data is more than one page, the offset can be some entry to start next call.<br /></p>",
+        "key": "mBnjeec",
         "name": "cursor",
-        "sample": "\"\"",
-        "type": "string",
         "required": "False",
-        "key": "mBnjeec"
+        "sample": "\"\"",
+        "type": "string"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "xjeHyEJ",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "xjeHyEJ"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "JeQCtbW",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "JeQCtbW"
+        "sample": "",
+        "type": "string"
       },
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "",
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
-        "key": "jxxfCKj"
+        "key": "jxxfCKj",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "aSddCse",
         "children": [
           {
-            "description": "",
-            "name": "tracking_number_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "QTDmcTC",
             "children": [
               {
                 "description": "<p>The generated binding ID.</p>",
+                "key": "tZAmaeQ",
                 "name": "binding_id",
-                "sample": "DCN248699144540RU",
-                "type": "string",
                 "required": null,
-                "key": "tZAmaeQ"
+                "sample": "DCN248699144540RU",
+                "type": "string"
               },
               {
                 "description": "<p>The generate first-mile tracking number, value might be blank.</p>",
+                "key": "bbDASep",
                 "name": "first_mile_tracking_number",
-                "sample": "ZJS1729224232\t",
-                "type": "string",
                 "required": null,
-                "key": "bbDASep"
+                "sample": "ZJS1729224232\t",
+                "type": "string"
               },
               {
                 "description": "<p>The logistics status for first-mile tracking number. Status could be:</p><p>CANCELED<br />CANCELING<br />DELIVERED<br />NOT_AVAILABLE<br />ORDER_CREATED<br />ORDER_RECEIVED<br />PICKED_UP</p><p><br /></p><p>Note:&nbsp;NOT_AVAILABLE status means that Binding ID / First Mile Tracking Number is not yet bound with any order.</p>",
+                "key": "JcRCHfC",
                 "name": "status",
-                "sample": "ORDER_RECEIVED",
-                "type": "string",
                 "required": null,
-                "key": "JcRCHfC"
+                "sample": "ORDER_RECEIVED",
+                "type": "string"
               },
               {
                 "description": "<p>Indicate the reason when Shopee failed to place courier order to 3PL (Kuaidi 100 supporting) or courier company cancelled the order.</p><p><br /></p><p>Note: Will be empty if status is not CANCELED.</p>",
+                "key": "hkEXEKW",
                 "name": "reason",
-                "sample": "\"\"",
-                "type": "string",
                 "required": null,
-                "key": "hkEXEKW"
+                "sample": "\"\"",
+                "type": "string"
               },
               {
                 "description": "<p>The declare date of binding ID/first-mile tracking number.</p>",
+                "key": "bapkJbJ",
                 "name": "declare_date",
-                "sample": "2024-10-18",
-                "type": "string",
                 "required": null,
-                "key": "bapkJbJ"
+                "sample": "2024-10-18",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "QTDmcTC",
+            "name": "tracking_number_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>This is to indicate whether the tracking number list is more than one page. If this value is true, you may want to continue to check next page to retrieve tracking numbers.<br /></p>",
+            "key": "YEBJNGr",
             "name": "more",
-            "sample": "false",
-            "type": "boolean",
             "required": null,
-            "key": "YEBJNGr"
+            "sample": "false",
+            "type": "boolean"
           },
           {
             "description": "<p>If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empty string when more is false.<br /></p>",
+            "key": "XMNBwzy",
             "name": "next_cursor",
-            "sample": "\"\"",
-            "type": "string",
             "required": null,
-            "key": "XMNBwzy"
+            "sample": "\"\"",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "",
+        "key": "aSddCse",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1758275440,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80461,
@@ -547,6 +547,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/first_mile/get_courier_delivery_tracking_number_list",
   "update_log_list": [
     {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2026-10-30",
       "content": "Added request parameters time_range_type, from_timestamp and to_timestamp. from_date and to_date are no longer required when from_timestamp and to_timestamp are passed."
     },
@@ -557,6 +561,10 @@
     {
       "date": "2024-10-29",
       "content": "New API"
+    },
+    {
+      "date": "-",
+      "content": "Added request parameters time_range_type, from_timestamp and to_timestamp. from_date and to_date are no longer required when from_timestamp and to_timestamp are passed."
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/first_mile/get_courier_delivery_tracking_number_list",

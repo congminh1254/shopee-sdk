@@ -37,6 +37,16 @@
   "define": "Update price.",
   "error_list": [
     {
+      "name": "product.error_update_price_fail",
+      "description": "Update price failed, please try later.",
+      "solution": null
+    },
+    {
+      "name": "product.error_item_not_found",
+      "description": "Item_id is not found.",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -463,132 +473,136 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id",
-        "limits": "",
-        "required": "True",
-        "sample": "1000",
-        "type": "int64",
         "description": "ID of item.",
-        "key": "KFRSZYr"
+        "key": "KFRSZYr",
+        "limits": "",
+        "name": "item_id",
+        "required": "No",
+        "sample": "1000",
+        "type": "int64"
       },
       {
-        "name": "price_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "model_id",
+            "description": "0 for no model item.",
+            "key": "MCJfnzT",
             "limits": "",
+            "name": "model_id",
             "required": "False",
             "sample": "",
-            "type": "int64",
-            "description": "0 for no model item.",
-            "key": "MCJfnzT"
+            "type": "int64"
           },
           {
-            "name": "original_price",
+            "description": "<p>Original price for this model.</p><p><b><font color=\"#c24f4a\">For CO local VAT responsible seller：</font></b>Please remember the price you set in here must be VAT inclusive. If you have any doubts on how to calculate VAT for your product please refer to the Seller Education Hub（https://seller.shopee.com.co/edu/article/13565）<br /></p><p><b><font color=\"#c24f4a\">For&nbsp;SG/MY/BR/MX/PL/ES/AR seller:&nbsp;</font></b>Sellers can set the price with two decimal place,&nbsp;other regions can only set the price as an integer.<br /></p>",
+            "key": "irXXyCm",
             "limits": "",
+            "name": "original_price",
             "required": "True",
             "sample": "",
-            "type": "float",
-            "description": "<p>Original price for this model.</p><p><b><font color=\"#c24f4a\">For CO local VAT responsible seller：</font></b>Please remember the price you set in here must be VAT inclusive. If you have any doubts on how to calculate VAT for your product please refer to the Seller Education Hub（https://seller.shopee.com.co/edu/article/13565）<br /></p><p><b><font color=\"#c24f4a\">For&nbsp;SG/MY/BR/MX/PL/ES/AR seller:&nbsp;</font></b>Sellers can set the price with two decimal place,&nbsp;other regions can only set the price as an integer.<br /></p>",
-            "key": "irXXyCm"
+            "type": "float"
           }
         ],
         "description": "Length should be between 1 to 50.",
-        "key": "NzYeizH"
+        "key": "NzYeizH",
+        "limits": "",
+        "name": "price_list",
+        "required": "No",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "Mkbhwea"
+        "key": "Mkbhwea",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "eYTiHzW"
+        "key": "eYTiHzW",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "HETGDF"
+        "key": "HETGDF",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "AXDKhGJ"
+        "key": "AXDKhGJ",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Fail model list.",
-            "name": "failure_list",
             "children": [
               {
-                "sample": "",
-                "type": "int64",
-                "name": "model_id",
                 "description": "ID of model.",
-                "key": "GWdkfbR"
+                "key": "GWdkfbR",
+                "name": "model_id",
+                "sample": "",
+                "type": "int64"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "failed_reason",
                 "description": "Reason for failure.",
-                "key": "ADFWXkC"
+                "key": "ADFWXkC",
+                "name": "failed_reason",
+                "sample": "",
+                "type": "string"
               }
             ],
-            "key": "GcWapEt"
+            "description": "Fail model list.",
+            "key": "GcWapEt",
+            "name": "failure_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Success model list.",
-            "name": "success_list",
             "children": [
               {
-                "sample": "",
-                "type": "int64",
-                "name": "model_id",
                 "description": "ID of model.",
-                "key": "NBjisSS"
+                "key": "NBjisSS",
+                "name": "model_id",
+                "sample": "",
+                "type": "int64"
               },
               {
-                "sample": "",
-                "type": "float",
-                "name": "original_price",
                 "description": "Original price for model.",
-                "key": "ntDwJdy"
+                "key": "ntDwJdy",
+                "name": "original_price",
+                "sample": "",
+                "type": "float"
               }
             ],
-            "key": "ZdAJNdQ"
+            "description": "Success model list.",
+            "key": "ZdAJNdQ",
+            "name": "success_list",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "JMKCGWT"
+        "description": "",
+        "key": "JMKCGWT",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591816,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 21,
@@ -639,7 +653,12 @@
   "status": 1,
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/update_price",
-  "update_log_list": [],
+  "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    }
+  ],
   "url": "https://partner.shopeemobile.com/api/v2/product/update_price",
   "version": "",
   "error_example": [

@@ -269,141 +269,145 @@
     "request_params": [
       {
         "description": "<p>The kind of time_from and time_to.&nbsp;Available value: create_time, update_time.<br /></p>",
+        "key": "QCSBBiz",
         "name": "time_range_field",
-        "sample": "create_time",
-        "type": "string",
         "required": "True",
-        "key": "QCSBBiz"
+        "sample": "create_time",
+        "type": "string"
       },
       {
         "description": "<p>The time_from and time_to fields specify a date range for retrieving bookings (based on the time_range_field). The time_from field is the starting date range. The maximum date range that may be specified with the time_from and time_to fields is 15 days.<br /></p>",
+        "key": "HYtGpwf",
         "name": "time_from",
-        "sample": "1607235072",
-        "type": "int64",
         "required": "True",
-        "key": "HYtGpwf"
+        "sample": "1607235072",
+        "type": "int64"
       },
       {
         "description": "<p>The time_from and time_to fields specify a date range for retrieving bookings (based on the time_range_field). The time_from field is the starting date range. The maximum date range that may be specified with the time_from and time_to fields is 15 days.</p>",
+        "key": "dfnKpPF",
         "name": "time_to",
-        "sample": "1608271872",
-        "type": "int64",
         "required": "True",
-        "key": "dfnKpPF"
+        "sample": "1608271872",
+        "type": "int64"
       },
       {
         "description": "<p>Each result set is returned as a page of entries. Use the \"page_size\" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single \"page\" of data.The limit of page_size if between 1 and 100.<br /></p>",
+        "key": "sWBSZy",
         "name": "page_size",
-        "sample": "20",
-        "type": "int32",
         "required": "True",
-        "key": "sWBSZy"
+        "sample": "20",
+        "type": "int32"
       },
       {
         "description": "<p>Specifies the starting entry of data to return in the current call. Default is \"\". If data is more than one page, the offset can be some entry to start next call.<br /></p>",
+        "key": "KCZDPz",
         "name": "cursor",
-        "sample": "\"\"",
-        "type": "string",
         "required": "False",
-        "key": "KCZDPz"
+        "sample": "\"\"",
+        "type": "string"
       },
       {
         "description": "<p>The booking_status filter for retrieving bookings and each one only every request. Available value: READY_TO_SHIP/PROCESSED/SHIPPED/CANCELLED/MATCHED<br /></p>",
+        "key": "Nsawnrt",
         "name": "booking_status",
-        "sample": "READY_TO_SHIP",
-        "type": "string",
         "required": "False",
-        "key": "Nsawnrt"
+        "sample": "READY_TO_SHIP",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
-        "key": "ZGmZHXz"
+        "key": "ZGmZHXz",
+        "name": "request_id",
+        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "HPMYCzZ",
         "name": "error",
-        "sample": "common.error_auth",
-        "type": "string",
         "required": null,
-        "key": "HPMYCzZ"
+        "sample": "common.error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "JrYBNCw",
         "name": "message",
-        "sample": "Invalid access_token.",
-        "type": "string",
         "required": null,
-        "key": "JrYBNCw"
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "<p>Detail information you are querying.<br /></p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "cfsHBJ",
         "children": [
           {
             "description": "<p>This is to indicate whether the booking list is more than one page. If this value is true, you may want to continue to check next page to retrieve bookings.<br /></p>",
+            "key": "tsscnBz",
             "name": "more",
-            "sample": "false",
-            "type": "boolean",
             "required": null,
-            "key": "tsscnBz"
+            "sample": "false",
+            "type": "boolean"
           },
           {
-            "description": "",
-            "name": "booking_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "nKFQtSH",
             "children": [
               {
                 "description": "<p>Shopee's unique identifier for a booking.<br /></p>",
+                "key": "saYAQkT",
                 "name": "booking_sn",
-                "sample": "201218V2Y6E59M",
-                "type": "string",
                 "required": null,
-                "key": "saYAQkT"
+                "sample": "201218V2Y6E59M",
+                "type": "string"
               },
               {
                 "description": "<p>Shopee's unique identifier for an order. Only return if booking_status is MATCHED.<br /></p>",
+                "key": "KhMxnZf",
                 "name": "order_sn",
-                "sample": "201218V2Y6E59M",
-                "type": "string",
                 "required": null,
-                "key": "KhMxnZf"
+                "sample": "201218V2Y6E59M",
+                "type": "string"
               },
               {
                 "description": "<p>The booking_status filter for retrieving booking and each one only every request. Available value: READY_TO_SHIP/PROCESSED/SHIPPED/CANCELLED/MATCHED<br /></p>",
+                "key": "XkYRkXN",
                 "name": "booking_status",
-                "sample": "READY_TO_SHIP",
-                "type": "string",
                 "required": null,
-                "key": "XkYRkXN"
+                "sample": "READY_TO_SHIP",
+                "type": "string"
               },
               {
                 "description": "<p>If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empty string when more is false.<br /></p>",
+                "key": "zDcFHap",
                 "name": "next_cursor",
-                "sample": "20",
-                "type": "string",
                 "required": null,
-                "key": "zDcFHap"
+                "sample": "20",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "nKFQtSH",
+            "name": "booking_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "name": "next_cursor",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "<p>Detail information you are querying.<br /></p>",
+        "key": "cfsHBJ",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1736507234,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 17,
@@ -451,6 +455,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/get_booking_list",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-07-02",
       "content": "New API"

@@ -298,107 +298,107 @@
   "params": {
     "request_params": [
       {
-        "name": "bundle_deal_id",
+        "description": "Shopee's unique identifier for a bundle deal activity.",
+        "key": "PmiXECa",
         "limits": "",
+        "name": "bundle_deal_id",
         "required": "True",
         "sample": "11111",
-        "type": "int32",
-        "description": "Shopee's unique identifier for a bundle deal activity.",
-        "key": "PmiXECa"
+        "type": "int32"
       },
       {
-        "name": "item_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "item_id",
+            "description": "Shopee's unique identifier for an item.",
+            "key": "ifFFwDX",
             "limits": "",
+            "name": "item_id",
             "required": "True",
             "sample": "1234",
-            "type": "int32",
-            "description": "Shopee's unique identifier for an item.",
-            "key": "ifFFwDX"
+            "type": "int32"
           }
         ],
         "description": "The items deleted in this bundle deal promotion.",
-        "key": "trQZZeT"
+        "key": "trQZZeT",
+        "limits": "",
+        "name": "item_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "xnerGZj"
+        "key": "xnerGZj",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "BzkYcey"
-      },
-      {
-        "sample": "fed23116ae34ca00d67f2c7bf57c2d22",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking",
-        "key": "WxXYkcb"
-      },
-      {
+        "key": "BzkYcey",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "Detail informations you are querying.",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking",
+        "key": "WxXYkcb",
+        "name": "request_id",
+        "sample": "fed23116ae34ca00d67f2c7bf57c2d22",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Indicate error details.",
-            "name": "failed_list",
             "children": [
               {
-                "sample": "1234",
-                "type": "int32",
-                "name": "item_id",
                 "description": "Shopee's unique identifier for an item.",
-                "key": "wrBDMXp"
+                "key": "wrBDMXp",
+                "name": "item_id",
+                "sample": "1234",
+                "type": "int32"
               },
               {
-                "sample": "bundle.bundle_deal_item_not_exist",
-                "type": "string",
-                "name": "fail_error",
                 "description": "Indicate error type if one element hit error.",
-                "key": "SsHNdYB"
+                "key": "SsHNdYB",
+                "name": "fail_error",
+                "sample": "bundle.bundle_deal_item_not_exist",
+                "type": "string"
               },
               {
-                "sample": "Please update item of bundel deal",
-                "type": "string",
-                "name": "fail_message",
                 "description": "Indicate error details if one element hit error.",
-                "key": "DxAhAjK"
+                "key": "DxAhAjK",
+                "name": "fail_message",
+                "sample": "Please update item of bundel deal",
+                "type": "string"
               }
             ],
-            "key": "nsyWWnS"
+            "description": "Indicate error details.",
+            "key": "nsyWWnS",
+            "name": "failed_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "name": "success_list",
             "description": "The list of succeed added items",
-            "key": "JzzwtDS"
+            "key": "JzzwtDS",
+            "name": "success_list",
+            "sample": "",
+            "type": "number[]"
           }
         ],
-        "key": "PXrGpYi"
+        "description": "Detail informations you are querying.",
+        "key": "PXrGpYi",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80267.375,
@@ -449,6 +449,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/bundle_deal/delete_bundle_deal_item",
   "update_log_list": [
     {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-08",
       "content": "select type for some parameters"
     },
@@ -463,10 +467,6 @@
     {
       "date": "2021-04-25",
       "content": "update"
-    },
-    {
-      "date": "2021-04-09",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/bundle_deal/delete_bundle_deal_item",

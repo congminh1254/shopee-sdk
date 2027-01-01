@@ -1,6 +1,8 @@
 // NOTE: This file is auto-generated. Do not edit directly.
 
 import {
+  BatchGetNewOrdersnFromOldOrdersnRequest,
+  BatchGetNewOrdersnFromOldOrdersnResponse,
   CancelOrderRequest,
   CancelOrderResponse,
   DownloadFbsInvoicesRequest,
@@ -37,6 +39,8 @@ import {
   HandleBuyerCancellationResponse,
   HandlePrescriptionCheckRequest,
   HandlePrescriptionCheckResponse,
+  ModifyOrderRequest,
+  ModifyOrderResponse,
   SearchPackageListRequest,
   SearchPackageListResponse,
   SetNoteRequest,
@@ -55,6 +59,28 @@ import { RequestOptions } from "../schemas/fetch.js";
 export class OrderManager extends BaseManager {
   constructor(config: ShopeeConfig) {
     super(config);
+  }
+  /**
+   * Use this API to batch get new order SNs for old orders that are cancelled after modification
+   *
+   * @param {BatchGetNewOrdersnFromOldOrdersnRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<BatchGetNewOrdersnFromOldOrdersnResponse>} Promise resolving to the response
+   */
+  public async batchGetNewOrdersnFromOldOrdersn(
+    params: BatchGetNewOrdersnFromOldOrdersnRequest,
+    options?: RequestOptions
+  ): Promise<BatchGetNewOrdersnFromOldOrdersnResponse> {
+    return ShopeeFetch.fetch<BatchGetNewOrdersnFromOldOrdersnResponse>(
+      this.config,
+      "/order/batch_get_new_ordersn_from_old_ordersn",
+      {
+        method: "POST",
+        auth: true,
+        body: params,
+        request: options,
+      }
+    );
   }
   /**
    * Use this api to cancel an order. This action can only be performed before the order has been shipped.
@@ -451,6 +477,24 @@ export class OrderManager extends BaseManager {
         request: options,
       }
     );
+  }
+  /**
+   * Use this API to modify orders. You may replace items or remove items.
+   *
+   * @param {ModifyOrderRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<ModifyOrderResponse>} Promise resolving to the response
+   */
+  public async modifyOrder(
+    params: ModifyOrderRequest,
+    options?: RequestOptions
+  ): Promise<ModifyOrderResponse> {
+    return ShopeeFetch.fetch<ModifyOrderResponse>(this.config, "/order/modify_order", {
+      method: "POST",
+      auth: true,
+      body: params,
+      request: options,
+    });
   }
   /**
    * Use this API to search the list of packages that have not been SHIPPED to proceed arranging shipment, and it supports various filters and sort fields.

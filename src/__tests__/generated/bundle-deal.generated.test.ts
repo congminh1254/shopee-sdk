@@ -87,7 +87,7 @@ describe("BundleDealManager (Generated Tests)", () => {
             fail_message: "This product does not set shipping channel.",
           },
         ],
-        success_list: ["test_string"],
+        success_list: [123],
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -157,7 +157,7 @@ describe("BundleDealManager (Generated Tests)", () => {
             fail_message: "Please update item of bundel deal",
           },
         ],
-        success_list: ["test_string"],
+        success_list: [123],
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -225,12 +225,14 @@ describe("BundleDealManager (Generated Tests)", () => {
           fix_price: 11,
           discount_percentage: 33,
           min_amount: 2,
-          additional_tiers: {
-            min_amount: 2,
-            fix_price: 11,
-            discount_value: 11,
-            discount_percentage: 33,
-          },
+          additional_tiers: [
+            {
+              min_amount: 2,
+              fix_price: 11,
+              discount_value: 11,
+              discount_percentage: 33,
+            },
+          ],
         },
         purchase_limit: 6,
       };
@@ -363,12 +365,14 @@ describe("BundleDealManager (Generated Tests)", () => {
         name: "bundle name",
         purchase_limit: 3,
         bundle_deal_id: 6833,
-        additional_tiers: {
-          min_amount: 100,
-          fix_price: 100,
-          discount_value: 20,
-          discount_percentage: 20,
-        },
+        additional_tiers: [
+          {
+            min_amount: 100,
+            fix_price: 100,
+            discount_value: 20,
+            discount_percentage: 20,
+          },
+        ],
       };
       const exampleResponse = {
         bundle_deal_id: 6833,
@@ -433,7 +437,7 @@ describe("BundleDealManager (Generated Tests)", () => {
             fail_message: "This product does not set shipping channel.",
           },
         ],
-        success_list: ["test_string"],
+        success_list: [123],
       };
 
       mockFetch.mockResolvedValueOnce({

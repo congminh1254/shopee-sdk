@@ -37,6 +37,11 @@
   "define": "For CB orders that fulfilled by 3PF, support 3PF Warehouse Vendors to update the tpf_tracking_status when 3PF warehouse receive the order and complete the outbound of the package.\nCB orders that fulfilled by 3PF：\nv2.shop.get_shop_info  - shop_fulfillment_flag in {Pure - 3PF Shop,PFF - 3PF Shop,LFF Hybrid Shop}\nAnd\nv2.order.get_order_detail -  fulfillment_flag = fulfilled_by_local_seller",
   "error_list": [
     {
+      "name": "logistics.order_not_exist",
+      "description": "The order_sn {order_sn} is not exist.",
+      "solution": null
+    },
+    {
       "name": "logistics.invalid_address_version",
       "description": "Some addresses are no longer supported per new regulation, please update to avoid wrong fulfilment",
       "solution": null
@@ -498,16 +503,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/batch_update_tpf_warehouse_tracking_status",
   "update_log_list": [
     {
-      "date": "2025-04-08",
-      "content": "Supplemented the technical interface identification method of CB orders that fulfilled by 3PF\nSupplemented tpf_name Description"
-    },
-    {
-      "date": "2025-03-28",
-      "content": "Change object[] to object"
-    },
-    {
-      "date": "2025-01-13",
-      "content": "New API"
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/logistics/batch_update_tpf_warehouse_tracking_status",

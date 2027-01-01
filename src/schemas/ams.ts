@@ -571,7 +571,7 @@ export interface GetAffiliatePerformanceRequest {
   /**
    * Channel. Applicable values: - AllChannel- SocialMedia- ShopeeVideo- LiveStreaming
    */
-  channel: string;
+  channel?: string;
   /**
    * Affiliate ID for query.
    */
@@ -738,6 +738,24 @@ export interface GetCampaignKeyMetricsPerformanceTargetedCampaignKeyMetirc {
   est_commission?: string;
 }
 /**
+ * GetCampaignKeyMetricsPerformanceOpenCampaignKeyMetrics sub-interface for GetCampaignKeyMetricsPerformanceResponseData
+ */
+export interface GetCampaignKeyMetricsPerformanceOpenCampaignKeyMetrics {
+  affiliates?: number;
+  est_commission?: string;
+  items_sold?: number;
+  sales?: string;
+}
+/**
+ * GetCampaignKeyMetricsPerformanceTargetedCampaignKeyMetrics sub-interface for GetCampaignKeyMetricsPerformanceResponseData
+ */
+export interface GetCampaignKeyMetricsPerformanceTargetedCampaignKeyMetrics {
+  affiliates?: number;
+  est_commission?: string;
+  items_sold?: number;
+  sales?: string;
+}
+/**
  * GetCampaignKeyMetricsPerformanceResponseData sub-interface for GetCampaignKeyMetricsPerformanceResponse
  */
 export interface GetCampaignKeyMetricsPerformanceResponseData {
@@ -753,6 +771,8 @@ export interface GetCampaignKeyMetricsPerformanceResponseData {
    * Effective query date range. Invalid input ranges will be automatically shifted.
    */
   fetched_date_range?: string;
+  open_campaign_key_metrics?: GetCampaignKeyMetricsPerformanceOpenCampaignKeyMetrics;
+  targeted_campaign_key_metrics?: GetCampaignKeyMetricsPerformanceTargetedCampaignKeyMetrics;
 }
 /**
  * Response payload for get_campaign_key_metrics_performance
@@ -794,7 +814,7 @@ export interface GetContentPerformanceRequest {
   /**
    * Channel. Applicable values: - ShopeeVideo- LiveStreaming
    */
-  channel: string;
+  channel?: string;
   /**
    * Search for the contents published by affiliates with the affiliate id entered.
    */
@@ -1322,6 +1342,7 @@ export interface GetManagedAffiliateListResponseData {
    * Affiliate list managed by seller.Not all return fields will have values.
    */
   affiliate_list?: GetManagedAffiliateListAffiliate[];
+  has_more?: boolean;
 }
 /**
  * Response payload for get_managed_affiliate_list
@@ -2077,7 +2098,7 @@ export interface GetShopPerformanceRequest {
   /**
    * Channel. Applicable values: - AllChannel- SocialMedia- ShopeeVideo- LiveStreaming
    */
-  channel: string;
+  channel?: string;
 }
 /**
  * GetShopPerformanceResponseData sub-interface for GetShopPerformanceResponse
@@ -2537,6 +2558,7 @@ export interface GetTargetedCampaignSettingsResponseData {
    * The list of items associated with the current campaign.
    */
   item_list?: GetTargetedCampaignSettingsItem[];
+  campaign_status?: string;
 }
 /**
  * Response payload for get_targeted_campaign_settings

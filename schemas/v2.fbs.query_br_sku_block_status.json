@@ -320,94 +320,98 @@
     "request_params": [
       {
         "description": "",
+        "key": "sGNXYr",
         "name": "shop_sku_id",
-        "sample": "123_234",
-        "type": "string",
         "required": "True",
-        "key": "sGNXYr"
+        "sample": "123_234",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "message",
-        "type": "string",
-        "sample": "",
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
-        "key": "xYFwRXE"
+        "key": "xYFwRXE",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "SjZGTsj",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "SjZGTsj"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "kybmyhr",
         "children": [
           {
             "description": "<p>itemID_modelID</p>",
+            "key": "JaMcfiS",
             "name": "shop_sku_id",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "JaMcfiS"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>product is blocked and warehouse stock cannot be sold</p>",
+            "key": "YzCiCKP",
             "name": "is_block",
-            "sample": "",
-            "type": "boolean",
             "required": null,
-            "key": "YzCiCKP"
+            "sample": "",
+            "type": "boolean"
           },
           {
             "description": "<p>ID of item</p>",
+            "key": "WacJKNy",
             "name": "shop_item_id",
-            "sample": "",
-            "type": "int64",
             "required": null,
-            "key": "WacJKNy"
+            "sample": "",
+            "type": "int64"
           },
           {
             "description": "<p>ID of model</p>",
+            "key": "GEQGGFr",
             "name": "shop_model_id",
-            "sample": "",
-            "type": "int64",
             "required": null,
-            "key": "GEQGGFr"
+            "sample": "",
+            "type": "int64"
           },
           {
             "description": "<p>Name of Item</p>",
+            "key": "PcZPhFi",
             "name": "shop_item_name",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "PcZPhFi"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Name of model</p>",
+            "key": "ApDXTWi",
             "name": "shop_model_name",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "ApDXTWi"
+            "sample": "",
+            "type": "string"
+          },
+          {
+            "name": "shop_id",
+            "type": "number"
           }
-        ]
+        ],
+        "description": "",
+        "key": "kybmyhr",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "TQGFJPX",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "TQGFJPX"
+        "sample": "",
+        "type": "string"
       }
     ]
   },
@@ -424,8 +428,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/fbs/query_br_sku_block_status",
   "update_log_list": [
     {
-      "date": "-",
-      "content": "New API"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/fbs/query_br_sku_block_status",
