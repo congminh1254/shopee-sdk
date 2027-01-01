@@ -221,7 +221,10 @@ function mapType(schemaType: string | undefined, name?: string): string {
       lowerName.endsWith("_ids") ||
       lowerName.endsWith("_sns") ||
       lowerName.includes("array") ||
-      (lowerName.includes("list") && !lowerName.includes("listen") && !lowerName.includes("blist"));
+      (lowerName.includes("list") &&
+        !lowerName.includes("listen") &&
+        !lowerName.includes("blist") &&
+        !lowerName.includes("delist"));
 
     if (isList) {
       if (NUMERIC_TYPES.includes(t)) {

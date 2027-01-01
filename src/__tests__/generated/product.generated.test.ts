@@ -3439,18 +3439,16 @@ describe("ProductManager (Generated Tests)", () => {
           notice_transify_key: "test_string",
           notice_link: "test_string",
         },
-        product_delist: [
-          {
-            is_locked: true,
-            tip: "test_string",
-            placeholders: {
-              type: "test_string",
-              value: "test_string",
-            },
-            is_ssp_lock: true,
-            cache_stock_quantity: 123,
+        product_delist: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
           },
-        ],
+          is_ssp_lock: true,
+          cache_stock_quantity: 123,
+        },
         product_publish: {
           is_locked: true,
           tip: "test_string",

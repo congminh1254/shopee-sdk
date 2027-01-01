@@ -8099,7 +8099,7 @@ export interface GetProductLockInfoResponseData {
   /**
    * Lock of delisting the item.
    */
-  product_delist?: GetProductLockInfoProductDelist[];
+  product_delist?: GetProductLockInfoProductDelist;
   /**
    * Lock of publishing the item.
    */

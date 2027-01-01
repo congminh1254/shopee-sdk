@@ -61,6 +61,12 @@ describe("spec overrides", () => {
     expect(field(parse(apiName).requestParams, fieldPath).type).toBe(type);
   });
 
+  it("does not mistake product_delist for a list", () => {
+    const { responseParams } = parse("v2.product.get_product_lock_info");
+
+    expect(field(responseParams, "response.product_delist").type).toBe("any");
+  });
+
   it("types unsigned integer fields as numbers", () => {
     expect(field(parse("v2.product.get_item_quality").requestParams, "item_id").type).toBe(
       "number"

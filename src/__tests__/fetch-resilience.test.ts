@@ -342,3 +342,31 @@ describe("uploads", () => {
     expect(mockFetch.mock.calls[0][1].body).toBe(JSON.stringify({ meta: { data: "text" } }));
   });
 });
+
+describe("timestamp conversion", () => {
+  it("converts second and millisecond timestamps to the same kind of date", async () => {
+    mockFetch.mockResolvedValue(
+      json({
+        error: "",
+        response: {
+          list: [{ post_time: 1761188662147, create_time: 1761188662, unset_time: 0 }],
+        },
+      })
+    );
+
+    const result = await ShopeeFetch.fetch<any>(config, "/video/get_eligible_video_list", {
+      method: "GET",
+      timestampPaths: [
+        "response.list.post_time",
+        "response.list.create_time",
+        "response.list.unset_time",
+      ],
+    });
+
+    expect(result.response.list[0]).toEqual({
+      post_time: new Date("2025-10-23T03:04:22.147Z"),
+      create_time: new Date("2025-10-23T03:04:22.000Z"),
+      unset_time: 0,
+    });
+  });
+});
