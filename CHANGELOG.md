@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.19.0](https://github.com/congminh1254/shopee-sdk/compare/v2.18.0...v2.19.0) (2027-01-01)
+
+
+### Features
+
+* update Shopee schemas and override contradictory field types ([#342](https://github.com/congminh1254/shopee-sdk/issues/342)) ([446cee4](https://github.com/congminh1254/shopee-sdk/commit/446cee4ff8350ad1cff50d5e31e39da7283d6893))
+
 ## [2.18.0](https://github.com/congminh1254/shopee-sdk/compare/v2.17.0...v2.18.0) (2026-12-20)
 
 
