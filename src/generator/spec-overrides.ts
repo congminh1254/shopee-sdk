@@ -7,15 +7,23 @@ export type SpecOverride =
   /** Replace the declared type of the field at `path`. */
   | { side: Side; path: string; type: string; reason: string }
   /** Move the children of the object at `path` into a new array field called `wrapChildrenIn`. */
-  | { side: Side; path: string; wrapChildrenIn: string; reason: string };
+  | { side: Side; path: string; wrapChildrenIn: string; reason: string }
+  /** Mark the field at `path` as required. */
+  | { side: Side; path: string; required: true; reason: string }
+  /** Move the top-level field at `path` into the top-level object called `moveInto`. */
+  | { side: Side; path: string; moveInto: string; reason: string };
 
 /**
- * Corrections for endpoints whose published field types are contradicted by Shopee's own
+ * Corrections for endpoints whose published field definitions are contradicted by Shopee's own
  * documentation (sample payloads, field samples or descriptions).
  *
  * Only add an entry with such evidence, and record it in `reason`. When Shopee's types merely
  * changed, accept the new types and update the handwritten tests instead. Files in `schemas/`
  * stay exactly as Shopee publishes them. An override is a no-op once Shopee fixes the field.
+ *
+ * Most entries date from Shopee's "Platform bulk update (API–Documentation Mismatch)" of December
+ * 2026 and keep the previously published type. They rest on documentation only: if a live API
+ * response disagrees with an entry, remove it.
  */
 export const SPEC_OVERRIDES: Record<string, SpecOverride[]> = {
   "v2.ads.create_manual_product_ads": [
@@ -98,12 +106,34 @@ export const SPEC_OVERRIDES: Record<string, SpecOverride[]> = {
       reason: 'takes one language; field sample is "en"',
     },
   ],
+  "v2.order.batch_get_new_ordersn_from_old_ordersn": [
+    {
+      side: "response",
+      path: "success_list",
+      moveInto: "response",
+      reason: "sample nests it in response",
+    },
+    {
+      side: "response",
+      path: "fail_list",
+      moveInto: "response",
+      reason: "sample nests it in response",
+    },
+  ],
   "v2.order.download_fbs_invoices": [
     {
       side: "response",
       path: "timestamp",
       type: "timestamp",
       reason: "field sample is the Unix timestamp 1610000000",
+    },
+  ],
+  "v2.order.generate_fbs_invoices": [
+    {
+      side: "request",
+      path: "batch_download.cnpj",
+      required: true,
+      reason: 'changelog of 2026-10-28: "adding CNPJ mandatory field"',
     },
   ],
   "v2.product.reply_comment": [
@@ -115,6 +145,12 @@ export const SPEC_OVERRIDES: Record<string, SpecOverride[]> = {
     },
   ],
   "v2.public.get_access_token": [
+    {
+      side: "request",
+      path: "partner_id",
+      required: true,
+      reason: 'described as "Required for all requests"',
+    },
     {
       side: "request",
       path: "shop_id",
@@ -154,8 +190,12 @@ export function applySpecOverrides(
   overrides: SpecOverride[] = SPEC_OVERRIDES[apiName] ?? []
 ): void {
   for (const override of overrides) {
-    const field = findField(schema.params?.[`${override.side}_params`] ?? [], override.path);
+    const fields = schema.params?.[`${override.side}_params`] ?? [];
+    const field = findField(fields, override.path);
     if (!field) {
+      if ("moveInto" in override && findField(fields, `${override.moveInto}.${override.path}`)) {
+        continue; // Shopee already nests the field.
+      }
       // Shopee dropped or moved the field: surface it without blocking the schema update.
       // eslint-disable-next-line no-console
       console.warn(
@@ -165,6 +205,16 @@ export function applySpecOverrides(
     }
     if ("type" in override) {
       field.type = override.type;
+    } else if ("required" in override) {
+      field.required = true;
+    } else if ("moveInto" in override) {
+      let target = findField(fields, override.moveInto);
+      if (!target) {
+        target = { name: override.moveInto, type: "object" };
+        fields.push(target);
+      }
+      fields.splice(fields.indexOf(field), 1);
+      target.children = [...(target.children ?? []), field];
     } else if (!field.children?.some((child) => child.name?.trim() === override.wrapChildrenIn)) {
       field.children = [
         { name: override.wrapChildrenIn, type: "object[]", children: field.children },

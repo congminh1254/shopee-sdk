@@ -20,7 +20,7 @@ Strategy:
 - Extra response fields: 33
 - Request type mismatches: 0
 - Response type mismatches: 6
-- Request optionality mismatches: 0
+- Request optionality mismatches: 1
 
 Response field gaps:
   - logistics.get_booking_shipping_parameter: dropoff
@@ -74,3 +74,6 @@ Response type mismatches:
   - ams.get_validation_report: field "list.items.price" expected type string, found number
   - ams.get_validation_report: field "list.items.purchase_value" expected type string, found number
   - product.get_attribute_tree: field "list.attribute_tree.attribute_value_list.child_attribute_list" expected type object, found array
+
+Request optionality mismatches:
+  - order.generate_fbs_invoices: field "batch_download.cnpj" expected optional=true, found optional=false

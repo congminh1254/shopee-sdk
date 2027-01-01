@@ -161,7 +161,7 @@ export interface BatchGetNewOrdersnFromOldOrdersnRequest {
   order_list: string[];
 }
 /**
- * BatchGetNewOrdersnFromOldOrdersnSuccess sub-interface for BatchGetNewOrdersnFromOldOrdersnResponse
+ * BatchGetNewOrdersnFromOldOrdersnSuccess sub-interface for BatchGetNewOrdersnFromOldOrdersnResponseData
  */
 export interface BatchGetNewOrdersnFromOldOrdersnSuccess {
   /**
@@ -178,7 +178,7 @@ export interface BatchGetNewOrdersnFromOldOrdersnSuccess {
   reason?: string;
 }
 /**
- * BatchGetNewOrdersnFromOldOrdersnFail sub-interface for BatchGetNewOrdersnFromOldOrdersnResponse
+ * BatchGetNewOrdersnFromOldOrdersnFail sub-interface for BatchGetNewOrdersnFromOldOrdersnResponseData
  */
 export interface BatchGetNewOrdersnFromOldOrdersnFail {
   /**
@@ -195,7 +195,7 @@ export interface BatchGetNewOrdersnFromOldOrdersnFail {
   failure_reason?: string;
 }
 /**
- * Response data payload for batch_get_new_ordersn_from_old_ordersn
+ * BatchGetNewOrdersnFromOldOrdersnResponseData sub-interface for BatchGetNewOrdersnFromOldOrdersnResponse
  */
 export interface BatchGetNewOrdersnFromOldOrdersnResponseData {
   /**
@@ -430,7 +430,7 @@ export interface GenerateFbsInvoicesBatchDownload {
   /**
    * The CNPJ of the seller's branch used to filter the tax documents. Must match one of the CNPJ branches registered for the seller. Multiple selection is not allowed.
    */
-  cnpj?: string;
+  cnpj: string;
 }
 /**
  * Request parameters for generate_fbs_invoices

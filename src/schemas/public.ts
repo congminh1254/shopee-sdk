@@ -14,7 +14,7 @@ export interface GetAccessTokenRequest {
   /**
    * Partner ID is assigned upon registration is successful. Required for all requests.
    */
-  partner_id?: number;
+  partner_id: number;
   /**
    * Shopee's unique identifier for a shop.
    */

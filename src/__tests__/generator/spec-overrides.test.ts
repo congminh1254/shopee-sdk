@@ -84,6 +84,43 @@ describe("spec overrides", () => {
     }
   );
 
+  it.each([
+    ["v2.order.generate_fbs_invoices", "batch_download.cnpj"],
+    ["v2.public.get_access_token", "partner_id"],
+  ])("requires the request field of %s %s", (apiName, fieldPath) => {
+    expect(field(parse(apiName).requestParams, fieldPath).optional).toBe(false);
+  });
+
+  it("moves the batch_get_new_ordersn_from_old_ordersn lists into response", () => {
+    const { responseParams } = parse("v2.order.batch_get_new_ordersn_from_old_ordersn");
+
+    expect(responseParams.map((param) => param.name)).toEqual(["response"]);
+    expect(field(responseParams, "response").children!.map((child) => child.name)).toEqual([
+      "success_list",
+      "fail_list",
+    ]);
+  });
+
+  it("does not move a field that is already nested", () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const schema: InputSchema = {
+      method: 1,
+      params: {
+        response_params: [
+          { name: "response", type: "object", children: [{ name: "items", type: "object[]" }] },
+        ],
+      },
+    };
+    const expected = structuredClone(schema);
+
+    applySpecOverrides("v2.test.endpoint", schema, [
+      { side: "response", path: "items", moveInto: "response", reason: "test" },
+    ]);
+
+    expect(schema).toEqual(expected);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it("does not wrap a response that already has the array", () => {
     const schema: InputSchema = {
       method: 1,
