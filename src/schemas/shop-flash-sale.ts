@@ -417,7 +417,7 @@ export interface GetShopFlashSaleItemsModel {
   /**
    * if the model doesn't meet a criteria, will show the detail in this field
    */
-  unqualified_conditions?: GetShopFlashSaleItemsUnqualifiedCondition;
+  unqualified_conditions?: GetShopFlashSaleItemsUnqualifiedCondition[];
 }
 /**
  * GetShopFlashSaleItemsItemInfo sub-interface for GetShopFlashSaleItemsResponseData
@@ -468,7 +468,7 @@ export interface GetShopFlashSaleItemsItemInfo {
   /**
    * if the item doesn't meet a criteria, will show the detail in this fieldif the item has variation, this field will be empty
    */
-  unqualified_conditions?: GetShopFlashSaleItemsUnqualifiedCondition;
+  unqualified_conditions?: GetShopFlashSaleItemsUnqualifiedCondition[];
 }
 /**
  * GetShopFlashSaleItemsResponseData sub-interface for GetShopFlashSaleItemsResponse
@@ -515,6 +515,21 @@ export interface GetShopFlashSaleListRequest {
   limit: number;
 }
 /**
+ * GetShopFlashSaleListFlashSale sub-interface for GetShopFlashSaleListResponseData
+ */
+export interface GetShopFlashSaleListFlashSale {
+  timeslot_id?: number;
+  flash_sale_id?: number;
+  status?: number;
+  start_time?: Date | number;
+  end_time?: Date | number;
+  enabled_item_count?: number;
+  item_count?: number;
+  type?: number;
+  remindme_count?: number;
+  click_count?: number;
+}
+/**
  * GetShopFlashSaleListResponseData sub-interface for GetShopFlashSaleListResponse
  */
 export interface GetShopFlashSaleListResponseData {
@@ -522,45 +537,7 @@ export interface GetShopFlashSaleListResponseData {
    * the number of shop flash sale that the shop has
    */
   total_count?: number;
-}
-/**
- * GetShopFlashSaleListFlashSale sub-interface for GetShopFlashSaleListResponse
- */
-export interface GetShopFlashSaleListFlashSale {
-  timeslot_id?: number;
-  flash_sale_id?: number;
-  /**
-   * the status of shop flash sale0: deleted1: enabled2: disabled3: system_rejected, you cannot edit the shop flash sale in 'system_rejected' status
-   */
-  status?: number;
-  /**
-   * the start time of shop flash sale
-   */
-  start_time?: Date | number;
-  /**
-   * the end time of shop flash sale
-   */
-  end_time?: Date | number;
-  /**
-   * the number of enabled items in shop flash sale
-   */
-  enabled_item_count?: number;
-  /**
-   * the number of items in shop flash sale
-   */
-  item_count?: number;
-  /**
-   * the state of shop flash sale1: upcoming2: ongoing3: expired
-   */
-  type?: number;
-  /**
-   * No. of Reminders Set
-   */
-  remindme_count?: number;
-  /**
-   * No. of Product Clicks
-   */
-  click_count?: number;
+  flash_sale_list?: GetShopFlashSaleListFlashSale[];
 }
 /**
  * Response payload for get_shop_flash_sale_list

@@ -91,6 +91,8 @@ export interface AddAddOnDealMainItem_AddAddOnDealMainItemMainItem {
    * The status of add on deal item：enable = 1；disable =2
    */
   status?: number;
+  fail_error?: string;
+  fail_message?: string;
 }
 /**
  * AddAddOnDealMainItemResponseData sub-interface for AddAddOnDealMainItemResponse
@@ -169,6 +171,8 @@ export interface AddAddOnDealSubItem_AddAddOnDealSubItemSubItem {
   model_id?: number;
   fail_error?: string;
   fail_message?: string;
+  sub_item_input_price?: number;
+  sub_item_limit?: number;
 }
 /**
  * AddAddOnDealSubItemResponseData sub-interface for AddAddOnDealSubItemResponse
@@ -237,7 +241,7 @@ export interface DeleteAddOnDealMainItemResponseData {
   /**
    * The main items added in this add on deal promotion.
    */
-  main_item_list?: number[];
+  main_item_list?: any[];
   /**
    * Shopee's unique identifier for add on deal activity.
    */
@@ -291,6 +295,8 @@ export interface DeleteAddOnDealSubItem_DeleteAddOnDealSubItemSubItem {
   model_id?: number;
   fail_error?: string;
   fail_message?: string;
+  status?: number;
+  sub_item_input_price?: number;
 }
 /**
  * DeleteAddOnDealSubItemResponseData sub-interface for DeleteAddOnDealSubItemResponse
@@ -405,7 +411,7 @@ export interface GetAddOnDealListRequest {
   /**
    * The Status of add on deal，default status is all
    */
-  promotion_status: string;
+  promotion_status?: string;
   /**
    * The default page number is 1
    */
@@ -459,6 +465,7 @@ export interface GetAddOnDealListAddOnDeal {
    * The display sequence of sub item in buyer side
    */
   sub_item_prioriry?: number[];
+  sub_item_priority?: number[];
 }
 /**
  * GetAddOnDealListResponseData sub-interface for GetAddOnDealListResponse
@@ -662,6 +669,7 @@ export interface UpdateAddOnDealResponseData {
    * Title of the add on deal
    */
   add_on_deal_name?: string;
+  source?: number;
 }
 /**
  * Response payload for update_add_on_deal
@@ -718,6 +726,7 @@ export interface UpdateAddOnDealMainItemResponseData {
    * The main items added in this add on deal promotion.
    */
   main_item_list?: UpdateAddOnDealMainItem_UpdateAddOnDealMainItemMainItem[];
+  add_on_deal_id?: number;
 }
 /**
  * Response payload for update_add_on_deal_main_item
@@ -800,6 +809,7 @@ export interface UpdateAddOnDealSubItemResponseData {
    * The sub items added in this add on deal promotion.
    */
   sub_item_list?: UpdateAddOnDealSubItem_UpdateAddOnDealSubItemSubItem[];
+  add_on_deal_id?: number;
 }
 /**
  * Response payload for update_add_on_deal_sub_item

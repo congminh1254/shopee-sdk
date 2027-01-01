@@ -289,246 +289,250 @@
     "request_params": [
       {
         "description": "<p>item_id list; limit [0,50]</p>",
+        "key": "RhhNijw",
         "name": "item_id_list",
+        "required": "True",
         "sample": [
           34001,
           34002
         ],
-        "type": "int[]",
-        "required": "True",
-        "key": "RhhNijw"
+        "type": "int[]"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
-        "key": "HGXhFzf"
+        "key": "HGXhFzf",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "jmkQwRY",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "jmkQwRY"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate waring details if hit waring. Empty if no waring happened.<br /></p>",
+        "key": "sKjmZab",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "sKjmZab"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "BTPzifQ",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "BTPzifQ"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "DpKrEfk",
         "children": [
           {
-            "description": "",
-            "name": "item_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "WBzRTJY",
             "children": [
               {
                 "description": "<p>Shopee's unique identifier for an item.<br /></p>",
+                "key": "YabxykQ",
                 "name": "item_id",
-                "sample": "3400133011",
-                "type": "int",
                 "required": null,
-                "key": "YabxykQ"
+                "sample": "3400133011",
+                "type": "int"
               },
               {
                 "description": "<p>Name of the item.<br /></p>",
+                "key": "rTQkGTb",
                 "name": "item_name",
-                "sample": "test",
-                "type": "string",
                 "required": null,
-                "key": "rTQkGTb"
+                "sample": "test",
+                "type": "string"
               },
               {
                 "description": "<p>Enumerated type that defines the current status of the item. Applicable values: NORMAL, BANNED, UNLIST, SELLER_DELETE, SHOPEE_DELETE, REVIEWING.<br /></p>",
+                "key": "daAapE",
                 "name": "item_status",
-                "sample": "BANNED",
-                "type": "string",
                 "required": null,
-                "key": "daAapE"
+                "sample": "BANNED",
+                "type": "string"
               },
               {
                 "description": "<p>If deboost is true, means that the item's search ranking is lowered.<br /></p>",
+                "key": "zBWsXEp",
                 "name": "deboost",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "zBWsXEp"
+                "sample": "true",
+                "type": "boolean"
               },
               {
-                "description": "",
-                "name": "item_status_details",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "mAtsNY",
                 "children": [
                   {
                     "description": "<p>Violation types defined by Shopee.&nbsp;Applicable values:&nbsp;</p><p>Prohibited Listing</p><p>Counterfeit and IP Infringement</p><p>Spam</p><p>Inappropriate Image</p><p>Insufficient Information</p><p>Mall Listing Improvement</p><p>Other Listing Improvement<br /></p>",
+                    "key": "sMnjhFs",
                     "name": "violation_type",
-                    "sample": "Prohibited Listing",
-                    "type": "string",
                     "required": null,
-                    "key": "sMnjhFs"
+                    "sample": "Prohibited Listing",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The reason for violation.<br /></p>",
+                    "key": "yrTsnFG",
                     "name": "violation_reason",
-                    "sample": "License Reason",
-                    "type": "string",
                     "required": null,
-                    "key": "yrTsnFG"
+                    "sample": "License Reason",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Shopee provides you with suggestions for modifying items.<br /></p>",
+                    "key": "XmbepQW",
                     "name": "suggestion",
-                    "sample": "Upload license",
-                    "type": "string",
                     "required": null,
-                    "key": "XmbepQW"
+                    "sample": "Upload license",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Action required deadline. Empty if no deadline.<br /></p>",
+                    "key": "DSzTxKb",
                     "name": "fix_deadline_time",
-                    "sample": "1705227588",
-                    "type": "timestamp",
                     "required": null,
-                    "key": "DSzTxKb"
+                    "sample": "1705227588",
+                    "type": "timestamp"
                   },
                   {
                     "description": "<p>Latest update time.<br /></p>",
+                    "key": "YPFxmeB",
                     "name": "update_time",
-                    "sample": "1705054788",
-                    "type": "timestamp",
                     "required": null,
-                    "key": "YPFxmeB"
+                    "sample": "1705054788",
+                    "type": "timestamp"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "mAtsNY",
+                "name": "item_status_details",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "description": "",
-                "name": "deboost_details",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "WCMhMKA",
                 "children": [
                   {
                     "description": "<p>Violation types defined by Shopee.&nbsp;Applicable values:&nbsp;</p><p>Prohibited Listing</p><p>Counterfeit and IP Infringement</p><p>Spam</p><p>Inappropriate Image</p><p>Insufficient Information</p><p>Mall Listing Improvement</p><p>Other Listing Improvement<br /></p>",
+                    "key": "FmKxmFa",
                     "name": "violation_type",
-                    "sample": "Prohibited Listing",
-                    "type": "string",
                     "required": null,
-                    "key": "FmKxmFa"
+                    "sample": "Prohibited Listing",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The reason for violation.<br /></p>",
+                    "key": "TzczYNd",
                     "name": "violation_reason",
-                    "sample": "Wrong Category",
-                    "type": "string",
                     "required": null,
-                    "key": "TzczYNd"
+                    "sample": "Wrong Category",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Shopee provides you with suggestions for modifying items.<br /></p>",
+                    "key": "TWhxjms",
                     "name": "suggestion",
-                    "sample": "The item is in wrong category, please update to the suggested_category",
-                    "type": "string",
                     "required": null,
-                    "key": "TWhxjms"
+                    "sample": "The item is in wrong category, please update to the suggested_category",
+                    "type": "string"
                   },
                   {
-                    "description": "",
-                    "name": "suggested_category",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "KZYzsTp",
                     "children": [
                       {
                         "description": "<p>ID for Shopee suggested category.</p>",
+                        "key": "JbHXZye",
                         "name": "category_id",
-                        "sample": "107478",
-                        "type": "int",
                         "required": null,
-                        "key": "JbHXZye"
+                        "sample": "107478",
+                        "type": "int"
                       },
                       {
                         "description": "<p>Default name for Shopee suggested category.<br /></p>",
+                        "key": "TJiXDJY",
                         "name": "category_name",
-                        "sample": "Personal Care",
-                        "type": "string",
                         "required": null,
-                        "key": "TJiXDJY"
+                        "sample": "Personal Care",
+                        "type": "string"
+                      },
+                      {
+                        "name": "original_category_name",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "",
+                    "key": "KZYzsTp",
+                    "name": "suggested_category",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   },
                   {
                     "description": "<p>Action required deadline. Empty if no deadline.</p>",
+                    "key": "NCdfMff",
                     "name": "fix_deadline_time",
-                    "sample": "1705202227",
-                    "type": "timestamp",
                     "required": null,
-                    "key": "NCdfMff"
+                    "sample": "1705202227",
+                    "type": "timestamp"
                   },
                   {
                     "description": "<p>Latest update time.<br /></p>",
+                    "key": "SNmfCei",
                     "name": "update_time",
-                    "sample": "1704943027",
-                    "type": "timestamp",
                     "required": null,
-                    "key": "SNmfCei"
+                    "sample": "1704943027",
+                    "type": "timestamp"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "WCMhMKA",
+                "name": "deboost_details",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
                 "description": "<p>Indicate error type if one element hit error.<br /></p>",
+                "key": "SfYjbED",
                 "name": "fail_error",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "SfYjbED"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Indicate error details if one element hit error.<br /></p>",
+                "key": "nmsMtRy",
                 "name": "fail_message",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "nmsMtRy"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "WBzRTJY",
+            "name": "item_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "DpKrEfk",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1705563858,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80351,
@@ -544,6 +548,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_item_violation_info",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-01-18",
       "content": "New API"

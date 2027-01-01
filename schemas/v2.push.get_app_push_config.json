@@ -192,87 +192,83 @@
     "request_params": [],
     "response_params": [
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
-        "key": "ArHHMJs"
+        "key": "ArHHMJs",
+        "name": "request_id",
+        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "WwBFCBd",
         "name": "error",
-        "sample": "common.error_auth",
-        "type": "string",
         "required": null,
-        "key": "WwBFCBd"
+        "sample": "common.error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "mDKmNwr",
         "name": "message",
-        "sample": "Invalid sign",
-        "type": "string",
         "required": null,
-        "key": "mDKmNwr"
+        "sample": "Invalid sign",
+        "type": "string"
       },
       {
-        "description": "<p>Detail informations you are querying.<br /></p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "nDRRcZ",
         "children": [
           {
             "description": "<p>The callback url of push mechanism. It is the address where the Shopee will send the push message to. If you don't set any callback_url before, this parameters is required.<br /></p>",
+            "key": "QDQJFiy",
             "name": "callback_url",
-            "sample": "https://open.shopee.com/",
-            "type": "string",
             "required": null,
-            "key": "QDQJFiy"
+            "sample": "https://open.shopee.com/",
+            "type": "string"
           },
           {
             "description": "<p>live push status:Normal,Warning,Suspended<br /></p>",
+            "key": "YXCdcf",
             "name": "live_push_status",
-            "sample": "suspended",
-            "type": "string",
             "required": null,
-            "key": "YXCdcf"
+            "sample": "suspended",
+            "type": "string"
           },
           {
             "description": "<p>The live push suspended time caused by low successful rate of push mechanism.Only when live push status is suspended, this parameters will response.<br /></p>",
+            "key": "QkPaBzr",
             "name": "suspended_time",
-            "sample": "1577416181",
-            "type": "timestamp",
             "required": null,
-            "key": "QkPaBzr"
+            "sample": "1577416181",
+            "type": "timestamp"
           },
           {
             "description": "<p>Use this filed to indicate that Shopee won't send any push message created by this shop.<br /></p>",
+            "key": "bpywQKp",
             "name": "blocked_shop_id",
+            "required": null,
             "sample": [
               10010,
               20020,
               30030
             ],
-            "type": "int[]",
-            "required": null,
-            "key": "bpywQKp"
+            "type": "int[]"
           },
           {
             "description": "<p>Use this field to indicate which push config turn on, and you can receive the push message.</p><p>1=Shop authorization for partners</p><p>2=Shop deauthorization for partners</p><p>3=Order status update push</p><p>4=TrackingNo push</p><p>5=Shopee Updates</p><p>6=Banned item push</p><p>7=item promotion push</p><p>8=reserved stock change push</p><p>9=promotionn update push</p><p>10=webchat push</p><p>11=video upload push</p><p>12=openapi authorization expiry push</p><p>13=brand register result<br /></p>",
+            "key": "kfpZtyy",
             "name": "push_config_on_list",
+            "required": null,
             "sample": [
               1,
               2,
               3
             ],
-            "type": "int[]",
-            "required": null,
-            "key": "kfpZtyy"
+            "type": "int[]"
           },
           {
             "description": "<p>Use this field to indicate which push config turn on, and you can receive the push message.</p><p>1=Shop authorization for partners</p><p>2=Shop deauthorization for partners</p><p>3=Order status update push</p><p>4=TrackingNo push</p><p>5=Shopee Updates</p><p>6=Banned item push</p><p>7=item promotion push</p><p>8=reserved stock change push</p><p>9=promotionn update push</p><p>10=webchat push</p><p>11=video upload push</p><p>12=openapi authorization expiry push</p><p>13=brand register result<br /></p>",
+            "key": "fPPxRzP",
             "name": "push_config_off_list",
+            "required": null,
             "sample": [
               4,
               5,
@@ -285,16 +281,24 @@
               12,
               13
             ],
-            "type": "int[]",
-            "required": null,
-            "key": "fPPxRzP"
+            "type": "int[]"
+          },
+          {
+            "name": "blocked_shop_id_list",
+            "type": "number[]"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.<br /></p>",
+        "key": "nDRRcZ",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1660880110,
-  "perm_operator": "huangying.zou@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80335,
@@ -358,6 +362,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/push/get_app_push_config",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-08-19",
       "content": "New API"

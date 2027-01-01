@@ -42,6 +42,11 @@
       "solution": null
     },
     {
+      "name": "product.error_busi_cannot_delete_global_item",
+      "description": "Delete global item failed,not found: global product not found, id:{id}ｼ継lease try later.",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -318,80 +323,84 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "The id of global item to delete.",
+        "key": "cHfjQaJ",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "2800146127",
-        "type": "int",
-        "description": "The id of global item to delete.",
-        "key": "cHfjQaJ"
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "eaKZewE"
+        "key": "eaKZewE",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "zxQDjyd"
+        "key": "zxQDjyd",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "PAYDNpw"
-      },
-      {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "xNrxHmb"
-      },
-      {
+        "key": "PAYDNpw",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "xNrxHmb",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "If delete failed, this field shows the details.",
-            "name": "failure_delete_item",
             "children": [
               {
-                "sample": "14599",
-                "type": "int",
-                "name": "shop_id",
                 "description": "The id of shop corresponding to the related item failed to delete.",
-                "key": "PKpFNyY"
+                "key": "PKpFNyY",
+                "name": "shop_id",
+                "sample": "14599",
+                "type": "int"
               },
               {
-                "sample": "20001863",
-                "type": "int",
-                "name": "item_id",
                 "description": "The id of related item failed to delete.",
-                "key": "FDFdaKh"
+                "key": "FDFdaKh",
+                "name": "item_id",
+                "sample": "20001863",
+                "type": "int"
               }
             ],
-            "key": "TABzsZQ"
+            "description": "If delete failed, this field shows the details.",
+            "key": "TABzsZQ",
+            "name": "failure_delete_item",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "yxNiNC"
+        "description": "",
+        "key": "yxNiNC",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 10,
@@ -431,6 +440,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/delete_global_item",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2021-05-17",
       "content": "Add CNSC introduction in API description"

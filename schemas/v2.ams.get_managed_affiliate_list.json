@@ -244,303 +244,307 @@
     "request_params": [
       {
         "description": "<p>The start index of request.</p><p>The max managed affiliates of affiliate is 2000. Zero count will returned if offset &gt; 2000 or offset &gt; real managed count.</p>",
+        "key": "iXSKndM",
         "name": "page_no",
-        "sample": "1",
-        "type": "int32",
         "required": "True",
-        "key": "iXSKndM"
+        "sample": "1",
+        "type": "int32"
       },
       {
         "description": "<p>The number of affiliate returned by this request, Max is 100, default is 20.</p><p>The max managed affiliates of affiliate is 2000.&nbsp;</p>",
+        "key": "WfHxWhk",
         "name": "page_size",
-        "sample": "20",
-        "type": "int32",
         "required": "True",
-        "key": "WfHxWhk"
+        "sample": "20",
+        "type": "int32"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "sttRSGy",
         "name": "error",
-        "sample": "error_auth",
-        "type": "string",
         "required": null,
-        "key": "sttRSGy"
+        "sample": "error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "fhZXjKi",
         "name": "message",
+        "required": null,
         "sample": "Invalid access_token.",
-        "type": "string",
-        "required": null,
-        "key": "fhZXjKi"
+        "type": "string"
       },
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
         "description": "<p>The identifier for an API request for error tracking.</p>",
-        "key": "AyXKyPn"
+        "key": "AyXKyPn",
+        "name": "request_id",
+        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
+        "type": "string"
       },
       {
-        "description": "<p>Detail informations you are querying.</p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "xmWrMNj",
         "children": [
           {
             "description": "<p>The total count of affiliates that managed by this seller.</p>",
+            "key": "bnPbHii",
             "name": "total_count",
-            "sample": "1000",
-            "type": "int32",
             "required": null,
-            "key": "bnPbHii"
+            "sample": "1000",
+            "type": "int32"
           },
           {
-            "description": "<p>Affiliate list managed by seller.</p><p>Not all return fields will have values.</p>",
-            "name": "affiliate_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "scFfYye",
             "children": [
               {
                 "description": "<p>The unique key for the current affiliate.</p>",
+                "key": "SpkNjFY",
                 "name": "affiliate_id",
-                "sample": "12345678",
-                "type": "int64",
                 "required": null,
-                "key": "SpkNjFY"
+                "sample": "12345678",
+                "type": "int64"
               },
               {
                 "description": "<p>The name of the current commission.</p>",
+                "key": "cBdydBY",
                 "name": "affiliate_name",
-                "sample": "affiliate a",
-                "type": "string",
                 "required": null,
-                "key": "cBdydBY"
+                "sample": "affiliate a",
+                "type": "string"
               },
               {
                 "description": "<p>The shopee user name or affiliate name for this affiliate</p>",
+                "key": "aWTacGF",
                 "name": "user_name",
-                "sample": "ss",
-                "type": "string",
                 "required": null,
-                "key": "aWTacGF"
+                "sample": "ss",
+                "type": "string"
               },
               {
                 "description": "<p>The portrait url of affiliate.</p>",
+                "key": "eParhtS",
                 "name": "portrait_url",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "eParhtS"
+                "sample": "",
+                "type": "string"
               },
               {
-                "description": "<p>The popular social media of this affiliate.</p>",
-                "name": "popular_social_media",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "bjrNMnf",
                 "children": [
                   {
                     "description": "<p>The platform of this social media account.&nbsp;</p>",
+                    "key": "YhDXcfn",
                     "name": "platform",
+                    "required": null,
                     "sample": "meta",
-                    "type": "string",
-                    "required": null,
-                    "key": "YhDXcfn"
+                    "type": "string"
                   },
                   {
                     "description": "<p>The follower count of this account.</p>",
+                    "key": "riYyaii",
                     "name": "follower_count",
-                    "sample": "1000",
-                    "type": "int64",
                     "required": null,
-                    "key": "riYyaii"
+                    "sample": "1000",
+                    "type": "int64"
                   }
-                ]
+                ],
+                "description": "<p>The popular social media of this affiliate.</p>",
+                "key": "bjrNMnf",
+                "name": "popular_social_media",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>Social media account list of this affiliate.</p>",
-                "name": "social_medias",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "azjcGNM",
                 "children": [
                   {
                     "description": "<p>The platform of this social media account.&nbsp;</p>",
+                    "key": "dEsiQJ",
                     "name": "platform",
-                    "sample": "shopee live",
-                    "type": "string",
                     "required": null,
-                    "key": "dEsiQJ"
+                    "sample": "shopee live",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The follower count of this account.</p>",
+                    "key": "jfezYza",
                     "name": "follower_count",
-                    "sample": "1000",
-                    "type": "int64",
                     "required": null,
-                    "key": "jfezYza"
+                    "sample": "1000",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>Social media name of this account.</p>",
+                    "key": "bizWHEc",
                     "name": "social_media_user_name",
-                    "sample": "aads",
-                    "type": "string",
                     "required": null,
-                    "key": "bizWHEc"
+                    "sample": "aads",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>Social media account list of this affiliate.</p>",
+                "key": "azjcGNM",
+                "name": "social_medias",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
                 "description": "<p>Number of clicks in the last 30 days.</p>",
+                "key": "rMmraBW",
                 "name": "total_click",
-                "sample": "10000",
-                "type": "int64",
                 "required": null,
-                "key": "rMmraBW"
+                "sample": "10000",
+                "type": "int64"
               },
               {
                 "description": "<p>Range number of the orders in the last 30 days.</p>",
+                "key": "bashncs",
                 "name": "order_range",
+                "required": null,
                 "sample": [
                   200,
                   400
                 ],
-                "type": "int64[]",
-                "required": null,
-                "key": "bashncs"
+                "type": "int64[]"
               },
               {
                 "description": "<p>Range number of the gmv in the last 30 days.</p>",
+                "key": "jSDXMWb",
                 "name": "gmv_range",
+                "required": null,
                 "sample": [
                   1000000000000,
                   5000000000000
                 ],
-                "type": "int64[]",
-                "required": null,
-                "key": "jSDXMWb"
+                "type": "int64[]"
               },
               {
                 "description": "<p>Golden tick means affiliates create high quality contents with good sales conversion in Shopee Live or Shopee Video.</p>",
+                "key": "pnWFrTJ",
                 "name": "is_orange_tick_kol",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "pnWFrTJ"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>Good sample fulfillment means that affiliates demonstrate better in free sample fulfillment compared to the majority of affiliates in recent180 days.</p>",
+                "key": "dnXXsjQ",
                 "name": "is_good_fulfillment",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "dnXXsjQ"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>Top three promote category ids for this affiliate</p>",
+                "key": "DrRFeiw",
                 "name": "promote_category_ids",
+                "required": null,
                 "sample": [
                   100013,
                   100644,
                   100010
                 ],
-                "type": "int64[]",
-                "required": null,
-                "key": "DrRFeiw"
+                "type": "int64[]"
               },
               {
-                "description": "<p>Top popular contents of this affiliate.</p>",
-                "name": "top_popular_contents",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "dxyFHyP",
                 "children": [
                   {
                     "description": "<p>The platform of this affiliate's content. eg. shopee video/shopee live</p>",
+                    "key": "SWmRpM",
                     "name": "platform",
-                    "sample": "shopee live",
-                    "type": "string",
                     "required": null,
-                    "key": "SWmRpM"
+                    "sample": "shopee live",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The comment count of this affiliate's content.</p>",
+                    "key": "tZQNkyH",
                     "name": "comment_count",
-                    "sample": "100",
-                    "type": "int64",
                     "required": null,
-                    "key": "tZQNkyH"
+                    "sample": "100",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>The like count of this affiliate's content.</p>",
+                    "key": "dyWREGi",
                     "name": "like_count",
-                    "sample": "300",
-                    "type": "int64",
                     "required": null,
-                    "key": "dyWREGi"
+                    "sample": "300",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>The view count of this affiliate's content.</p>",
+                    "key": "HpbPFHC",
                     "name": "view_count",
-                    "sample": "1000",
-                    "type": "int64",
                     "required": null,
-                    "key": "HpbPFHC"
+                    "sample": "1000",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>The cover link of this affiliate's content.</p>",
+                    "key": "WJxsDfm",
                     "name": "cover_url",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "WJxsDfm"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The media link of this affiliate's content.</p>",
+                    "key": "MtzccSk",
                     "name": "media_url",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "MtzccSk"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>Top popular contents of this affiliate.</p>",
+                "key": "dxyFHyP",
+                "name": "top_popular_contents",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "description": "<p>Top selling items of the affiliate.</p>",
-                "name": "top_selling_products",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "faWJGw",
                 "children": [
                   {
                     "description": "<p>The item id of this item.</p>",
+                    "key": "HWjJcbC",
                     "name": "item_id",
-                    "sample": "12345678",
-                    "type": "int64",
                     "required": null,
-                    "key": "HWjJcbC"
+                    "sample": "12345678",
+                    "type": "int64"
                   }
-                ]
+                ],
+                "description": "<p>Top selling items of the affiliate.</p>",
+                "key": "faWJGw",
+                "name": "top_selling_products",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>Affiliate list managed by seller.</p><p>Not all return fields will have values.</p>",
+            "key": "scFfYye",
+            "name": "affiliate_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "name": "has_more",
+            "type": "boolean"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.</p>",
+        "key": "xmWrMNj",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1763708648,
-  "perm_operator": "yan.su@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 16,
@@ -630,6 +634,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/ams/get_managed_affiliate_list",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "-",
       "content": "New API"

@@ -37,6 +37,16 @@
   "define": "This API allows you to download FBS invoices. To use this API, the client must first call v2.order.generate_fbs_invoices to create a new shipping document task, followed by calling v2.order.get_fbs_invoices_result to check the task status. The document can only be downloaded once the task status is \"READY.\"",
   "error_list": [
     {
+      "name": "NO_REQUEST_ID_LIST",
+      "description": "Request ID list is required",
+      "solution": null
+    },
+    {
+      "name": "ERR_DATA_NOT_FOUND",
+      "description": "The request_id you are searching for does not exist",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -263,90 +273,90 @@
   "params": {
     "request_params": [
       {
-        "description": "<p>list of request id (task identifiers)</p>",
-        "name": "request_id_list",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "rzpQxmJ",
         "children": [
           {
             "description": "",
+            "key": "mRtTHAT",
             "name": "request_id",
+            "required": "True",
             "sample": [
               123,
               234,
               345
             ],
-            "type": "int64[]",
-            "required": "True",
-            "key": "mRtTHAT"
+            "type": "int64[]"
           }
-        ]
+        ],
+        "description": "<p>list of request id (task identifiers)</p>",
+        "key": "rzpQxmJ",
+        "name": "request_id_list",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "pRSPcbF",
         "children": [
           {
             "description": "",
+            "key": "bswDEwM",
             "name": "request_id",
-            "sample": "",
-            "type": "int64",
             "required": null,
-            "key": "bswDEwM"
+            "sample": "",
+            "type": "int64"
           },
           {
             "description": "",
+            "key": "dZDRewT",
             "name": "file_link",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "dZDRewT"
+            "sample": "",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "",
+        "key": "pRSPcbF",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object[]"
       },
       {
+        "description": "",
+        "key": "yiRzZMX",
         "name": "error",
-        "type": "int32",
         "sample": "",
-        "description": "",
-        "key": "yiRzZMX"
+        "type": "int32"
       },
       {
         "description": "",
+        "key": "cnReaxn",
         "name": "error_msg",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "cnReaxn"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "wCyMEzA",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "wCyMEzA"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "",
+        "key": "jTQKmeK",
         "name": "timestamp",
-        "sample": "1610000000",
-        "type": "timestamp",
         "required": null,
-        "key": "jTQKmeK"
+        "sample": "1610000000",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1752224844,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80566,
@@ -357,6 +367,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/download_fbs_invoices",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-07-11",
       "content": "New API"

@@ -101,6 +101,7 @@ export interface ConfirmResponseData {
    * The identifier for an API request for error tracking
    */
   return_sn?: string;
+  msg?: string;
 }
 /**
  * Response payload for confirm
@@ -369,6 +370,7 @@ export interface GetReturnDetailItem {
    * item's refund amount. only for shops whitelisted for Partial Qty RR.If not available, refer to item_price
    */
   refund_amount?: number;
+  hot_listing_item?: boolean;
 }
 /**
  * GetReturnDetail_GetReturnDetailItem sub-interface for GetReturnDetailActivity
@@ -390,6 +392,7 @@ export interface GetReturnDetail_GetReturnDetailItem {
    * item's origin price
    */
   original_price?: string;
+  amount?: number;
 }
 /**
  * GetReturnDetailActivity sub-interface for GetReturnDetailResponseData
@@ -398,7 +401,7 @@ export interface GetReturnDetailActivity {
   /**
    * The id of activity.
    */
-  activity_id?: any;
+  activity_id?: number;
   /**
    * The type of activity.
    */
@@ -565,6 +568,7 @@ export interface GetReturnDetailFollowUpAction {
    * Next step after a Resell failure. Returned only when current_status = 5 (Resell Failed).Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.
    */
   resell_failed_next_step?: string;
+  resell_failed_next_step_enum?: number;
 }
 /**
  * GetReturnDetailResponseData sub-interface for GetReturnDetailResponse
@@ -735,6 +739,7 @@ export interface GetReturnDetailResponseData {
    * [Only for Local BR Sellers] To indicate the reason corresponding to the Shipping Fee Responsibility. Applicable values: See Data Definition- Shipping Fee Responsibility Reason
    */
   shipping_fee_responsibility_reason?: string;
+  hot_listing_order?: boolean;
 }
 /**
  * Response payload for get_return_detail
@@ -794,7 +799,7 @@ export interface GetReturnDisputeReasonDisputeReason {
   /**
    * The dispute_reason for one specific case. See Data Definition - DisputeReason.
    */
-  dispute_reason?: string;
+  dispute_reason?: number;
   /**
    * Indicate the importance of uploading required proof.
    */
@@ -935,6 +940,8 @@ export interface GetReturnListItem {
    * The variation sku of item
    */
   variation_sku?: string;
+  hot_listing_item?: boolean;
+  refund_amount?: number;
 }
 /**
  * GetReturnListFollowUpAction sub-interface for GetReturnListReturn
@@ -964,6 +971,20 @@ export interface GetReturnListFollowUpAction {
    * Next step after a Resell failure. Returned only when current_status = 5 (Resell Failed).Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.
    */
   resell_failed_next_step?: string;
+  resell_failed_next_step_enum?: number;
+}
+/**
+ * GetReturnListNegotiation sub-interface for GetReturnListReturn
+ */
+export interface GetReturnListNegotiation {
+  latest_solution?: string;
+}
+/**
+ * GetReturnListBuyerVideo sub-interface for GetReturnListReturn
+ */
+export interface GetReturnListBuyerVideo {
+  thumbnail_url?: string;
+  video_url?: string;
 }
 /**
  * GetReturnListReturn sub-interface for GetReturnListResponseData
@@ -1103,6 +1124,10 @@ export interface GetReturnListReturn {
    * [Only for Local BR Sellers] To indicate the party responsible for the applicable shipping fees before accounting for Shopee Easy Return Programme coverage. Applicable Values: Pending, Seller, Shopee
    */
   shipping_fee_responsibility?: string;
+  hot_listing_order?: boolean;
+  negotiation?: GetReturnListNegotiation;
+  seller_evidence_deadline?: number;
+  buyer_videos?: GetReturnListBuyerVideo[];
 }
 /**
  * GetReturnListResponseData sub-interface for GetReturnListResponse
@@ -1265,6 +1290,13 @@ export interface GetShippingCarrierShippingProofTemplate {
   is_shipping_image_file_mandatory?: boolean;
 }
 /**
+ * GetShippingCarrierShippingProof sub-interface for GetShippingCarrierReverseLogisticsCarrier
+ */
+export interface GetShippingCarrierShippingProof {
+  is_shipping_image_file_mandatory?: boolean;
+  is_tracking_number_required?: boolean;
+}
+/**
  * GetShippingCarrierReverseLogisticsCarrier sub-interface for GetShippingCarrierResponseData
  */
 export interface GetShippingCarrierReverseLogisticsCarrier {
@@ -1276,6 +1308,7 @@ export interface GetShippingCarrierReverseLogisticsCarrier {
    * To indicate the selected carrier name from the list of carrier names provided.
    */
   reverse_logistics_carrier_name?: string;
+  shipping_proof?: GetShippingCarrierShippingProof;
 }
 /**
  * GetShippingCarrierResponseData sub-interface for GetShippingCarrierResponse

@@ -42,6 +42,16 @@
       "solution": null
     },
     {
+      "name": "product.error_param",
+      "description": "Wrong model_id.",
+      "solution": null
+    },
+    {
+      "name": "product.error_price_out_of_range",
+      "description": "Price should be within 1000.00-{id}.00 for model Đồ chơi máy chiếu Dinosaur Sto in item {id} of shop wangleyi.vn",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -373,77 +383,81 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "ID of global item.",
+        "key": "eSShws",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "2700143060",
-        "type": "int",
-        "description": "ID of global item.",
-        "key": "eSShws"
+        "type": "int"
       },
       {
-        "name": "price_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "global_model_id",
+            "description": "ID of global model.",
+            "key": "aFRbNMf",
             "limits": "",
+            "name": "global_model_id",
             "required": "False",
             "sample": "2000457157",
-            "type": "int",
-            "description": "ID of global model.",
-            "key": "aFRbNMf"
+            "type": "int"
           },
           {
-            "name": "original_price",
+            "description": "Original price of global item.",
+            "key": "ZfDJrah",
             "limits": "",
+            "name": "original_price",
             "required": "True",
             "sample": "124.12",
-            "type": "float",
-            "description": "Original price of global item.",
-            "key": "ZfDJrah"
+            "type": "float"
           }
         ],
         "description": "Price setting for global model. Limit is [1,50].",
-        "key": "KYYmcfi"
+        "key": "KYYmcfi",
+        "limits": "",
+        "name": "price_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "efZnJYH"
+        "key": "efZnJYH",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "zZTfwAa"
-      },
-      {
+        "key": "zZTfwAa",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Warning message.",
-        "key": "dJeeeRW"
+        "type": "string"
       },
       {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
+        "description": "Warning message.",
+        "key": "dJeeeRW",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier of the API request for error tracking.",
-        "key": "kHwpeQE"
+        "key": "kHwpeQE",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 23,
@@ -481,6 +495,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/update_price",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2021-05-17",
       "content": "Add CNSC introduction in API description"

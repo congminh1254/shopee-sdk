@@ -42,6 +42,11 @@
       "solution": null
     },
     {
+      "name": "add_on.add_on_deal_expired",
+      "description": "The expired add on deal can't be edited",
+      "solution": null
+    },
+    {
       "name": "add_on.add_on_delete_error",
       "description": "Only upcoming add on deal can be deleted",
       "solution": null
@@ -333,7 +338,7 @@
     ]
   },
   "perm_mtime": 1621250558,
-  "perm_operator": "jianwen.zhong@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80279,
@@ -367,6 +372,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/add_on_deal/delete_add_on_deal",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-07-26",
       "content": "Add Error Example information"

@@ -288,113 +288,113 @@
   "params": {
     "request_params": [
       {
-        "name": "shop_sync_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "shop_id",
+            "description": "Id of shop.",
+            "key": "tKWfyzE",
             "limits": "",
+            "name": "shop_id",
             "required": "True",
             "sample": "1003698",
-            "type": "int",
-            "description": "Id of shop.",
-            "key": "tKWfyzE"
+            "type": "int"
           },
           {
-            "name": "shop_region",
+            "description": "TW TH MY BR IN SG VN",
+            "key": "hnkcyhR",
             "limits": "",
+            "name": "shop_region",
             "required": "True",
             "sample": "TW",
-            "type": "string",
-            "description": "TW TH MY BR IN SG VN",
-            "key": "hnkcyhR"
+            "type": "string"
           },
           {
-            "name": "name_and_description",
-            "limits": "",
-            "required": "True",
-            "sample": "",
-            "type": "boolean",
             "description": "sync name and description",
-            "key": "wSGFKZY"
-          },
-          {
-            "name": "media_information",
+            "key": "wSGFKZY",
             "limits": "",
+            "name": "name_and_description",
             "required": "True",
             "sample": "",
-            "type": "boolean",
+            "type": "boolean"
+          },
+          {
             "description": "sync media information",
-            "key": "tpWSST"
-          },
-          {
-            "name": "tier_variation_name_and_option",
+            "key": "tpWSST",
             "limits": "",
+            "name": "media_information",
             "required": "True",
             "sample": "",
-            "type": "boolean",
+            "type": "boolean"
+          },
+          {
             "description": "sync tier variation",
-            "key": "ptxbadw"
-          },
-          {
-            "name": "price",
+            "key": "ptxbadw",
             "limits": "",
+            "name": "tier_variation_name_and_option",
             "required": "True",
             "sample": "",
-            "type": "boolean",
+            "type": "boolean"
+          },
+          {
             "description": "sync price",
-            "key": "NsehPYx"
-          },
-          {
-            "name": "days_to_ship",
+            "key": "NsehPYx",
             "limits": "",
+            "name": "price",
             "required": "True",
             "sample": "",
-            "type": "boolean",
+            "type": "boolean"
+          },
+          {
             "description": "sync days to ship info",
-            "key": "yEQTyZr"
+            "key": "yEQTyZr",
+            "limits": "",
+            "name": "days_to_ship",
+            "required": "True",
+            "sample": "",
+            "type": "boolean"
           }
         ],
         "description": "Length limit is [1,50].",
-        "key": "hZtezFx"
+        "key": "hZtezFx",
+        "limits": "",
+        "name": "shop_sync_list",
+        "required": "No",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "mjWHRYN"
+        "key": "mjWHRYN",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "FFKtdzz"
-      },
-      {
+        "key": "FFKtdzz",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Warning  message.",
-        "key": "kmHwBEb"
+        "type": "string"
       },
       {
-        "sample": "da6b348a4a5e4162b885ecc73c85297f",
-        "type": "string",
-        "name": "request_id",
+        "description": "Warning  message.",
+        "key": "kmHwBEb",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier for an API request for error tracking.",
-        "key": "awWWWFs"
+        "key": "awWWWFs",
+        "name": "request_id",
+        "sample": "da6b348a4a5e4162b885ecc73c85297f",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 25,
@@ -431,6 +431,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/set_sync_field",
   "update_log_list": [
+    {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-06-17",
       "content": "remove category request parameter"

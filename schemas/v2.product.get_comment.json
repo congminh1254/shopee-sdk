@@ -358,235 +358,235 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id",
+        "description": "The identity of product item.",
+        "key": "Ymdpxmc",
         "limits": "",
+        "name": "item_id",
         "required": "False",
         "sample": "16509872",
-        "key": "Ymdpxmc",
-        "type": "int64",
-        "description": "The identity of product item."
+        "type": "int64"
       },
       {
-        "name": "comment_id",
+        "description": "The identity of comment.",
+        "key": "TQQNYZJ",
         "limits": "",
+        "name": "comment_id",
         "required": "False",
         "sample": "120590834",
-        "key": "TQQNYZJ",
-        "type": "int64",
-        "description": "The identity of comment."
+        "type": "int64"
       },
       {
-        "name": "cursor",
-        "limits": "",
-        "required": "True",
-        "sample": "",
+        "description": "Specifies the starting entry of data to return in the current call. Default is \"\". If data is more than one page, the offset can be some entry to start next call.",
         "key": "rkSPFdm",
-        "type": "string",
-        "description": "Specifies the starting entry of data to return in the current call. Default is \"\". If data is more than one page, the offset can be some entry to start next call."
+        "limits": "",
+        "name": "cursor",
+        "required": "No",
+        "sample": "",
+        "type": "string"
       },
       {
-        "name": "page_size",
+        "description": "Each result set is returned as a page of entries. Use the \"page_size\" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single \"page\" of data. The limit of page_size if between 1 and 100.",
+        "key": "XWCYPh",
         "limits": "",
+        "name": "page_size",
         "required": "True",
         "sample": "10",
-        "key": "XWCYPh",
-        "type": "int32",
-        "description": "Each result set is returned as a page of entries. Use the \"page_size\" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single \"page\" of data. The limit of page_size if between 1 and 100."
+        "type": "int32"
       }
     ],
     "response_params": [
       {
-        "sample": "3e0976b06baa4e059b278ef1fdae1f01",
-        "type": "string",
-        "name": "request_id",
+        "description": "The identifier for an API request for error tracking.",
         "key": "krXrEw",
-        "description": "The identifier for an API request for error tracking."
+        "name": "request_id",
+        "sample": "3e0976b06baa4e059b278ef1fdae1f01",
+        "type": "string"
       },
       {
-        "sample": "common.error_auth",
-        "type": "string",
-        "name": "error",
+        "description": "Indicate error type if hit error. Empty if no error happened.",
         "key": "haKsir",
-        "description": "Indicate error type if hit error. Empty if no error happened."
+        "name": "error",
+        "sample": "common.error_auth",
+        "type": "string"
       },
       {
-        "sample": "Invalid access_token.",
-        "type": "string",
-        "name": "message",
+        "description": "Indicate error details if hit error. Empty if no error happened.",
         "key": "aJZTffQ",
-        "description": "Indicate error details if hit error. Empty if no error happened."
+        "name": "message",
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "Detail informations you are querying.",
-        "sample": "",
-        "key": "CTZjXhk",
-        "type": "object",
         "children": [
           {
-            "sample": "false",
-            "type": "boolean",
-            "name": "more",
+            "description": "<p>This is to indicate whether the comment list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of comments. But only respond 500 comments at most through OpenAPI, if there are more than 500, this field \"more\" also respond \"true\".</p>",
             "key": "PpppwaR",
-            "description": "<p>This is to indicate whether the comment list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of comments. But only respond 500 comments at most through OpenAPI, if there are more than 500, this field \"more\" also respond \"true\".</p>"
+            "name": "more",
+            "sample": "false",
+            "type": "boolean"
           },
           {
-            "description": "The comment data list of the items.",
-            "sample": "",
-            "key": "hpTKwmw",
-            "type": "object[]",
             "children": [
               {
-                "sample": "200922CTK2J6KN",
-                "type": "string",
-                "name": "order_sn",
+                "description": "Shopee's unique identifier for an order.",
                 "key": "pSpsWST",
-                "description": "Shopee's unique identifier for an order."
+                "name": "order_sn",
+                "sample": "200922CTK2J6KN",
+                "type": "string"
               },
               {
-                "sample": "120590834",
-                "type": "string",
-                "name": "comment_id",
+                "description": "The identity of comment.",
                 "key": "iKfzjY",
-                "description": "The identity of comment."
+                "name": "comment_id",
+                "sample": "120590834",
+                "type": "number"
               },
               {
-                "sample": "thank you",
-                "type": "string",
-                "name": "comment",
+                "description": "The content of the comment.",
                 "key": "EyjhEDk",
-                "description": "The content of the comment."
+                "name": "comment",
+                "sample": "thank you",
+                "type": "string"
               },
               {
-                "sample": "tom",
-                "type": "string",
-                "name": "buyer_username",
+                "description": "The username of the buyer who posted the comment.",
                 "key": "JsYQrQa",
-                "description": "The username of the buyer who posted the comment."
+                "name": "buyer_username",
+                "sample": "tom",
+                "type": "string"
               },
               {
-                "sample": "16509872",
-                "type": "int64",
-                "name": "item_id",
+                "description": "The commented item's id",
                 "key": "khPFrGP",
-                "description": "The commented item's id"
+                "name": "item_id",
+                "sample": "16509872",
+                "type": "int64"
               },
               {
-                "sample": "0",
-                "type": "int64",
-                "name": "model_id",
+                "description": "<p>Shopee's unique identifier for a model of an item. It will only return 0 now.&nbsp;</p><p><b>Will be offline on <font color=\"#c24f4a\">2024-12-27</font>, please switch to use model_id_list.</b></p>",
                 "key": "YDRkNXA",
-                "description": "<p>Shopee's unique identifier for a model of an item. It will only return 0 now.&nbsp;</p><p><b>Will be offline on <font color=\"#c24f4a\">2024-12-27</font>, please switch to use model_id_list.</b></p>"
+                "name": "model_id",
+                "sample": "0",
+                "type": "int64"
               },
               {
-                "sample": "5",
-                "type": "int32",
-                "name": "rating_star",
+                "description": "Buyer's rating for the item.",
                 "key": "naQPYiS",
-                "description": "Buyer's rating for the item."
+                "name": "rating_star",
+                "sample": "5",
+                "type": "int32"
               },
               {
-                "sample": "EDITABLE",
-                "type": "string",
-                "name": "editable",
+                "description": "The editable status of the comment. The value may be one of  EXPIRED/EDITABLE/HAVE_EDIT_ONCE.",
                 "key": "QAkPtjy",
-                "description": "The editable status of the comment. The value may be one of  EXPIRED/EDITABLE/HAVE_EDIT_ONCE."
+                "name": "editable",
+                "sample": "EDITABLE",
+                "type": "string"
               },
               {
-                "sample": "false",
-                "type": "boolean",
-                "name": "hidden",
+                "description": "The comment is hidden or not.",
                 "key": "txYQWfQ",
-                "description": "The comment is hidden or not."
+                "name": "hidden",
+                "sample": "false",
+                "type": "boolean"
               },
               {
-                "sample": "1603153057",
-                "type": "timestamp",
-                "name": "create_time",
+                "description": "The create time of the comment.",
                 "key": "BmQBkJf",
-                "description": "The create time of the comment."
+                "name": "create_time",
+                "sample": "1603153057",
+                "type": "timestamp"
               },
               {
-                "description": "The reply of the comment.",
-                "sample": "",
-                "key": "xXWxsmR",
-                "type": "object",
                 "children": [
                   {
-                    "sample": "Thank you for your support. Look forward to your next visit.",
-                    "type": "string",
-                    "name": "reply",
+                    "description": "The content of reply.",
                     "key": "sDeEaJC",
-                    "description": "The content of reply."
+                    "name": "reply",
+                    "sample": "Thank you for your support. Look forward to your next visit.",
+                    "type": "string"
                   },
                   {
-                    "sample": "false",
-                    "type": "boolean",
-                    "name": "hidden",
+                    "description": "The comment reply is hidden or not.",
                     "key": "AFkJdz",
-                    "description": "The comment reply is hidden or not."
+                    "name": "hidden",
+                    "sample": "false",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>The time the seller replied to the comment.</p>",
+                    "key": "jfakzrh",
                     "name": "create_time",
-                    "sample": "1712053073",
-                    "type": "timestamp",
                     "required": null,
-                    "key": "jfakzrh"
+                    "sample": "1712053073",
+                    "type": "timestamp"
                   }
                 ],
-                "name": "comment_reply"
+                "description": "The reply of the comment.",
+                "key": "xXWxsmR",
+                "name": "comment_reply",
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>List of model id of the buyer's purchase corresponding to the comment.&nbsp;</p>",
+                "key": "immFynQ",
                 "name": "model_id_list",
-                "sample": "",
-                "type": "int64[]",
                 "required": null,
-                "key": "immFynQ"
+                "sample": "",
+                "type": "int64[]"
               },
               {
-                "description": "",
-                "name": "media",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "DtrKwy",
                 "children": [
                   {
                     "description": "<p>List of image url uploaded by the buyer in the comment.</p>",
+                    "key": "btxFfCx",
                     "name": "image_url_list",
-                    "sample": "",
-                    "type": "string[]",
                     "required": null,
-                    "key": "btxFfCx"
+                    "sample": "",
+                    "type": "string[]"
                   },
                   {
                     "description": "<p>List of video url uploaded by the buyer in the comment.</p>",
+                    "key": "RkPWhix",
                     "name": "video_url_list",
-                    "sample": "",
-                    "type": "string[]",
                     "required": null,
-                    "key": "RkPWhix"
+                    "sample": "",
+                    "type": "string[]"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "DtrKwy",
+                "name": "media",
+                "required": null,
+                "sample": "",
+                "type": "object"
               }
             ],
-            "name": "item_comment_list"
+            "description": "The comment data list of the items.",
+            "key": "hpTKwmw",
+            "name": "item_comment_list",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "sample": "\"20\"",
-            "type": "string",
-            "name": "next_cursor",
+            "description": "If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empty string when more is false.",
             "key": "acHBxmT",
-            "description": "If more is true, you should pass the next_cursor in the next request as cursor. The value of next_cursor will be empty string when more is false."
+            "name": "next_cursor",
+            "sample": "\"20\"",
+            "type": "string"
           }
         ],
-        "name": "response"
+        "description": "Detail informations you are querying.",
+        "key": "CTZjXhk",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1682591728,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 28,
@@ -649,6 +649,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_comment",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-09-25",
       "content": "add model_id_list, media > image_url_list, media > video_url_list, comment_reply > create_time response parameters"

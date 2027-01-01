@@ -132,6 +132,10 @@ export interface EditVideoInfoVideoUpload {
    * When scheduled_post is true, scheduled_post_time must not empty.When scheduled_post is false, scheduled_post_time must empty.
    */
   scheduled_info: EditVideoInfoScheduledInfo;
+  /**
+   * Indicates whether the video contains AI-generated or AI-assisted content, such as visuals, voice, avatars, or scripts. Set to true if it does; otherwise, set to false. An AI label will be shown to viewers when set to true. Omit this field to keep the current label for this video.
+   */
+  aigc_label?: boolean;
 }
 /**
  * Request parameters for edit_video_info
@@ -143,10 +147,6 @@ export interface EditVideoInfoRequest {
    * Video information collection, no more than 5.
    */
   video_upload_list: EditVideoInfoVideoUpload[];
-  /**
-   * Indicates whether the video contains AI-generated or AI-assisted content, such as visuals, voice, avatars, or scripts. Set to true if it does; otherwise, set to false. An AI label will be shown to viewers when set to true.
-   */
-  aigc_label: boolean;
 }
 /**
  * EditVideoInfoFailure sub-interface for EditVideoInfoResponseData
@@ -384,6 +384,147 @@ export interface GetCoverListResponseData {
  */
 export type GetCoverListResponse = FetchResponse<GetCoverListResponseData>;
 /**
+ * Request parameters for get_eligible_video_list
+ *
+ * Returns the authorized user’s published Shopee Videos that are eligible for cross-posting to Meta, newest first. Eligibility data is delayed by at least one day. Use the cursor to retrieve the next page. The response does not include a total count.
+ */
+export interface GetEligibleVideoListRequest {
+  /**
+   * Omit this parameter or pass an empty string for the first page. If has_next_page is true, pass the previous next_cursor unchanged for the same authorized user and region. Each cursor expires 20 minutes after it is issued. If it expires, restart from the first page.
+   */
+  cursor?: string;
+  /**
+   * Number of eligible videos to return per page. Enter an integer from 1 to 20.
+   */
+  page_size: number;
+}
+/**
+ * GetEligibleVideoListItem sub-interface for GetEligibleVideoListList
+ */
+export interface GetEligibleVideoListItem {
+  /**
+   * ID of the shop that sells the product.
+   */
+  shop_id?: number;
+  /**
+   * Unique identifier of the product.
+   */
+  item_id?: number;
+  /**
+   * Name of the product.
+   */
+  item_name?: string;
+  /**
+   * URL of the product cover image.
+   */
+  item_cover_image_url?: string;
+  /**
+   * Lowest price of the product in the local currency.
+   */
+  min_price?: number;
+  /**
+   * Highest price of the product in the local currency.
+   */
+  max_price?: number;
+  /**
+   * Available stock of the product.
+   */
+  stock?: number;
+}
+/**
+ * GetEligibleVideoListAllowInfo sub-interface for GetEligibleVideoListList
+ */
+export interface GetEligibleVideoListAllowInfo {
+  /**
+   * Whether others can stitch this video.
+   */
+  allow_stitch?: boolean;
+  /**
+   * Whether others can create a duet with this video.
+   */
+  allow_duet?: boolean;
+}
+/**
+ * GetEligibleVideoListList sub-interface for GetEligibleVideoListResponseData
+ */
+export interface GetEligibleVideoListList {
+  /**
+   * ID assigned when the video was uploaded.
+   */
+  video_upload_id?: string;
+  /**
+   * Unique identifier of the published Shopee Video post.
+   */
+  post_id?: string;
+  /**
+   * Publication time of the video as a Unix timestamp in milliseconds.
+   */
+  post_time?: Date | number;
+  /**
+   * Video playback URL.
+   */
+  video_url?: string;
+  /**
+   * URL of the video cover image.
+   */
+  cover_image_url?: string;
+  /**
+   * Caption of the published video.
+   */
+  caption?: string;
+  /**
+   * Video duration in milliseconds.
+   */
+  duration?: number;
+  /**
+   * Number of views on the published video. Returns 0 when the count is unavailable.
+   */
+  views?: number;
+  /**
+   * Number of likes on the published video. Returns 0 when the count is unavailable.
+   */
+  likes?: number;
+  /**
+   * Number of comments on the published video. Returns 0 when the count is unavailable.
+   */
+  comments?: number;
+  /**
+   * Products linked to the video. This field may be omitted if no products are linked.
+   */
+  item_list?: GetEligibleVideoListItem[];
+  /**
+   * Stitch and duet settings, when available.
+   */
+  allow_info?: GetEligibleVideoListAllowInfo;
+  /**
+   * Last update time of the video as a Unix timestamp in milliseconds, when available.
+   */
+  update_time?: Date | number;
+}
+/**
+ * GetEligibleVideoListResponseData sub-interface for GetEligibleVideoListResponse
+ */
+export interface GetEligibleVideoListResponseData {
+  /**
+   * Pass this value unchanged as cursor for the next page. It expires 20 minutes after it is issued. An empty string indicates the last page.
+   */
+  next_cursor?: string;
+  /**
+   * Whether more eligible videos are available. Stop requesting pages when this is false.
+   */
+  has_next_page?: boolean;
+  /**
+   * Eligible videos, ordered by publication time from newest to oldest. Returns an empty array if no videos match.
+   */
+  list?: GetEligibleVideoListList[];
+}
+/**
+ * Response payload for get_eligible_video_list
+ *
+ * Returns the authorized user’s published Shopee Videos that are eligible for cross-posting to Meta, newest first. Eligibility data is delayed by at least one day. Use the cursor to retrieve the next page. The response does not include a total count.
+ */
+export type GetEligibleVideoListResponse = FetchResponse<GetEligibleVideoListResponseData>;
+/**
  * Request parameters for get_metric_trend
  *
  * Query video data indicator trends.
@@ -543,6 +684,56 @@ export interface GetOverviewPerformanceRequest {
   end_date: string;
 }
 /**
+ * GetOverviewPerformanceSalesTrend sub-interface for GetOverviewPerformanceKeyMetric
+ */
+export interface GetOverviewPerformanceSalesTrend {
+  /**
+   * Time bucket formatted as YYYY-MM-DD or YYYY-MM-DD HH:00.
+   */
+  date_time?: string;
+  /**
+   * Value of placed orders in this time bucket.
+   */
+  placed_sales?: number;
+  /**
+   * Value of confirmed orders in this time bucket.
+   */
+  confirmed_sales?: number;
+  /**
+   * Value of placed discovery orders in this time bucket.
+   */
+  placed_discovery_sales?: number;
+  /**
+   * Value of confirmed discovery orders in this time bucket.
+   */
+  confirmed_discovery_sales?: number;
+}
+/**
+ * GetOverviewPerformanceOrderTrend sub-interface for GetOverviewPerformanceKeyMetric
+ */
+export interface GetOverviewPerformanceOrderTrend {
+  /**
+   * Time bucket formatted as YYYY-MM-DD or YYYY-MM-DD HH:00.
+   */
+  date_time?: string;
+  /**
+   * Number of placed orders in this time bucket.
+   */
+  placed_orders?: number;
+  /**
+   * Number of confirmed orders in this time bucket.
+   */
+  confirmed_orders?: number;
+  /**
+   * Number of placed discovery orders in this time bucket.
+   */
+  placed_discovery_orders?: number;
+  /**
+   * Number of confirmed discovery orders in this time bucket.
+   */
+  confirmed_discovery_orders?: number;
+}
+/**
  * GetOverviewPerformanceKeyMetric sub-interface for GetOverviewPerformanceResponseData
  */
 export interface GetOverviewPerformanceKeyMetric {
@@ -582,6 +773,50 @@ export interface GetOverviewPerformanceKeyMetric {
    * Total watch duration per video.
    */
   avg_view_duration?: number;
+  /**
+   * Number of placed discovery orders from all videos in the period selected.
+   */
+  placed_discovery_orders?: number;
+  /**
+   * GMV of placed discovery orders from all videos in the period selected.
+   */
+  placed_discovery_sales?: number;
+  /**
+   * Number of confirmed discovery orders from all videos in the period selected.
+   */
+  confirmed_discovery_orders?: number;
+  /**
+   * GMV of confirmed discovery orders from all videos in the period selected.
+   */
+  confirmed_discovery_sales?: number;
+  /**
+   * Number of placed conversion orders from all videos in the period selected.
+   */
+  placed_conversion_orders?: number;
+  /**
+   * GMV of placed conversion orders from all videos in the period selected.
+   */
+  placed_conversion_sales?: number;
+  /**
+   * Number of confirmed conversion orders from all videos in the period selected.
+   */
+  confirmed_conversion_orders?: number;
+  /**
+   * GMV of confirmed conversion orders from all videos in the period selected.
+   */
+  confirmed_conversion_sales?: number;
+  /**
+   * Sales trend by time bucket. Returned only when AMS Max offline is enabled for the query start date. May be null.
+   */
+  sales_trends?: GetOverviewPerformanceSalesTrend[];
+  /**
+   * Order trend by time bucket. Returned only when AMS Max offline is enabled for the query start date. May be null.
+   */
+  order_trends?: GetOverviewPerformanceOrderTrend[];
+  /**
+   * Number of times viewers added a product to their cart from a video during the selected period.
+   */
+  atc?: number;
 }
 /**
  * GetOverviewPerformanceConversion sub-interface for GetOverviewPerformanceResponseData
@@ -737,7 +972,7 @@ export interface GetProdcutPerformanceListList {
   /**
    * Name of the item.
    */
-  item_name?: string;
+  name?: string;
   /**
    * Cover image url of the item.
    */
@@ -925,11 +1160,11 @@ export interface GetVideoDetailItem {
   /**
    * Shopee's unique identifier for a shop of the item.
    */
-  shop_id?: number;
+  shop_id?: string;
   /**
    * Shopee's unique identifier for an item.
    */
-  item_id?: number;
+  item_id?: string;
   /**
    * Name of the item.
    */
@@ -1049,6 +1284,7 @@ export interface GetVideoDetailResponseData {
    * The lasted update time the video.
    */
   update_time?: Date | number;
+  aigc_label?: boolean;
 }
 /**
  * Response payload for get_video_detail
@@ -1183,6 +1419,56 @@ export interface GetVideoDetailPerformanceVideoInfo {
   related_item_count?: number;
 }
 /**
+ * GetVideoDetailPerformanceOrderTrend sub-interface for GetVideoDetailPerformanceVideoPerformance
+ */
+export interface GetVideoDetailPerformanceOrderTrend {
+  /**
+   * Reporting date in YYYY-MM-DD format.
+   */
+  date_time?: string;
+  /**
+   * Number of placed orders for the day.
+   */
+  placed_orders?: number;
+  /**
+   * Number of confirmed orders for the day.
+   */
+  confirmed_orders?: number;
+  /**
+   * Number of placed discovery orders for the day.
+   */
+  placed_discovery_orders?: number;
+  /**
+   * Number of confirmed discovery orders for the day.
+   */
+  confirmed_discovery_orders?: number;
+}
+/**
+ * GetVideoDetailPerformanceSalesTrend sub-interface for GetVideoDetailPerformanceVideoPerformance
+ */
+export interface GetVideoDetailPerformanceSalesTrend {
+  /**
+   * Reporting date in YYYY-MM-DD format.
+   */
+  date_time?: string;
+  /**
+   * Value of placed orders for the day.
+   */
+  placed_sales?: number;
+  /**
+   * Value of confirmed orders for the day.
+   */
+  confirmed_sales?: number;
+  /**
+   * Value of placed discovery orders for the day.
+   */
+  placed_discovery_sales?: number;
+  /**
+   * Value of confirmed discovery orders for the day.
+   */
+  confirmed_discovery_sales?: number;
+}
+/**
  * GetVideoDetailPerformanceVideoPerformance sub-interface for GetVideoDetailPerformanceResponseData
  */
 export interface GetVideoDetailPerformanceVideoPerformance {
@@ -1242,6 +1528,14 @@ export interface GetVideoDetailPerformanceVideoPerformance {
    * Amount of product sales from the video/amount of buyers from the video.
    */
   sales_per_buyer?: number;
+  /**
+   * Daily order counts for the video over the latest 30-day reporting period. May be null.
+   */
+  order_trends?: GetVideoDetailPerformanceOrderTrend[];
+  /**
+   * Daily sales for the video over the latest 30-day reporting period. May be null.
+   */
+  sales_trends?: GetVideoDetailPerformanceSalesTrend[];
 }
 /**
  * GetVideoDetailPerformanceResponseData sub-interface for GetVideoDetailPerformanceResponse
@@ -1297,11 +1591,11 @@ export interface GetVideoDetailProductPerformanceList {
   /**
    * Shopee's unique identifier for a shop.
    */
-  shop_id?: number;
+  shop_id?: string;
   /**
    * Shopee's unique identifier for an item.
    */
-  item_id?: number;
+  item_id?: string;
   /**
    * Name of the item.
    */
@@ -1680,6 +1974,10 @@ export interface GetVideoPerformanceListList {
    * Data Date Range.
    */
   fetched_date_range?: string;
+  /**
+   * Post content type. 0 = video, 1 = image post (one or more images).
+   */
+  post_type?: number;
 }
 /**
  * GetVideoPerformanceListResponseData sub-interface for GetVideoPerformanceListResponse

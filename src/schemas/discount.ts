@@ -91,7 +91,7 @@ export interface AddDiscountItemItem {
   /**
    * The max number of this product in the promotion price. If it's No Limit, please input the 0 for this request data.
    */
-  purchase_limit: number;
+  purchase_limit?: number;
 }
 /**
  * Request parameters for add_discount_item
@@ -145,6 +145,7 @@ export interface AddDiscountItemResponseData {
    * Indicate error details.
    */
   error_list?: AddDiscountItemError[];
+  warning?: string;
 }
 /**
  * Response payload for add_discount_item
@@ -310,11 +311,11 @@ export interface GetDiscountRequest {
   /**
    * Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.
    */
-  page_no: number;
+  page_no?: number;
   /**
    * Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call), and the "page_no" to start next call. This integer value is used to specify the maximum number of entries to return in a single "page" of data.
    */
-  page_size: number;
+  page_size?: number;
 }
 /**
  * GetDiscountModel sub-interface for GetDiscountItem
@@ -462,6 +463,7 @@ export interface GetDiscountResponseData {
    * This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.
    */
   more?: boolean;
+  source?: number;
 }
 /**
  * Response payload for get_discount
@@ -482,11 +484,11 @@ export interface GetDiscountListRequest {
   /**
    * Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.
    */
-  page_no: number;
+  page_no?: number;
   /**
    * If many items are available to retrieve, you may need to call GetDiscountsList multiple times to retrieve all the data. Each result set is returned as a page of entries. Use the Pagination filters to control the maximum number of entries (<= 100) to retrieve per page (i.e., per call), the offset number to start next call. This integer value is used to specify the maximum number of entries to return in a single "page" of data.
    */
-  page_size: number;
+  page_size?: number;
   /**
    * The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the discount update time). The maximum date range that may be specified with the update_time_from and update_time_to fields is 30 days.
    */
@@ -785,6 +787,7 @@ export interface UpdateDiscountItemResponseData {
    * Error list of this discount.
    */
   error_list?: UpdateDiscountItemError[];
+  warning?: string;
 }
 /**
  * Response payload for update_discount_item

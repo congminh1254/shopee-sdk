@@ -144,6 +144,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "98eae35efff24dd0974c21a847127184",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -375,10 +376,12 @@ describe("GlobalProductManager (Generated Tests)", () => {
                     name: "test_string",
                     value_unit: "test_string",
                     child_attribute_list: ["test_string"],
-                    multi_lang: {
-                      language: "test_string",
-                      value: "test_string",
-                    },
+                    multi_lang: [
+                      {
+                        language: "test_string",
+                        value: "test_string",
+                      },
+                    ],
                   },
                 ],
                 attribute_info: {
@@ -392,6 +395,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
                   introduction: "test_string",
                   is_oem: true,
                   support_search_value: true,
+                  is_key_attribute: true,
                 },
                 multi_lang: [
                   {
@@ -591,7 +595,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
                 "1a689fb0124a6d8762761f3ae13815ed",
               ],
             },
-            weight: '"1.1"',
+            weight: 1,
             dimension: {
               package_length: 11,
               package_width: 11,
@@ -603,11 +607,13 @@ describe("GlobalProductManager (Generated Tests)", () => {
             size_chart: "1a689fb0124a6d8762761f3ae13815ed",
             condition: "NEW",
             has_model: true,
-            video: {
-              video_url: "1a689fb0124a6d8762761f3ae13815ed",
-              thumbnail_url: "7432bfa3713715bc1f88f4025241eb6d",
-              duration: 100,
-            },
+            video: [
+              {
+                video_url: "1a689fb0124a6d8762761f3ae13815ed",
+                thumbnail_url: "7432bfa3713715bc1f88f4025241eb6d",
+                duration: 100,
+              },
+            ],
             category_id: 2347462,
             brand: {
               brand_id: 6238,
@@ -643,6 +649,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
             description_type: "test_string",
             is_fulfillment_by_shopee: true,
             size_chart_id: 123,
+            confirm_anvisa_exemption: true,
           },
         ],
       };
@@ -729,6 +736,11 @@ describe("GlobalProductManager (Generated Tests)", () => {
         },
         dimension_limit: {
           dimension_mandatory: true,
+        },
+        size_chart_limit: {
+          support_image_size_chart: true,
+          support_template_size_chart: true,
+          size_chart_mandatory: true,
         },
       };
 
@@ -819,6 +831,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
             global_model_sku: "model sku",
             price_info: {
               original_price: 100.5,
+              currency: "test_string",
             },
             stock_info: [
               {
@@ -921,8 +934,8 @@ describe("GlobalProductManager (Generated Tests)", () => {
         publish_status: "success",
         success: {
           region: "TW",
-          shop_id: "13349",
-          item_id: "1099283",
+          shop_id: 13349,
+          item_id: 1099283,
         },
         failed: {
           failed_reason: "item name length exceed upper limit",
@@ -1083,6 +1096,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
             region: "TW",
             shop_publishable_status: true,
             unpublishable_reason: "The shop is under penalty",
+            warning_msg: "test_string",
           },
         ],
         has_next_page: true,
@@ -1297,6 +1311,8 @@ describe("GlobalProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "98eae35efff24dd0974c21a847127184",
+        global_item_id: 123,
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1413,6 +1429,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
       };
       const exampleResponse = {
         support_size_chart: true,
+        support_new_size_chart: true,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1540,6 +1557,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "98eae35efff24dd0974c21a847127184",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1578,6 +1596,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "98eae35efff24dd0974c21a847127184",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1611,6 +1630,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "98eae35efff24dd0974c21a847127184",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1650,10 +1670,19 @@ describe("GlobalProductManager (Generated Tests)", () => {
         ],
       };
       const exampleResponse = {
-        error: "test_string",
-        message: "test_string",
-        warning: "test_string",
-        request_id: "98eae35efff24dd0974c21a847127184",
+        success_list: [
+          {
+            global_model_id: 123,
+            location_id: "test_string",
+            stock: 123,
+          },
+        ],
+        failure_list: [
+          {
+            failed_reason: "test_string",
+            global_model_id: 123,
+          },
+        ],
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1683,7 +1712,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
         model_list: [
           {
             model_id: 1002066586922,
-            tier_index: 123,
+            tier_index: [123],
           },
         ],
         standardise_tier_variation: [
@@ -1706,6 +1735,7 @@ describe("GlobalProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "98eae35efff24dd0974c21a847127184",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({

@@ -37,6 +37,11 @@
   "define": "Support sellers to query the evidence uploaded through the upload evidence API.",
   "error_list": [
     {
+      "name": "GENERAL_PARAM_ERROR",
+      "description": "dispute proof not exist",
+      "solution": null
+    },
+    {
       "name": "format.unsupport",
       "description": "The Image Format Not Support",
       "solution": null
@@ -418,7 +423,7 @@
     ]
   },
   "perm_mtime": 1657637485,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 9,
@@ -470,6 +475,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/returns/query_proof",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-07-12",
       "content": "New API"

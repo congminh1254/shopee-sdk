@@ -82,6 +82,11 @@
       "solution": null
     },
     {
+      "name": "logistics.order_not_exist",
+      "description": "The order_sn {order_sn} is not exist.",
+      "solution": null
+    },
+    {
       "name": "logistics.package_can_not_print",
       "description": "The package can not print now. ",
       "solution": null
@@ -494,7 +499,7 @@
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 8,
@@ -556,6 +561,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/create_shipping_document",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-07-07",
       "content": "Add THERMAL_UNPACKAGED_LABEL option for shipping_document_type"

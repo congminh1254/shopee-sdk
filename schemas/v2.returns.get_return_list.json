@@ -605,562 +605,606 @@
   "params": {
     "request_params": [
       {
-        "name": "page_no",
+        "description": "Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.",
+        "key": "GmdASGd",
         "limits": "",
+        "name": "page_no",
         "required": "True",
         "sample": "1",
-        "type": "int64",
-        "description": "Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.",
-        "key": "GmdASGd"
+        "type": "int64"
       },
       {
-        "name": "page_size",
+        "description": "if many items are available to retrieve, you may need to call GetReturnList multiple times to retrieve all the data. Each result set is returned as a page of entries. Default is 40. Use the Pagination filters to control the maximum number of entries (<= 100) to retrieve per page (i.e., per call), the offset number to start next call. This integer value is usUed to specify the maximum number of entries to return in a single \"\"page\"\" of data.",
+        "key": "jhPcZrb",
         "limits": "",
+        "name": "page_size",
         "required": "True",
         "sample": "10",
-        "type": "int64",
-        "description": "if many items are available to retrieve, you may need to call GetReturnList multiple times to retrieve all the data. Each result set is returned as a page of entries. Default is 40. Use the Pagination filters to control the maximum number of entries (<= 100) to retrieve per page (i.e., per call), the offset number to start next call. This integer value is usUed to specify the maximum number of entries to return in a single \"\"page\"\" of data.",
-        "key": "jhPcZrb"
+        "type": "int64"
       },
       {
+        "description": "The create_time_from and create_time_to fields specify a date range for retrieving orders (based on the order create time). The create_time_from field is the starting date range. The maximum date range that may be specified with the create_time_from and create_time_to fields is 15 days.",
+        "key": "JMDEWsw",
+        "limits": "",
         "name": "create_time_from",
-        "limits": "",
         "required": "False",
         "sample": "1655392442",
-        "type": "timestamp",
-        "description": "The create_time_from and create_time_to fields specify a date range for retrieving orders (based on the order create time). The create_time_from field is the starting date range. The maximum date range that may be specified with the create_time_from and create_time_to fields is 15 days.",
-        "key": "JMDEWsw"
+        "type": "timestamp"
       },
       {
+        "description": "The create_time_from and create_time_to fields specify a date range for retrieving orders (based on the order create time). The create_time_from field is the starting date range. The maximum date range that may be specified with the create_time_from and create_time_to fields is 15 days.",
+        "key": "fejxtDT",
+        "limits": "",
         "name": "create_time_to",
-        "limits": "",
         "required": "False",
         "sample": "1655392542",
-        "type": "timestamp",
-        "description": "The create_time_from and create_time_to fields specify a date range for retrieving orders (based on the order create time). The create_time_from field is the starting date range. The maximum date range that may be specified with the create_time_from and create_time_to fields is 15 days.",
-        "key": "fejxtDT"
+        "type": "timestamp"
       },
       {
         "description": "<p>The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the last return updated time). The update_time_from field is the starting date range. The maximum date range that may be specified with the update_time_from and update_time_to fields is 15 days. update_time_from should be &gt;= create_time_from<br /></p>",
+        "key": "bGfmMNW",
         "name": "update_time_from",
-        "sample": "1655392442",
-        "type": "timestamp",
         "required": "False",
-        "key": "bGfmMNW"
+        "sample": "1655392442",
+        "type": "timestamp"
       },
       {
         "description": "<p>The update_time_from and update_time_to fields specify a date range for retrieving orders (based on the last return updated time). The update_time_from field is the starting date range. The maximum date range that may be specified with the update_time_from and update_time_to fields is 15 days. update_time_from should be &gt;= create_time_from<br /></p>",
+        "key": "KWKCDxG",
         "name": "update_time_to",
-        "sample": "1655392542",
-        "type": "timestamp",
         "required": "False",
-        "key": "KWKCDxG"
+        "sample": "1655392542",
+        "type": "timestamp"
       },
       {
-        "name": "status",
+        "description": "This is for filtering return request by return status. See \"Data Definition - ReturnStatus\"",
+        "key": "dAtmhSY",
         "limits": "",
+        "name": "status",
         "required": "False",
         "sample": "REQUESTED",
-        "type": "string",
-        "description": "This is for filtering return request by return status. See \"Data Definition - ReturnStatus\"",
-        "key": "dAtmhSY"
+        "type": "string"
       },
       {
-        "name": "negotiation_status",
+        "description": "This is for filtering return request by counter status. See \"Data Definition - NegotiationStatus\"",
+        "key": "FBmRCw",
         "limits": "",
+        "name": "negotiation_status",
         "required": "False",
         "sample": "TERMINATED",
-        "type": "string",
-        "description": "This is for filtering return request by counter status. See \"Data Definition - NegotiationStatus\"",
-        "key": "FBmRCw"
+        "type": "string"
       },
       {
-        "name": "seller_proof_status",
+        "description": "<p>This is for filtering return request by proof status. See \"Data Definition - SellerProofStatus\"</p>",
+        "key": "PyaRcwK",
         "limits": "",
+        "name": "seller_proof_status",
         "required": "False",
         "sample": "PENDING",
-        "type": "string",
-        "description": "<p>This is for filtering return request by proof status. See \"Data Definition - SellerProofStatus\"</p>",
-        "key": "PyaRcwK"
+        "type": "string"
       },
       {
-        "name": "seller_compensation_status",
+        "description": "This is for filtering return request by compensation status. See \"Data Definition - SellerCompensationStatus\"",
+        "key": "KfZJWHi",
         "limits": "",
+        "name": "seller_compensation_status",
         "required": "False",
         "sample": "NOT_REQUIRED",
-        "type": "string",
-        "description": "This is for filtering return request by compensation status. See \"Data Definition - SellerCompensationStatus\"",
-        "key": "KfZJWHi"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "33e099960cdf420393ca5d5c35016f6d",
-        "type": "string",
-        "name": "request_id",
         "description": " The identifier for an API request for error tracking",
-        "key": "jGEBEdi"
+        "key": "jGEBEdi",
+        "name": "request_id",
+        "sample": "33e099960cdf420393ca5d5c35016f6d",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "error code",
-        "key": "eewHNYZ"
+        "key": "eewHNYZ",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "error description",
-        "key": "pjSsBjD"
+        "key": "pjSsBjD",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "description": "Amount of the refund.",
-        "type": "object",
-        "name": "response",
         "children": [
           {
-            "sample": "true",
-            "type": "boolean",
-            "name": "more",
             "description": "Whether has next page",
-            "key": "mYHaHE"
+            "key": "mYHaHE",
+            "name": "more",
+            "sample": "true",
+            "type": "boolean"
           },
           {
-            "sample": "",
-            "description": "",
-            "type": "object[]",
             "children": [
               {
+                "description": "Image URLs of return.",
+                "key": "BkZnBTG",
+                "name": "image",
                 "sample": [
                   "https://cf.shopee.sg/file/166f23cbfb31bd882f51cfe7f90d3826"
                 ],
-                "type": "string[]",
-                "name": "image",
-                "description": "Image URLs of return.",
-                "key": "BkZnBTG"
+                "type": "string[]"
               },
               {
-                "sample": "PHYSICAL_DMG",
-                "type": "string",
-                "name": "reason",
                 "description": "<p>Indicates the original return reason submitted by the buyer when initiating the return request.</p><p><br /></p><p>Applicable values: See Data Definition- ReturnReason and Reassessed Request Reason.</p><p><br /></p><p>Note: There may be cases where Shopee Agent updates the return request with a \"Reassessed Return Reason\" after reviewing more details about the buyer's return request and potentially after requesting evidence from the seller.&nbsp;If the platform updates the return reason during this process, the reassessed outcome will be provided separately in the&nbsp;<b>reassessed_request_reason</b>&nbsp;field.</p>",
-                "key": "yDeahJi"
+                "key": "yDeahJi",
+                "name": "reason",
+                "sample": "PHYSICAL_DMG",
+                "type": "string"
               },
               {
-                "sample": "return reason",
-                "type": "string",
-                "name": "text_reason",
                 "description": "Reason that buyer provide.",
-                "key": "EtyHQyb"
+                "key": "EtyHQyb",
+                "name": "text_reason",
+                "sample": "return reason",
+                "type": "string"
               },
               {
                 "description": "<p>Indicates the return reason reassessed by the platform as more suitable.</p><p><br /></p><p>There may be cases where Shopee Agent updates the return request with a \"Reassessed Return Reason\" after reviewing more details about the buyer's return request and potentially after requesting evidence from the seller.&nbsp;</p><p><br /></p><p>Applicable values: See Data Definition- ReturnReason and Reassessed Request Reason. If no reassessment has been made, the value will be NONE.</p>",
+                "key": "JQDpEaT",
                 "name": "reassessed_request_reason",
-                "sample": "ITEM_MISSING",
-                "type": "string",
                 "required": null,
-                "key": "JQDpEaT"
+                "sample": "ITEM_MISSING",
+                "type": "string"
               },
               {
-                "sample": "200203171852695",
-                "type": "string",
-                "name": "return_sn",
                 "description": "The serial number of return.",
-                "key": "JTBNXtS"
+                "key": "JTBNXtS",
+                "name": "return_sn",
+                "sample": "200203171852695",
+                "type": "string"
               },
               {
-                "sample": "1409.0",
-                "type": "float",
-                "name": "refund_amount",
                 "description": "Amount of the refund.",
-                "key": "zpWwXYm"
+                "key": "zpWwXYm",
+                "name": "refund_amount",
+                "sample": "1409.0",
+                "type": "float"
               },
               {
-                "sample": "SGD",
-                "type": "string",
-                "name": "currency",
                 "description": "Currency of the return.",
-                "key": "SkcDHKR"
+                "key": "SkcDHKR",
+                "name": "currency",
+                "sample": "SGD",
+                "type": "string"
               },
               {
-                "sample": "1580721513",
-                "type": "timestamp",
-                "name": "create_time",
                 "description": "The time of return create.",
-                "key": "BDtMNSS"
-              },
-              {
-                "sample": "1580729377",
-                "type": "timestamp",
-                "name": "update_time",
-                "description": "The time of modify return.",
-                "key": "HjGBiMh"
-              },
-              {
-                "sample": "CANCELLED",
-                "type": "string",
-                "name": "status",
-                "description": "Enumerated type that defines the current status of the return. Applicable values: See Data Definition- ReturnStatus.",
-                "key": "bGCJrBy"
-              },
-              {
+                "key": "BDtMNSS",
+                "name": "create_time",
                 "sample": "1580721513",
-                "type": "timestamp",
-                "name": "due_date",
+                "type": "timestamp"
+              },
+              {
+                "description": "The time of modify return.",
+                "key": "HjGBiMh",
+                "name": "update_time",
+                "sample": "1580729377",
+                "type": "timestamp"
+              },
+              {
+                "description": "Enumerated type that defines the current status of the return. Applicable values: See Data Definition- ReturnStatus.",
+                "key": "bGCJrBy",
+                "name": "status",
+                "sample": "CANCELLED",
+                "type": "string"
+              },
+              {
                 "description": "The last time seller deal with this return.",
-                "key": "PMAKtYT"
+                "key": "PMAKtYT",
+                "name": "due_date",
+                "sample": "1580721513",
+                "type": "timestamp"
               },
               {
-                "sample": "RNSHS00177569",
-                "type": "string",
-                "name": "tracking_number",
                 "description": "The tracking number assigned by the shipping carrier for item shipment.",
-                "key": "ENkewrB"
+                "key": "ENkewrB",
+                "name": "tracking_number",
+                "sample": "RNSHS00177569",
+                "type": "string"
               },
               {
+                "description": "The reason of seller dispute return. While the return has been disputed, this field is useful. Applicable values: See Data Definition- ReturnDisputeReason.",
+                "key": "wdcfkjn",
+                "name": "dispute_reason",
                 "sample": [
                   "UNKNOWN"
                 ],
-                "type": "string[]",
-                "name": "dispute_reason",
-                "description": "The reason of seller dispute return. While the return has been disputed, this field is useful. Applicable values: See Data Definition- ReturnDisputeReason.",
-                "key": "wdcfkjn"
+                "type": "string[]"
               },
               {
+                "description": "The reason that seller provide. While the return has been disputed, this field is useful.",
+                "key": "kRiNjMQ",
+                "name": "dispute_text_reason",
                 "sample": [
                   "reason"
                 ],
-                "type": "string[]",
-                "name": "dispute_text_reason",
-                "description": "The reason that seller provide. While the return has been disputed, this field is useful.",
-                "key": "kRiNjMQ"
+                "type": "string[]"
               },
               {
-                "sample": "true",
-                "type": "boolean",
-                "name": "needs_logistics",
                 "description": "Items to be sent back to seller. Can be either integrated/non-integrated.",
-                "key": "dNBynae"
+                "key": "dNBynae",
+                "name": "needs_logistics",
+                "sample": "true",
+                "type": "boolean"
               },
               {
-                "sample": "1409.0",
-                "type": "float",
-                "name": "amount_before_discount",
                 "description": "Order price before discount.",
-                "key": "ERYGbTD"
+                "key": "ERYGbTD",
+                "name": "amount_before_discount",
+                "sample": "1409.0",
+                "type": "float"
               },
               {
-                "sample": "",
-                "description": "",
-                "type": "object",
                 "children": [
                   {
-                    "sample": "abcdefg",
-                    "type": "string",
-                    "name": "username",
                     "description": "<p>Buyer's nickname, will be masked as \"****\" if it is a non-integrated return in TW region.</p>",
-                    "key": "NpPBYiB"
+                    "key": "NpPBYiB",
+                    "name": "username",
+                    "sample": "abcdefg",
+                    "type": "string"
                   },
                   {
-                    "sample": "***********r1@shopee.com",
-                    "type": "string",
-                    "name": "email",
                     "description": "<p>Buyer's email, will be empty if it is a non-integrated return in TW region.<br /></p>",
-                    "key": "mDmHjra"
+                    "key": "mDmHjra",
+                    "name": "email",
+                    "sample": "***********r1@shopee.com",
+                    "type": "string"
                   },
                   {
-                    "sample": "https://cf.shopee.sg/file/166f23cbfb31bd882f51cfe7f90d3826",
-                    "type": "string",
-                    "name": "portrait",
                     "description": "<p>Buyer's portrait, will be empty if it is a non-integrated return in TW region.</p>",
-                    "key": "FPTaWHH"
+                    "key": "FPTaWHH",
+                    "name": "portrait",
+                    "sample": "https://cf.shopee.sg/file/166f23cbfb31bd882f51cfe7f90d3826",
+                    "type": "string"
                   }
                 ],
+                "description": "",
+                "key": "KshNSeN",
                 "name": "user",
-                "key": "KshNSeN"
+                "sample": "",
+                "type": "object"
               },
               {
-                "sample": "",
-                "description": "",
-                "type": "object[]",
                 "children": [
                   {
-                    "sample": "0",
-                    "type": "int64",
-                    "name": "model_id",
                     "description": "Shopee's unique identifier for a variation of an item.",
-                    "key": "RCpTbcp"
+                    "key": "RCpTbcp",
+                    "name": "model_id",
+                    "sample": "0",
+                    "type": "int64"
                   },
                   {
-                    "sample": "agsabdmnambd",
-                    "type": "string",
-                    "name": "name",
                     "description": "Name of item in local language.",
-                    "key": "XiGFYnF"
+                    "key": "XiGFYnF",
+                    "name": "name",
+                    "sample": "agsabdmnambd",
+                    "type": "string"
                   },
                   {
+                    "description": "Image URLs of item.",
+                    "key": "aSPPjZp",
+                    "name": "images",
                     "sample": [
                       "https://cf.shopee.sg/file/166f23cbfb31bd882f51cfe7f90d3826"
                     ],
-                    "type": "string[]",
-                    "name": "images",
-                    "description": "Image URLs of item.",
-                    "key": "aSPPjZp"
+                    "type": "string[]"
                   },
                   {
-                    "sample": "1",
-                    "type": "int64",
-                    "name": "amount",
                     "description": "Amount of this item.",
-                    "key": "KreSRCA"
+                    "key": "KreSRCA",
+                    "name": "amount",
+                    "sample": "1",
+                    "type": "int64"
                   },
                   {
-                    "sample": "1409.9",
-                    "type": "float",
-                    "name": "item_price",
                     "description": "The price of item.",
-                    "key": "JkKJadZ"
+                    "key": "JkKJadZ",
+                    "name": "item_price",
+                    "sample": "1409.9",
+                    "type": "float"
                   },
                   {
-                    "sample": "false",
-                    "type": "boolean",
-                    "name": "is_add_on_deal",
                     "description": "To indicate if this item belongs to an addon deal.",
-                    "key": "crYNKyz"
-                  },
-                  {
+                    "key": "crYNKyz",
+                    "name": "is_add_on_deal",
                     "sample": "false",
-                    "type": "boolean",
-                    "name": "is_main_item",
+                    "type": "boolean"
+                  },
+                  {
                     "description": "To indicate if this item is main item or sub item. True means main item, false means sub item.",
-                    "key": "bGyPwWB"
+                    "key": "bGyPwWB",
+                    "name": "is_main_item",
+                    "sample": "false",
+                    "type": "boolean"
                   },
                   {
-                    "sample": "0",
-                    "type": "int64",
-                    "name": "add_on_deal_id",
                     "description": "The unique identity of an addon deal.",
-                    "key": "zNBSbXc"
+                    "key": "zNBSbXc",
+                    "name": "add_on_deal_id",
+                    "sample": "0",
+                    "type": "int64"
                   },
                   {
-                    "sample": "2147533133",
-                    "type": "int64",
-                    "name": "item_id",
                     "description": "The id of item.",
-                    "key": "baGeSTd"
+                    "key": "baGeSTd",
+                    "name": "item_id",
+                    "sample": "2147533133",
+                    "type": "int64"
                   },
                   {
-                    "sample": "USB",
-                    "type": "string",
-                    "name": "item_sku",
                     "description": "The sku of item.",
-                    "key": "jfBQhbc"
+                    "key": "jfBQhbc",
+                    "name": "item_sku",
+                    "sample": "USB",
+                    "type": "string"
                   },
                   {
-                    "sample": "RED",
-                    "type": "string",
-                    "name": "variation_sku",
                     "description": "The variation sku of item",
-                    "key": "FJfhjRm"
+                    "key": "FJfhjRm",
+                    "name": "variation_sku",
+                    "sample": "RED",
+                    "type": "string"
+                  },
+                  {
+                    "name": "hot_listing_item",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "refund_amount",
+                    "type": "number"
                   }
                 ],
+                "description": "",
+                "key": "QrMsjPp",
                 "name": "item",
-                "key": "QrMsjPp"
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "sample": "200203C6W0AR27",
-                "type": "string",
-                "name": "order_sn",
                 "description": "Shopee's unique identifier for an order.",
-                "key": "MkybdZE"
+                "key": "MkybdZE",
+                "name": "order_sn",
+                "sample": "200203C6W0AR27",
+                "type": "string"
               },
               {
-                "sample": "1655438336",
-                "type": "timestamp",
-                "name": "return_ship_due_date",
                 "description": "The due date for buyer to ship order.",
-                "key": "aHPyACz"
-              },
-              {
+                "key": "aHPyACz",
+                "name": "return_ship_due_date",
                 "sample": "1655438336",
-                "type": "timestamp",
-                "name": "return_seller_due_date",
+                "type": "timestamp"
+              },
+              {
                 "description": "The due date for seller to deal with this return when buyer have shipped order.",
-                "key": "hJWwXsX"
+                "key": "hJWwXsX",
+                "name": "return_seller_due_date",
+                "sample": "1655438336",
+                "type": "timestamp"
               },
               {
-                "sample": "PENDING_RESPOND",
-                "type": "string",
-                "name": "negotiation_status",
                 "description": "Counter status. See \"Data Definition - NegotiationStatus\"",
-                "key": "tyNrnAp"
+                "key": "tyNrnAp",
+                "name": "negotiation_status",
+                "sample": "PENDING_RESPOND",
+                "type": "string"
               },
               {
-                "sample": "PENDING",
-                "type": "string",
-                "name": "seller_proof_status",
                 "description": "<p>Proof status. See \"Data Definition - SellerProofStatus\"</p>",
-                "key": "hSrPkKY"
+                "key": "hSrPkKY",
+                "name": "seller_proof_status",
+                "sample": "PENDING",
+                "type": "string"
               },
               {
-                "sample": "PENDING_REQUEST",
-                "type": "string",
-                "name": "seller_compensation_status",
                 "description": "Compensation status. See \"Data Definition - SellerCompensationStatus\"",
-                "key": "tmaGKJd"
+                "key": "tmaGKJd",
+                "name": "seller_compensation_status",
+                "sample": "PENDING_REQUEST",
+                "type": "string"
               },
               {
                 "description": "<p>To indicate whether the return is RRBOC (Return/Refund request raised before Order Complete) or RRAOC&nbsp;(Return/Refund request raised after Order Complete).<br /></p>",
+                "key": "mWhQsJG",
                 "name": "return_refund_type",
-                "sample": "RRAOC",
-                "type": "string",
                 "required": null,
-                "key": "mWhQsJG"
+                "sample": "RRAOC",
+                "type": "string"
               },
               {
                 "description": "<p>To indicate the most updated solution of the Return/Refund request (NOTE: this is not the solution during negotiation). Applicable value:&nbsp;</p><p>- 0: Return and Refund</p><p>- 1: Refund Only</p>",
+                "key": "twTMmGQ",
                 "name": "return_solution",
-                "sample": "0",
-                "type": "int32",
                 "required": null,
-                "key": "twTMmGQ"
+                "sample": "0",
+                "type": "int32"
               },
               {
                 "description": "<p>To indicate whether the return_sn is using the “Seller Arrange” return method. This would only be True for TW and BR.</p>",
+                "key": "kKKPpfp",
                 "name": "is_seller_arrange",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "kKKPpfp"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>To indicate whether uploading shipping proof is mandatory for seller to confirm \"Arrange Pickup\" when is_seller_arrange = true.</p>",
+                "key": "ntNdfPy",
                 "name": "is_shipping_proof_mandatory",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "ntNdfPy"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>To indicate the type of return refund request, whether it is a Normal RR request, an In-transit RR request, and a Return on the Spot:&nbsp;</p><p style>0:&nbsp;Normal RR (RR is raised by the buyer after delivery done / estimated delivery date)</p><p style>1: In-transit RR (RR is raised by the buyer while item is still in-transit to buyer)</p><p style>2: Return-on-the-Spot (RR is raised by the driver after buyer rejected parcel at delivery)</p><p><br /></p><p>For more details, see Data Definition- Return Refund Request Type.</p>",
+                "key": "hdXRyrG",
                 "name": "return_refund_request_type",
-                "sample": "0",
-                "type": "int32",
                 "required": null,
-                "key": "hdXRyrG"
+                "sample": "0",
+                "type": "int32"
               },
               {
                 "description": "<p>To indicate whether seller or warehouse will expect to receive the return parcel from buyer and validate the condition of the parcel:&nbsp;</p><p>- seller_validation&nbsp;</p><p>- warehouse_validation</p><p><br /></p><p>For more details, see Data Definition- ValidationType.</p>",
+                "key": "DjWXPTw",
                 "name": "validation_type",
-                "sample": "seller_validation",
-                "type": "string",
                 "required": null,
-                "key": "DjWXPTw"
+                "sample": "seller_validation",
+                "type": "string"
               },
               {
                 "description": "<p><b>[Only for validation_type =&nbsp;warehouse_validation]</b> Indicates the parcel’s check-in status at the warehouse. This field helps sellers quickly determine whether the parcel has arrived at the warehouse or has been rejected.&nbsp;</p><p><br /></p><p>Applicable values:</p><p>1: Pending Inbound</p><p>2: Rejected</p><p>3: Inbound</p><p>4: Cancelled</p>",
+                "key": "FEBZezz",
                 "name": "is_arrived_at_warehouse",
-                "sample": "3",
-                "type": "int32",
                 "required": null,
-                "key": "FEBZezz"
+                "sample": "3",
+                "type": "int32"
               },
               {
-                "description": "<p><b>[Only for validation_type =&nbsp;warehouse_validation]</b>&nbsp;Warehouse handling actions for each item in the parcel.</p>",
-                "name": "follow_up_action_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "FHkCzib",
                 "children": [
                   {
                     "description": "<p>Unique identifier of the item.</p>",
+                    "key": "wTYXCtk",
                     "name": "item_id",
-                    "sample": "2700126223",
-                    "type": "int64",
                     "required": null,
-                    "key": "wTYXCtk"
+                    "sample": "2700126223",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>Unique identifier of the model under the item.</p>",
+                    "key": "QiSFpaf",
                     "name": "model_id",
-                    "sample": "2000458802",
-                    "type": "int64",
                     "required": null,
-                    "key": "QiSFpaf"
+                    "sample": "2000458802",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>Quantity of items or models under the same current status.</p>",
+                    "key": "AzsDRXD",
                     "name": "qty",
-                    "sample": "2",
-                    "type": "int32",
                     "required": null,
-                    "key": "AzsDRXD"
+                    "sample": "2",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>Current status for the item/model within the warehouse.</p><p><br /></p><p>Applicable values:</p><p>1：Dispose</p><p>2：Return to Seller</p><p>7：Received and Putaway</p><p>8：Return to Buyer</p><p>9：Shortage</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, the following values will not be returned for now, and will be returned once Resell becomes applicable to Return Refund parcels in the future:</p><p>3：Putaway for Resell</p><p>4：Resell Outbound</p><p>5：Resell Failed</p><p>6：Resell Exit</p>",
+                    "key": "xRtfFiF",
                     "name": "current_status",
-                    "sample": "2",
-                    "type": "int32",
                     "required": null,
-                    "key": "xRtfFiF"
+                    "sample": "2",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>List of order_sn generated from the Resell process. Returned only when current_status = 4 (Resell Outbound).</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.</p>",
+                    "key": "XaJTizm",
                     "name": "related_order_sn_list",
-                    "sample": [],
-                    "type": "string[]",
                     "required": null,
-                    "key": "XaJTizm"
+                    "sample": [],
+                    "type": "string[]"
                   },
                   {
                     "description": "<p>Next step after a Resell failure. Returned only when current_status = 5 (Resell Failed).</p><p><br /></p><p>Note: Since Resell is currently applicable only to Failed Delivery parcels, this field will remain empty for now, and valid values will be returned once Resell becomes applicable to Return Refund parcels in the future.</p>",
+                    "key": "wQDwPXD",
                     "name": "resell_failed_next_step",
-                    "sample": "\"\"",
-                    "type": "string",
                     "required": null,
-                    "key": "wQDwPXD"
+                    "sample": "\"\"",
+                    "type": "string"
+                  },
+                  {
+                    "name": "resell_failed_next_step_enum",
+                    "type": "number"
                   }
-                ]
+                ],
+                "description": "<p><b>[Only for validation_type =&nbsp;warehouse_validation]</b>&nbsp;Warehouse handling actions for each item in the parcel.</p>",
+                "key": "FHkCzib",
+                "name": "follow_up_action_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
                 "description": "<p>To indicate whether the return includes items with partial quantities.</p>",
+                "key": "dBRrByT",
                 "name": "is_partial_quantity_return",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "dBRrByT"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>To indicate whether the actual refund amount is less than the maximum allowable refund.</p>",
+                "key": "jazmTpF",
                 "name": "is_refund_amount_adjusted",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "jazmTpF"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p><b>[Only for Local BR Sellers]</b>&nbsp;To indicate the party responsible for the applicable shipping fees before accounting for Shopee Easy Return Programme coverage. Applicable Values: Pending, Seller, Shopee</p>",
+                "key": "cGKmyjZ",
                 "name": "shipping_fee_responsibility",
-                "sample": "SHOPEE",
-                "type": "string",
                 "required": null,
-                "key": "cGKmyjZ"
+                "sample": "SHOPEE",
+                "type": "string"
+              },
+              {
+                "name": "hot_listing_order",
+                "type": "boolean"
+              },
+              {
+                "children": [
+                  {
+                    "name": "latest_solution",
+                    "type": "string"
+                  }
+                ],
+                "name": "negotiation",
+                "type": "object"
+              },
+              {
+                "name": "seller_evidence_deadline",
+                "type": "number"
+              },
+              {
+                "children": [
+                  {
+                    "name": "thumbnail_url",
+                    "type": "string"
+                  },
+                  {
+                    "name": "video_url",
+                    "type": "string"
+                  }
+                ],
+                "name": "buyer_videos",
+                "type": "object[]"
               }
             ],
+            "description": "",
+            "key": "NijfxPD",
             "name": "return",
-            "key": "NijfxPD"
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "RMCtDc"
+        "description": "Amount of the refund.",
+        "key": "RMCtDc",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 0,
@@ -1275,6 +1319,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/returns/get_return_list",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2026-08-31",
       "content": "Add is_partial_quantity_return and is_refund_amount_adjusted"
     },
@@ -1289,10 +1337,6 @@
     {
       "date": "2025-09-29",
       "content": "Add return_refund_request_type and validation_type response fields"
-    },
-    {
-      "date": "2025-09-19",
-      "content": "Add is_seller_arrange and is_shipping_proof_mandatory response fields"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/returns/get_return_list",

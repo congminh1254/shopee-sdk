@@ -38,8 +38,8 @@ describe("TopPicksManager (Generated Tests)", () => {
               {
                 item_name: "the test product one",
                 item_id: 123224,
-                current_price: 12.1,
-                inflated_price_of_current_price: 13.1,
+                current_price: "12.1",
+                inflated_price_of_current_price: "13.1",
                 sales: 21,
               },
             ],
@@ -109,8 +109,8 @@ describe("TopPicksManager (Generated Tests)", () => {
               {
                 item_name: "test product one",
                 item_id: 1676502,
-                current_price: 11,
-                inflated_price_of_current_price: 10,
+                current_price: "11.0",
+                inflated_price_of_current_price: "10.0",
                 sales: 11,
               },
             ],
@@ -151,16 +151,16 @@ describe("TopPicksManager (Generated Tests)", () => {
       const exampleResponse = {
         collection_list: [
           {
-            is_activated: false,
             item_list: [
               {
                 item_name: "the test product one",
                 item_id: 13232,
-                current_price: 12.1,
-                inflated_price_of_current_price: 11.1,
+                current_price: "12.1",
+                inflated_price_of_current_price: "11.1",
                 sales: 21,
               },
             ],
+            is_activated: false,
             top_picks_id: 480,
             name: "hotsale3",
           },

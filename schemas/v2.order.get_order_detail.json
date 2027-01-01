@@ -300,1210 +300,1327 @@
   "params": {
     "request_params": [
       {
-        "name": "order_sn_list",
+        "description": "The set of order_sn. If there are multiple order_sn, you need to use English comma to connect them. limit [1,50]",
+        "key": "yktnJS",
         "limits": "",
+        "name": "order_sn_list",
         "required": "True",
         "sample": "201214JAJXU6G7,201214JASXYXY6",
-        "key": "yktnJS",
-        "type": "string",
-        "description": "The set of order_sn. If there are multiple order_sn, you need to use English comma to connect them. limit [1,50]"
+        "type": "string"
       },
       {
         "description": "<p>Compatible parameter during migration period, send True will let API support PENDING status and return&nbsp; pending_terms, send False or don’t send will fallback to old logic</p>",
+        "key": "HCMwQxi",
         "name": "request_order_status_pending",
-        "sample": "true",
-        "type": "boolean",
         "required": "False",
-        "key": "HCMwQxi"
+        "sample": "true",
+        "type": "boolean"
       },
       {
-        "name": "response_optional_fields",
+        "description": "<p>a response fields you want to get. Please select from the below response parameters. If you input an object field, all the params under it will be included automatically in the response. If there are multiple response fields you want to get, you need to use English comma to connect them.  Available values: buyer_user_id,buyer_username,estimated_shipping_fee,recipient_address,actual_shipping_fee ,goods_to_declare,note,note_update_time,item_list,pay_time,dropshipper, dropshipper_phone,split_up,buyer_cancel_reason,cancel_by,cancel_reason,actual_shipping_fee_confirmed,buyer_cpf_id,fulfillment_flag,pickup_done_time,package_list,shipping_carrier,payment_method,total_amount,buyer_username,invoice_data,order_chargeable_weight_gram,return_request_due_date,edt,payment_info,international_label</p>",
+        "key": "pmfDfSB",
         "limits": "",
+        "name": "response_optional_fields",
         "required": "False",
         "sample": "total_amount",
-        "key": "pmfDfSB",
-        "type": "string",
-        "description": "<p>a response fields you want to get. Please select from the below response parameters. If you input an object field, all the params under it will be included automatically in the response. If there are multiple response fields you want to get, you need to use English comma to connect them.  Available values: buyer_user_id,buyer_username,estimated_shipping_fee,recipient_address,actual_shipping_fee ,goods_to_declare,note,note_update_time,item_list,pay_time,dropshipper, dropshipper_phone,split_up,buyer_cancel_reason,cancel_by,cancel_reason,actual_shipping_fee_confirmed,buyer_cpf_id,fulfillment_flag,pickup_done_time,package_list,shipping_carrier,payment_method,total_amount,buyer_username,invoice_data,order_chargeable_weight_gram,return_request_due_date,edt,payment_info,international_label</p>"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "a8e1b94f51d64540bf5762abe7783073",
-        "type": "string",
-        "name": "request_id",
+        "description": "The identifier for an API request for error tracking.",
         "key": "knhSidB",
-        "description": "The identifier for an API request for error tracking."
+        "name": "request_id",
+        "sample": "a8e1b94f51d64540bf5762abe7783073",
+        "type": "string"
       },
       {
-        "sample": "common.error_auth",
-        "type": "string",
-        "name": "error",
+        "description": "Indicate error type if hit error. Empty if no error happened.",
         "key": "hQrwJXr",
-        "description": "Indicate error type if hit error. Empty if no error happened."
+        "name": "error",
+        "sample": "common.error_auth",
+        "type": "string"
       },
       {
-        "sample": "Invalid access_token.",
-        "type": "string",
-        "name": "message",
+        "description": "Indicate error details if hit error. Empty if no error happened.",
         "key": "wWRxadQ",
-        "description": "Indicate error details if hit error. Empty if no error happened."
+        "name": "message",
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "Detail informations you are querying.",
-        "sample": "",
-        "key": "aeDsNtf",
-        "type": "object",
         "children": [
           {
-            "description": "The list of orders.",
-            "sample": "",
-            "key": "YcpkWTG",
-            "type": "object[]",
             "children": [
               {
-                "sample": "2404098R48U37H",
-                "type": "string",
-                "name": "order_sn",
+                "description": "Return by default. Shopee's unique identifier for an order.\t",
                 "key": "FdNdrBE",
-                "description": "Return by default. Shopee's unique identifier for an order.\t"
+                "name": "order_sn",
+                "sample": "2404098R48U37H",
+                "type": "string"
               },
               {
-                "sample": "VN",
-                "type": "string",
-                "name": "region",
+                "description": "Return by default. The two-digit code representing the region where the order was made.\t",
                 "key": "znWdYDM",
-                "description": "Return by default. The two-digit code representing the region where the order was made.\t"
+                "name": "region",
+                "sample": "VN",
+                "type": "string"
               },
               {
-                "sample": "VND",
-                "type": "string",
-                "name": "currency",
+                "description": "Return by default. The three-digit code representing the currency unit for which the order was paid.\t",
                 "key": "ctZkRAR",
-                "description": "Return by default. The three-digit code representing the currency unit for which the order was paid.\t"
+                "name": "currency",
+                "sample": "VND",
+                "type": "string"
               },
               {
-                "sample": "false",
-                "type": "boolean",
-                "name": "cod",
+                "description": "Return by default. This value indicates whether the order was a COD (cash on delivery) order.\t",
                 "key": "tNrZZsm",
-                "description": "Return by default. This value indicates whether the order was a COD (cash on delivery) order.\t"
+                "name": "cod",
+                "sample": "false",
+                "type": "boolean"
               },
               {
-                "sample": "1004.0",
-                "type": "float",
-                "name": "total_amount",
+                "description": "The total amount paid by the buyer for the order. This amount includes the total sale price of items, shipping cost beared by buyer; and offset by Shopee promotions if applicable. This value will only return after the buyer has completed payment for the order.\t",
                 "key": "bRTcNhC",
-                "description": "The total amount paid by the buyer for the order. This amount includes the total sale price of items, shipping cost beared by buyer; and offset by Shopee promotions if applicable. This value will only return after the buyer has completed payment for the order.\t"
+                "name": "total_amount",
+                "sample": "1004.0",
+                "type": "float"
               },
               {
                 "description": "<p>The list of pending terms. Applicable values:</p><p>- SYSTEM_PENDING: Under Shopee internal processing.</p><p>- KYC_PENDING: Under KYC checking (TW CB order only).</p><p>- ARRANGE_SHIPMENT_PENDING: Temporarily held due to 3PL capacity constraints.</p>",
+                "key": "apkdBHp",
                 "name": "pending_terms",
+                "required": null,
                 "sample": [
                   "SYSTEM_PENDING",
                   "KYC_PENDING"
                 ],
-                "type": "string[]",
-                "required": null,
-                "key": "apkdBHp"
+                "type": "string[]"
               },
               {
                 "description": "<p>The value of this field is the description of pending reason corresponding with pending terms. Applicable values:&nbsp;</p><p>- For SYSTEM_PENDING: Order is being processed by Shopee.</p><p>- For KYC_PENDING: Order is pending buyer TW KYC pre-authorization.</p><p>- For ARRANGE_SHIPMENT_PENDING: Allocating delivery resources due to high order volume. Label print will be available within 4 days after buyer paid.</p>",
+                "key": "eJWShRa",
                 "name": "pending_description",
+                "required": null,
                 "sample": [
                   "Order is being processed by Shopee"
                 ],
-                "type": "string[]",
-                "required": null,
-                "key": "eJWShRa"
+                "type": "string[]"
               },
               {
-                "sample": "CANCELLED",
-                "type": "string",
-                "name": "order_status",
+                "description": "Return by default. Enumerated type that defines the current status of the order.\t",
                 "key": "WpwGmxx",
-                "description": "Return by default. Enumerated type that defines the current status of the order.\t"
+                "name": "order_status",
+                "sample": "CANCELLED",
+                "type": "string"
               },
               {
-                "sample": "Standard Delivery",
-                "type": "string",
-                "name": "shipping_carrier",
+                "description": "<p>The logistics service provider that the buyer selected for the order to deliver items.&nbsp;</p><p><br /></p><p>Note: If logistics_channel_id is 90021, 90025 or 90026, service_code will be appended,&nbsp;e.g., Entrega Turbo - M1020.</p>",
                 "key": "BhcFznK",
-                "description": "<p>The logistics service provider that the buyer selected for the order to deliver items.&nbsp;</p><p><br /></p><p>Note: If logistics_channel_id is 90021, 90025 or 90026, service_code will be appended,&nbsp;e.g., Entrega Turbo - M1020.</p>"
+                "name": "shipping_carrier",
+                "sample": "Standard Delivery",
+                "type": "string"
               },
               {
-                "sample": "Bank Transfer",
-                "type": "string",
-                "name": "payment_method",
+                "description": "The payment method that the buyer selected to pay for the order. Applicable values: See Data Definition- Payment Methods.\t",
                 "key": "BkcWRMX",
-                "description": "The payment method that the buyer selected to pay for the order. Applicable values: See Data Definition- Payment Methods.\t"
+                "name": "payment_method",
+                "sample": "Bank Transfer",
+                "type": "string"
               },
               {
-                "sample": "4.0",
-                "type": "float",
-                "name": "estimated_shipping_fee",
+                "description": "The estimated shipping fee is an estimation calculated by Shopee based on specific logistics courier's standard.\t",
                 "key": "QziPpPS",
-                "description": "The estimated shipping fee is an estimation calculated by Shopee based on specific logistics courier's standard.\t"
+                "name": "estimated_shipping_fee",
+                "sample": "4.0",
+                "type": "float"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "message_to_seller",
+                "description": "Return by default. Message to seller.\t",
                 "key": "pBDciTe",
-                "description": "Return by default. Message to seller.\t"
-              },
-              {
-                "sample": "1607930885",
-                "type": "timestamp",
-                "name": "create_time",
-                "key": "siEpsdW",
-                "description": "Return by default. Timestamp that indicates the date and time that the order was created.\t"
-              },
-              {
-                "sample": "1608134691",
-                "type": "timestamp",
-                "name": "update_time",
-                "key": "NfnSiwA",
-                "description": "Return by default. Timestamp that indicates the last time that there was a change in value of order, such as order status changed from 'Paid' to 'Completed'.\t"
-              },
-              {
-                "sample": "2",
-                "type": "int32",
-                "name": "days_to_ship",
-                "key": "RpRsPy",
-                "description": "Return by default. Shipping preparation time set by the seller when listing item on Shopee.\t"
-              },
-              {
-                "sample": "1608103685",
-                "type": "timestamp",
-                "name": "ship_by_date",
-                "key": "ziFNJkh",
-                "description": "Return by default. The deadline to ship out the parcel.\t"
-              },
-              {
-                "sample": "9193214",
-                "type": "int64",
-                "name": "buyer_user_id",
-                "key": "GxJiPWN",
-                "description": "<p>The user id of buyer of this order, will be empty if it is a non-integrated order in TW region.</p>"
-              },
-              {
-                "sample": "Tom",
-                "type": "string",
-                "name": "buyer_username",
-                "key": "wWBmypM",
-                "description": "<p>The name of buyer, will be masked as \"****\" if it is a non-integrated order in TW region.</p>"
-              },
-              {
-                "description": "<p>This object contains detailed breakdown for the recipient address.<br />Different parameters might be masked according to each market and kind of seller.<br /><br />For TW region integrated channel orders will be all masked as \"****\". More details may refer the announcement.<br /></p>",
+                "name": "message_to_seller",
                 "sample": "",
-                "key": "mSzYkJZ",
-                "type": "object",
+                "type": "string"
+              },
+              {
+                "description": "Return by default. Timestamp that indicates the date and time that the order was created.\t",
+                "key": "siEpsdW",
+                "name": "create_time",
+                "sample": "1607930885",
+                "type": "timestamp"
+              },
+              {
+                "description": "Return by default. Timestamp that indicates the last time that there was a change in value of order, such as order status changed from 'Paid' to 'Completed'.\t",
+                "key": "NfnSiwA",
+                "name": "update_time",
+                "sample": "1608134691",
+                "type": "timestamp"
+              },
+              {
+                "description": "Return by default. Shipping preparation time set by the seller when listing item on Shopee.\t",
+                "key": "RpRsPy",
+                "name": "days_to_ship",
+                "sample": "2",
+                "type": "int32"
+              },
+              {
+                "description": "Return by default. The deadline to ship out the parcel.\t",
+                "key": "ziFNJkh",
+                "name": "ship_by_date",
+                "sample": "1608103685",
+                "type": "timestamp"
+              },
+              {
+                "description": "<p>The user id of buyer of this order, will be empty if it is a non-integrated order in TW region.</p>",
+                "key": "GxJiPWN",
+                "name": "buyer_user_id",
+                "sample": "9193214",
+                "type": "int64"
+              },
+              {
+                "description": "<p>The name of buyer, will be masked as \"****\" if it is a non-integrated order in TW region.</p>",
+                "key": "wWBmypM",
+                "name": "buyer_username",
+                "sample": "Tom",
+                "type": "string"
+              },
+              {
                 "children": [
                   {
-                    "sample": "Max",
-                    "type": "string",
-                    "name": "name",
+                    "description": "Recipient's name for the address.\t",
                     "key": "RfbSanr",
-                    "description": "Recipient's name for the address.\t"
+                    "name": "name",
+                    "sample": "Max",
+                    "type": "string"
                   },
                   {
-                    "sample": "3828203",
-                    "type": "string",
-                    "name": "phone",
+                    "description": "<p>Recipient's phone number input when order was placed.<br />[Only for TW non-integrated channel] Will return \"****\" when the \"virtual_contact_number\" is available<br /></p>",
                     "key": "XdhMwG",
-                    "description": "<p>Recipient's phone number input when order was placed.<br />[Only for TW non-integrated channel] Will return \"****\" when the \"virtual_contact_number\" is available<br /></p>"
+                    "name": "phone",
+                    "sample": "3828203",
+                    "type": "string"
                   },
                   {
-                    "sample": "Sara",
-                    "type": "string",
-                    "name": "town",
+                    "description": " The town of the recipient's address. Whether there is a town will depend on the region and/or country.\t",
                     "key": "QmRTktN",
-                    "description": " The town of the recipient's address. Whether there is a town will depend on the region and/or country.\t"
+                    "name": "town",
+                    "sample": "Sara",
+                    "type": "string"
                   },
                   {
-                    "sample": "Dada",
-                    "type": "string",
-                    "name": "district",
+                    "description": "The district of the recipient's address. Whether there is a district will depend on the region and/or country.\t",
                     "key": "mRiQshz",
-                    "description": "The district of the recipient's address. Whether there is a district will depend on the region and/or country.\t"
+                    "name": "district",
+                    "sample": "Dada",
+                    "type": "string"
                   },
                   {
-                    "sample": "Asajaya",
-                    "type": "string",
-                    "name": "city",
+                    "description": "The city of the recipient's address. Whether there is a city will depend on the region and/or country.\t",
                     "key": "nFjenHe",
-                    "description": "The city of the recipient's address. Whether there is a city will depend on the region and/or country.\t"
+                    "name": "city",
+                    "sample": "Asajaya",
+                    "type": "string"
                   },
                   {
-                    "sample": "Sarawak",
-                    "type": "string",
-                    "name": "state",
+                    "description": "The state/province of the recipient's address. Whether there is a state/province will depend on the region and/or country.\t",
                     "key": "EDYrDmi",
-                    "description": "The state/province of the recipient's address. Whether there is a state/province will depend on the region and/or country.\t"
+                    "name": "state",
+                    "sample": "Sarawak",
+                    "type": "string"
                   },
                   {
-                    "sample": "MY",
-                    "type": "string",
-                    "name": "region",
+                    "description": "The two-digit code representing the region of the Recipient.\t",
                     "key": "iQGtrMP",
-                    "description": "The two-digit code representing the region of the Recipient.\t"
+                    "name": "region",
+                    "sample": "MY",
+                    "type": "string"
                   },
                   {
-                    "sample": "40009",
-                    "type": "string",
-                    "name": "zipcode",
+                    "description": "Recipient's postal code.\t",
                     "key": "mNfwTx",
-                    "description": "Recipient's postal code.\t"
+                    "name": "zipcode",
+                    "sample": "40009",
+                    "type": "string"
                   },
                   {
-                    "sample": "C-15-14 BLOK C JALAN 30/146, Asajaya, 40009, Sarawak",
-                    "type": "string",
-                    "name": "full_address",
+                    "description": "The full address of the recipient, including country, state, even street, and etc.\t",
                     "key": "XhMzYZP",
-                    "description": "The full address of the recipient, including country, state, even street, and etc.\t"
+                    "name": "full_address",
+                    "sample": "C-15-14 BLOK C JALAN 30/146, Asajaya, 40009, Sarawak",
+                    "type": "string"
                   },
                   {
-                    "description": "<p>Geolocation info. Only available for logistics_channel_id 90026.</p>",
-                    "name": "geolocation",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "MjtGRiE",
                     "children": [
                       {
                         "description": "<p>Latitude.</p>",
+                        "key": "YrRKmre",
                         "name": "latitude",
-                        "sample": "-23.567851",
-                        "type": "float",
                         "required": null,
-                        "key": "YrRKmre"
+                        "sample": "-23.567851",
+                        "type": "float"
                       },
                       {
                         "description": "<p>Longitude.</p>",
+                        "key": "PfFXddj",
                         "name": "longitude",
-                        "sample": "-46.6912611",
-                        "type": "float",
                         "required": null,
-                        "key": "PfFXddj"
+                        "sample": "-46.6912611",
+                        "type": "float"
                       }
-                    ]
+                    ],
+                    "description": "<p>Geolocation info. Only available for logistics_channel_id 90026.</p>",
+                    "key": "MjtGRiE",
+                    "name": "geolocation",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   }
                 ],
-                "name": "recipient_address"
-              },
-              {
-                "sample": "0.0",
-                "type": "float",
-                "name": "actual_shipping_fee",
-                "key": "MjRQHXa",
-                "description": "The actual shipping fee of the order if available from external logistics partners.\t"
-              },
-              {
-                "sample": "false",
-                "type": "boolean",
-                "name": "goods_to_declare",
-                "key": "SjxQcsr",
-                "description": "Only work for cross-border order.This value indicates whether the order contains goods that are required to declare at customs. \"T\" means true and it will mark as \"T\" on the shipping label; \"F\" means false and it will mark as \"P\" on the shipping label. This value is accurate ONLY AFTER the order trackingNo is generated, please capture this value AFTER your retrieve the trackingNo.\t"
-              },
-              {
-                "sample": "haha",
-                "type": "string",
-                "name": "note",
-                "key": "bdXKGEw",
-                "description": "The note seller made for own reference.\t"
-              },
-              {
-                "sample": "1608103685",
-                "type": "timestamp",
-                "name": "note_update_time",
-                "key": "ykWXjT",
-                "description": "Update time for the note.\t"
-              },
-              {
-                "description": "This object contains the detailed breakdown for the result of this API call.\t",
+                "description": "<p>This object contains detailed breakdown for the recipient address.<br />Different parameters might be masked according to each market and kind of seller.<br /><br />For TW region integrated channel orders will be all masked as \"****\". More details may refer the announcement.<br /></p>",
+                "key": "mSzYkJZ",
+                "name": "recipient_address",
                 "sample": "",
-                "key": "KMKhYxy",
-                "type": "object[]",
+                "type": "object"
+              },
+              {
+                "description": "The actual shipping fee of the order if available from external logistics partners.\t",
+                "key": "MjRQHXa",
+                "name": "actual_shipping_fee",
+                "sample": "0.0",
+                "type": "float"
+              },
+              {
+                "description": "Only work for cross-border order.This value indicates whether the order contains goods that are required to declare at customs. \"T\" means true and it will mark as \"T\" on the shipping label; \"F\" means false and it will mark as \"P\" on the shipping label. This value is accurate ONLY AFTER the order trackingNo is generated, please capture this value AFTER your retrieve the trackingNo.\t",
+                "key": "SjxQcsr",
+                "name": "goods_to_declare",
+                "sample": "false",
+                "type": "boolean"
+              },
+              {
+                "description": "The note seller made for own reference.\t",
+                "key": "bdXKGEw",
+                "name": "note",
+                "sample": "haha",
+                "type": "string"
+              },
+              {
+                "description": "Update time for the note.\t",
+                "key": "ykWXjT",
+                "name": "note_update_time",
+                "sample": "1608103685",
+                "type": "timestamp"
+              },
+              {
                 "children": [
                   {
-                    "sample": "2600144043",
-                    "type": "int64",
-                    "name": "item_id",
+                    "description": "Shopee's unique identifier for an item.",
                     "key": "DSZEWpK",
-                    "description": "Shopee's unique identifier for an item."
+                    "name": "item_id",
+                    "sample": "2600144043",
+                    "type": "int64"
                   },
                   {
-                    "sample": "backpack",
-                    "type": "string",
-                    "name": "item_name",
+                    "description": "The name of the item.",
                     "key": "iirtTxz",
-                    "description": "The name of the item."
+                    "name": "item_name",
+                    "sample": "backpack",
+                    "type": "string"
                   },
                   {
-                    "sample": "sku",
-                    "type": "string",
-                    "name": "item_sku",
+                    "description": " A item SKU (stock keeping unit) is an identifier defined by a seller, sometimes called parent SKU. Item SKU can be assigned to an item in Shopee Listings.\t",
                     "key": "cfiNTQj",
-                    "description": " A item SKU (stock keeping unit) is an identifier defined by a seller, sometimes called parent SKU. Item SKU can be assigned to an item in Shopee Listings.\t"
+                    "name": "item_sku",
+                    "sample": "sku",
+                    "type": "string"
                   },
                   {
-                    "sample": "0",
-                    "type": "int64",
-                    "name": "model_id",
+                    "description": "ID of the model that belongs to the same item.\t",
                     "key": "KQBbfmj",
-                    "description": "ID of the model that belongs to the same item.\t"
+                    "name": "model_id",
+                    "sample": "0",
+                    "type": "int64"
                   },
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "model_name",
+                    "description": "Name of the model that belongs to the same item. A seller can offer models of the same item. For example, the seller could create a fixed-priced listing for a t-shirt design and offer the shirt in different colors and sizes. In this case, each color and size combination is a separate model. Each model can have a different quantity and price.\t",
                     "key": "jMWmhZT",
-                    "description": "Name of the model that belongs to the same item. A seller can offer models of the same item. For example, the seller could create a fixed-priced listing for a t-shirt design and offer the shirt in different colors and sizes. In this case, each color and size combination is a separate model. Each model can have a different quantity and price.\t"
-                  },
-                  {
+                    "name": "model_name",
                     "sample": "",
-                    "type": "string",
-                    "name": "model_sku",
-                    "key": "pSbjeds",
-                    "description": "A model SKU (stock keeping unit) is an identifier defined by a seller. It is only intended for the seller's use. Many sellers assign a SKU to an item of a specific type, size, and color, which are models of one item in Shopee Listings.\t"
+                    "type": "string"
                   },
                   {
-                    "sample": "1",
-                    "type": "int32",
-                    "name": "model_quantity_purchased",
+                    "description": "A model SKU (stock keeping unit) is an identifier defined by a seller. It is only intended for the seller's use. Many sellers assign a SKU to an item of a specific type, size, and color, which are models of one item in Shopee Listings.\t",
+                    "key": "pSbjeds",
+                    "name": "model_sku",
+                    "sample": "",
+                    "type": "string"
+                  },
+                  {
+                    "description": "The number of identical items purchased at the same time by the same buyer from one listing/item.\t",
                     "key": "WWsrKba",
-                    "description": "The number of identical items purchased at the same time by the same buyer from one listing/item.\t"
+                    "name": "model_quantity_purchased",
+                    "sample": "1",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>Flag indicating whether the item contains any bundle items configured with Fulfillment Mapping (FFM). Returns 'true' if the item uses FFM logic, 'false' otherwise. Field will only be returned if shop is whitelisted.</p>",
+                    "key": "ztXNRKZ",
                     "name": "is_fulfillment_mapping",
-                    "sample": "",
-                    "type": "boolean",
                     "required": null,
-                    "key": "ztXNRKZ"
+                    "sample": "",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>The unique identifier (SKU ID) of the front-facing Bundle SKU purchased by the buyer on Shopee. Field will only be returned if shop is whitelisted and is_fulfillment_mapping returns true.</p>",
+                    "key": "FEjxaM",
                     "name": "bundle_sku_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "FEjxaM"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
-                    "description": "<p>List of underlying Parent SKUs (component level) associated with the mapped Bundle SKU, used by WMS/ERP for physical picking and fulfillment. If is_fulfillment_mapping returns 'false', this array will not be returned. Array will only be returned if shop is whitelisted and is_fulfillment_mapping returns true.</p>",
-                    "name": "components",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "shjDSZa",
                     "children": [
                       {
                         "description": "<p>The unique identifier (SKU ID) of the underlying physical component item (Parent SKU).</p>",
+                        "key": "WYFTwan",
                         "name": "parent_sku_id",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "WYFTwan"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The physical barcode or UPC of the Parent SKU, used for scanning and inventory picking in the warehouse.</p>",
+                        "key": "ddEWncm",
                         "name": "barcode_upc",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "ddEWncm"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The mapping ratio/quantity of this specific Parent SKU required for ONE unit of the Bundle SKU (e.g., if Bundle A contains 2 units of Parent SKU B, quantity = 2)</p>",
+                        "key": "kFQhKPh",
                         "name": "quantity",
-                        "sample": "",
-                        "type": "int64",
                         "required": null,
-                        "key": "kFQhKPh"
+                        "sample": "",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The ID of the warehouse where the Parent SKU component is located/stored.</p>",
+                        "key": "jAmQHGG",
                         "name": "warehouse_id",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "jAmQHGG"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The structure/type of mapping defined for the bundle. Available values:</p><p>1: Group</p><p>2: Lucky bag</p><p>3: Mapping List</p>",
+                        "key": "nyrpPHa",
                         "name": "mapping_type",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "nyrpPHa"
+                        "sample": "",
+                        "type": "string"
                       }
-                    ]
+                    ],
+                    "description": "<p>List of underlying Parent SKUs (component level) associated with the mapped Bundle SKU, used by WMS/ERP for physical picking and fulfillment. If is_fulfillment_mapping returns 'false', this array will not be returned. Array will only be returned if shop is whitelisted and is_fulfillment_mapping returns true.</p>",
+                    "key": "shjDSZa",
+                    "name": "components",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   },
                   {
-                    "sample": "1000.0",
-                    "type": "float",
-                    "name": "model_original_price",
+                    "description": "The original price of the item in the listing currency.\t",
                     "key": "mSJktND",
-                    "description": "The original price of the item in the listing currency.\t"
-                  },
-                  {
+                    "name": "model_original_price",
                     "sample": "1000.0",
-                    "type": "float",
-                    "name": "model_discounted_price",
+                    "type": "float"
+                  },
+                  {
+                    "description": "The after-discount price of the item in the listing currency. If there is no discount, this value will be same as that of model_original_price. In case of bundle deal item, this value will return 0 as by design bundle deal discount will not be breakdown to item/model level. Due to technical restriction, the value will return the price before bundle deal if we don't configure it to 0. Please call GetEscrowDetails if you want to calculate item-level discounted price for bundle deal item.\t",
                     "key": "nFDMTHk",
-                    "description": "The after-discount price of the item in the listing currency. If there is no discount, this value will be same as that of model_original_price. In case of bundle deal item, this value will return 0 as by design bundle deal discount will not be breakdown to item/model level. Due to technical restriction, the value will return the price before bundle deal if we don't configure it to 0. Please call GetEscrowDetails if you want to calculate item-level discounted price for bundle deal item.\t"
+                    "name": "model_discounted_price",
+                    "sample": "1000.0",
+                    "type": "float"
                   },
                   {
-                    "sample": "false",
-                    "type": "boolean",
-                    "name": "wholesale",
+                    "description": "This value indicates whether buyer buy the order item in wholesale price.\t",
                     "key": "QijJCy",
-                    "description": "This value indicates whether buyer buy the order item in wholesale price.\t"
+                    "name": "wholesale",
+                    "sample": "false",
+                    "type": "boolean"
                   },
                   {
-                    "sample": "12.0",
-                    "type": "float",
-                    "name": "weight",
+                    "description": "The weight of the item\t",
                     "key": "shYcNGS",
-                    "description": "The weight of the item\t"
+                    "name": "weight",
+                    "sample": "12.0",
+                    "type": "float"
                   },
                   {
-                    "sample": "false",
-                    "type": "boolean",
-                    "name": "add_on_deal",
+                    "description": "To indicate if this item belongs to an addon deal.\t",
                     "key": "GzyRWTj",
-                    "description": "To indicate if this item belongs to an addon deal.\t"
-                  },
-                  {
+                    "name": "add_on_deal",
                     "sample": "false",
-                    "type": "boolean",
-                    "name": "main_item",
+                    "type": "boolean"
+                  },
+                  {
+                    "description": "To indicate if this item is main item or sub item. True means main item, false means sub item.\t",
                     "key": "ryymsMe",
-                    "description": "To indicate if this item is main item or sub item. True means main item, false means sub item.\t"
+                    "name": "main_item",
+                    "sample": "false",
+                    "type": "boolean"
                   },
                   {
-                    "sample": "0",
-                    "type": "int64",
-                    "name": "add_on_deal_id",
+                    "description": "A unique ID to distinguish groups of items in Cart, and Order. (e.g. AddOnDeal)\t",
                     "key": "QQhkQKH",
-                    "description": "A unique ID to distinguish groups of items in Cart, and Order. (e.g. AddOnDeal)\t"
-                  },
-                  {
-                    "sample": "flash_sale",
-                    "type": "string",
-                    "name": "promotion_type",
-                    "key": "hbbXDcC",
-                    "description": "<p>Available type：product_promotion, flash_sale, bundle_deal, add_on_deal_main, add_on_deal_sub.</p><p><br /></p><p>For items which attend multiple promotions will only show one promotion, the order of priority is:&nbsp;</p><p>bundle_deal &gt; add_on_deal_main &gt; add_on_deal_sub &gt; product_promotion &gt;flash_sale</p>"
-                  },
-                  {
+                    "name": "add_on_deal_id",
                     "sample": "0",
-                    "type": "int64",
-                    "name": "promotion_id",
-                    "key": "EYtNamd",
-                    "description": "The ID of the promotion.\t"
+                    "type": "int64"
                   },
                   {
-                    "sample": "2600144043",
-                    "type": "int64",
-                    "name": "order_item_id",
+                    "description": "<p>Available type：product_promotion, flash_sale, bundle_deal, add_on_deal_main, add_on_deal_sub.</p><p><br /></p><p>For items which attend multiple promotions will only show one promotion, the order of priority is:&nbsp;</p><p>bundle_deal &gt; add_on_deal_main &gt; add_on_deal_sub &gt; product_promotion &gt;flash_sale</p>",
+                    "key": "hbbXDcC",
+                    "name": "promotion_type",
+                    "sample": "flash_sale",
+                    "type": "string"
+                  },
+                  {
+                    "description": "The ID of the promotion.\t",
+                    "key": "EYtNamd",
+                    "name": "promotion_id",
+                    "sample": "0",
+                    "type": "int64"
+                  },
+                  {
+                    "description": "The identify of order item.",
                     "key": "GreGQck",
-                    "description": "The identify of order item."
+                    "name": "order_item_id",
+                    "sample": "2600144043",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>The identity of order item. In case the order item is a bundle deal, this value will be unique to distinguish the order item</p>",
+                    "key": "iKKNDAp",
                     "name": "line_item_id",
-                    "sample": "2600144043",
-                    "type": "int64",
                     "required": null,
-                    "key": "iKKNDAp"
+                    "sample": "2600144043",
+                    "type": "int64"
                   },
                   {
-                    "sample": "0",
-                    "type": "int32",
-                    "name": "promotion_group_id",
+                    "description": "The identify of product promotion.",
                     "key": "mPGEAJc",
-                    "description": "The identify of product promotion."
+                    "name": "promotion_group_id",
+                    "sample": "0",
+                    "type": "int32"
                   },
                   {
-                    "description": "Image info of the product.",
-                    "sample": "",
-                    "key": "tKHRsRb",
-                    "type": "object",
                     "children": [
                       {
-                        "sample": "",
-                        "type": "string",
-                        "name": "image_url",
+                        "description": "The image url of the product. Default to be variation image, if the model does not have a variation image, will use an item main image instead.",
                         "key": "tnMkaHD",
-                        "description": "The image url of the product. Default to be variation image, if the model does not have a variation image, will use an item main image instead."
+                        "name": "image_url",
+                        "sample": "",
+                        "type": "string"
                       }
                     ],
-                    "name": "image_info"
+                    "description": "Image info of the product.",
+                    "key": "tKHRsRb",
+                    "name": "image_info",
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "product_location_id",
+                    "description": "The fulfilment warehouse ID(s) of the items in the order. (Multi-Warehouse sellers only)",
                     "key": "yHnQYhH",
-                    "description": "The fulfilment warehouse ID(s) of the items in the order. (Multi-Warehouse sellers only)"
+                    "name": "product_location_id",
+                    "sample": "",
+                    "type": "string[]"
                   },
                   {
                     "description": "<p>To indicate if this item is prescription item. Only for PH, TH, ID, MY local shop.<br /></p>",
+                    "key": "nJxwrkc",
+                    "name": "is_prescription_item",
                     "required": null,
                     "sample": "",
-                    "key": "nJxwrkc",
-                    "type": "boolean",
-                    "name": "is_prescription_item"
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>To indicate if there was an error when validating whether this item is prescription. Default false. If is_prescription_item=false and this field is true, the item's prescription status is uncertain (label service call failed). Only for TH, PH, ID, MY local shop.</p>",
+                    "key": "ShpDmwR",
                     "name": "error_in_fetching_is_prescription_item",
-                    "sample": "",
-                    "type": "boolean",
                     "required": null,
-                    "key": "ShpDmwR"
+                    "sample": "",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>An identifier of teleconsultation session which buyer did to order this item. Empty if item is not ordered through teleconsultation session</p>",
+                    "key": "YjBCYPd",
                     "name": "consultation_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "YjBCYPd"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>determine if item is B2C_shop_item</p><p>It should be `<b>is_b2c_shop_item</b>` but it was a bug from dev. Then now it's <b>is_b2c_owned_item</b></p>",
+                    "key": "KXTyjZY",
                     "name": "is_b2c_owned_item",
-                    "sample": "",
-                    "type": "boolean",
                     "required": null,
-                    "key": "KXTyjZY"
+                    "sample": "",
+                    "type": "boolean"
                   },
                   {
-                    "description": "",
-                    "name": "promotion_list",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "SnAtywt",
                     "children": [
                       {
                         "description": "<p>Indicates the type of item or package level promotion applied to a product. Each item can be associated with at most one item promotion and one package promotion at a time.<br /><br />Item Promotions:</p><p>low_price_promotion</p><p>deep_discount</p><p>platform_sale</p><p>seller_discount</p><p>flash_sale</p><p>wholesale</p><p>welcome_package_free_gift</p><p>brand_flash_sale</p><p>in_shop_flash_sale</p><p>synced_promo</p><p>platform_streaming_price</p><p>seller_streaming_price</p><p>exclusive_streamer_price</p><p>price_bidding_with_rebate</p><p>price_bidding_without_rebate</p><p>seller_advisor_price</p><p>selling_price</p><p>settlement_price</p><p>campaign_settlement_price</p><p>local_sip_settlement_price</p><p>platform_exclusive_price</p><p>seller_exclusive_price</p><p>seller_member_exclusive_sku</p><p>item_price</p><p>order_sync_price</p><p><br />Package Promotions:<br />bundle_deal<br />add_on_deal_main<br />add_on_deal_sub</p>",
+                        "key": "eGEZdT",
                         "name": "promotion_type",
-                        "sample": "seller_discount",
-                        "type": "string",
                         "required": null,
-                        "key": "eGEZdT"
+                        "sample": "seller_discount",
+                        "type": "string"
                       },
                       {
                         "description": "<p>Represents the unique identifier of a specific promotion applied to an item. Each promotion_id corresponds to a distinct promotion rule or campaign, defined under a particular promotion_type. The value is expressed in a numeric string format.</p>",
+                        "key": "BKJTAj",
                         "name": "promotion_id",
-                        "sample": "848474823",
-                        "type": "int64",
                         "required": null,
-                        "key": "BKJTAj"
+                        "sample": "848474823",
+                        "type": "int64"
                       }
-                    ]
+                    ],
+                    "description": "",
+                    "key": "SnAtywt",
+                    "name": "promotion_list",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   },
                   {
                     "description": "<p>[Only for PH,TH,VN,MY,BR,TW] True if the item is hot listing.</p>",
+                    "key": "GmZPCFY",
                     "name": "hot_listing_item",
-                    "sample": "true",
-                    "type": "boolean",
                     "required": null,
-                    "key": "GmZPCFY"
+                    "sample": "true",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>The quantity of the item model that remains active in the order and is still expected to be fulfilled.</p>",
+                    "key": "tWwNbRz",
                     "name": "active_qty",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "tWwNbRz"
+                    "sample": "",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The quantity of the item model that is currently under a cancellation request but has not yet reached the final cancelled status.</p>",
+                    "key": "JCYPGdj",
                     "name": "cancel_requested_qty",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "JCYPGdj"
+                    "sample": "",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The quantity of the item model that has already been successfully cancelled.</p>",
+                    "key": "jyCKpjX",
                     "name": "cancelled_qty",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "jyCKpjX"
+                    "sample": "",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The quantity of the item model that is currently under a return/refund request.</p>",
+                    "key": "WWXRCRa",
                     "name": "return_requested_qty",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "WWXRCRa"
+                    "sample": "",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The quantity of the item model that has already been successfully returned through the return/refund process.</p>",
+                    "key": "mSbftzM",
                     "name": "returned_qty",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "mSbftzM"
+                    "sample": "",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>IMEI (International Mobile Equipment Identity) assigned to the item. Only for certain FBS shops.&nbsp; If item does not have IMEl or IMEl parcel is not yet outbound from warehouse, return empty.</p>",
+                    "key": "NmfnCZi",
                     "name": "imei_list",
-                    "sample": "",
-                    "type": "string[]",
                     "required": null,
-                    "key": "NmfnCZi"
-                  }
-                ],
-                "name": "item_list"
-              },
-              {
-                "sample": "1607930885",
-                "type": "timestamp",
-                "name": "pay_time",
-                "key": "rYFbrwY",
-                "description": "The time when the order status is updated from UNPAID to PAID. This value is NULL when order is not paid yet.\t"
-              },
-              {
-                "sample": "",
-                "type": "string",
-                "name": "dropshipper",
-                "key": "BwfRGwT",
-                "description": "For Indonesia orders only. The name of the dropshipper.\t"
-              },
-              {
-                "sample": "",
-                "type": "string",
-                "name": "dropshipper_phone",
-                "key": "HZRpEZn",
-                "description": "The phone number of dropshipper, could be empty."
-              },
-              {
-                "sample": "false",
-                "type": "boolean",
-                "name": "split_up",
-                "key": "ETJZThx",
-                "description": "To indicate whether this order is split to fullfil order(forder) level. Call GetForderInfo if it's \"true\".\t"
-              },
-              {
-                "sample": "",
-                "type": "string",
-                "name": "buyer_cancel_reason",
-                "key": "pHSwSkH",
-                "description": "Cancel reason from buyer, could be empty."
-              },
-              {
-                "sample": "system",
-                "type": "string",
-                "name": "cancel_by",
-                "key": "FArWzZn",
-                "description": "Could be one of buyer, seller, system or Ops.\t"
-              },
-              {
-                "sample": "BACKEND_LOGISTICS_NOT_STARTED",
-                "type": "string",
-                "name": "cancel_reason",
-                "key": "bZSMFzP",
-                "description": "Use this field to get reason for buyer, seller, and system cancellation.\t"
-              },
-              {
-                "sample": "false",
-                "type": "boolean",
-                "name": "actual_shipping_fee_confirmed",
-                "key": "CASHHeY",
-                "description": "Use this filed to judge whether the actual_shipping_fee is confirmed.\t"
-              },
-              {
-                "sample": "",
-                "type": "string",
-                "name": "buyer_cpf_id",
-                "key": "DewXKwB",
-                "description": "Buyer's CPF number for taxation and invoice purposes. Only for Brazil order.\t"
-              },
-              {
-                "sample": "fulfilled_by_shopee",
-                "type": "string",
-                "name": "fulfillment_flag",
-                "key": "wxeMJpY",
-                "description": "Use this field to indicate the order is fulfilled by shopee or seller. Applicable values: fulfilled_by_shopee, fulfilled_by_cb_seller, fulfilled_by_local_seller.\t"
-              },
-              {
-                "sample": "0",
-                "type": "timestamp",
-                "name": "pickup_done_time",
-                "key": "MwemFFt",
-                "description": "The timestamp when pickup is done."
-              },
-              {
-                "description": "The list of package under an order",
-                "sample": "",
-                "key": "GDzekYm",
-                "type": "object[]",
-                "children": [
-                  {
-                    "sample": "\"61630084074470\"",
-                    "type": "string",
-                    "name": "package_number",
-                    "key": "WNxFsnd",
-                    "description": "Shopee's unique identifier for the package under an order."
+                    "sample": "",
+                    "type": "string[]"
                   },
                   {
-                    "sample": "LOGISTICS_INVALID",
-                    "type": "string",
-                    "name": "logistics_status",
+                    "description": "<p>Information about the original (out-of-stock) item that this item replaced. Only returned for items introduced as a replacement through v2.order.modify_order, i.e. on the new order after a completed item replacement.</p>",
+                    "name": "item_replaced_info",
+                    "sample": "",
+                    "type": "object",
+                    "required": null,
+                    "key": "tyNaRdX",
+                    "children": [
+                      {
+                        "description": "<p>The item_id of the original item that was replaced.</p>",
+                        "name": "original_item_id",
+                        "sample": "2600144043",
+                        "type": "int64",
+                        "required": null,
+                        "key": "ahkhfkJ"
+                      },
+                      {
+                        "description": "<p>The item name of the original item that was replaced.</p>",
+                        "name": "original_item_name",
+                        "sample": "backpack",
+                        "type": "string",
+                        "required": null,
+                        "key": "GjsYxy"
+                      },
+                      {
+                        "description": "<p>The item SKU (parent SKU) of the original item that was replaced.</p>",
+                        "name": "original_item_sku",
+                        "sample": "sku",
+                        "type": "string",
+                        "required": null,
+                        "key": "PSMpQtp"
+                      },
+                      {
+                        "description": "<p>The model_id of the original item that was replaced.</p>",
+                        "name": "original_model_id",
+                        "sample": "3000000001",
+                        "type": "int64",
+                        "required": null,
+                        "key": "nMDHiye"
+                      },
+                      {
+                        "description": "<p>The model name of the original item that was replaced.</p>",
+                        "name": "original_model_name",
+                        "sample": "Red",
+                        "type": "string",
+                        "required": null,
+                        "key": "cWykwec"
+                      },
+                      {
+                        "description": "<p>The model SKU of the original item that was replaced.</p>",
+                        "name": "original_model_sku",
+                        "sample": "model_sku",
+                        "type": "string",
+                        "required": null,
+                        "key": "jBYTbHc"
+                      },
+                      {
+                        "description": "<p>The quantity of the original item model purchased by the buyer in the order that was replaced.</p>",
+                        "name": "original_model_quantity_purchased",
+                        "sample": "1",
+                        "type": "int64",
+                        "required": null,
+                        "key": "ZPGhmkE"
+                      }
+                    ]
+                  }
+                ],
+                "description": "This object contains the detailed breakdown for the result of this API call.\t",
+                "key": "KMKhYxy",
+                "name": "item_list",
+                "sample": "",
+                "type": "object[]"
+              },
+              {
+                "description": "The time when the order status is updated from UNPAID to PAID. This value is NULL when order is not paid yet.\t",
+                "key": "rYFbrwY",
+                "name": "pay_time",
+                "sample": "1607930885",
+                "type": "timestamp"
+              },
+              {
+                "description": "For Indonesia orders only. The name of the dropshipper.\t",
+                "key": "BwfRGwT",
+                "name": "dropshipper",
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "description": "The phone number of dropshipper, could be empty.",
+                "key": "HZRpEZn",
+                "name": "dropshipper_phone",
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "description": "To indicate whether this order is split to fullfil order(forder) level. Call GetForderInfo if it's \"true\".\t",
+                "key": "ETJZThx",
+                "name": "split_up",
+                "sample": "false",
+                "type": "boolean"
+              },
+              {
+                "description": "Cancel reason from buyer, could be empty.",
+                "key": "pHSwSkH",
+                "name": "buyer_cancel_reason",
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "description": "Could be one of buyer, seller, system or Ops.\t",
+                "key": "FArWzZn",
+                "name": "cancel_by",
+                "sample": "system",
+                "type": "string"
+              },
+              {
+                "description": "Use this field to get reason for buyer, seller, and system cancellation.\t",
+                "key": "bZSMFzP",
+                "name": "cancel_reason",
+                "sample": "BACKEND_LOGISTICS_NOT_STARTED",
+                "type": "string"
+              },
+              {
+                "description": "Use this filed to judge whether the actual_shipping_fee is confirmed.\t",
+                "key": "CASHHeY",
+                "name": "actual_shipping_fee_confirmed",
+                "sample": "false",
+                "type": "boolean"
+              },
+              {
+                "description": "Buyer's CPF number for taxation and invoice purposes. Only for Brazil order.\t",
+                "key": "DewXKwB",
+                "name": "buyer_cpf_id",
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "description": "Use this field to indicate the order is fulfilled by shopee or seller. Applicable values: fulfilled_by_shopee, fulfilled_by_cb_seller, fulfilled_by_local_seller.\t",
+                "key": "wxeMJpY",
+                "name": "fulfillment_flag",
+                "sample": "fulfilled_by_shopee",
+                "type": "string"
+              },
+              {
+                "description": "The timestamp when pickup is done.",
+                "key": "MwemFFt",
+                "name": "pickup_done_time",
+                "sample": "0",
+                "type": "timestamp"
+              },
+              {
+                "children": [
+                  {
+                    "description": "Shopee's unique identifier for the package under an order.",
+                    "key": "WNxFsnd",
+                    "name": "package_number",
+                    "sample": "\"61630084074470\"",
+                    "type": "string"
+                  },
+                  {
+                    "description": "The Shopee logistics status for the order. Applicable values: See Data Definition-LogisticsStatus.",
                     "key": "rbTKSGJ",
-                    "description": "The Shopee logistics status for the order. Applicable values: See Data Definition-LogisticsStatus."
+                    "name": "logistics_status",
+                    "sample": "LOGISTICS_INVALID",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The identity of logistic channel.</p>",
+                    "key": "MAKsG",
                     "name": "logistics_channel_id",
-                    "sample": "18080",
-                    "type": "int64",
                     "required": null,
-                    "key": "MAKsG"
+                    "sample": "18080",
+                    "type": "int64"
                   },
                   {
-                    "sample": "Standard Delivery",
-                    "type": "string",
-                    "name": "shipping_carrier",
+                    "description": "<p>The logistics service provider that the buyer selected for the order to deliver items.&nbsp;</p><p><br /></p><p>Note: If logistics_channel_id is 90021, 90025 or 90026, service_code will be appended,&nbsp;e.g., Entrega Turbo - M1020.</p>",
                     "key": "wzmswRd",
-                    "description": "<p>The logistics service provider that the buyer selected for the order to deliver items.&nbsp;</p><p><br /></p><p>Note: If logistics_channel_id is 90021, 90025 or 90026, service_code will be appended,&nbsp;e.g., Entrega Turbo - M1020.</p>"
+                    "name": "shipping_carrier",
+                    "sample": "Standard Delivery",
+                    "type": "string"
                   },
                   {
                     "description": "<p>To indicate whether the package allows for self-designed AWB, if allow_self_design_awb returns false, it means that the package does not allow for self-designed AWB and only the system-AWB can be used.</p>",
+                    "key": "FzPjnbE",
                     "name": "allow_self_design_awb",
-                    "sample": "false",
-                    "type": "boolean",
                     "required": null,
-                    "key": "FzPjnbE"
+                    "sample": "false",
+                    "type": "boolean"
                   },
                   {
-                    "description": "The lis of items.",
-                    "sample": "",
-                    "key": "EpzYSPK",
-                    "type": "object[]",
                     "children": [
                       {
-                        "sample": "2600144043",
-                        "type": "int64",
-                        "name": "item_id",
+                        "description": "Shopee's unique identifier for an item.",
                         "key": "zFnsPtT",
-                        "description": "Shopee's unique identifier for an item."
+                        "name": "item_id",
+                        "sample": "2600144043",
+                        "type": "int64"
                       },
                       {
-                        "sample": "0",
-                        "type": "int64",
-                        "name": "model_id",
+                        "description": "Shopee's unique identifier for a model.",
                         "key": "iyHZZrF",
-                        "description": "Shopee's unique identifier for a model."
+                        "name": "model_id",
+                        "sample": "0",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The number of identical items/variations purchased at the same time by the same buyer from one listing/item.</p>",
+                        "key": "bZfmCEZ",
                         "name": "model_quantity",
-                        "sample": "1",
-                        "type": "int32",
                         "required": null,
-                        "key": "bZfmCEZ"
+                        "sample": "1",
+                        "type": "int32"
                       },
                       {
                         "description": "<p>The identify of order item. For items in one same bundle deal promotion, the order_item_id should share the same id, such as 1,2. For items not in bundle deal promotion, the order_item_id should be the same as item_id.<br /></p>",
+                        "key": "DkmRzfS",
                         "name": "order_item_id",
-                        "sample": "2600144043",
-                        "type": "int64",
                         "required": null,
-                        "key": "DkmRzfS"
+                        "sample": "2600144043",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The identify of product promotion.<br /></p>",
+                        "key": "BYJFfHd",
                         "name": "promotion_group_id",
-                        "sample": "7850298",
-                        "type": "int32",
                         "required": null,
-                        "key": "BYJFfHd"
+                        "sample": "7850298",
+                        "type": "int32"
                       },
                       {
                         "description": "<p>The warehouse ID of the item.<br /></p>",
+                        "key": "YFdRaxB",
                         "name": "product_location_id",
-                        "sample": "IDL",
-                        "type": "string",
                         "required": null,
-                        "key": "YFdRaxB"
+                        "sample": "IDL",
+                        "type": "string"
                       }
                     ],
-                    "name": "item_list"
+                    "description": "The lis of items.",
+                    "key": "EpzYSPK",
+                    "name": "item_list",
+                    "sample": "",
+                    "type": "object[]"
                   },
                   {
-                    "sample": "",
-                    "type": "int",
-                    "name": "parcel_chargeable_weight",
+                    "description": "display weight used to calculate ASF for this parcel",
                     "key": "bBMirsh",
-                    "description": "display weight used to calculate ASF for this parcel"
+                    "name": "parcel_chargeable_weight",
+                    "sample": "",
+                    "type": "int"
                   },
                   {
                     "description": "<p>The common identifier for multiple orders combined in the same parcel.<br /></p>",
+                    "key": "tdEhZxx",
                     "name": "group_shipment_id",
-                    "sample": "150654369130420",
-                    "type": "int64",
                     "required": null,
-                    "key": "tdEhZxx"
+                    "sample": "150654369130420",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>[Only for TW non-integrated channel] The virtual phone number to contact the recipient.<br /></p>",
+                    "key": "hnptRFP",
                     "name": "virtual_contact_number",
-                    "sample": "0928000886",
-                    "type": "string",
                     "required": null,
-                    "key": "hnptRFP"
+                    "sample": "0928000886",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for TW non-integrated channel] The query number used in virtual phone number calls to contact the recipient of this package.<br /></p>",
+                    "key": "pzaynte",
                     "name": "package_query_number",
-                    "sample": "66668888",
-                    "type": "string",
                     "required": null,
-                    "key": "pzaynte"
+                    "sample": "66668888",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for TW 30029 channel] This field indicate the sorting group value of the package. This field is only available for logistics_channel_id = 30029 and after the package has been arranged for shipment.</p>",
+                    "key": "YEWBJEz",
                     "name": "sorting_group",
-                    "sample": "North",
-                    "type": "string",
                     "required": null,
-                    "key": "YEWBJEz"
+                    "sample": "North",
+                    "type": "string"
+                  },
+                  {
+                    "name": "parcel_chargeable_weight_gram",
+                    "type": "number",
+                    "key": "QiBzJrZ"
                   }
                 ],
-                "name": "package_list"
+                "description": "The list of package under an order",
+                "key": "GDzekYm",
+                "name": "package_list",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "description": "The invoice data of the order.",
-                "sample": "",
-                "key": "xyYEXfS",
-                "type": "object",
                 "children": [
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "number",
+                    "description": "The number of the invoice.",
                     "key": "GcAzJwC",
-                    "description": "The number of the invoice."
+                    "name": "number",
+                    "sample": "",
+                    "type": "string"
                   },
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "series_number",
+                    "description": "The series number of the invoice.",
                     "key": "RRTZZwn",
-                    "description": "The series number of the invoice."
+                    "name": "series_number",
+                    "sample": "",
+                    "type": "string"
                   },
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "access_key",
+                    "description": "The access key of the invoice.",
                     "key": "ZxDcEzD",
-                    "description": "The access key of the invoice."
+                    "name": "access_key",
+                    "sample": "",
+                    "type": "string"
                   },
                   {
-                    "sample": "",
-                    "type": "timestamp",
-                    "name": "issue_date",
+                    "description": "The issue date of the invoice.",
                     "key": "DNCGNrf",
-                    "description": "The issue date of the invoice."
+                    "name": "issue_date",
+                    "sample": "",
+                    "type": "timestamp"
                   },
                   {
-                    "sample": "",
-                    "type": "float",
-                    "name": "total_value",
+                    "description": "The total value of the invoice.",
                     "key": "TfhbXjG",
-                    "description": "The total value of the invoice."
+                    "name": "total_value",
+                    "sample": "",
+                    "type": "float"
                   },
                   {
-                    "sample": "",
-                    "type": "float",
-                    "name": "products_total_value",
+                    "description": "The products total value of the invoice.",
                     "key": "zBhkbHX",
-                    "description": "The products total value of the invoice."
+                    "name": "products_total_value",
+                    "sample": "",
+                    "type": "float"
                   },
                   {
-                    "sample": "",
-                    "type": "string",
-                    "name": "tax_code",
+                    "description": "The tax code for the invoice.",
                     "key": "XfimKGp",
-                    "description": "The tax code for the invoice."
+                    "name": "tax_code",
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The invoice statuses should be:</p><p>- valid (The invoice sent is valid)</p><p>-&nbsp;pending (System is waiting to receive the invoice)</p>",
+                    "key": "tPKeZXJ",
                     "name": "status",
-                    "sample": "valid",
-                    "type": "string",
                     "required": null,
-                    "key": "tPKeZXJ"
+                    "sample": "valid",
+                    "type": "string"
                   },
                   {
                     "description": "<p>It's the failed reason if status is pending<strong></strong></p>",
+                    "key": "RcmbDDz",
                     "name": "pending_reason",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "RcmbDDz"
+                    "sample": "",
+                    "type": "string"
                   }
                 ],
-                "name": "invoice_data"
+                "description": "The invoice data of the order.",
+                "key": "xyYEXfS",
+                "name": "invoice_data",
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>To indicate the prescription ID of this item. Only for MY whitelisted sellers.</p>",
+                "key": "tcCCFSz",
                 "name": "prescription_id",
-                "sample": "10468",
-                "type": "string",
                 "required": null,
-                "key": "tcCCFSz"
+                "sample": "10468",
+                "type": "string"
               },
               {
                 "description": "<p>Return prescription images of this order, only for ID, PH and MY whitelist sellers.</p><p><br /></p><p>Please add the prefix to review:</p><p>for ID:&nbsp;<a href=\"https://cf.shopee.co.id/file/+prescription_image\" target=\"_blank\" style=\"font-size:14px;\">https://cf.shopee.co.id/file/+prescription_image</a></p><p>for PH:<a href=\"https://cf.shopee.co.id/file/+prescription_image\" target=\"_blank\" style=\"font-size:14px;\">https://cf.shopee.ph/file/+prescription_image</a></p><p><br /></p><p>For MY:</p><p>The URL returned is a full url which can be immediately used without adding a prefix.&nbsp;</p><p>The e-prescription will be returned in a HTML format.</p><p>The URL expires after a limited time. If it has expired, please call this API again to get a new URL.</p>",
+                "key": "MKmrZkF",
+                "name": "prescription_images",
                 "required": null,
                 "sample": "",
-                "key": "MKmrZkF",
-                "type": "string[]",
-                "name": "prescription_images"
+                "type": "string[]"
               },
               {
-                "sample": "Standard Delivery",
-                "type": "string",
-                "name": "checkout_shipping_carrier",
+                "description": "For non masking order, the logistics service provider that the buyer selected for the order to deliver items.  For masking order, the logistics service type that the buyer selected for the order to deliver items.",
                 "key": "bZSpNRT",
-                "description": "For non masking order, the logistics service provider that the buyer selected for the order to deliver items.  For masking order, the logistics service type that the buyer selected for the order to deliver items."
+                "name": "checkout_shipping_carrier",
+                "sample": "Standard Delivery",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "float",
-                "name": "reverse_shipping_fee",
+                "description": "Shopee charges the reverse shipping fee for the returned order.The value of this field will be non-negative.",
                 "key": "RKEQQTM",
-                "description": "Shopee charges the reverse shipping fee for the returned order.The value of this field will be non-negative."
+                "name": "reverse_shipping_fee",
+                "sample": "",
+                "type": "float"
               },
               {
-                "sample": "",
-                "type": "int",
-                "name": "order_chargeable_weight_gram",
+                "description": "display weight used to calculate ASF for this order",
                 "key": "XkbHThC",
-                "description": "display weight used to calculate ASF for this order"
+                "name": "order_chargeable_weight_gram",
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "<p>Prescription check status. For ID, PH, MY whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED</p><p>2: FAILED</p><p>For TH whitelisted sellers, the applicable values:</p><p>0: NONE</p><p>1: PASSED<strong></strong></p>",
+                "key": "PGwNDEi",
+                "name": "prescription_check_status",
                 "required": null,
                 "sample": "",
-                "key": "PGwNDEi",
-                "type": "int32",
-                "name": "prescription_check_status"
+                "type": "int32"
               },
               {
                 "description": "<p>Name of the Pharmacist for Prescription Order.</p>",
+                "key": "MmwrRGC",
                 "name": "pharmacist_name",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "MmwrRGC"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Time of when the prescription is approved.</p>",
+                "key": "YsdnThs",
                 "name": "prescription_approval_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "YsdnThs"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Time of when the prescription is rejected.</p>",
+                "key": "NjwMyKy",
                 "name": "prescription_rejection_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "NjwMyKy"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Return the reason why a prescription is rejected. If there is no rejection reason, return empty. Only for ID, PH, and MY whitelisted sellers</p>",
+                "key": "appBTYx",
                 "name": "prescription_reject_reason",
-                "sample": "Insufficient prescription detail",
-                "type": "string",
                 "required": null,
-                "key": "appBTYx"
+                "sample": "Insufficient prescription detail",
+                "type": "string"
               },
               {
                 "description": "<p>To indicate if this order is buyer self collection at store order</p>",
+                "key": "hbrRtfG",
                 "name": "is_buyer_shop_collection",
-                "sample": "",
-                "type": "boolean",
                 "required": null,
-                "key": "hbrRtfG"
+                "sample": "",
+                "type": "boolean"
               },
               {
                 "description": "<p>The image url of the buyer self collection at the store.</p>",
+                "key": "XFWeyFG",
                 "name": "buyer_proof_of_collection",
-                "sample": "",
-                "type": "string[]",
                 "required": null,
-                "key": "XFWeyFG"
+                "sample": "",
+                "type": "string[]"
               },
               {
                 "description": "<p>Earliest estimated delivery date of orders (only available for BR region)<br /></p>",
+                "key": "CdhYFsd",
                 "name": "edt_from",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "CdhYFsd"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Latest estimated delivery time of orders (only available for BR region)<br /></p>",
+                "key": "epyZzij",
                 "name": "edt_to",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "epyZzij"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Return by default. Shopee's unique identifier for a booking.</p><p>Only returned for advance fulfilment matched order only.</p>",
+                "key": "tDnrxrk",
                 "name": "booking_sn",
-                "sample": "2404098R48U37H",
-                "type": "string",
                 "required": null,
-                "key": "tDnrxrk"
+                "sample": "2404098R48U37H",
+                "type": "string"
               },
               {
                 "description": "<p>Indicate whether order will be fulfilled using advance fulfilment stock or not. If value is true, order will be matched with a booking and seller should not arrange shipment.</p>",
+                "key": "bebEzhP",
                 "name": "advance_package",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "bebEzhP"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>This field represents the deadline for buyers to initiate returns and refunds after order is completed.</p><p><br /></p><p>The “return_request_due_date” response parameter will be returned if the requested order meets&nbsp;<b>ALL&nbsp;the conditions</b>&nbsp;below:</p><p>- The status of the order is COMPLETED</p><p>- The return refund eligibility of the order is true</p><p><br /></p><p>If you have any questions related to the function of \"returns and refunds after order is completed,\" please refer to the following link:&nbsp;https://seller.shopee.tw/edu/article/18474</p>",
+                "key": "KJSGcbz",
                 "name": "return_request_due_date",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "KJSGcbz"
+                "sample": "",
+                "type": "timestamp"
               },
               {
-                "description": "<p>[Only for BR] List of payment information, to follow&nbsp;<a href=\"https://drive.google.com/file/d/1VfqlbmXr3XR6BkpKOPUbLCgjiqvsBbLd/view?usp=sharing\" target=\"_blank\">NT 2025.001</a>&nbsp;(BR government invoice rules).</p>",
-                "name": "payment_info",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "aYySQRG",
                 "children": [
                   {
                     "description": "<p>[Only for BR] Payment method used in the order, such as Credit Card, Debit Card, Pix, etc.</p>",
+                    "key": "jaeEDjw",
                     "name": "payment_method",
-                    "sample": "Debit Card",
-                    "type": "string",
                     "required": null,
-                    "key": "jaeEDjw"
+                    "sample": "Debit Card",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for BR] CNPJ of the payment processor handling the transaction.</p>",
+                    "key": "YecyhQW",
                     "name": "payment_processor_register",
-                    "sample": "38.372.267/0001-82",
-                    "type": "string",
                     "required": null,
-                    "key": "YecyhQW"
+                    "sample": "38.372.267/0001-82",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for BR] Card brand for credit or debit transactions, such as VISA, MASTER, etc. Empty string for Pix payments.</p>",
+                    "key": "nwEAXaa",
                     "name": "card_brand",
-                    "sample": "VISA",
-                    "type": "string",
                     "required": null,
-                    "key": "nwEAXaa"
+                    "sample": "VISA",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for BR] Payment authorization code generated by the bank or payment processor to validate the transaction.</p>",
+                    "key": "SCMbHBd",
                     "name": "transaction_id",
-                    "sample": "951679",
-                    "type": "string",
                     "required": null,
-                    "key": "SCMbHBd"
+                    "sample": "951679",
+                    "type": "string"
                   },
                   {
                     "description": "<p>[Only for BR] Amount paid by the corresponding payment method.<br /></p>",
+                    "key": "CwprWtp",
                     "name": "payment_amount",
-                    "sample": "1004.0",
-                    "type": "float",
                     "required": null,
-                    "key": "CwprWtp"
+                    "sample": "1004.0",
+                    "type": "float"
                   }
-                ]
+                ],
+                "description": "<p>[Only for BR] List of payment information, to follow&nbsp;<a href=\"https://drive.google.com/file/d/1VfqlbmXr3XR6BkpKOPUbLCgjiqvsBbLd/view?usp=sharing\" target=\"_blank\">NT 2025.001</a>&nbsp;(BR government invoice rules).</p>",
+                "key": "aYySQRG",
+                "name": "payment_info",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
                 "description": "<p>[Only for PH,TH,VN,MY,BR,TW] True if the order includes hot listing item.</p>",
+                "key": "JQkxEPQ",
                 "name": "hot_listing_order",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "JQkxEPQ"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>[Only for BR] Indicate if the order is SIP order. This field will only be returned if international_label is included in response_optional_field in the request.</p>",
+                "key": "jmCpfs",
                 "name": "is_international",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "jmCpfs"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>Indicates whether the order can be full cancelled:&nbsp;</p><p>-&nbsp;If this value is true, seller can cancel the entire order</p><p>- If the value is false, full order cancellation is not available for the order</p>",
+                "key": "DyCSETN",
                 "name": "can_full_cancel_order",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "DyCSETN"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>Indicates whether the order is eligible for partial cancellation. This value is determined by both the system eligibility check and the buyer’s out-of-stock handling preference.&nbsp;</p><p>- If this value is true, seller can cancel selected out-of-stock item quantities while continuing to fulfill the remaining items.&nbsp;</p><p>- If this value is false, partial cancellation is not allowed.</p>",
+                "key": "iZbRttp",
                 "name": "can_partial_cancel_order",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "iZbRttp"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>Indicates the buyer’s preference for handling out-of-stock items in the order. Applicable values:</p><p>0 = Ship Available Items Only (The buyer allows the seller to cancel unavailable items and continue shipping the remaining available items)</p><p>1 = Cancel The Entire Order (The buyer does not allow partial cancellation. If any item is unavailable, the seller should cancel the entire order instead)</p>",
+                "key": "raRYZWS",
                 "name": "buyer_preference_for_partial_cancellation",
-                "sample": "1",
-                "type": "int64",
                 "required": null,
-                "key": "raRYZWS"
+                "sample": "1",
+                "type": "int64"
               },
               {
                 "description": "<p>Indicates that this order is a refundable sample  order. Applicable values:</p><p>0 = Order is not a refundable sample order</p><p>1 = Order is a refundable sample order</p>",
+                "key": "EGQBkAr",
                 "name": "affiliate_sample_type",
-                "sample": "1",
-                "type": "int32",
                 "required": null,
-                "key": "EGQBkAr"
+                "sample": "1",
+                "type": "int32"
+              },
+              {
+                "name": "is_modifying",
+                "type": "boolean",
+                "key": "GrxRXdz",
+                "description": "<p>Return by default. Indicates whether an item replacement (v2.order.modify_order) is still in progress for this order. If true, the order is frozen and the seller cannot act on it until the modification completes.</p>"
+              },
+              {
+                "name": "item_replacement_enabled",
+                "type": "boolean",
+                "key": "bHbsJMF",
+                "description": "<p>Return by default. Indicates whether this order is eligible for item replacement via v2.order.modify_order. Only instant mart orders can be true; always false for other orders.</p>"
+              },
+              {
+                "description": "<p>The original order_sn that this order replaced after a completed item replacement. Only returned when the queried order_sn is the new order created by item replacement (see v2.order.modify_order).</p>",
+                "name": "old_order_sn",
+                "sample": "2404098R48U37G",
+                "type": "string",
+                "required": null,
+                "key": "dkiMQjf"
               }
             ],
-            "name": "order_list"
+            "description": "The list of orders.",
+            "key": "YcpkWTG",
+            "name": "order_list",
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "description": "<p>The list of order_sn that cannot be returned, with the reason. Currently used when an order_sn has been replaced by a new order after a completed item replacement (v2.order.modify_order): the old order_sn is returned here instead of in order_list, and the new order_sn is given in failed_reason. Only returned when there is at least one failed order_sn.</p>",
+            "name": "fail_list",
+            "sample": "",
+            "type": "object[]",
+            "required": null,
+            "key": "SGWDWJa",
+            "children": [
+              {
+                "description": "<p>The order_sn from the request that cannot be returned.</p>",
+                "name": "order_sn",
+                "sample": "2404098R48U37G",
+                "type": "string",
+                "required": null,
+                "key": "iXXJiZx"
+              },
+              {
+                "description": "<p>The reason why this order_sn cannot be returned. If the order has been replaced after a completed item replacement, the message contains the new order_sn to use instead.</p>",
+                "name": "failed_reason",
+                "sample": "the order has been replaced by order_sn 2404098R48U37H",
+                "type": "string",
+                "required": null,
+                "key": "NHtjSJr"
+              }
+            ]
           }
         ],
-        "name": "response"
+        "description": "Detail informations you are querying.",
+        "key": "aeDsNtf",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       },
       {
-        "sample": "",
-        "type": "string[]",
-        "name": "warning",
+        "description": "Indicate warning message you should take care.",
         "key": "aWcBKw",
-        "description": "Indicate warning message you should take care."
+        "name": "warning",
+        "sample": "",
+        "type": "string[]"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 1,
@@ -1733,6 +1850,14 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/get_order_detail",
   "update_log_list": [
     {
+      "date": "2026-12-31",
+      "content": "Add \"old_order_sn\", \"fail_list\" and \"item_list.item_replaced_info\" as response params; add descriptions for \"is_modifying\" and \"item_replacement_enabled\" (item replacement)."
+    },
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2026-12-11",
       "content": "Add prescription_id field, add new description to prescription_images, prescription_check_status, prescription_reject_reason for MY Teleconsultation,"
     },
@@ -1743,14 +1868,6 @@
     {
       "date": "2026-08-27",
       "content": "Add \"is_fulfillment_mapping\"\"bundle_sku_id\"\"components\" as Response Parameter"
-    },
-    {
-      "date": "2026-08-06",
-      "content": "Add \"status\" and \"pending_reason\" under \"invoice_data\""
-    },
-    {
-      "date": "2026-07-17",
-      "content": "add \"line_item_id\" as Response Parameter"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/order/get_order_detail",

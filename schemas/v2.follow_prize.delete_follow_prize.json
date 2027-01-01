@@ -67,23 +67,23 @@
       "solution": null
     },
     {
-      "name": "error_param",
-      "description": "The information you queried is not found.",
-      "solution": null
-    },
-    {
       "name": "common.error_not_found",
       "description": "The information you queried is not found.",
       "solution": null
     },
     {
-      "name": "common.error_param",
-      "description": "The Wrong parameters, detail: {msg}.",
+      "name": "error_param",
+      "description": "The information you queried is not found.",
       "solution": null
     },
     {
       "name": "error_param",
       "description": "Wrong parameters, detail: {msg}.",
+      "solution": null
+    },
+    {
+      "name": "common.error_param",
+      "description": "The Wrong parameters, detail: {msg}.",
       "solution": null
     },
     {
@@ -293,59 +293,63 @@
   "params": {
     "request_params": [
       {
-        "name": "campaign_id",
+        "description": "<p>The unique identifier for the created follow prize.<br /></p>",
+        "key": "iCDFTYQ",
         "limits": "",
+        "name": "campaign_id",
         "required": "True",
         "sample": "24255",
-        "type": "int32",
-        "description": "<p>The unique identifier for the created follow prize.<br /></p>",
-        "key": "iCDFTYQ"
+        "type": "int32"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "object",
-        "name": "response",
-        "description": "<p>Detailed informations you are querying.<br /></p>",
-        "key": "KjmDezE",
         "children": [
           {
             "description": "<p>The unique identifier for the created follow prize.<br /></p>",
+            "key": "NwBQHjQ",
             "name": "campagin_id",
-            "sample": "24255",
-            "type": "int32",
             "required": null,
-            "key": "NwBQHjQ"
+            "sample": "24255",
+            "type": "int32"
+          },
+          {
+            "name": "campaign_id",
+            "type": "number"
           }
-        ]
+        ],
+        "description": "<p>Detailed informations you are querying.<br /></p>",
+        "key": "KjmDezE",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
-        "key": "yPETnyF"
+        "key": "yPETnyF",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
-        "key": "HdekMtD"
+        "key": "HdekMtD",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier of the API request for error tracking.<br /></p>",
+        "key": "KjedTHF",
         "name": "request_id",
-        "sample": "513b227757f23c09d0b28c8c472f7478",
-        "type": "string",
         "required": null,
-        "key": "KjedTHF"
+        "sample": "513b227757f23c09d0b28c8c472f7478",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1624948579,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80297,
@@ -380,6 +384,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/follow_prize/delete_follow_prize",
   "update_log_list": [
     {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-08",
       "content": "select type for some parameters"
     },
@@ -394,10 +402,6 @@
     {
       "date": "2021-11-09",
       "content": "updated the campaign_id"
-    },
-    {
-      "date": "2021-06-24",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/follow_prize/delete_follow_prize",

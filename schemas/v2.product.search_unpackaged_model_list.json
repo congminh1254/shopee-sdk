@@ -37,6 +37,11 @@
   "define": "Use this API to retrieve Unpackaged SKU ID information for items that toggle on logistics channel 30029.",
   "error_list": [
     {
+      "name": "product.error_param",
+      "description": "Parameter is not match the constraints, invalid SearchUnpackagedModelListRequest.PageSize: value must be inside range [1, 48].",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -414,7 +419,7 @@
     ]
   },
   "perm_mtime": 1751881699,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80554,
@@ -476,6 +481,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/search_unpackaged_model_list",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-07-07",
       "content": "New API"

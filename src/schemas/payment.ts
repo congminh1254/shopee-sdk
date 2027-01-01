@@ -2,13 +2,6 @@
 
 import { FetchResponse } from "./fetch.js";
 /**
- * Enum generated for field BuyerServiceFee
- */
-export enum BuyerServiceFee {
-  RR = "RR",
-  CANCELLATION = "cancellation",
-}
-/**
  * Enum generated for field PayService
  */
 export enum PayService {
@@ -103,6 +96,10 @@ export interface GenerateIncomeStatementRequest {
    * STATEMENT_TYPE_WEEKLY = 1;STATEMENT_TYPE_MONTHLY = 2;Local seller Income statement requires this value to be set.CB seller income statement does not require this.
    */
   statement_type: number;
+  /**
+   * Brazilian tax ID (CNPJ) used to filter which orders will be included in the generated income statement. Only applicable for BR shops enrolled in FBS. If not provided, a default CNPJ will automatically be applied for BR FBS shops; for BR shops not enrolled in FBS, the statement will be generated without any CNPJ filter. Not applicable outside Brazil.
+   */
+  cnpj?: string;
 }
 /**
  * GenerateIncomeStatementResponseData sub-interface for GenerateIncomeStatementResponse
@@ -187,7 +184,7 @@ export interface GetBillingTransactionInfoTransaction {
  * GetBillingTransactionInfoResponseData sub-interface for GetBillingTransactionInfoResponse
  */
 export interface GetBillingTransactionInfoResponseData {
-  transactions?: GetBillingTransactionInfoTransaction;
+  transactions?: GetBillingTransactionInfoTransaction[];
   more?: boolean;
   next_cursor?: string;
 }
@@ -317,7 +314,7 @@ export interface GetEscrowDetailPromotion {
   /**
    * Represents the unique identifier of a specific promotion applied to an item. Each promotion_id corresponds to a distinct promotion rule or campaign, defined under a particular promotion_type.
    */
-  promotion_id?: any;
+  promotion_id?: number;
 }
 /**
  * GetEscrowDetailItem sub-interface for GetEscrowDetailOrderIncome
@@ -398,7 +395,7 @@ export interface GetEscrowDetailItem {
   /**
    * If bundle_deal the is id of bundle deal, if add_on_deal this is id of add on deal.
    */
-  activity_id?: any;
+  activity_id?: number;
   /**
    * Meaning a main or sub item for add_on_deal.
    */
@@ -424,6 +421,10 @@ export interface GetEscrowDetailItem {
    */
   kit_items?: GetEscrowDetailKitItem;
   promotion_list?: GetEscrowDetailPromotion[];
+  buyer_paid_extended_warranty?: number;
+  installation_fee_paid_by_buyer?: number;
+  seller_order_processing_fee?: number;
+  updated_discounted_price?: number;
 }
 /**
  * GetEscrowDetailOrderAdjustment sub-interface for GetEscrowDetailOrderIncome
@@ -513,6 +514,23 @@ export interface GetEscrowDetailSellerProductRebate {
    * This is the offset to gross service fee, reducing it to the net value.
    */
   service_fee_offset?: number;
+}
+/**
+ * GetEscrowDetailCommissionFeeInfo sub-interface for GetEscrowDetailOrderIncome
+ */
+export interface GetEscrowDetailCommissionFeeInfo {
+  fee_amount?: number;
+  rule_display_name?: string;
+  rule_id?: number;
+}
+/**
+ * GetEscrowDetailServiceFeeInfo sub-interface for GetEscrowDetailOrderIncome
+ */
+export interface GetEscrowDetailServiceFeeInfo {
+  category?: string;
+  fee_amount?: number;
+  rule_display_name?: string;
+  rule_id?: number;
 }
 /**
  * GetEscrowDetailOrderIncome sub-interface for GetEscrowDetailResponseData
@@ -948,6 +966,16 @@ export interface GetEscrowDetailOrderIncome {
    * Pay per Sale Ads Fee = Completed Order Sales attributed to ads / Target ROI
    */
   pay_per_sale?: number;
+  actual_installation_fee?: number;
+  buyer_paid_extended_warranty?: number;
+  escrow_import_tax?: number;
+  installation_fee_paid_by_buyer?: number;
+  lff_seller_protection_fee_amount?: number;
+  return_handling_fee?: number;
+  return_to_seller_shipping_fee_sst?: number;
+  commission_fee_info_list?: GetEscrowDetailCommissionFeeInfo[];
+  prorated_bonus_rebate_offset_return_items?: number;
+  service_fee_info_list?: GetEscrowDetailServiceFeeInfo[];
 }
 /**
  * GetEscrowDetailBuyerPaymentInfo sub-interface for GetEscrowDetailResponseData
@@ -1053,6 +1081,22 @@ export interface GetEscrowDetailBuyerPaymentInfo {
    * The subscription fee paid by buyer for instant(Only for BR Local Shops)
    */
   buyer_instant_fee?: number;
+  buyer_paid_extended_warranty?: number;
+  buyer_paid_installation_fee?: number;
+  footwear_tax?: number;
+  import_duty_and_excise_tax?: number;
+  import_processing_charge?: number;
+  lvg_sales_tax_adjustment?: number;
+  total_tax_and_fees_amount?: number;
+  trade_in_discount?: number;
+  vat?: number;
+  bonus_rebate?: number;
+  buyer_payment_methods_list?: string[];
+  cbs_tax_amount?: number;
+  ibs_municipal_tax_amount?: number;
+  ibs_state_tax_amount?: number;
+  seller_borne_discount_pix?: number;
+  shopee_borne_discount_pix?: number;
 }
 /**
  * GetEscrowDetailResponseData sub-interface for GetEscrowDetailResponse
@@ -1129,7 +1173,7 @@ export interface GetEscrowDetailBatchPromotion {
   /**
    * Represents the unique identifier of a specific promotion applied to an item. Each promotion_id corresponds to a distinct promotion rule or campaign, defined under a particular promotion_type.
    */
-  promotion_id?: any;
+  promotion_id?: number;
 }
 /**
  * GetEscrowDetailBatchItem sub-interface for GetEscrowDetailBatchOrderIncome
@@ -1210,7 +1254,7 @@ export interface GetEscrowDetailBatchItem {
   /**
    * If bundle_deal the is id of bundle deal, if add_on_deal this is id of add on deal.
    */
-  activity_id?: any;
+  activity_id?: number;
   /**
    * Meaning a main or sub item for add_on_deal.
    */
@@ -1236,6 +1280,10 @@ export interface GetEscrowDetailBatchItem {
    */
   kit_items?: GetEscrowDetailBatchKitItem;
   promotion_list?: GetEscrowDetailBatchPromotion[];
+  buyer_paid_extended_warranty?: number;
+  installation_fee_paid_by_buyer?: number;
+  seller_order_processing_fee?: number;
+  updated_discounted_price?: number;
 }
 /**
  * GetEscrowDetailBatchNetCommissionFeeInfo sub-interface for GetEscrowDetailBatchOrderIncome
@@ -1291,6 +1339,12 @@ export interface GetEscrowDetailBatchSellerProductRebate {
    * This is the offset to gross service fee, reducing it to the net value.
    */
   service_fee_offset?: number;
+}
+/**
+ * GetEscrowDetailBatchTenureInfo sub-interface for GetEscrowDetailBatchOrderIncome
+ */
+export interface GetEscrowDetailBatchTenureInfo {
+  instalment_plan?: string;
 }
 /**
  * GetEscrowDetailBatchOrderIncome sub-interface for GetEscrowDetailBatchEscrowDetail
@@ -1411,7 +1465,7 @@ export interface GetEscrowDetailBatchOrderIncome {
   /**
    * The list of voucher code provided by seller. (Only display for non cb sip affiliate shop. )
    */
-  seller_voucher_code?: number;
+  seller_voucher_code?: string[];
   /**
    * The adjustable refund amount from Shopee Dispute Resolution Center.
    */
@@ -1543,11 +1597,11 @@ export interface GetEscrowDetailBatchOrderIncome {
   /**
    * The payment method buyer used when do the order checkout.
    */
-  buyer_payment_method?: number;
+  buyer_payment_method?: string;
   /**
    * The instalment plan buyer chosen when do the order checkout. Only applicable when payment method support instalment.
    */
-  instalment_plan?: number;
+  instalment_plan?: string;
   /**
    * Sales Tax on Low Value Goods (LVG) is required for imported goods (overseas orders) based on Malaysia SST regulations for selective orders (e.g. CB LVG orders in MY)
    */
@@ -1672,6 +1726,23 @@ export interface GetEscrowDetailBatchOrderIncome {
    * [Only for BR local shop]Represents the portion of Shopee voucher that is not consumed after fee offset.
    */
   remaining_voucher?: number;
+  actual_installation_fee?: number;
+  buyer_paid_extended_warranty?: number;
+  buyer_paid_shipping_fee?: number;
+  buyer_total_amount?: number;
+  buyer_transaction_fee?: number;
+  escrow_import_tax?: number;
+  installation_fee_paid_by_buyer?: number;
+  lff_seller_protection_fee_amount?: number;
+  order_chargeable_weight?: number;
+  return_handling_fee?: number;
+  return_to_seller_shipping_fee_sst?: number;
+  seller_return_refund?: number;
+  shipping_fee_discount_from_3pl?: number;
+  sspl_fee?: number;
+  tenure_info_list?: GetEscrowDetailBatchTenureInfo[];
+  trade_in_bonus_by_seller?: number;
+  prorated_bonus_rebate_offset_return_items?: number;
 }
 /**
  * GetEscrowDetailBatchBuyerPaymentInfo sub-interface for GetEscrowDetailBatchEscrowDetail
@@ -1684,7 +1755,7 @@ export interface GetEscrowDetailBatchBuyerPaymentInfo {
   /**
    * An additional service fee charged by shopee to Buyer at checkout. currently only applicable to ID region.it is an initial value (will not be updated after RR/cancellation)
    */
-  buyer_service_fee?: BuyerServiceFee | (string & {}) | number;
+  buyer_service_fee?: number;
   /**
    * The tax amount paid by buyer.currently this is a custom tax charged to CB orders in TW,CL,MX
    */
@@ -1781,6 +1852,22 @@ export interface GetEscrowDetailBatchBuyerPaymentInfo {
    * The subscription fee paid by buyer for instant(Only for BR Local Shops)
    */
   buyer_instant_fee?: number;
+  buyer_paid_extended_warranty?: number;
+  buyer_paid_installation_fee?: number;
+  footwear_tax?: number;
+  import_duty_and_excise_tax?: number;
+  import_processing_charge?: number;
+  lvg_sales_tax_adjustment?: number;
+  total_tax_and_fees_amount?: number;
+  trade_in_discount?: number;
+  vat?: number;
+  bonus_rebate?: number;
+  buyer_payment_methods_list?: string[];
+  cbs_tax_amount?: number;
+  ibs_municipal_tax_amount?: number;
+  ibs_state_tax_amount?: number;
+  seller_borne_discount_pix?: number;
+  shopee_borne_discount_pix?: number;
 }
 /**
  * GetEscrowDetailBatchEscrowDetail sub-interface for GetEscrowDetailBatchResponseDataItem
@@ -1816,6 +1903,8 @@ export interface GetEscrowDetailBatchResponseDataItem {
    * The escrow detail for one order
    */
   escrow_detail?: GetEscrowDetailBatchEscrowDetail;
+  fail_error?: string;
+  fail_message?: string;
 }
 /**
  * Response data payload for get_escrow_detail_batch
@@ -1897,11 +1986,11 @@ export interface GetIncomeDetailRequest {
   /**
    * Start date (YYYY-MM-DD) of the income reference period. This field is only used for Income Status = Released, the other statuses will display all records currently in that status.For income Status = Released, For Released → Payout released date:1. date_to must be later than date_from2. date range cannot exceed 14 days3. Input must follow valid date format.
    */
-  date_from: string;
+  date_from?: string;
   /**
    * End date (YYYY-MM-DD) of the income reference period. Must be later than date_from. This field is only used for Income Status = Released, the other statuses will display all records currently in that status.For income Status = Released, For Released → Payout released date:1. date_to must be later than date_from2. date range cannot exceed 14 days3. Input must follow valid date format.
    */
-  date_to: string;
+  date_to?: string;
   /**
    * Status of Seller Income payout (Enum - Desc)Local1 -Released2 - PendingCB0 - To Release1 - Released2 - Pending
    */
@@ -1991,13 +2080,28 @@ export interface GetIncomeDetailIncomeDetail {
   income_detail_list_item?: GetIncomeDetailIncomeDetailListItem[];
 }
 /**
- * Response data payload for get_income_detail
+ * GetIncomeDetailList sub-interface for GetIncomeDetailResponseData
+ */
+export interface GetIncomeDetailList {
+  actual_payout_time?: number;
+  currency?: string;
+  order_sn?: string;
+  payment_method?: string;
+  released_amount?: number;
+  status?: string;
+  creation_date?: number;
+  description?: string;
+  estimated_escrow_amount?: number;
+  estimated_payout_time?: number;
+  payee_id?: string;
+  to_release_amount?: number;
+}
+/**
+ * GetIncomeDetailResponseData sub-interface for GetIncomeDetailResponse
  */
 export interface GetIncomeDetailResponseData {
-  /**
-   * List of income detail records returned for the specified time range and status.
-   */
-  income_detail_list?: GetIncomeDetailIncomeDetail[];
+  list?: GetIncomeDetailList[];
+  next_page?: GetIncomeDetailNextPage;
 }
 /**
  * Response payload for get_income_detail
@@ -2465,7 +2569,7 @@ export interface GetWalletTransactionListRequest {
   /**
    * Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.
    */
-  page_no: number;
+  page_no?: number;
   /**
    * If many transactions are available to retrieve, you may need to call GetTransactionList multiple times to retrieve all the data. Each result set is returned as a page of entries. Default is 40. Use the Pagination filters to control the maximum number of entries (<= 100) to retrieve per page (i.e., per call), the offset number to start next call. This integer value is usUed to specify the maximum number of entries to return in a single ""page"" of data.
    */
@@ -2507,6 +2611,12 @@ export interface GetWalletTransactionListPayOrder {
    * Name of the shop.
    */
   shop_name?: string;
+}
+/**
+ * GetWalletTransactionListRemark sub-interface for GetWalletTransactionListTransaction
+ */
+export interface GetWalletTransactionListRemark {
+  free_sample_order_id?: number;
 }
 /**
  * GetWalletTransactionListTransaction sub-interface for GetWalletTransactionListResponseData
@@ -2589,6 +2699,9 @@ export interface GetWalletTransactionListTransaction {
    * The outlet shop name where this outlet transaction came from. (In the Original Instant Mart concept, outlet transactions are redirected to Mart.)
    */
   outlet_shop_name?: string;
+  transaction_id?: number;
+  wallet_type?: string;
+  remarks?: GetWalletTransactionListRemark;
 }
 /**
  * GetWalletTransactionListResponseData sub-interface for GetWalletTransactionListResponse
@@ -2634,6 +2747,8 @@ export interface SetItemInstallmentStatusItemInstallment {
    * The tenures of item support installment. [] represents with no installment
    */
   tenure_list?: number[];
+  fail_error?: string;
+  fail_message?: string;
 }
 /**
  * SetItemInstallmentStatusItemPlanAhora sub-interface for SetItemInstallmentStatusResponseData

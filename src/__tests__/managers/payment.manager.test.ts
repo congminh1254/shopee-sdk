@@ -554,7 +554,7 @@ describe("PaymentManager", () => {
                 shopee_shipping_rebate: 0.0,
                 shipping_fee_discount_from_pl: 0.0,
                 seller_shipping_discount: 0.0,
-                seller_voucher_code: 0,
+                seller_voucher_code: [],
                 drc_adjustable_refund: 0.0,
                 cost_of_goods_sold: 100.0,
                 original_cost_of_goods_sold: 100.0,
@@ -644,7 +644,7 @@ describe("PaymentManager", () => {
                 shopee_shipping_rebate: 0.0,
                 shipping_fee_discount_from_pl: 0.0,
                 seller_shipping_discount: 0.0,
-                seller_voucher_code: 0,
+                seller_voucher_code: [],
                 drc_adjustable_refund: 0.0,
                 cost_of_goods_sold: 50.0,
                 original_cost_of_goods_sold: 50.0,
@@ -1083,13 +1083,15 @@ describe("PaymentManager", () => {
         error: "",
         message: "",
         response: {
-          transactions: {
-            amount: 1000.0,
-            currency: "USD",
-            order_sn: "220101000000001",
-            billing_transaction_type: "ORDER_PAYMENT",
-            billing_transaction_status: "COMPLETED",
-          },
+          transactions: [
+            {
+              amount: 1000.0,
+              currency: "USD",
+              order_sn: "220101000000001",
+              billing_transaction_type: "ORDER_PAYMENT",
+              billing_transaction_status: "COMPLETED",
+            },
+          ],
           more: false,
           next_cursor: "",
         },
@@ -1118,7 +1120,7 @@ describe("PaymentManager", () => {
       );
 
       expect(result).toEqual(mockResponse);
-      expect(result.response.transactions?.amount).toBe(1000.0);
+      expect(result.response.transactions?.[0].amount).toBe(1000.0);
     });
   });
 

@@ -329,6 +329,12 @@ export interface GetVoucherListVoucher {
    * The timing of when voucher is displayed on shop pages; so buyer is allowed to claim.
    */
   display_start_time?: Date | number;
+  display_channel_list?: number[];
+  item_id_list?: number[];
+  max_price?: number;
+  min_basket_price?: number;
+  target_voucher?: number;
+  usecase?: number;
 }
 /**
  * GetVoucherListResponseData sub-interface for GetVoucherListResponse

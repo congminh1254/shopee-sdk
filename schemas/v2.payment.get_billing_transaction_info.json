@@ -334,177 +334,177 @@
     "request_params": [
       {
         "description": "<p>Billing transaction types: 1: TO_RELEASE, 2:&nbsp;RELEASED</p>",
+        "key": "SbZMDjm",
         "name": "billing_transaction_info_type",
-        "sample": "1",
-        "type": "int",
         "required": "True",
-        "key": "SbZMDjm"
+        "sample": "1",
+        "type": "number"
       },
       {
         "description": "<p>encrypted_payout_id get from API: v2.get_payout_info</p><p><br /></p><p><br /></p><p>when&nbsp;encrypted_payout_id provided and billing_transaction_info_type=2, we will return the \"released\" billing items under this payout.</p><p>when&nbsp;encrypted_payout_id not provided, we will return the \"to release\" billing items under hasn't form payout yet<br /></p><p><br /></p><p>Max length: 100</p>",
+        "key": "hDCRKJw",
         "name": "encrypted_payout_ids",
+        "required": "False",
         "sample": [
           "10376329180766",
           "637926329180767"
         ],
-        "type": "string[]",
-        "required": "False",
-        "key": "hDCRKJw"
+        "type": "string[]"
       },
       {
         "description": "<p>Specifies the starting entry of data to return in the current call. Default is \"\". If data is more than one page, the offset can be some entry to start next call.<br /></p>",
+        "key": "byEWsQJ",
         "name": "cursor",
-        "sample": "\"\"",
-        "type": "string",
         "required": "True",
-        "key": "byEWsQJ"
+        "sample": "\"\"",
+        "type": "string"
       },
       {
         "description": "<p>Number of pages returned max:100<br /></p>",
+        "key": "KMdPTCS",
         "name": "page_size",
-        "sample": "100",
-        "type": "int",
         "required": "True",
-        "key": "KMdPTCS"
+        "sample": "100",
+        "type": "number"
       }
     ],
     "response_params": [
       {
         "description": "<p>Error code<br /></p>",
+        "key": "QtfkHzt",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "QtfkHzt"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Error message<br /></p>",
+        "key": "ennneSB",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "ennneSB"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "DkeEZBc",
         "name": "request_id",
-        "sample": "10fff653c945a390f8e1323c6bdffff4",
-        "type": "string",
         "required": null,
-        "key": "DkeEZBc"
+        "sample": "10fff653c945a390f8e1323c6bdffff4",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "fbBjiRM",
         "children": [
           {
-            "description": "",
-            "name": "transactions",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "RDRYzKh",
             "children": [
               {
                 "description": "<p>each transaction's amount<br /></p>",
+                "key": "AXcPMHn",
                 "name": "amount",
+                "required": null,
                 "sample": "-594.78",
-                "type": "float",
-                "required": null,
-                "key": "AXcPMHn"
+                "type": "float"
               },
               {
                 "description": "<p>transaction currency<br /></p>",
+                "key": "bhnisnF",
                 "name": "currency",
-                "sample": "SGD",
-                "type": "string",
                 "required": null,
-                "key": "bhnisnF"
+                "sample": "SGD",
+                "type": "string"
               },
               {
                 "description": "<p>transaction currency<br /></p>",
+                "key": "wCTcYHy",
                 "name": "order_sn",
-                "sample": "SGD",
-                "type": "string",
                 "required": null,
-                "key": "wCTcYHy"
+                "sample": "SGD",
+                "type": "string"
               },
               {
                 "description": "<p>transaction belongs to which type<br /></p>",
+                "key": "btGekWa",
                 "name": "cost_header",
-                "sample": "Refund Amount",
-                "type": "string",
                 "required": null,
-                "key": "btGekWa"
+                "sample": "Refund Amount",
+                "type": "string"
               },
               {
                 "description": "<p>transaction detailed scenarios<br /></p>",
+                "key": "jbtQWnb",
                 "name": "scenario",
-                "sample": "Return Refund After Order Completed",
-                "type": "string",
                 "required": null,
-                "key": "jbtQWnb"
+                "sample": "Return Refund After Order Completed",
+                "type": "string"
               },
               {
                 "description": "<p>detailed description for this transactions<br /></p>",
+                "key": "GxQyCGh",
                 "name": "remark",
-                "sample": "Deduction on return refund requests raised after order is completed",
-                "type": "string",
                 "required": null,
-                "key": "GxQyCGh"
+                "sample": "Deduction on return refund requests raised after order is completed",
+                "type": "string"
               },
               {
                 "description": "<p>To define this transaction happen at order level or shop level. e.g. shop level adjustment<br /></p>",
+                "key": "TpHctPP",
                 "name": "level",
-                "sample": "Order",
-                "type": "string",
                 "required": null,
-                "key": "TpHctPP"
+                "sample": "Order",
+                "type": "string"
               },
               {
                 "description": "<p>could be Escrow (Order Income) or Adjustment (for this order)<br /></p>",
+                "key": "dCahkim",
                 "name": "billing_transaction_type",
-                "sample": "ADJUSTMENT",
-                "type": "string",
                 "required": null,
-                "key": "dCahkim"
+                "sample": "ADJUSTMENT",
+                "type": "string"
               },
               {
                 "description": "<p>Will be either \"To Release\" or \"Released\".<br /></p>",
+                "key": "djdfGFH",
                 "name": "billing_transaction_status",
-                "sample": "Released",
-                "type": "string",
                 "required": null,
-                "key": "djdfGFH"
+                "sample": "Released",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "RDRYzKh",
+            "name": "transactions",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "",
+            "key": "mmNMNQe",
             "name": "more",
-            "sample": "false",
-            "type": "boolean",
             "required": null,
-            "key": "mmNMNQe"
+            "sample": "false",
+            "type": "boolean"
           },
           {
             "description": "",
+            "key": "RsasGJD",
             "name": "next_cursor",
-            "sample": "false",
-            "type": "string",
             "required": null,
-            "key": "RsasGJD"
+            "sample": "false",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "",
+        "key": "fbBjiRM",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1704191283,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 10,
@@ -570,6 +570,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/payment/get_billing_transaction_info",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-01-02",
       "content": "New API"

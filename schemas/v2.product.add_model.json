@@ -49,6 +49,26 @@
   },
   "error_list": [
     {
+      "name": "product.error_item_installment_setting",
+      "description": "The price must be at least 1000.00 to enable CC installment. Please adjust it or disable it.",
+      "solution": null
+    },
+    {
+      "name": "product.error_cannt_init_tier_in_promotion",
+      "description": "The product cannot create new variation because the product has promotion",
+      "solution": null
+    },
+    {
+      "name": "product.error_param",
+      "description": "Model tier_index error. : model in position [3]",
+      "solution": null
+    },
+    {
+      "name": "product.",
+      "description": "Variation option contains invalid characters: [） （]. Please remove special characters.",
+      "solution": null
+    },
+    {
       "name": "product.error_busi",
       "description": "The GTIN code is mandatory, please check and upload again.",
       "solution": null
@@ -505,370 +525,388 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id",
+        "description": "ID of item",
+        "key": "anCDfmM",
         "limits": "",
+        "name": "item_id",
         "required": "True",
         "sample": "1000",
-        "type": "int64",
-        "description": "ID of item",
-        "key": "anCDfmM"
+        "type": "int64"
       },
       {
-        "name": "model_list",
-        "limits": [
-          1,
-          50
-        ],
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "tier_index",
+            "description": "Tier index of model",
+            "key": "tKMKRkD",
             "limits": "",
+            "name": "tier_index",
             "required": "True",
             "sample": [
               0
             ],
-            "type": "int32[]",
-            "description": "Tier index of model",
-            "key": "tKMKRkD"
+            "type": "int32[]"
           },
           {
-            "name": "original_price",
+            "description": "Normal stock for price",
+            "key": "EwxiikH",
             "limits": "",
+            "name": "original_price",
             "required": "True",
             "sample": "38.3",
-            "type": "float",
-            "description": "Normal stock for price",
-            "key": "EwxiikH"
+            "type": "float"
           },
           {
-            "name": "model_sku",
+            "description": "Seller sku, model_sku length information needs to be no more than 100 characters.",
+            "key": "ZPnzrGc",
             "limits": "",
+            "name": "model_sku",
             "required": "False",
             "sample": "SKU",
-            "type": "string",
-            "description": "Seller sku, model_sku length information needs to be no more than 100 characters.",
-            "key": "ZPnzrGc"
+            "type": "string"
           },
           {
-            "description": "<p>new stock info for model（Please notice that stock(including Seller Stock and Shopee Stock) should be larger than or equal to real-time reserved stock）<br /></p>",
-            "name": "seller_stock",
-            "sample": "",
-            "type": "object[]",
-            "required": "True",
-            "key": "mbCmGCa",
             "children": [
               {
                 "description": "<p>location id,&nbsp;you can get the location id from v2.shop.get_warehouse_detail api, if seller don't have any warehouse, you don't need to upload this field.<br /></p>",
+                "key": "WHnnMXr",
                 "name": "location_id",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "WHnnMXr"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>stock<br /></p>",
+                "key": "RYnnCsz",
                 "name": "stock",
-                "sample": "",
-                "type": "int32",
                 "required": "True",
-                "key": "RYnnCsz"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>new stock info for model（Please notice that stock(including Seller Stock and Shopee Stock) should be larger than or equal to real-time reserved stock）<br /></p>",
+            "key": "mbCmGCa",
+            "name": "seller_stock",
+            "required": "True",
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>- GTIN is an identifier for trade items, developed by the international organization GS1.<br />- They have 8 to 14 digits. The most common are UPC, EAN, JAN and ISBN.<br />- GTIN will help boost positioning in online marketing channels like Google and Facebook.<br />- That incorporation with GTIN will also aid in Search and Recommendation in Shopee itself allowing buyers to have higher likelihood of finding one's listing.<br /></p><p><br /></p><p>Note: If you want to set “Item without GTIN”, please pass the gtin_code as \"00\".<br /><br />The validation rule is based on the value return in gtin_validation_rule\" field in v2.product.get_item_limit API</p><p>- <b>Mandatory</b>:&nbsp;This field is required and must contain a correctly formatted GTiN number.</p><p>- <b>Flexible</b>: This field is required and must contain either a correctly formatted GTlN number or \"00\" to declare that the item/model has no valid GTlN.<br />- <b>Optional</b>: This field is optional and can contain a correctly formatted GTiN number, \"00\" or be omitted entirely.</p>",
+            "key": "SPXmSnD",
             "name": "gtin_code",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "SPXmSnD"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>The weight of this model, the unit is KG.</p><p>If don't set the weight of this model, will use the weight of item by default.</p><p>If set the dimension of this model, them must set the weight of this model.</p>",
+            "key": "fxSFXRD",
             "name": "weight",
-            "sample": "1.1",
-            "type": "float",
             "required": "False",
-            "key": "fxSFXRD"
+            "sample": "1.1",
+            "type": "float"
           },
           {
-            "description": "<p>The dimension of this model.</p><p>If don't set the dimension of this model, will use the dimension of item by default.</p>",
-            "name": "dimension",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "fjskrDs",
             "children": [
               {
                 "description": "<p>The height of package for this model, the unit is CM.</p>",
+                "key": "aMbEJBM",
                 "name": "package_height",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "aMbEJBM"
+                "sample": "11",
+                "type": "int32"
               },
               {
                 "description": "<p>The length of package for this model, the unit is CM.<br /></p>",
+                "key": "eriWNSa",
                 "name": "package_length",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "eriWNSa"
+                "sample": "11",
+                "type": "int32"
               },
               {
                 "description": "<p>The width of package for this model, the unit is CM.<br /></p>",
+                "key": "GZjHBiZ",
                 "name": "package_width",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "GZjHBiZ"
+                "sample": "11",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>The dimension of this model.</p><p>If don't set the dimension of this model, will use the dimension of item by default.</p>",
+            "key": "fjskrDs",
+            "name": "dimension",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>Pre-order information of this model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this model, will use the DTS of the item by default.</p>",
-            "name": "pre_order",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "zdBaeYc",
             "children": [
               {
                 "description": "<p>Whether the model is pre order.</p>",
+                "key": "anyyAkw",
                 "name": "is_pre_order",
-                "sample": "false",
-                "type": "boolean",
                 "required": "True",
-                "key": "anyyAkw"
+                "sample": "false",
+                "type": "boolean"
               },
               {
                 "description": "<p>Days to ship. Please get the days_to_ship range from the get_dts_limit API.</p>",
+                "key": "cEFnFkx",
                 "name": "days_to_ship",
-                "sample": "2",
-                "type": "int32",
                 "required": "False",
-                "key": "cEFnFkx"
+                "sample": "2",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Pre-order information of this model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this model, will use the DTS of the item by default.</p>",
+            "key": "zdBaeYc",
+            "name": "pre_order",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           },
           {
             "description": "<p>The ID of the Standardized Shop Product (SSP) to associate with the default model of the new item. The value must be greater than 0 when provided. If ssp_id is provided, cssp_id must also be provided.</p>",
+            "key": "MXkZcPP",
             "name": "ssp_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "MXkZcPP"
+            "sample": "",
+            "type": "int64"
           },
           {
             "description": "<p>The ID of the country-specific Standardized Shop Product (CSSP) to associate with the default model of the new item. The value must be greater than 0 when provided. This field is required when ssp_id is provided.</p>",
+            "key": "fSQijBZ",
             "name": "cssp_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "fSQijBZ"
+            "sample": "",
+            "type": "int64"
           },
           {
-            "name": "bcrs_setting",
-            "key": "Bj3aqWB8",
-            "type": "object",
-            "required": "False",
-            "description": "<p>BCRS container settings for this model. The item-level BCRS flag is set through is_bcrs in v2.product.add_item or v2.product.update_item. An omitted setting, an empty object, or an empty container_unit_list is treated as not provided; it cannot clear existing BCRS settings. Do not submit total_refundable_container_quantity, which is not a request field. For a BCRS item, provide valid container settings for each new model as required by the applicable BCRS rules.</p>",
-            "sample": "",
             "children": [
               {
-                "name": "container_unit_list",
-                "key": "ZRna8xDt",
-                "type": "object[]",
-                "required": "True",
-                "description": "<p>Container units in one sales pack of this model. Provide at least one entry when submitting BCRS container settings. Each entry describes containers of the same volume. An empty list is treated as not provided and cannot clear existing settings.</p>",
-                "sample": "",
                 "children": [
                   {
-                    "name": "quantity_per_pack",
-                    "key": "DGdqFlz1",
-                    "type": "int32",
-                    "required": "True",
                     "description": "<p>Number of containers of this volume in one sales pack. Required for each submitted container unit. Use a non-negative integer; applicable BCRS quantity limits are validated by the service.</p>",
-                    "sample": "12"
+                    "key": "DGdqFlz1",
+                    "name": "quantity_per_pack",
+                    "required": "True",
+                    "sample": "12",
+                    "type": "int32"
                   },
                   {
-                    "name": "volume",
-                    "key": "K5cR0olO",
-                    "type": "int32",
-                    "required": "True",
                     "description": "<p>Volume of each beverage container in millilitres (ml). Required for each submitted container unit. Use a non-negative integer; applicable BCRS volume limits are validated by the service.</p>",
-                    "sample": "600"
+                    "key": "K5cR0olO",
+                    "name": "volume",
+                    "required": "True",
+                    "sample": "600",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>Container units in one sales pack of this model. Provide at least one entry when submitting BCRS container settings. Each entry describes containers of the same volume. An empty list is treated as not provided and cannot clear existing settings.</p>",
+                "key": "ZRna8xDt",
+                "name": "container_unit_list",
+                "required": "True",
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>BCRS container settings for this model. The item-level BCRS flag is set through is_bcrs in v2.product.add_item or v2.product.update_item. An omitted setting, an empty object, or an empty container_unit_list is treated as not provided; it cannot clear existing BCRS settings. Do not submit total_refundable_container_quantity, which is not a request field. For a BCRS item, provide valid container settings for each new model as required by the applicable BCRS rules.</p>",
+            "key": "Bj3aqWB8",
+            "name": "bcrs_setting",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
         ],
         "description": "Model list",
-        "key": "mDGTSD"
+        "key": "mDGTSD",
+        "limits": [
+          1,
+          50
+        ],
+        "name": "model_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "Qxfbnz"
+        "key": "Qxfbnz",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "jdktJbb"
+        "key": "jdktJbb",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "ZFcmKdf"
+        "key": "ZFcmKdf",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
+        "description": "",
+        "key": "pECbczS",
         "name": "request_id",
-        "description": "",
-        "key": "pECbczS"
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "",
-            "name": "model",
             "children": [
               {
+                "description": "model tier index",
+                "key": "tkRPTWp",
+                "name": "tier_index",
                 "sample": [
                   0
                 ],
-                "type": "int32[]",
-                "name": "tier_index",
-                "description": "model tier index",
-                "key": "tkRPTWp"
+                "type": "int32[]"
               },
               {
-                "sample": "32341",
-                "type": "int64",
-                "name": "model_id",
                 "description": "ID of model",
-                "key": "XZMTiGa"
+                "key": "XZMTiGa",
+                "name": "model_id",
+                "sample": "32341",
+                "type": "int64"
               },
               {
-                "sample": "sku",
-                "type": "string",
-                "name": "model_sku",
                 "description": "Seller SKU of this model, model_sku length information needs to be no more than 100 characters.",
-                "key": "fDsBKkn"
+                "key": "fDsBKkn",
+                "name": "model_sku",
+                "sample": "sku",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "",
-                "name": "price_info",
                 "children": [
                   {
-                    "sample": "52.4",
-                    "type": "float",
-                    "name": "original_price",
                     "description": "<p>Original Price.</p><p><font color=\"#c24f4a\"><b>For CO local VAT responsible seller：</b></font>Please remember the price you set in here must be VAT inclusive. If you have any doubts on how to calculate VAT for your product please refer to the Seller Education Hub（https://seller.shopee.com.co/edu/article/13565）<br /></p>",
-                    "key": "DYGPFrN"
+                    "key": "DYGPFrN",
+                    "name": "original_price",
+                    "sample": "52.4",
+                    "type": "float"
                   }
                 ],
-                "key": "capzFYB"
+                "description": "",
+                "key": "capzFYB",
+                "name": "price_info",
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "description": "<p>new stock info</p>",
-                "name": "seller_stock",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "PJfFzyW",
                 "children": [
                   {
                     "description": "<p>location id<br /></p>",
+                    "key": "NeaPisW",
                     "name": "location_id",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "NeaPisW"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>stock<br /></p>",
+                    "key": "nzwEtCt",
                     "name": "stock",
-                    "sample": "",
-                    "type": "int32",
                     "required": null,
-                    "key": "nzwEtCt"
+                    "sample": "",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>new stock info</p>",
+                "key": "PJfFzyW",
+                "name": "seller_stock",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
                 "description": "<p>The weight of this model, the unit is KG.</p><p>If don't set the weight of this model, will use the weight of item by default.</p><p>If set the dimension of this model, them must set the weight of this model.</p>",
+                "key": "PrHQjkj",
                 "name": "weight",
-                "sample": "1.1",
-                "type": "float",
                 "required": null,
-                "key": "PrHQjkj"
+                "sample": "1.1",
+                "type": "float"
               },
               {
-                "description": "<p>The dimension of this model.</p><p>If don't set the dimension of this model, will use the dimension of item by default.</p>",
-                "name": "dimension",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "BbXXkjz",
                 "children": [
                   {
                     "description": "<p>The height of package for this model, the unit is CM.<br /></p>",
+                    "key": "HkbdEnz",
                     "name": "package_height",
-                    "sample": "11",
-                    "type": "int32",
                     "required": null,
-                    "key": "HkbdEnz"
+                    "sample": "11",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The length of package for this model, the unit is CM.<br /></p>",
+                    "key": "kGdBQYk",
                     "name": "package_length",
-                    "sample": "11",
-                    "type": "int32",
                     "required": null,
-                    "key": "kGdBQYk"
+                    "sample": "11",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The width of package for this model, the unit is CM.<br /></p>",
+                    "key": "zmScrXa",
                     "name": "package_width",
-                    "sample": "11",
-                    "type": "int32",
                     "required": null,
-                    "key": "zmScrXa"
+                    "sample": "11",
+                    "type": "int32"
                   }
-                ]
+                ],
+                "description": "<p>The dimension of this model.</p><p>If don't set the dimension of this model, will use the dimension of item by default.</p>",
+                "key": "BbXXkjz",
+                "name": "dimension",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "children": [
+                  {
+                    "name": "normal_stock",
+                    "type": "number"
+                  },
+                  {
+                    "name": "stock_type",
+                    "type": "number"
+                  }
+                ],
+                "name": "stock_info",
+                "type": "object[]"
               }
             ],
-            "key": "CCsdckJ"
+            "description": "",
+            "key": "CCsdckJ",
+            "name": "model",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "sKFtxdw"
+        "description": "",
+        "key": "sKFtxdw",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591799,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 15,
@@ -961,6 +999,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/add_model",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-01-08",
       "content": "Update GTIN validation rule"
     },
@@ -975,10 +1017,6 @@
     {
       "date": "2023-05-05",
       "content": "update the description of gtin_code"
-    },
-    {
-      "date": "2022-10-31",
-      "content": "offline the normal_stock and stock_info fields"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/add_model",

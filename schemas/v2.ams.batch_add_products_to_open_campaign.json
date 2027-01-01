@@ -319,121 +319,121 @@
     "request_params": [
       {
         "description": "<p>The list of item_id,&nbsp;max limit: 50</p>",
+        "key": "rDQFGib",
         "name": "item_id_list",
+        "required": "True",
         "sample": [
           123
         ],
-        "type": "int64[]",
-        "required": "True",
-        "key": "rDQFGib"
+        "type": "int64[]"
       },
       {
         "description": "<p>Commission Rate, 1.1 means 1.1%, support two decimal places</p>",
+        "key": "MaFpGjA",
         "name": "commission_rate",
-        "sample": "1.1",
-        "type": "float",
         "required": "True",
-        "key": "MaFpGjA"
+        "sample": "1.1",
+        "type": "float"
       },
       {
         "description": "<p>Period start time, in seconds, if missing, will set 10 minutes later</p>",
+        "key": "dBHmThy",
         "name": "period_start_time",
-        "sample": "1735660800",
-        "type": "timestamp",
         "required": "False",
-        "key": "dBHmThy"
+        "sample": "1735660800",
+        "type": "timestamp"
       },
       {
         "description": "<p>Period end time, in seconds, if missing, will set&nbsp;32503651199 (2999-12-31 23:59:59) represent of no limit</p>",
+        "key": "kJKtyfJ",
         "name": "period_end_time",
-        "sample": "1735660800",
-        "type": "timestamp",
         "required": "False",
-        "key": "kJKtyfJ"
+        "sample": "1735660800",
+        "type": "timestamp"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "error_business",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
-        "key": "DfExFpQ"
+        "key": "DfExFpQ",
+        "name": "error",
+        "sample": "error_business",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "SRnhBjE",
         "name": "message",
-        "sample": "Please agree to the AMS T&C in Seller Center - Affiliate Marketing Solutions first before using Open API.",
-        "type": "string",
         "required": null,
-        "key": "SRnhBjE"
+        "sample": "Please agree to the AMS T&C in Seller Center - Affiliate Marketing Solutions first before using Open API.",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "CnjkcYT",
         "name": "request_id",
-        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
-        "type": "string",
         "required": null,
-        "key": "CnjkcYT"
+        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "TWakBTj",
         "children": [
           {
-            "description": "",
-            "name": "failed_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "PyeRwMR",
             "children": [
               {
                 "description": "<p>Item ID</p>",
+                "key": "tMifWti",
                 "name": "item_id",
-                "sample": "123",
-                "type": "int64",
                 "required": null,
-                "key": "tMifWti"
+                "sample": "123",
+                "type": "int64"
               },
               {
                 "description": "<p>Fail Error</p>",
+                "key": "JymPAfb",
                 "name": "fail_error",
-                "sample": "invalid_param",
-                "type": "string",
                 "required": null,
-                "key": "JymPAfb"
+                "sample": "invalid_param",
+                "type": "string"
               },
               {
                 "description": "<p>Fail Message</p>",
+                "key": "wpmMXwY",
                 "name": "fail_message",
-                "sample": "The commission rate is invalid, please check again.",
-                "type": "string",
                 "required": null,
-                "key": "wpmMXwY"
+                "sample": "The commission rate is invalid, please check again.",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "PyeRwMR",
+            "name": "failed_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>Success Item ID List</p>",
+            "key": "MzyEscb",
             "name": "success_list",
+            "required": null,
             "sample": [
               123
             ],
-            "type": "int64[]",
-            "required": null,
-            "key": "MzyEscb"
+            "type": "int64[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "TWakBTj",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object[]"
       }
     ]
   },
   "perm_mtime": 1763708119,
-  "perm_operator": "yan.su@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 2,
@@ -486,6 +486,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/ams/batch_add_products_to_open_campaign",
   "update_log_list": [
+    {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-10-15",
       "content": "New API"

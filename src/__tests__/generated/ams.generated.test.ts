@@ -508,6 +508,18 @@ describe("AmsManager (Generated Tests)", () => {
           est_commission: "46775",
         },
         fetched_date_range: "20250801-20250831",
+        open_campaign_key_metrics: {
+          affiliates: 123,
+          est_commission: "test_string",
+          items_sold: 123,
+          sales: "test_string",
+        },
+        targeted_campaign_key_metrics: {
+          affiliates: 123,
+          est_commission: "test_string",
+          items_sold: 123,
+          sales: "test_string",
+        },
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -735,6 +747,7 @@ describe("AmsManager (Generated Tests)", () => {
             ],
           },
         ],
+        has_more: true,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1414,6 +1427,7 @@ describe("AmsManager (Generated Tests)", () => {
             ],
           },
         ],
+        campaign_status: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({

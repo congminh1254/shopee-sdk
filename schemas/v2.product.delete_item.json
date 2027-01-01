@@ -37,6 +37,16 @@
   "define": "Use this call to delete a product item.",
   "error_list": [
     {
+      "name": "product.error_param",
+      "description": "invalid DeleteItemRequest.ItemId: ItemId is required",
+      "solution": null
+    },
+    {
+      "name": "product.error_cannt_delete_in_promotion",
+      "description": "The product cannot be deleted because the product has promotion",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -383,48 +393,52 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id",
+        "description": "The identity of product item.",
+        "key": "XcHmHWh",
         "limits": "",
+        "name": "item_id",
         "required": "True",
         "sample": "34001",
-        "type": "int64",
-        "description": "The identity of product item.",
-        "key": "XcHmHWh"
+        "type": "int64"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "ZDNZmEH"
+        "key": "ZDNZmEH",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "dZjxHTe"
-      },
-      {
+        "key": "dZjxHTe",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Indicate waring details if hit waring. Empty if no waring happened.",
-        "key": "AxEmHRc"
+        "type": "string"
       },
       {
-        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
-        "type": "string",
-        "name": "request_id",
+        "description": "Indicate waring details if hit waring. Empty if no waring happened.",
+        "key": "AxEmHRc",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier for an API request for error tracking",
-        "key": "BkKTehH"
+        "key": "BkKTehH",
+        "name": "request_id",
+        "sample": "7b9da0c6926642199c33ee9dd3a266f5",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591763,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 11,
@@ -450,7 +464,12 @@
   "status": 1,
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/delete_item",
-  "update_log_list": [],
+  "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    }
+  ],
   "url": "https://partner.shopeemobile.com/api/v2/product/delete_item",
   "version": "",
   "error_example": [

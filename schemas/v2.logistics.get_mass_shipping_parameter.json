@@ -332,380 +332,384 @@
     "request_params": [
       {
         "description": "<p><font color=\"#c24f4a\">The API can only batch request the shipping parameter for multiple packages under the same product_location_id and same logistics_channel_id.&nbsp;</font></p><p><br /></p><p>Use this field to specify the logistics_channel_id for the request. <b>If not specified, will use the logistics_channel_id corresponds to the first package_number by default.</b></p>",
+        "key": "BReEt",
         "name": "logistics_channel_id",
-        "sample": "50021",
-        "type": "int64",
         "required": "False",
-        "key": "BReEt"
+        "sample": "50021",
+        "type": "int64"
       },
       {
         "description": "<p><font color=\"#c24f4a\">The API can only batch request the shipping parameter for multiple packages under the same product_location_id and same logistics_channel_id.&nbsp;</font></p><p><br /></p><p>Use this field to specify the product_location_id for the request. <b>If not specified, will use the product_location_id corresponds to the first package_number by default.</b></p>",
+        "key": "rndCEGk",
         "name": "product_location_id",
-        "sample": "\"VN0002BIZ\"",
-        "type": "string",
         "required": "False",
-        "key": "rndCEGk"
+        "sample": "\"VN0002BIZ\"",
+        "type": "string"
       },
       {
-        "description": "<p>The list of packages you want to get shipping parameters. limit [1, 50].</p>",
-        "name": "package_list",
-        "sample": "",
-        "type": "object[]",
-        "required": "True",
-        "key": "eRBYsBJ",
         "children": [
           {
             "description": "<p>Shopee's unique identifier for the package under an order. You shouldn't fill the field with empty string when there isn't a package number.</p>",
+            "key": "DmcWwRh",
             "name": "package_number",
+            "required": "True",
             "sample": [
               "OFG188728166212046"
             ],
-            "type": "string",
-            "required": "True",
-            "key": "DmcWwRh"
+            "type": "string"
           }
-        ]
+        ],
+        "description": "<p>The list of packages you want to get shipping parameters. limit [1, 50].</p>",
+        "key": "eRBYsBJ",
+        "name": "package_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "2880a5a28510424eaa3288fd941fae2c",
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
-        "key": "KGsEpw"
+        "key": "KGsEpw",
+        "name": "request_id",
+        "sample": "2880a5a28510424eaa3288fd941fae2c",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "EYAiCzw",
         "name": "error",
-        "sample": "error_auth",
-        "type": "string",
         "required": null,
-        "key": "EYAiCzw"
+        "sample": "error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.&lt;path&gt;&lt;/path&gt;&lt;path&gt;&lt;/path&gt;<br /></p>",
+        "key": "BbeRNBw",
         "name": "message",
-        "sample": "Invalid access_token.",
-        "type": "string",
         "required": null,
-        "key": "BbeRNBw"
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "eZNbbmF",
         "children": [
           {
-            "description": "<p>The parameters required based on each specific order to Init. Must use the fields included under info_needed to call Init. For logistic_id 80003 and 80004, both Regular and JOB shipping methods are supported. If you choose Regular shipping method, please use \"tracking_no\" to call Init API. If you choose JOB shipping method, please use \"sender_real_name\" to call Init API. Note that only one of \"tracking_no\" and \"sender_real_name\" can be selected.</p>",
-            "name": "info_needed",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "fwSFixT",
             "children": [
               {
                 "description": "<p>Could contain 'branch_id', 'sender_real_name', or 'tracking_no'. If it contains 'branch_id', choose one to Init. If it contains 'sender_real_name' or 'tracking_no', should manually input these values in Init API. If it has empty value, developer should still include \"dropoff\" field in Init API.</p>",
+                "key": "KPQJQkk",
                 "name": "dropoff",
-                "sample": [],
-                "type": "string[]",
                 "required": null,
-                "key": "KPQJQkk"
+                "sample": [],
+                "type": "string[]"
               },
               {
                 "description": "<p>Could contain 'address_id' and 'pickup_time_id'. Choose one address_id and its corresponding pickup_time_id to Init. If it has empty value, developer should still include \"pickup\" field in Init API. It could contains \"tracking_number\" returned from \"info_need\"for some channels, please also add it when init.</p>",
+                "key": "NHHdWnn",
                 "name": "pickup",
+                "required": null,
                 "sample": [
                   "address_id",
                   "pickup_time_id"
                 ],
-                "type": "string[]",
-                "required": null,
-                "key": "NHHdWnn"
+                "type": "string[]"
               },
               {
                 "description": "<p>Could contain 'tracking_no'. If it contains 'tracking_no', should manually input these values in Init API. If it has empty value, developer should still include \"non-integrated\" field in Init API.</p>",
+                "key": "ZYQKhFd",
                 "name": "non_integrated",
-                "sample": "",
-                "type": "string[]",
                 "required": null,
-                "key": "ZYQKhFd"
+                "sample": "",
+                "type": "string[]"
               }
-            ]
+            ],
+            "description": "<p>The parameters required based on each specific order to Init. Must use the fields included under info_needed to call Init. For logistic_id 80003 and 80004, both Regular and JOB shipping methods are supported. If you choose Regular shipping method, please use \"tracking_no\" to call Init API. If you choose JOB shipping method, please use \"sender_real_name\" to call Init API. Note that only one of \"tracking_no\" and \"sender_real_name\" can be selected.</p>",
+            "key": "fwSFixT",
+            "name": "info_needed",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>Logistics information for dropoff mode package.<br /></p>",
-            "name": "dropoff",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "WJnWrii",
             "children": [
               {
-                "description": "<p>List of available dropoff branches info.<br /></p>",
-                "name": "branch_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "NjcYMSX",
                 "children": [
                   {
                     "description": "<p>The identity of logistics branch.<br /></p>",
+                    "key": "BRBXYnY",
                     "name": "branch_id",
-                    "sample": "",
-                    "type": "int64",
                     "required": null,
-                    "key": "BRBXYnY"
+                    "sample": "",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>The region of specify address.<br /></p>",
+                    "key": "zxKZNKR",
                     "name": "region",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "zxKZNKR"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The state of specify address.<br /></p>",
+                    "key": "PttrNxd",
                     "name": "state",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "PttrNxd"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The city of specify address.<br /></p>",
+                    "key": "emQFwT",
                     "name": "city",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "emQFwT"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The address description of specify address.<br /></p>",
+                    "key": "kCFQXaK",
                     "name": "address",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "kCFQXaK"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The zipcode of specify address.<br /></p>",
+                    "key": "KYRzGJi",
                     "name": "zipcode",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "KYRzGJi"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The district of specify address.<br /></p>",
+                    "key": "GwXcJWh",
                     "name": "district",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "GwXcJWh"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The town of specify address.<br /></p>",
+                    "key": "CcPZMzN",
                     "name": "town",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "CcPZMzN"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>List of available dropoff branches info.<br /></p>",
+                "key": "NjcYMSX",
+                "name": "branch_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>Logistics information for dropoff mode package.<br /></p>",
+            "key": "WJnWrii",
+            "name": "dropoff",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>Logistics information for pickup mode package.<br /></p>",
-            "name": "pickup",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "BEYwnx",
             "children": [
               {
-                "description": "<p>List of available pickup address info. For Multi-Warehouse sellers, note that changing pickup address from Current may incur higher shipping fees.<br /></p>",
-                "name": "address_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "sCnmEjD",
                 "children": [
                   {
                     "description": "<p>The identity of address.<br /></p>",
+                    "key": "EzRTWcG",
                     "name": "address_id",
-                    "sample": "",
-                    "type": "int64",
                     "required": null,
-                    "key": "EzRTWcG"
+                    "sample": "",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>The region of specify address.<br /></p>",
+                    "key": "tpwGDdx",
                     "name": "region",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "tpwGDdx"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The state of specify address.<br /></p>",
+                    "key": "tsMjini",
                     "name": "state",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "tsMjini"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The city of specify address.<br /></p>",
+                    "key": "YjEYmSP",
                     "name": "city",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "YjEYmSP"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The district of specify address.</p>",
+                    "key": "kmwNRGM",
                     "name": "district",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "kmwNRGM"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The town of specify address.<br /></p>",
+                    "key": "znDdMQC",
                     "name": "town",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "znDdMQC"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The address description of specify address.<br /></p>",
+                    "key": "NdaxMie",
                     "name": "address",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "NdaxMie"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The zipcode of specify address.<br /></p>",
+                    "key": "sbMZzHd",
                     "name": "zipcode",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "sbMZzHd"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The flag of shop address, applicable values: default_address, pickup_address, return_address, current_address (Multi-Warehouse sellers only)<br /></p>",
+                    "key": "EWkzch",
                     "name": "address_flag",
-                    "sample": "",
-                    "type": "string[]",
                     "required": null,
-                    "key": "EWkzch"
+                    "sample": "",
+                    "type": "string[]"
                   },
                   {
-                    "description": "<p>List of pickup_time information corresponding to the address_id.<br /></p><p><br /></p><p>Some logistics channels may not return any date or time for pickup time slots. In such cases, sellers can arrange shipment without selecting any time slot, and Shopee will arrange a suitable timing for these situations.</p>",
-                    "name": "time_slot_list",
-                    "sample": "",
-                    "type": "object[]",
-                    "required": null,
-                    "key": "BZCCpka",
                     "children": [
                       {
                         "description": "<p>The date of pickup time. In timestamp.<br /></p>",
+                        "key": "bmNZfWe",
                         "name": "date",
-                        "sample": "",
-                        "type": "timestamp",
                         "required": null,
-                        "key": "bmNZfWe"
+                        "sample": "",
+                        "type": "timestamp"
                       },
                       {
                         "description": "<p>The text description of pickup time. Only applicable for certain channels.<br /></p>",
+                        "key": "YCQQxzr",
                         "name": "time_text",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "YCQQxzr"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The identity of pickuptime.<br /></p>",
+                        "key": "eCxPDD",
                         "name": "pickup_time_id",
-                        "sample": "",
-                        "type": "string",
                         "required": null,
-                        "key": "eCxPDD"
+                        "sample": "",
+                        "type": "string"
                       },
                       {
                         "description": "<p>This field will have the value <b><font color=\"#c24f4a\">“recommended”</font></b> for the time slot that Shopee suggests sellers choose.&nbsp;</p><p><br /></p><p>While it is advisable for sellers to choose the recommended time slot, they can also choose other time slots that do not have the recommended flag.</p>",
+                        "key": "MsMbwNk",
                         "name": "flags",
+                        "required": null,
                         "sample": [
                           "recommended"
                         ],
-                        "type": "string[]",
-                        "required": null,
-                        "key": "MsMbwNk"
+                        "type": "string[]"
                       }
-                    ]
+                    ],
+                    "description": "<p>List of pickup_time information corresponding to the address_id.<br /></p><p><br /></p><p>Some logistics channels may not return any date or time for pickup time slots. In such cases, sellers can arrange shipment without selecting any time slot, and Shopee will arrange a suitable timing for these situations.</p>",
+                    "key": "BZCCpka",
+                    "name": "time_slot_list",
+                    "required": null,
+                    "sample": "",
+                    "type": "object[]"
                   }
-                ]
+                ],
+                "description": "<p>List of available pickup address info. For Multi-Warehouse sellers, note that changing pickup address from Current may incur higher shipping fees.<br /></p>",
+                "key": "sCnmEjD",
+                "name": "address_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>Logistics information for pickup mode package.<br /></p>",
+            "key": "BEYwnx",
+            "name": "pickup",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
+            "children": [
+              {
+                "description": "<p>Shopee's unique identifier for the package under an order.&nbsp;</p>",
+                "key": "SnapxDT",
+                "name": "package_number",
+                "required": null,
+                "sample": "",
+                "type": "string"
+              }
+            ],
             "description": "<p>Success package list.</p>",
-            "name": "success_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
             "key": "WahGwDZ",
-            "children": [
-              {
-                "description": "<p>Shopee's unique identifier for the package under an order.&nbsp;</p>",
-                "name": "package_number",
-                "sample": "",
-                "type": "string",
-                "required": null,
-                "key": "SnapxDT"
-              }
-            ]
+            "name": "success_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Fail package list.</p>",
-            "name": "fail_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "RCktaQi",
             "children": [
               {
                 "description": "<p>Shopee's unique identifier for the package under an order.&nbsp;</p>",
+                "key": "JTdpPRT",
                 "name": "package_number",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "JTdpPRT"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Reason for failure.</p>",
+                "key": "PDrzJNe",
                 "name": "fail_reason",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "PDrzJNe"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Fail package list.</p>",
+            "key": "RCktaQi",
+            "name": "fail_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "eZNbbmF",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "warning",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1740394419,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 1,
@@ -1037,6 +1041,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_mass_shipping_parameter",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-03-13",
       "content": "Support getting shipping parameter for Instant Order Reschedule Pickup"

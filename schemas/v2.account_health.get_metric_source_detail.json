@@ -276,805 +276,821 @@
     "request_params": [
       {
         "description": "<p>ID of metric. Supported values:&nbsp;</p><p>1: Late Shipment Rate (All Channels)</p><p>3:&nbsp;Non-Fulfilment Rate (All Channels)</p><p>4:&nbsp;Preparation Time</p><p>12:&nbsp;Pre-order Listing %</p><p>15:&nbsp;Days of Pre-order Listing Violation</p><p>25:&nbsp;Fast Handover Rate</p><p>28:&nbsp;On-time Pickup Failure Rate Violation Value<br /></p><p>42:&nbsp;Cancellation Rate (All Channels)</p><p>43:&nbsp;Return-refund Rate (All Channels)</p><p>52:&nbsp;Severe Listing Violations</p><p>53:&nbsp;Other Listing Violations</p><p>85: Late Shipment Rate (NDD)<br /></p><p>88:&nbsp;Non-fulfilment Rate (NDD<br /></p><p>91:&nbsp;Cancellation Rate (NDD)<br /></p><p>92:&nbsp;Return-refund Rate (NDD)</p><p>96: % SDD Listings</p><p>97: % NDD Listings</p><p>2001: Fast Handover Rate - SLS</p><p>2002: Fast Handover Rate - FBS<br /></p><p>2003: Fast Handover Rate - 3PF</p><p>2030: % HD Listings</p><p>2031: % HD Free Shipping Enabled</p><p>2032:&nbsp;Saturday Shipment</p><p>2033:&nbsp;Preparation Time PS</p><p>2033:&nbsp;Preparation Time PS</p><p>2036: OTDR Logistic Rate</p><p>2037:&nbsp;OTDR DD Rate</p>",
+        "key": "XZJWZkd",
         "name": "metric_id",
-        "sample": "1",
-        "type": "int64",
         "required": "True",
-        "key": "XZJWZkd"
+        "sample": "1",
+        "type": "int64"
       },
       {
         "description": "<p>Specifies the page number of data to return in the current call. Starting from 1. if data is more than one page, the page_no can be some entry to start next call.&nbsp;</p><p><br /></p><p>Default is 1.<br /></p>",
+        "key": "ynmYcEz",
         "name": "page_no",
-        "sample": "1",
-        "type": "int32",
         "required": "False",
-        "key": "ynmYcEz"
+        "sample": "1",
+        "type": "int32"
       },
       {
         "description": "<p>Each result set is returned as a page of entries. Use the \"page_size\" filters to control the maximum number of entries to retrieve per page (i.e., per call), and the \"page_no\" to start next call. This integer value is used to specify the maximum number of entries to return in a single \"page\" of data.&nbsp;</p><p><br /></p><p>The limit of page_size if between 1 and 100. Default is 10.</p>",
+        "key": "jPBXaEd",
         "name": "page_size",
-        "sample": "10",
-        "type": "int32",
         "required": "False",
-        "key": "jPBXaEd"
+        "sample": "10",
+        "type": "int32"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "riQDhbE",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "riQDhbE"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "wDbMjYs",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "wDbMjYs"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "ZbxjJaC",
         "name": "request_id",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "ZbxjJaC"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "ZGhBFif",
         "children": [
           {
             "description": "<p>ID of metric.</p>",
+            "key": "TThEyaN",
             "name": "metric_id",
-            "sample": "1",
-            "type": "int64",
             "required": null,
-            "key": "TThEyaN"
+            "sample": "1",
+            "type": "int64"
           },
           {
-            "description": "<p>Affected Orders for Non-fulfilment Rate.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>3:&nbsp;Non-Fulfilment Rate (All Channels)</p><p>88:&nbsp;Non-fulfilment Rate (NDD)</p>",
-            "name": "nfr_order_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "WddEWJD",
             "children": [
               {
                 "description": "<p>Order SN.</p>",
+                "key": "stbspNQ",
                 "name": "order_sn",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "stbspNQ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Non-fulfilment type. Applicable values:&nbsp;<br /></p><p>1: System Cancellation</p><p>2: Seller Cancellation</p><p>3: Return Refunds<br /></p>",
+                "key": "dEiGerF",
                 "name": "non_fulfillment_type",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "dEiGerF"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>Reason. Applicable values:&nbsp;</p><p>1001: Return Refund</p><p>1002: Parcel Split Cancellation</p><p>1003: First Mile Pick up fail</p><p>1004: Order inclusion<br /></p><p>10005: Out of Stock<br />10006: Undeliverable area<br />10007: Cannot support COD<br />10008: Logistics request cancelled<br />10009: Logistics pickup failed<br />10010: Logistics not ready<br />10011: Inactive seller<br />10012: Seller did not ship order<br />10013: Order did not reach warehouse<br /></p><p>10014: Seller asked to cancel<br /></p><p>10015: Non-receipt<br />10016: Wrong item<br />10017: Damaged item<br />10018: Incomplete product<br />10019: Fake item<br />10020: Functional Damage<br />10021: Return Refund<br /></p>",
+                "key": "wCeRnmQ",
                 "name": "detailed_reason",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "wCeRnmQ"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Affected Orders for Non-fulfilment Rate.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>3:&nbsp;Non-Fulfilment Rate (All Channels)</p><p>88:&nbsp;Non-fulfilment Rate (NDD)</p>",
+            "key": "WddEWJD",
+            "name": "nfr_order_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Affected Orders for Cancellation Rate.&nbsp;</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>42:&nbsp;Cancellation Rate (All Channels)</p><p>91:&nbsp;Cancellation Rate (NDD)</p>",
-            "name": "cancellation_order_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "CxPHzSF",
             "children": [
               {
                 "description": "<p>Order SN.</p>",
+                "key": "bndkEyC",
                 "name": "order_sn",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "bndkEyC"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Cancellation Type.&nbsp;Applicable values:&nbsp;</p><p>1: System Cancellation</p><p>2: Seller Cancellation<br /></p>",
+                "key": "mZSEf",
                 "name": "cancellation_type",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "mZSEf"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>Reason. Applicable values:&nbsp;</p><p>1001: Return Refund</p><p>1002: Parcel Split Cancellation</p><p>1003: First Mile Pick up fail</p><p>1004: Order inclusion<br /></p><p>10005: Out of Stock<br />10006: Undeliverable area<br />10007: Cannot support COD<br />10008: Logistics request cancelled<br />10009: Logistics pickup failed<br />10010: Logistics not ready<br />10011: Inactive seller<br />10012: Seller did not ship order<br />10013: Order did not reach warehouse<br /></p><p>10014: Seller asked to cancel<br /></p><p>10015: Non-receipt<br />10016: Wrong item<br />10017: Damaged item<br />10018: Incomplete product<br />10019: Fake item<br />10020: Functional Damage<br />10021: Return Refund</p>",
+                "key": "ZtizNtK",
                 "name": "detailed_reason",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "ZtizNtK"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Affected Orders for Cancellation Rate.&nbsp;</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>42:&nbsp;Cancellation Rate (All Channels)</p><p>91:&nbsp;Cancellation Rate (NDD)</p>",
+            "key": "CxPHzSF",
+            "name": "cancellation_order_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
+            "children": [
+              {
+                "description": "<p>Order SN.</p>",
+                "key": "NMKWnFQ",
+                "name": "order_sn",
+                "required": null,
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "description": "<p>Reason. Applicable values:&nbsp;</p><p>1001: Return Refund</p><p>1002: Parcel Split Cancellation</p><p>1003: First Mile Pick up fail</p><p>1004: Order inclusion<br /></p><p>10005: Out of Stock<br />10006: Undeliverable area<br />10007: Cannot support COD<br />10008: Logistics request cancelled<br />10009: Logistics pickup failed<br />10010: Logistics not ready<br />10011: Inactive seller<br />10012: Seller did not ship order<br />10013: Order did not reach warehouse<br /></p><p>10014: Seller asked to cancel<br /></p><p>10015: Non-receipt<br />10016: Wrong item<br />10017: Damaged item<br />10018: Incomplete product<br />10019: Fake item<br />10020: Functional Damage<br />10021: Return Refund</p>",
+                "key": "HBaWrdp",
+                "name": "detailed_reason",
+                "required": null,
+                "sample": "",
+                "type": "int32"
+              }
+            ],
             "description": "<p>Affected Orders for Return-refund Rate.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>43:&nbsp;Return-refund Rate (All Channels)</p><p>92:&nbsp;Return-refund Rate (NDD)</p>",
-            "name": "return_refund_order_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
             "key": "WRNamCZ",
-            "children": [
-              {
-                "description": "<p>Order SN.</p>",
-                "name": "order_sn",
-                "sample": "",
-                "type": "string",
-                "required": null,
-                "key": "NMKWnFQ"
-              },
-              {
-                "description": "<p>Reason. Applicable values:&nbsp;</p><p>1001: Return Refund</p><p>1002: Parcel Split Cancellation</p><p>1003: First Mile Pick up fail</p><p>1004: Order inclusion<br /></p><p>10005: Out of Stock<br />10006: Undeliverable area<br />10007: Cannot support COD<br />10008: Logistics request cancelled<br />10009: Logistics pickup failed<br />10010: Logistics not ready<br />10011: Inactive seller<br />10012: Seller did not ship order<br />10013: Order did not reach warehouse<br /></p><p>10014: Seller asked to cancel<br /></p><p>10015: Non-receipt<br />10016: Wrong item<br />10017: Damaged item<br />10018: Incomplete product<br />10019: Fake item<br />10020: Functional Damage<br />10021: Return Refund</p>",
-                "name": "detailed_reason",
-                "sample": "",
-                "type": "int32",
-                "required": null,
-                "key": "HBaWrdp"
-              }
-            ]
+            "name": "return_refund_order_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Affected Orders for Late Shipment Rate.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>1:&nbsp;Late Shipment Rate (All Channels)</p><p>85:&nbsp;Late Shipment Rate (NDD)</p>",
-            "name": "lsr_order_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "kiPXyKG",
             "children": [
               {
                 "description": "<p>Order SN.</p>",
+                "key": "fmjETeH",
                 "name": "order_sn",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "fmjETeH"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Ship by date.</p>",
+                "key": "HBtsYxr",
                 "name": "shipping_deadline",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "HBtsYxr"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Seller arrange shipment time.</p>",
+                "key": "yxFwnMm",
                 "name": "actual_shipping_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "yxFwnMm"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Late-by Days.</p>",
+                "key": "hpikFdp",
                 "name": "late_by_days",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "hpikFdp"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Courier actual pick up time.</p>",
+                "key": "hkjNysW",
                 "name": "actual_pick_up_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "hkjNysW"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Logistics Company.</p>",
+                "key": "RzmbTss",
                 "name": "shipping_channel",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "RzmbTss"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>First mile shipping type. Applicable values:</p><p>Pickup</p><p>Drop off</p>",
+                "key": "FKXjnpN",
                 "name": "first_mile_type",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "FKXjnpN"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Diagnosis of the issue.</p>",
+                "key": "ciJZNKy",
                 "name": "diagnosis_scenario",
-                "sample": "",
-                "type": "string[]",
                 "required": null,
-                "key": "ciJZNKy"
+                "sample": "",
+                "type": "string[]"
+              },
+              {
+                "name": "last_fail_pick_up_reason",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Affected Orders for Late Shipment Rate.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>1:&nbsp;Late Shipment Rate (All Channels)</p><p>85:&nbsp;Late Shipment Rate (NDD)</p>",
+            "key": "kiPXyKG",
+            "name": "lsr_order_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Affected Orders for Fast Handover Rate.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>25:&nbsp;Fast Handover Rate</p><p>2001: Fast Handover Rate - SLS</p><p>2002: Fast Handover Rate - FBS<br /></p><p>2003: Fast Handover Rate - 3PF</p>",
-            "name": "fhr_order_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "XBCBrMf",
             "children": [
               {
                 "description": "<p>Order SN.</p>",
+                "key": "BdPcDDY",
                 "name": "order_sn",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "BdPcDDY"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Parcel ID.</p>",
+                "key": "yWWhBeX",
                 "name": "parcel_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "yWWhBeX"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Display Parcel ID.</p>",
+                "key": "DePeccG",
                 "name": "parcel_display_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "DePeccG"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Confirmed Date.</p>",
+                "key": "pmprQTD",
                 "name": "confirm_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "pmprQTD"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Handover Deadline.<br /></p>",
+                "key": "WmdYZRM",
                 "name": "handover_deadline",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "WmdYZRM"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Fast Handover Due Date.</p>",
+                "key": "NGjwMxz",
                 "name": "fast_handover_due_date",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "NGjwMxz"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Seller arrange pick up time.</p>",
+                "key": "pZBxfEY",
                 "name": "arrange_pick_up_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "pZBxfEY"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Parcel drop off / pickup time.<br /></p>",
+                "key": "xEBpmwk",
                 "name": "handover_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "xEBpmwk"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Logistics Company.</p>",
+                "key": "KmmQQcn",
                 "name": "shipping_channel",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "KmmQQcn"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>First mile shipping type. Applicable values:</p><p>Pickup</p><p>Drop off</p>",
+                "key": "BmPnczr",
                 "name": "first_mile_type",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "BmPnczr"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>First Mile Tracking No.</p>",
+                "key": "WtzQwJJ",
                 "name": "first_mile_tracking_no",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "WtzQwJJ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Diagnosis of the issue.</p>",
+                "key": "fBEtwZt",
                 "name": "diagnosis_scenario",
-                "sample": "",
-                "type": "string[]",
                 "required": null,
-                "key": "fBEtwZt"
+                "sample": "",
+                "type": "string[]"
+              },
+              {
+                "name": "actual_pick_up_time",
+                "type": "number"
+              },
+              {
+                "name": "last_fail_pick_up_reason",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Affected Orders for Fast Handover Rate.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>25:&nbsp;Fast Handover Rate</p><p>2001: Fast Handover Rate - SLS</p><p>2002: Fast Handover Rate - FBS<br /></p><p>2003: Fast Handover Rate - 3PF</p>",
+            "key": "XBCBrMf",
+            "name": "fhr_order_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Relevant Violations for OPFR Violation Value.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>28:&nbsp;On-time Pickup Failure Rate Violation Value</p>",
-            "name": "opfr_day_detail_data_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "hsRMTNZ",
             "children": [
               {
                 "description": "<p>Date.</p>",
+                "key": "fmDXiEx",
                 "name": "date",
-                "sample": "19/10/2024",
-                "type": "string",
                 "required": null,
-                "key": "fmDXiEx"
+                "sample": "19/10/2024",
+                "type": "string"
               },
               {
                 "description": "<p>Number of scheduled pickups.<br /></p>",
+                "key": "tZhsSyf",
                 "name": "scheduled_pickup_num",
-                "sample": "48",
-                "type": "int32",
                 "required": null,
-                "key": "tZhsSyf"
+                "sample": "48",
+                "type": "int32"
               },
               {
                 "description": "<p>Number of failed pickups.<br /></p>",
+                "key": "SMyacXX",
                 "name": "failed_pickup_num",
-                "sample": "11",
-                "type": "int32",
                 "required": null,
-                "key": "SMyacXX"
+                "sample": "11",
+                "type": "int32"
               },
               {
                 "description": "<p>OPFR.<br /></p>",
+                "key": "esMnhNA",
                 "name": "opfr",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "esMnhNA"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>Target.</p>",
+                "key": "xzncJky",
                 "name": "target",
-                "sample": "49.90%",
-                "type": "string",
                 "required": null,
-                "key": "xzncJky"
+                "sample": "49.90%",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Relevant Violations for OPFR Violation Value.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>28:&nbsp;On-time Pickup Failure Rate Violation Value</p>",
+            "key": "hsRMTNZ",
+            "name": "opfr_day_detail_data_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Relevant Listings for Severe Listing Violations and Other Listing Violations.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>52:&nbsp;Severe Listing Violations</p><p>53:&nbsp;Other Listing Violations</p>",
-            "name": "violation_listing_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "mhbnRPH",
             "children": [
               {
                 "description": "<p>Item ID.</p>",
+                "key": "nnYHbjS",
                 "name": "item_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "nnYHbjS"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Reason. Applicable values:&nbsp;</p><p>1: Prohibited</p><p>2: Counterfeit</p><p>3: Spam</p><p>4: Inappropriate Image</p><p>5: Insufficient Info</p><p>6: Mall Listing Improvement</p><p>7: Other Listing Improvement<br /></p><p>8: PQR Products</p>",
+                "key": "KeicGaJ",
                 "name": "detailed_reason",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "KeicGaJ"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>Updated on.</p>",
+                "key": "eJjPexM",
                 "name": "update_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "eJjPexM"
+                "sample": "",
+                "type": "timestamp"
               }
-            ]
+            ],
+            "description": "<p>Relevant Listings for Severe Listing Violations and Other Listing Violations.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>52:&nbsp;Severe Listing Violations</p><p>53:&nbsp;Other Listing Violations</p>",
+            "key": "mhbnRPH",
+            "name": "violation_listing_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Relevant Listings for Days of Pre-order Listing Violation.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>15:&nbsp;Days of Pre-order Listing Violation</p>",
-            "name": "pre_order_listing_violation_data_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "MfBTTxB",
             "children": [
               {
                 "description": "<p>Date.</p>",
+                "key": "TDAdHwN",
                 "name": "date",
-                "sample": "03/11/2024",
-                "type": "string",
                 "required": null,
-                "key": "TDAdHwN"
+                "sample": "03/11/2024",
+                "type": "string"
               },
               {
                 "description": "<p>Number of Live Listings.<br /></p>",
+                "key": "NFWbQmk",
                 "name": "live_listing_count",
-                "sample": "100",
-                "type": "int64",
                 "required": null,
-                "key": "NFWbQmk"
+                "sample": "100",
+                "type": "int64"
               },
               {
                 "description": "<p>Number of pre-order Listings.<br /></p>",
+                "key": "CWJMjC",
                 "name": "pre_order_listing_count",
-                "sample": "10",
-                "type": "int32",
                 "required": null,
-                "key": "CWJMjC"
+                "sample": "10",
+                "type": "int32"
               },
               {
                 "description": "<p>Pre-order Listing %.<br /></p>",
+                "key": "kwhksQH",
                 "name": "pre_order_listing_rate",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "kwhksQH"
+                "sample": "",
+                "type": "int32"
               },
               {
                 "description": "<p>Target.<br /></p>",
+                "key": "GWZXFAh",
                 "name": "target",
-                "sample": "13.00%",
-                "type": "string",
                 "required": null,
-                "key": "GWZXFAh"
+                "sample": "13.00%",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Relevant Listings for Days of Pre-order Listing Violation.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>15:&nbsp;Days of Pre-order Listing Violation</p>",
+            "key": "MfBTTxB",
+            "name": "pre_order_listing_violation_data_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Relevant Listings for Pre-order Listing.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>12:&nbsp;Pre-order Listing %</p>",
-            "name": "pre_order_listing_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "bMHQTFh",
             "children": [
               {
                 "description": "<p>Item ID.</p>",
+                "key": "CXMNnj",
                 "name": "item_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "CXMNnj"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Current Pre-order Status. Applicable values:&nbsp;</p><p>1: Yes</p><p>2: No<br /></p>",
+                "key": "kcjtEXx",
                 "name": "current_pre_order_status",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "kcjtEXx"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Relevant Listings for Pre-order Listing.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>12:&nbsp;Pre-order Listing %</p>",
+            "key": "bMHQTFh",
+            "name": "pre_order_listing_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Relevant Listings for % SDD Listings.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>96: % SDD Listings.</p>",
-            "name": "sdd_listing_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "EaReEdk",
             "children": [
               {
                 "description": "<p>Item ID.</p>",
+                "key": "pjTMcdM",
                 "name": "item_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "pjTMcdM"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Current SDD Status. Applicable values:&nbsp;</p><p>1: Yes</p><p>0: No</p>",
+                "key": "pQdpRSr",
                 "name": "current_sdd_status",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "pQdpRSr"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Relevant Listings for % SDD Listings.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>96: % SDD Listings.</p>",
+            "key": "EaReEdk",
+            "name": "sdd_listing_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Relevant Listings for % NDD Listings.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>97: % NDD Listings.</p>",
-            "name": "ndd_listing_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "bzmSTwP",
             "children": [
               {
                 "description": "<p>Item ID.</p>",
+                "key": "HkwXQed",
                 "name": "item_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "HkwXQed"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Current NDD Status. Applicable values:&nbsp;</p><p>1: Yes</p><p>0: No</p>",
+                "key": "HCZnGWj",
                 "name": "current_ndd_status",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "HCZnGWj"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Relevant Listings for % NDD Listings.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>97: % NDD Listings.</p>",
+            "key": "bzmSTwP",
+            "name": "ndd_listing_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Affected Parcels for Preparation Time.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>4:&nbsp;Preparation Time</p>",
-            "name": "apt_order_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "ZrAnzBS",
             "children": [
               {
                 "description": "<p>Order SN.</p>",
+                "key": "SGDpHx",
                 "name": "order_sn",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "SGDpHx"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Order Paid Time.</p>",
+                "key": "ifsQDzn",
                 "name": "order_create_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "ifsQDzn"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Seller arrange pick up time.</p>",
+                "key": "sbCyRWk",
                 "name": "arrange_pick_up_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "sbCyRWk"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Courier actual pick up time.</p>",
+                "key": "rdWEXwr",
                 "name": "actual_pick_up_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "rdWEXwr"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Preparation Days.</p>",
+                "key": "DMCEmwi",
                 "name": "preparation_days",
-                "sample": "",
-                "type": "float",
                 "required": null,
-                "key": "DMCEmwi"
+                "sample": "",
+                "type": "float"
               },
               {
                 "description": "<p>Logistics Company.</p>",
+                "key": "GrJNKSj",
                 "name": "shipping_channel",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "GrJNKSj"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>First mile shipping type. Applicable values:</p><p>Pickup</p><p>Drop off</p>",
+                "key": "aRmzbEb",
                 "name": "first_mile_type",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "aRmzbEb"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>First Mile Tracking No.</p>",
+                "key": "GtmyYwB",
                 "name": "first_mile_tracking_no",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "GtmyYwB"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Affected Parcels for Preparation Time.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>4:&nbsp;Preparation Time</p>",
+            "key": "ZrAnzBS",
+            "name": "apt_order_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>Relevant Listings for % HD Listings and % HD Free Shipping Enabled.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>2030: % HD Listings</p><p>2031: % HD Free Shipping Enabled</p>",
-            "name": "hd_listing_list",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "fMeEDAN",
             "children": [
               {
                 "description": "<p>Item ID.</p>",
+                "key": "sZmbxMh",
                 "name": "item_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "sZmbxMh"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>For 2030: % HD Listings, it refer to Current HD Status.</p><p>For 2031: % HD Free Shipping Enabled, it refer to Free Shipping Enabled Status.</p><p><br /></p><p>Applicable values:&nbsp;</p><p>1: Yes</p><p>2: No</p>",
+                "key": "meEMkry",
                 "name": "current_status",
-                "sample": "",
-                "type": "int32",
                 "required": null,
-                "key": "meEMkry"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Relevant Listings for % HD Listings and % HD Free Shipping Enabled.</p><p><br /></p><p>Supported metric_id:&nbsp;</p><p>2030: % HD Listings</p><p>2031: % HD Free Shipping Enabled</p>",
+            "key": "fMeEDAN",
+            "name": "hd_listing_list",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>Affected Parcels for Saturday Shipment</p><p><br />Supported metric_id:<br />2032: Saturday Shipment</p>",
-            "name": "saturday_shipment_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "zrsrfbf",
             "children": [
               {
                 "description": "<p>Order SN.</p>",
+                "key": "QmecSmk",
                 "name": "order_sn",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "QmecSmk"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Order Paid Time.</p>",
+                "key": "CcEXcCG",
                 "name": "order_create_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "CcEXcCG"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Seller arrange pick up time.</p>",
+                "key": "FZfmdte",
                 "name": "arrange_pick_up_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "FZfmdte"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Courier actual pick up time.</p>",
+                "key": "DdXjMXn",
                 "name": "actual_pick_up_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "DdXjMXn"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Preparation Days.</p>",
+                "key": "sFZcErG",
                 "name": "preparation_days",
-                "sample": "",
-                "type": "float",
                 "required": null,
-                "key": "sFZcErG"
+                "sample": "",
+                "type": "float"
               },
               {
                 "description": "<p>Logistics Company.</p>",
+                "key": "BdypQbf",
                 "name": "shipping_channel",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "BdypQbf"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>First mile shipping type. Applicable values:</p><p>Pickup</p><p>Drop off</p>",
+                "key": "rpADafr",
                 "name": "first_mile_type",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "rpADafr"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>First Mile Tracking No.</p>",
+                "key": "EtCJTjn",
                 "name": "first_mile_tracking_no",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "EtCJTjn"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Affected Parcels for Saturday Shipment</p><p><br />Supported metric_id:<br />2032: Saturday Shipment</p>",
+            "key": "zrsrfbf",
+            "name": "saturday_shipment_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "",
-            "name": "otdr_order_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "sdDmdnP",
             "children": [
               {
                 "description": "<p>Order ID.</p>",
+                "key": "Jtxfzhm",
                 "name": "order_id",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "Jtxfzhm"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Order SN.</p>",
+                "key": "QaRaXHK",
                 "name": "order_sn",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "QaRaXHK"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Order Paid Time.</p>",
+                "key": "xENFFNi",
                 "name": "paid_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "xENFFNi"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Estimated delivery date</p>",
+                "key": "jCbyEpw",
                 "name": "estimated_delivery_date",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "jCbyEpw"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Actual pick up time</p>",
+                "key": "jDXXMCX",
                 "name": "actual_pick_up_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "jDXXMCX"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Real delivery time</p>",
+                "key": "JHmywWs",
                 "name": "real_delivery_time",
-                "sample": "",
-                "type": "timestamp",
                 "required": null,
-                "key": "JHmywWs"
+                "sample": "",
+                "type": "timestamp"
               },
               {
                 "description": "<p>Difference days between estimated delivery date and real delivery time</p>",
+                "key": "AmRjRcs",
                 "name": "difference_between_edd_rdt",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "AmRjRcs"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "sdDmdnP",
+            "name": "otdr_order_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>Total number of Affected Orders or Relevant Listings.</p>",
+            "key": "fDZCPk",
             "name": "total_count",
-            "sample": "",
-            "type": "int32",
             "required": null,
-            "key": "fDZCPk"
+            "sample": "",
+            "type": "int32"
+          },
+          {
+            "name": "metrics_id",
+            "type": "number"
           }
-        ]
+        ],
+        "description": "",
+        "key": "ZGhBFif",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
@@ -1183,24 +1199,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/account_health/get_metric_source_detail",
   "update_log_list": [
     {
-      "date": "2026-06-29",
-      "content": "add otdr"
-    },
-    {
-      "date": "2026-02-06",
-      "content": "Add Metric 2032 and 2033"
-    },
-    {
-      "date": "2025-12-31",
-      "content": "Support getting \"hd_listing_list\" for \"% HD Listings\" and \"% HD Free Shipping Enabled\" metrics"
-    },
-    {
-      "date": "2025-11-21",
-      "content": "Add new option: 4: Preparation Time for “metric_id”, add new response parameter “apt_order_list”, add more response parameters under “lsr_order_list” and “fhr_order_list”"
-    },
-    {
-      "date": "2025-05-16",
-      "content": "Support getting \"sdd_listing_list\" for \"% SDD Listings\" metric"
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/account_health/get_metric_source_detail",

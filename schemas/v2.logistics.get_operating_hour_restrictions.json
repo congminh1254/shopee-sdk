@@ -275,1785 +275,1793 @@
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "jjBYBmb",
         "name": "error",
-        "sample": "error_auth",
-        "type": "string",
         "required": null,
-        "key": "jjBYBmb"
+        "sample": "error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "Krbiia",
         "name": "message",
-        "sample": "Invalid access_token.",
-        "type": "string",
         "required": null,
-        "key": "Krbiia"
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "rrHaTby",
         "name": "request_id",
-        "sample": "3dad66f43b8447d282ae6da36626c6b7",
-        "type": "string",
         "required": null,
-        "key": "rrHaTby"
+        "sample": "3dad66f43b8447d282ae6da36626c6b7",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "kHbyhWi",
         "children": [
           {
-            "name": "regular_operating_hour_restrictions",
-            "type": "object",
-            "sample": "",
+            "children": [
+              {
+                "description": "<p>Minimum number of days the seller needs to designate as working days per week (including Monday to Sunday, but excluding public holidays from the count).</p>",
+                "key": "CBXrdrf",
+                "name": "minimum_working_days_in_week",
+                "required": null,
+                "sample": "5",
+                "type": "int64"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "DrsAZGw",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "true",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "pdHCdt",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "6",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "CtdwJCb",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "CcYdQjF",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "Djfisnp",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "YTfGsci",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "TXtaZQx",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for Monday</p>",
+                    "key": "GcaSwn",
+                    "name": "monday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "nwsizaE",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "true",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "WxbeHbz",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "6",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "McKkFPE",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "NfmeKyb",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "XkwawCX",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "fFXWHcY",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "YnxmFTs",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for Tuesday</p>",
+                    "key": "CbMXmjZ",
+                    "name": "tuesday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "pcemyyp",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "true",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "MHrTMcj",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "6",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "BkNWaBn",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "EFbDDDF",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "tKjmwJD",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "bKxzNZi",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "dJBRfxP",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for Wednesday<br /></p>",
+                    "key": "mKakePJ",
+                    "name": "wednesday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "mtFXwDH",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "true",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "zMfMFrM",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "6",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "FwkjsKb",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "awdJicJ",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "wFYtBDX",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "btsdZyj",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "xbDBCzQ",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for Thursday</p>",
+                    "key": "chceXsJ",
+                    "name": "thursday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "ihhzFS",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "true",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "pfcFtXd",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "6",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "JRhjERT",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "CjnFaRQ",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "RxQTJFz",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "bHmBJpd",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "enSHjsd",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for Friday</p>",
+                    "key": "mCEnYbz",
+                    "name": "friday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "pRJcZpR",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "diJGZdw",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "0",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "XdbTByS",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "snYRxGX",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "Kwmsihk",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "ffSfEFY",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "XzYrTTG",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for Saturday</p>",
+                    "key": "SBXcCFP",
+                    "name": "saturday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "njhEDzr",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "mGxcrsf",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "0",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "EDbyYFh",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "WjdjsGc",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "xFdpmii",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "aWXMCiG",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "XcRjfHH",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for Sunday</p>",
+                    "key": "bbAxtdZ",
+                    "name": "sunday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "QeFYFme",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "KkjhceS",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "0",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "MexmjGi",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "HJTrKiF",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "JHGNPwE",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "ZrKTZha",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "SHmhhi",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
+                    "description": "<p>The restrictions specific for public holiday</p>",
+                    "key": "fDMtsZb",
+                    "name": "public_holiday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  }
+                ],
+                "description": "<p>The restrictions specific to each day</p>",
+                "key": "TDsAjEk",
+                "name": "working_day_config",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "name": "minimum_working_days",
+                "type": "number"
+              }
+            ],
             "description": "<p>The restrictions for Pickup Operating Hours / Preferred Pickup Hours</p>",
             "key": "WZfizWG",
-            "children": [
-              {
-                "description": "<p>Minimum number of days the seller needs to designate as working days per week (including Monday to Sunday, but excluding public holidays from the count).</p>",
-                "name": "minimum_working_days_in_week",
-                "sample": "5",
-                "type": "int64",
-                "required": null,
-                "key": "CBXrdrf"
-              },
-              {
-                "description": "<p>The restrictions specific to each day</p>",
-                "name": "working_day_config",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "TDsAjEk",
-                "children": [
-                  {
-                    "description": "<p>The restrictions specific for Monday</p>",
-                    "name": "monday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "GcaSwn",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "DrsAZGw"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
-                        "required": null,
-                        "key": "pdHCdt"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "CtdwJCb"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "CcYdQjF"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "Djfisnp"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "YTfGsci"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "TXtaZQx"
-                      }
-                    ]
-                  },
-                  {
-                    "description": "<p>The restrictions specific for Tuesday</p>",
-                    "name": "tuesday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "CbMXmjZ",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "nwsizaE"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
-                        "required": null,
-                        "key": "WxbeHbz"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "McKkFPE"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "NfmeKyb"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "XkwawCX"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "fFXWHcY"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "YnxmFTs"
-                      }
-                    ]
-                  },
-                  {
-                    "description": "<p>The restrictions specific for Wednesday<br /></p>",
-                    "name": "wednesday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "mKakePJ",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "pcemyyp"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
-                        "required": null,
-                        "key": "MHrTMcj"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "BkNWaBn"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "EFbDDDF"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "tKjmwJD"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "bKxzNZi"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "dJBRfxP"
-                      }
-                    ]
-                  },
-                  {
-                    "description": "<p>The restrictions specific for Thursday</p>",
-                    "name": "thursday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "chceXsJ",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "mtFXwDH"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
-                        "required": null,
-                        "key": "zMfMFrM"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "FwkjsKb"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "awdJicJ"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "wFYtBDX"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "btsdZyj"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "xbDBCzQ"
-                      }
-                    ]
-                  },
-                  {
-                    "description": "<p>The restrictions specific for Friday</p>",
-                    "name": "friday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "mCEnYbz",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "ihhzFS"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
-                        "required": null,
-                        "key": "pfcFtXd"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "JRhjERT"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "CjnFaRQ"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "RxQTJFz"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "bHmBJpd"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "enSHjsd"
-                      }
-                    ]
-                  },
-                  {
-                    "description": "<p>The restrictions specific for Saturday</p>",
-                    "name": "saturday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "SBXcCFP",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "pRJcZpR"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "0",
-                        "type": "int64",
-                        "required": null,
-                        "key": "diJGZdw"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "XdbTByS"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "snYRxGX"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "Kwmsihk"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "ffSfEFY"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "XzYrTTG"
-                      }
-                    ]
-                  },
-                  {
-                    "description": "<p>The restrictions specific for Sunday</p>",
-                    "name": "sunday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "bbAxtdZ",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "njhEDzr"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "0",
-                        "type": "int64",
-                        "required": null,
-                        "key": "mGxcrsf"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "EDbyYFh"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "WjdjsGc"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "xFdpmii"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "aWXMCiG"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "XcRjfHH"
-                      }
-                    ]
-                  },
-                  {
-                    "description": "<p>The restrictions specific for public holiday</p>",
-                    "name": "public_holiday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "fDMtsZb",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "QeFYFme"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "0",
-                        "type": "int64",
-                        "required": null,
-                        "key": "KkjhceS"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "MexmjGi"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "HJTrKiF"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "JHGNPwE"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "ZrKTZha"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "SHmhhi"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
+            "name": "regular_operating_hour_restrictions",
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>The restrictions for Instant Operating Hours</p>",
-            "name": "instant_operating_hour_restrictions",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "zyjEymi",
             "children": [
               {
                 "description": "<p>Minimum number of days the seller needs to designate as working days per week (including Monday to Sunday, but excluding public holidays from the count).</p>",
+                "key": "mZrQKrE",
                 "name": "minimum_working_days_in_week",
-                "sample": "5",
-                "type": "int64",
                 "required": null,
-                "key": "mZrQKrE"
+                "sample": "5",
+                "type": "int64"
               },
               {
-                "description": "<p>The restrictions specific to each day</p>",
-                "name": "working_day_config",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "SzTSmfe",
                 "children": [
                   {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "dDhTmSM",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "true",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "eXhmDhe",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "6",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "ayCsMTA",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "weJCQhB",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "xtSeGni",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "pFaTHGc",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "SHJreRD",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
                     "description": "<p>The restrictions specific for Monday</p>",
-                    "name": "monday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "TaKDAEF",
+                    "name": "monday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "PMDTzGG",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "dDhTmSM"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "WJmXFaj",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "eXhmDhe"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "saHNfnh",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "ayCsMTA"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "DiTSCXw",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "weJCQhB"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "mWEpfPh",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "xtSeGni"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "zNzbDmd",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "pFaTHGc"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "MmBMyRN",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "SHJreRD"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Tuesday</p>",
-                    "name": "tuesday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "HeQnmf",
+                    "name": "tuesday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "BCEfapa",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "PMDTzGG"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "WkRcams",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "WJmXFaj"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "wRaafxF",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "saHNfnh"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "eBZxPWh",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "DiTSCXw"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "FBJbhHp",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "mWEpfPh"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "pbJmskc",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "zNzbDmd"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "yYwDbnt",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "MmBMyRN"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Wednesday<br /></p>",
-                    "name": "wednesday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "zDjePjn",
+                    "name": "wednesday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "SshGRDs",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "BCEfapa"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "XBwpmm",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "WkRcams"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "snMYnmz",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "wRaafxF"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "jReWnBf",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "eBZxPWh"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "hjRXEHe",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "FBJbhHp"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "pwPXwjb",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "pbJmskc"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "PMDbStF",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "yYwDbnt"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Thursday</p>",
-                    "name": "thursday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "MmNMPKQ",
+                    "name": "thursday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "ddTCSJ",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "SshGRDs"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "WdGGxfn",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "XBwpmm"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "KSHYBCH",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "snMYnmz"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "XyZYHWh",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "jReWnBf"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "tcRQrSH",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "hjRXEHe"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "jtGSHd",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "pwPXwjb"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "pYfimQF",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "PMDbStF"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Friday</p>",
-                    "name": "friday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "cESeHbS",
+                    "name": "friday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "CJAkwcn",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "ddTCSJ"
+                        "sample": "false",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "tymXaNi",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "WdGGxfn"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "JmxhJMS",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "KSHYBCH"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "cPdsXkk",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "XyZYHWh"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "exjCHXK",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "tcRQrSH"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "RXFepFN",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "jtGSHd"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "XDxPtY",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "pYfimQF"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Saturday</p>",
-                    "name": "saturday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "PniHaCJ",
+                    "name": "saturday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "wEYGTbH",
                         "name": "mandatory",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "CJAkwcn"
+                        "sample": "false",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "TdDrGjf",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "tymXaNi"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "txZHXss",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "JmxhJMS"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "JeXXefM",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "cPdsXkk"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "wcSPHPs",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "exjCHXK"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "EtRiKPy",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "RXFepFN"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "pSHtTbT",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "XDxPtY"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Sunday</p>",
-                    "name": "sunday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "HZTNQFD",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "wEYGTbH"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
-                        "required": null,
-                        "key": "TdDrGjf"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "txZHXss"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "JeXXefM"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "wcSPHPs"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "EtRiKPy"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "pSHtTbT"
-                      }
-                    ]
+                    "name": "sunday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "<p>The restrictions specific for public holiday</p>",
-                    "name": "public_holiday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "nEetWKA",
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "xMdtNJH",
                         "name": "mandatory",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "xMdtNJH"
+                        "sample": "false",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "wisAcFc",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "wisAcFc"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "WQmYEjx",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "WQmYEjx"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "teHQpMB",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "teHQpMB"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "KPCiyKj",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "KPCiyKj"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "cwsQsEn",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "cwsQsEn"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "eztyJXW",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "eztyJXW"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
+                    ],
+                    "description": "<p>The restrictions specific for public holiday</p>",
+                    "key": "nEetWKA",
+                    "name": "public_holiday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   }
-                ]
+                ],
+                "description": "<p>The restrictions specific to each day</p>",
+                "key": "SzTSmfe",
+                "name": "working_day_config",
+                "required": null,
+                "sample": "",
+                "type": "object"
+              },
+              {
+                "name": "minimum_working_days",
+                "type": "number"
               }
-            ]
+            ],
+            "description": "<p>The restrictions for Instant Operating Hours</p>",
+            "key": "zyjEymi",
+            "name": "instant_operating_hour_restrictions",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>The restrictions for Special Operating Hours</p>",
-            "name": "special_operating_hour_restrictions",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "dDmCrSp",
             "children": [
               {
-                "description": "",
-                "name": "special_day",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "RsHGJMW",
                 "children": [
                   {
                     "description": "<p>If the value is true, this day must be marked as open.</p>",
+                    "key": "xGaBwnG",
                     "name": "mandatory",
-                    "sample": "false",
-                    "type": "boolean",
                     "required": null,
-                    "key": "xGaBwnG"
+                    "sample": "false",
+                    "type": "boolean"
                   },
                   {
                     "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                    "key": "dendmaw",
                     "name": "minimum_operating_hour",
-                    "sample": "6",
-                    "type": "int64",
                     "required": null,
-                    "key": "dendmaw"
+                    "sample": "6",
+                    "type": "int64"
                   },
                   {
                     "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                    "key": "pCrPPtp",
                     "name": "minimum_start_time",
-                    "sample": "07:00",
-                    "type": "string",
                     "required": null,
-                    "key": "pCrPPtp"
+                    "sample": "07:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                    "key": "anidZsf",
                     "name": "maximum_start_time",
-                    "sample": "10:00",
-                    "type": "string",
                     "required": null,
-                    "key": "anidZsf"
+                    "sample": "10:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                    "key": "ifQZMpb",
                     "name": "minimum_end_time",
-                    "sample": "16:00",
-                    "type": "string",
                     "required": null,
-                    "key": "ifQZMpb"
+                    "sample": "16:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                    "key": "AYkppGf",
                     "name": "maximum_end_time",
-                    "sample": "21:00",
-                    "type": "string",
                     "required": null,
-                    "key": "AYkppGf"
+                    "sample": "21:00",
+                    "type": "string"
                   },
                   {
                     "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                    "key": "txkSjN",
                     "name": "operating_24_hour_toggle",
-                    "sample": "false",
-                    "type": "boolean",
                     "required": null,
-                    "key": "txkSjN"
+                    "sample": "false",
+                    "type": "boolean"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "RsHGJMW",
+                "name": "special_day",
+                "required": null,
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>The restrictions for Special Operating Hours</p>",
+            "key": "dDmCrSp",
+            "name": "special_operating_hour_restrictions",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>The restrictions for Shop Collection Operating Hours</p>",
-            "name": "shop_collection_operating_hour_restrictions",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "mcjrFEH",
             "children": [
               {
                 "description": "<p>Minimum number of days the seller needs to designate as working days per week (including Monday to Sunday, but excluding public holidays from the count).</p>",
+                "key": "xCnetEW",
                 "name": "minimum_working_days_in_week",
-                "sample": "5",
-                "type": "int64",
                 "required": null,
-                "key": "xCnetEW"
+                "sample": "5",
+                "type": "int64"
               },
               {
-                "description": "<p>The restrictions specific to each day</p>",
-                "name": "working_day_config",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "DCtQwWf",
                 "children": [
                   {
+                    "children": [
+                      {
+                        "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "wpseSiP",
+                        "name": "mandatory",
+                        "required": null,
+                        "sample": "true",
+                        "type": "boolean"
+                      },
+                      {
+                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "BjEYQFK",
+                        "name": "minimum_operating_hour",
+                        "required": null,
+                        "sample": "6",
+                        "type": "int64"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "sJYcpb",
+                        "name": "minimum_start_time",
+                        "required": null,
+                        "sample": "07:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "bbHDSrX",
+                        "name": "maximum_start_time",
+                        "required": null,
+                        "sample": "10:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "bBRfHdz",
+                        "name": "minimum_end_time",
+                        "required": null,
+                        "sample": "16:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "GZbKwBs",
+                        "name": "maximum_end_time",
+                        "required": null,
+                        "sample": "21:00",
+                        "type": "string"
+                      },
+                      {
+                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "yCXcBdF",
+                        "name": "operating_24_hour_toggle",
+                        "required": null,
+                        "sample": "false",
+                        "type": "boolean"
+                      }
+                    ],
                     "description": "<p>The restrictions specific for Monday</p>",
-                    "name": "monday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "eaXNPwR",
+                    "name": "monday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "TEXZGkw",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "wpseSiP"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "PbYtsak",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "BjEYQFK"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "WRByFdE",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "sJYcpb"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "ZiZJptw",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "bbHDSrX"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "rSBcGhK",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "bBRfHdz"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "NQwsThQ",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "GZbKwBs"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "rTMxDCY",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "yCXcBdF"
+                        "sample": "false",
+                        "type": "string"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Tuesday</p>",
-                    "name": "tuesday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "xGKxjMK",
+                    "name": "tuesday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "mmdEnfB",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "TEXZGkw"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "NhsfHxQ",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "PbYtsak"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "ctcdkEc",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "WRByFdE"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "frcpbeF",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "ZiZJptw"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "JHBwsfy",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "rSBcGhK"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "STShwNJ",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "NQwsThQ"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "JfrhQGJ",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "string",
                         "required": null,
-                        "key": "rTMxDCY"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Wednesday</p>",
-                    "name": "wednesday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "RFJyZyb",
+                    "name": "wednesday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "DeErRxG",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "mmdEnfB"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "xQEPfQr",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "NhsfHxQ"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "kRhjYww",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "ctcdkEc"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "mTfMSTc",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "frcpbeF"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "dwiSSRZ",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "JHBwsfy"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "ETZfMCZ",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "STShwNJ"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "cwPEEYd",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "JfrhQGJ"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Thursday</p>",
-                    "name": "thursday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "NFzfZdw",
+                    "name": "thursday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "cnrJSMQ",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "DeErRxG"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "JatdTTb",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "xQEPfQr"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "jxdBXiD",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "kRhjYww"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "WERdAJW",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "mTfMSTc"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "eHBCWHZ",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "dwiSSRZ"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "kzfTTHr",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "ETZfMCZ"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "jdHMSBR",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "cwPEEYd"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Friday</p>",
-                    "name": "friday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "xbKYkza",
+                    "name": "friday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "ydJXfJ",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "cnrJSMQ"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "eNHGHjd",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "JatdTTb"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "hphDWbx",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "jxdBXiD"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "DANWiJ",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "WERdAJW"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "fRhYBdM",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "eHBCWHZ"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "fNdKEp",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "kzfTTHr"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "yFxGcaH",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "jdHMSBR"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Saturday</p>",
-                    "name": "saturday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "WXFeCcb",
+                    "name": "saturday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
+                  },
+                  {
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "NmHKrjt",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "ydJXfJ"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "bpbFjSh",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "eNHGHjd"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "kasBdpG",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "hphDWbx"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "eDcsMTs",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "DANWiJ"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "kyrHbdN",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "fRhYBdM"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "DjXXMB",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "fNdKEp"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "kDdJiPP",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "yFxGcaH"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
-                  },
-                  {
+                    ],
                     "description": "<p>The restrictions specific for Sunday</p>",
-                    "name": "sunday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
                     "key": "kAKZpWN",
-                    "children": [
-                      {
-                        "description": "<p>If the value is true, this day must be marked as open.</p>",
-                        "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "NmHKrjt"
-                      },
-                      {
-                        "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
-                        "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
-                        "required": null,
-                        "key": "bpbFjSh"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "kasBdpG"
-                      },
-                      {
-                        "description": "<p>The start hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "eDcsMTs"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
-                        "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "kyrHbdN"
-                      },
-                      {
-                        "description": "<p>The end hour for that day should not be set later than this time.</p>",
-                        "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
-                        "required": null,
-                        "key": "DjXXMB"
-                      },
-                      {
-                        "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
-                        "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
-                        "required": null,
-                        "key": "kDdJiPP"
-                      }
-                    ]
+                    "name": "sunday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   },
                   {
-                    "description": "<p>The restrictions specific for Public Holiday</p>",
-                    "name": "public_holiday",
-                    "sample": "",
-                    "type": "object",
-                    "required": null,
-                    "key": "EyBdPFw",
                     "children": [
                       {
                         "description": "<p>If the value is true, this day must be marked as open.</p>",
+                        "key": "afJYmnP",
                         "name": "mandatory",
-                        "sample": "true",
-                        "type": "boolean",
                         "required": null,
-                        "key": "afJYmnP"
+                        "sample": "true",
+                        "type": "boolean"
                       },
                       {
                         "description": "<p>Minimum number of hours required for the seller to operate on that day.</p>",
+                        "key": "EpfRJCB",
                         "name": "minimum_operating_hour",
-                        "sample": "6",
-                        "type": "int64",
                         "required": null,
-                        "key": "EpfRJCB"
+                        "sample": "6",
+                        "type": "int64"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set earlier than this time.</p>",
+                        "key": "zbmGQn",
                         "name": "minimum_start_time",
-                        "sample": "07:00",
-                        "type": "string",
                         "required": null,
-                        "key": "zbmGQn"
+                        "sample": "07:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The start hour for that day should not be set later than this time.</p>",
+                        "key": "WQyjTri",
                         "name": "maximum_start_time",
-                        "sample": "10:00",
-                        "type": "string",
                         "required": null,
-                        "key": "WQyjTri"
+                        "sample": "10:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set earlier than this time.</p>",
+                        "key": "ijzJiaQ",
                         "name": "minimum_end_time",
-                        "sample": "16:00",
-                        "type": "string",
                         "required": null,
-                        "key": "ijzJiaQ"
+                        "sample": "16:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>The end hour for that day should not be set later than this time.</p>",
+                        "key": "yMFApmf",
                         "name": "maximum_end_time",
-                        "sample": "21:00",
-                        "type": "string",
                         "required": null,
-                        "key": "yMFApmf"
+                        "sample": "21:00",
+                        "type": "string"
                       },
                       {
                         "description": "<p>If the toggle value is true, the user can set the&nbsp;start_time&nbsp;to&nbsp;00:00&nbsp;and the&nbsp;end_time&nbsp;to&nbsp;23:59&nbsp;to indicate that the shop is operating 24 hours a day.</p>",
+                        "key": "ryFzfkX",
                         "name": "operating_24_hour_toggle",
-                        "sample": "false",
-                        "type": "boolean",
                         "required": null,
-                        "key": "ryFzfkX"
+                        "sample": "false",
+                        "type": "boolean"
                       }
-                    ]
+                    ],
+                    "description": "<p>The restrictions specific for Public Holiday</p>",
+                    "key": "EyBdPFw",
+                    "name": "public_holiday",
+                    "required": null,
+                    "sample": "",
+                    "type": "object"
                   }
-                ]
+                ],
+                "description": "<p>The restrictions specific to each day</p>",
+                "key": "DCtQwWf",
+                "name": "working_day_config",
+                "required": null,
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>The restrictions for Shop Collection Operating Hours</p>",
+            "key": "mcjrFEH",
+            "name": "shop_collection_operating_hour_restrictions",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "",
+        "key": "kHbyhWi",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1742554039,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 21,
@@ -2334,6 +2342,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_operating_hour_restrictions",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-09-18",
       "content": "Add shop_collection_operating_hour_restrictions response fields"

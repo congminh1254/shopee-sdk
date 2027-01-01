@@ -275,309 +275,313 @@
   "params": {
     "request_params": [
       {
-        "description": "",
-        "name": "filter",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "kGsSpkD",
         "children": [
           {
             "description": "<p>Use this field to filter the packages of specific status. Applicable values:</p><p>0: All</p><p>1: Pending</p><p>2: ToProcess</p><p>3: Processed</p><p><br /></p><p><font color=\"#c24f4a\">Default value = 2 (ToProcess)</font></p>",
+            "key": "Whzyycw",
             "name": "package_status",
-            "sample": "2",
-            "type": "int32",
             "required": "False",
-            "key": "Whzyycw"
+            "sample": "2",
+            "type": "int32"
           },
           {
             "description": "<p>List of product_location_id. Use this field to filter the packages under specific warehouses.</p>",
+            "key": "zDBeEWk",
             "name": "product_location_ids",
+            "required": "False",
             "sample": [
               "VN0005EIZ"
             ],
-            "type": "string[]",
-            "required": "False",
-            "key": "zDBeEWk"
+            "type": "string[]"
           },
           {
             "description": "<p>List of logistics_channel_id. Use this field to filter the packages under specific logistics channels.</p>",
+            "key": "ayWDchi",
             "name": "logistics_channel_ids",
+            "required": "False",
             "sample": [
               50021
             ],
-            "type": "int32[]",
-            "required": "False",
-            "key": "ayWDchi"
+            "type": "int32[]"
           },
           {
             "description": "<p>Use this field to filter the packages fulfilled by shopee or seller. Applicable values:&nbsp;</p><p>0: None (not apply filter)</p><p>1: Shopee</p><p>2: Seller</p><p><br /></p><p><font color=\"#c24f4a\">Default value = 2 (Seller)</font></p>",
+            "key": "PsZJccC",
             "name": "fulfillment_type",
-            "sample": "2",
-            "type": "int32",
             "required": "False",
-            "key": "PsZJccC"
+            "sample": "2",
+            "type": "int32"
           },
           {
             "description": "<p>Use this field to filter the packages under invoice_pending.</p><p><font color=\"#c24f4a\"><br /></font></p><p><font color=\"#c24f4a\">Default value = false</font></p>",
+            "key": "btfCWEd",
             "name": "invoice_pending",
-            "sample": "false",
-            "type": "boolean",
             "required": "False",
-            "key": "btfCWEd"
+            "sample": "false",
+            "type": "boolean"
           },
           {
             "description": "<p>[Only for TW 30029 channel] Use this field to filter the sorting group of parcel. This field is only available for package with package_status = 3 and logistics_channel_id = 30029. Applicable values:&nbsp;<br />0: All</p><p>1: North<br />2: South</p>",
+            "key": "pRWKmsf",
             "name": "sorting_group",
-            "sample": "1",
-            "type": "int32",
             "required": "False",
-            "key": "pRWKmsf"
+            "sample": "1",
+            "type": "int32"
           },
           {
             "description": "<p>Use this field to filter packages by order type. Applicable values:</p><p>0: All</p><p>1: Regular Order</p><p>2: Instant Order</p><p><br /></p><p><font color=\"#c24f4a\">Default value = 0 (All)</font></p><p><br /></p><p>Note:&nbsp;For VN shops, using 2: Instant Order will return both Instant Delivery and Same-day Delivery packages.</p>",
+            "key": "AeDwzir",
             "name": "order_type",
-            "sample": "0",
-            "type": "int32",
             "required": "False",
-            "key": "AeDwzir"
+            "sample": "0",
+            "type": "int32"
           },
           {
             "description": "<p>Use this field to filter packages by pre-order status. Applicable values:</p><p>0: All</p><p>1:&nbsp;Pre-Order</p><p>2:&nbsp;Non Pre-Order</p><p><br /></p><p><font color=\"#c24f4a\">Default value = 0 (All)</font></p>",
+            "key": "aZFcPbs",
             "name": "is_pre_order",
-            "sample": "0",
-            "type": "int32",
             "required": "False",
-            "key": "aZFcPbs"
+            "sample": "0",
+            "type": "int32"
           },
           {
             "description": "<p>Use this field to filter packages by shipping priority. Applicable values:&nbsp;</p><p><br /></p><p>- For MY/PH/TW/TH shops, and VN Preferred/Preferred Plus/Shopee Mall shops:</p><p>0: All</p><p>1: Overdue</p><p>2: Ship by Today</p><p>3: Ship by Tomorrow</p><p><br /></p><p>- For other shops：<br />0: All<br />1: Overdue<br />2: Within 24h<br />3: Beyond 24h<br /></p><p><br /></p><p><font color=\"#c24f4a\">Default value = 0 (All)</font></p>",
+            "key": "zhFdTGb",
             "name": "shipping_priority",
-            "sample": "0",
-            "type": "int32",
             "required": "False",
-            "key": "zhFdTGb"
+            "sample": "0",
+            "type": "int32"
           }
-        ]
+        ],
+        "description": "",
+        "key": "kGsSpkD",
+        "name": "filter",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
-        "description": "",
-        "name": "pagination",
-        "sample": "",
-        "type": "object",
-        "required": "True",
-        "key": "nezBJmN",
         "children": [
           {
             "description": "<p>Each result set is returned as a page of entries. Use the \"page_size\" \nfilters to control the maximum number of entries to retrieve per page \n(i.e., per call). This integer value is used to specify the maximum \nnumber of entries to return in a single \"page\" of data.The limit of \npage_size if between 1 and 100.</p>",
+            "key": "drKbDrd",
             "name": "page_size",
-            "sample": "5",
-            "type": "int32",
             "required": "True",
-            "key": "drKbDrd"
+            "sample": "5",
+            "type": "int32"
           },
           {
             "description": "<p>Specifies the starting entry of data to return in the current call. \nDefault is \"\". If data is more than one page, the offset can be some \nentry to start next call.</p>",
+            "key": "mTCDTCC",
             "name": "cursor",
-            "sample": "\"\"",
-            "type": "string",
             "required": "False",
-            "key": "mTCDTCC"
+            "sample": "\"\"",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "",
+        "key": "nezBJmN",
+        "name": "pagination",
+        "required": "True",
+        "sample": "",
+        "type": "object"
       },
       {
-        "description": "",
-        "name": "sort",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "miCFrzF",
         "children": [
           {
             "description": "<p>Use this field to specify which field to use to sort the returned package list. Available values:&nbsp;</p><p>1: ShipByDate&nbsp;&nbsp;<br /></p><p>2: CreateDate<br /></p><p>3: ConfirmedDate<br /></p><p><br /></p><p><font color=\"#c24f4a\">Default value = 1 (ShipByDate)</font><br /></p>",
+            "key": "PwyJpW",
             "name": "sort_type",
-            "sample": "1",
-            "type": "int32",
             "required": "False",
-            "key": "PwyJpW"
+            "sample": "1",
+            "type": "int32"
           },
           {
             "description": "<p>Use this field to specify whether the returned package list is sorted in ascending or descending sort_type.</p><p><font color=\"#c24f4a\"><br /></font></p><p><font color=\"#c24f4a\">Default value = true</font></p>",
+            "key": "xrGPPbQ",
             "name": "ascending",
-            "sample": "false",
-            "type": "boolean",
             "required": "False",
-            "key": "xrGPPbQ"
+            "sample": "false",
+            "type": "boolean"
           }
-        ]
+        ],
+        "description": "",
+        "key": "miCFrzF",
+        "name": "sort",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "eTYBymQ",
         "name": "error",
-        "sample": "error_auth",
-        "type": "string",
         "required": null,
-        "key": "eTYBymQ"
+        "sample": "error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "PPGtenr",
         "name": "mesage",
-        "sample": "Invalid access_token",
-        "type": "string",
         "required": null,
-        "key": "PPGtenr"
+        "sample": "Invalid access_token",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "KxWeCHc",
         "children": [
           {
-            "description": "",
-            "name": "packages_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "KFmBSdD",
             "children": [
               {
                 "description": "<p>Shopee's unique identifier for an order.</p>",
+                "key": "EfkZxx",
                 "name": "order_sn",
-                "sample": "\"250211UJM7EVM7\"",
-                "type": "string",
                 "required": null,
-                "key": "EfkZxx"
+                "sample": "\"250211UJM7EVM7\"",
+                "type": "string"
               },
               {
                 "description": "<p>Shopee's unique identifier for the package under an order</p>",
+                "key": "WziNfDZ",
                 "name": "package_number",
-                "sample": "\"OFG192947720204989\"",
-                "type": "string",
                 "required": null,
-                "key": "WziNfDZ"
+                "sample": "\"OFG192947720204989\"",
+                "type": "string"
               },
               {
                 "description": "<p>The identity of logistic channel. </p><p></p>",
+                "key": "RaEHEmD",
                 "name": "logistics_channel_id",
-                "sample": "50021",
-                "type": "int32",
                 "required": null,
-                "key": "RaEHEmD"
+                "sample": "50021",
+                "type": "int32"
               },
               {
                 "description": "Just use this field to pass the next step of Mass ArrangeShipment<br />",
+                "key": "TmwsEax",
                 "name": "product_location_id",
-                "sample": "\"VN0005EIZ\"",
-                "type": "string",
                 "required": null,
-                "key": "TmwsEax"
+                "sample": "\"VN0005EIZ\"",
+                "type": "string"
               },
               {
                 "description": "<p>[Only for TW 30029 channel] This field indicate the sorting group value of the package. This field is only available for logistics_channel_id = 30029 and after the package has been arranged for shipment.</p>",
+                "key": "KzdCZFH",
                 "name": "sorting_group",
-                "sample": "\"North\"",
-                "type": "string",
                 "required": null,
-                "key": "KzdCZFH"
+                "sample": "\"North\"",
+                "type": "string"
               },
               {
                 "description": "<p>Only effective when the package's logistics_status/fulfillment_status is LOGISTICS_READY.&nbsp;</p><p><br /></p><p>This parameter further distinguishes between two scenarios:</p><p>- true: Package shipment has been arranged (Seller has processed shipment, system is generating tracking number, not yet updated to LOGISTICS_REQUEST_CREATED, no duplicate action needed)</p><p>- false: Package awaiting shipment arrangement (Seller hasn't processed shipment yet, shipping arrangement required)</p>",
+                "key": "PnapTTT",
                 "name": "is_shipment_arranged",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "PnapTTT"
+                "sample": "false",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "",
+            "key": "KFmBSdD",
+            "name": "packages_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "",
-            "name": "pagination",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "RXDkxjh",
             "children": [
               {
                 "description": "<p>Total orders can be returned with your query<br /></p>",
+                "key": "rBbkaF",
                 "name": "total_count",
-                "sample": "320",
-                "type": "int64",
                 "required": null,
-                "key": "rBbkaF"
+                "sample": "320",
+                "type": "int64"
               },
               {
                 "description": "<p>if packages is not empty or length of packages &lt;= page_size. You should pass the next_cursor in the next request as page_sentinel. <br /></p>",
+                "key": "aprCKtF",
                 "name": "next_cursor",
-                "sample": "\"1730437200,184066343203459\"",
-                "type": "string",
                 "required": null,
-                "key": "aprCKtF"
+                "sample": "\"1730437200,184066343203459\"",
+                "type": "string"
               },
               {
                 "description": "<p>To indicate, it's a the last page or not<br /></p>",
+                "key": "eDEMZJz",
                 "name": "more",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "eDEMZJz"
+                "sample": "true",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "",
+            "key": "RXDkxjh",
+            "name": "pagination",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>As same as request param</p>",
-            "name": "sort",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "NkTpkiT",
             "children": [
               {
                 "description": "<p>As same as request param</p><p></p>",
+                "key": "kpSrraQ",
                 "name": "sort_type",
-                "sample": "1",
-                "type": "int32",
                 "required": null,
-                "key": "kpSrraQ"
+                "sample": "1",
+                "type": "int32"
               },
               {
                 "description": "<p>As same as request param</p><p></p>",
+                "key": "QxrjHDZ",
                 "name": "is_asc",
-                "sample": "false",
-                "type": "boolean",
                 "required": null,
-                "key": "QxrjHDZ"
+                "sample": "false",
+                "type": "boolean"
+              },
+              {
+                "name": "ascending",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "<p>As same as request param</p>",
+            "key": "NkTpkiT",
+            "name": "sort",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "",
+        "key": "KxWeCHc",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "pyWYnZ",
         "name": "request_id",
-        "sample": "69ee3f61ec6f4e3f85836391e5b78dbc ",
-        "type": "string",
         "required": null,
-        "key": "pyWYnZ"
+        "sample": "69ee3f61ec6f4e3f85836391e5b78dbc ",
+        "type": "string"
       },
       {
         "description": "<p>Any warning in plaintext that seller should be aware of.</p>",
+        "key": "HPQGwHM",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "HPQGwHM"
+        "sample": "",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1740394412,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 3,
@@ -665,6 +669,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/search_package_list",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2026-11-05",
       "content": "Add \"warning\" as Response Parameter"
     },
@@ -679,10 +687,6 @@
     {
       "date": "2025-07-07",
       "content": "Add new request and response field \"sorting_group\""
-    },
-    {
-      "date": "2025-02-24",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/order/search_package_list",

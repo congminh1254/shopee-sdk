@@ -42,6 +42,11 @@
       "solution": null
     },
     {
+      "name": "logistics.ship_order_not_ready_to_ship",
+      "description": "The order is not ready to ship.",
+      "solution": null
+    },
+    {
       "name": "logistics.invalid_address_version",
       "description": "Some addresses are no longer supported per new regulation, please update to avoid wrong fulfilment",
       "solution": null
@@ -400,8 +405,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/ship_booking",
   "update_log_list": [
     {
-      "date": "2024-07-02",
-      "content": "New API"
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/logistics/ship_booking",

@@ -37,6 +37,11 @@
   "define": "Use this api to get transit warehouse list which is used for first mile tracking number generation for courier delivery method.",
   "error_list": [
     {
+      "name": "firstmile.shipment_pre_declare_permission",
+      "description": "The shop has no permission for first mile pre declare.",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -358,7 +363,7 @@
     ]
   },
   "perm_mtime": 1758275516,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80455,
@@ -453,6 +458,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/first_mile/get_transit_warehouse_list",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-03-23",
       "content": "Add shipment_method request parameter"

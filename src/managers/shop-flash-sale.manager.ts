@@ -206,7 +206,10 @@ export class ShopFlashSaleManager extends BaseManager {
         auth: true,
         params: params,
         request: options,
-        timestampPaths: ["flash_sale_list.start_time", "flash_sale_list.end_time"],
+        timestampPaths: [
+          "response.flash_sale_list.start_time",
+          "response.flash_sale_list.end_time",
+        ],
       }
     );
   }

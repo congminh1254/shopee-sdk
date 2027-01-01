@@ -231,6 +231,7 @@ export interface GetShopCategoryListShopCategory {
    * ShopCategory's sort weight.
    */
   sort_weight?: number;
+  created_by?: string;
 }
 /**
  * GetShopCategoryListResponseData sub-interface for GetShopCategoryListResponse

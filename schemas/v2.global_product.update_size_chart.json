@@ -293,57 +293,61 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "Id of global item.",
+        "key": "GcDRHYK",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "3000141126",
-        "type": "int",
-        "description": "Id of global item.",
-        "key": "GcDRHYK"
+        "type": "int"
       },
       {
-        "name": "size_chart",
+        "description": "Image id of size chart.",
+        "key": "HKppzSZ",
         "limits": "",
+        "name": "size_chart",
         "required": "True",
         "sample": "c54265d475b85e00ffb2404585e32b6f",
-        "type": "string",
-        "description": "Image id of size chart.",
-        "key": "HKppzSZ"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "dfnCBxx"
+        "key": "dfnCBxx",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "jbyAcNe"
-      },
-      {
+        "key": "jbyAcNe",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Warning message.",
-        "key": "rXWnfnD"
+        "type": "string"
       },
       {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
+        "description": "Warning message.",
+        "key": "rXWnfnD",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier for an API request for error tracking.",
-        "key": "JEXMKNG"
+        "key": "JEXMKNG",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 18,
@@ -371,6 +375,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/update_size_chart",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2021-05-17",
       "content": "Add CNSC introduction in API description"

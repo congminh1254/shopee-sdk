@@ -80,6 +80,8 @@ describe("ShopManager (Generated Tests)", () => {
           address: "test_string",
           zipcode: "test_string",
           neighborhood: "test_string",
+          name: "test_string",
+          phone: "test_string",
         },
         onboarding_status: 123,
         submission_time: 123,
@@ -151,6 +153,14 @@ describe("ShopManager (Generated Tests)", () => {
         holiday_mode_end_time: 1773305999,
         holiday_mode_description: '"Spring Festival"',
         debug_msg: '""',
+        partial_quota: {
+          annual_limit: 123,
+          available_days: 123,
+          reserved_days: 123,
+          used_days: 123,
+          year: 123,
+        },
+        partial_vacation_available: true,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -249,12 +259,15 @@ describe("ShopManager (Generated Tests)", () => {
       };
       const exampleResponse = {
         cursor: 123,
-        data: {
-          create_time: 123,
-          content: "test_string",
-          title: "test_string",
-          url: "test_string",
-        },
+        data: [
+          {
+            create_time: 123,
+            content: "test_string",
+            title: "test_string",
+            url: "test_string",
+            notification_id: 123,
+          },
+        ],
       };
 
       mockFetch.mockResolvedValueOnce({

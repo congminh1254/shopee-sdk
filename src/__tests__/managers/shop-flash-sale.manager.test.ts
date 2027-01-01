@@ -177,33 +177,33 @@ describe("ShopFlashSaleManager", () => {
         message: "",
         response: {
           total_count: 107,
+          flash_sale_list: [
+            {
+              click_count: 0,
+              enabled_item_count: 0,
+              end_time: 1725040799,
+              flash_sale_id: 802063533822541,
+              item_count: 0,
+              remindme_count: 0,
+              start_time: 1725033600,
+              status: ShopFlashSaleStatus.SYSTEM_REJECTED,
+              timeslot_id: 237859372232704,
+              type: ShopFlashSaleType.UPCOMING,
+            },
+            {
+              click_count: 0,
+              enabled_item_count: 0,
+              end_time: 1725040799,
+              flash_sale_id: 802063460422221,
+              item_count: 0,
+              remindme_count: 0,
+              start_time: 1725033600,
+              status: ShopFlashSaleStatus.ENABLED,
+              timeslot_id: 237859372232704,
+              type: ShopFlashSaleType.UPCOMING,
+            },
+          ],
         },
-        flash_sale_list: [
-          {
-            click_count: 0,
-            enabled_item_count: 0,
-            end_time: 1725040799,
-            flash_sale_id: 802063533822541,
-            item_count: 0,
-            remindme_count: 0,
-            start_time: 1725033600,
-            status: ShopFlashSaleStatus.SYSTEM_REJECTED,
-            timeslot_id: 237859372232704,
-            type: ShopFlashSaleType.UPCOMING,
-          },
-          {
-            click_count: 0,
-            enabled_item_count: 0,
-            end_time: 1725040799,
-            flash_sale_id: 802063460422221,
-            item_count: 0,
-            remindme_count: 0,
-            start_time: 1725033600,
-            status: ShopFlashSaleStatus.ENABLED,
-            timeslot_id: 237859372232704,
-            type: ShopFlashSaleType.UPCOMING,
-          },
-        ],
       };
 
       mockShopeeFetch.mockResolvedValue(mockResponse);
@@ -225,13 +225,16 @@ describe("ShopFlashSaleManager", () => {
             offset: 0,
             limit: 10,
           },
-          timestampPaths: ["flash_sale_list.start_time", "flash_sale_list.end_time"],
+          timestampPaths: [
+            "response.flash_sale_list.start_time",
+            "response.flash_sale_list.end_time",
+          ],
         }
       );
 
       expect(result).toEqual(mockResponse);
       expect(result.response.total_count).toBe(107);
-      expect(result.flash_sale_list).toHaveLength(2);
+      expect(result.response.flash_sale_list).toHaveLength(2);
     });
   });
 

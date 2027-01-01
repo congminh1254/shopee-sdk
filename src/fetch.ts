@@ -214,6 +214,14 @@ function serializeDates(value: unknown): unknown {
   return value;
 }
 
+/**
+ * Most Shopee timestamps are in seconds, but Video APIs return milliseconds. Values from 1e11 up
+ * are milliseconds: as seconds they would be past the year 5000.
+ */
+function toDate(timestamp: number): Date {
+  return new Date(timestamp >= 1e11 ? timestamp : timestamp * 1000);
+}
+
 function convertPathToDate(obj: any, pathParts: string[], index: number = 0): void {
   if (!obj || typeof obj !== "object") {
     return;
@@ -236,9 +244,9 @@ function convertPathToDate(obj: any, pathParts: string[], index: number = 0): vo
   if (isLast) {
     const val = obj[part];
     if (typeof val === "number" && val > 0) {
-      obj[part] = new Date(val * 1000);
+      obj[part] = toDate(val);
     } else if (Array.isArray(val)) {
-      obj[part] = val.map((v) => (typeof v === "number" && v > 0 ? new Date(v * 1000) : v));
+      obj[part] = val.map((v) => (typeof v === "number" && v > 0 ? toDate(v) : v));
     }
   } else {
     const nextObj = obj[part];

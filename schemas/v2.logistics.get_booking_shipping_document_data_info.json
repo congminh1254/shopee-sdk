@@ -291,399 +291,399 @@
     "request_params": [
       {
         "description": "<p>Shopee's unique identifier for a booking.<br /></p>",
+        "key": "nQWbryQ",
         "name": "booking_sn",
-        "sample": "201201E81SYYKE",
-        "type": "string",
         "required": "True",
-        "key": "nQWbryQ"
+        "sample": "201201E81SYYKE",
+        "type": "string"
       },
       {
-        "description": "<p>recipient address to query as image<br /></p>",
-        "name": "recipient_address_info",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "yQbyjSw",
         "children": [
           {
             "description": "<p>fields to query in the recipient address, should be&nbsp;name,&nbsp;phone,&nbsp;full_address,&nbsp;town,&nbsp;district,&nbsp;city,&nbsp;state,&nbsp;region,&nbsp;zipcode.<br /></p>",
+            "key": "EfjXHZz",
             "name": "key",
-            "sample": "name",
-            "type": "string",
             "required": "True",
-            "key": "EfjXHZz"
+            "sample": "name",
+            "type": "string"
           },
           {
-            "description": "<p>image style<br /></p>",
-            "name": "style",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "FYjKDBJ",
             "children": [
               {
                 "description": "<p>supports bold and italic<br /></p>",
+                "key": "zhJJRFe",
                 "name": "text_style",
+                "required": "False",
                 "sample": [
                   "bold",
                   "italic"
                 ],
-                "type": "string[]",
-                "required": "False",
-                "key": "zhJJRFe"
+                "type": "string[]"
               },
               {
                 "description": "<p>supports 1 - 108<br /></p>",
+                "key": "eJsenew",
                 "name": "font_size",
-                "sample": "12",
-                "type": "int64",
                 "required": "False",
-                "key": "eJsenew"
+                "sample": "12",
+                "type": "int64"
               },
               {
                 "description": "<p>color string like \"#AbCd12\"<br /></p>",
+                "key": "jYJycyf",
                 "name": "text_color",
-                "sample": "#39c5bb",
-                "type": "string",
                 "required": "False",
-                "key": "jYJycyf"
+                "sample": "#39c5bb",
+                "type": "string"
               },
               {
                 "description": "<p>supports 0.1-30, in centimeters<br /></p>",
+                "key": "wbpCYJr",
                 "name": "image_width",
-                "sample": "3.0",
-                "type": "float",
                 "required": "False",
-                "key": "wbpCYJr"
+                "sample": "3.0",
+                "type": "float"
               },
               {
                 "description": "<p>text horizontal align, supports left, center and right.<br /></p>",
+                "key": "yZwcrmK",
                 "name": "h_align",
-                "sample": "center",
-                "type": "string",
                 "required": "False",
-                "key": "yZwcrmK"
+                "sample": "center",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>image style<br /></p>",
+            "key": "FYjKDBJ",
+            "name": "style",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>recipient address to query as image<br /></p>",
+        "key": "yQbyjSw",
+        "name": "recipient_address_info",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "QPRAzb",
         "name": "request_id",
-        "sample": "862fc4d77de74edf9bf045c7650f1988",
-        "type": "string",
         "required": null,
-        "key": "QPRAzb"
+        "sample": "862fc4d77de74edf9bf045c7650f1988",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
+        "key": "PYXYJJJ",
         "name": "error",
-        "sample": "error_auth",
-        "type": "string",
         "required": null,
-        "key": "PYXYJJJ"
+        "sample": "error_auth",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "YtxYyfy",
         "name": "message",
-        "sample": "Invalid access_token.",
-        "type": "string",
         "required": null,
-        "key": "YtxYyfy"
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "<p>Detail informations you are querying.<br /></p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "WsfKbQx",
         "children": [
           {
-            "description": "",
-            "name": "recipient_address_info",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "CrQHQmZ",
             "children": [
               {
                 "description": "<p>queried field in recipient address<br /></p>",
+                "key": "QHZbWEn",
                 "name": "key",
-                "sample": "name",
-                "type": "string",
                 "required": null,
-                "key": "QHZbWEn"
+                "sample": "name",
+                "type": "string"
               },
               {
                 "description": "<p>base64 encoded png data string<br /></p>",
+                "key": "CBfmmZn",
                 "name": "image",
-                "sample": "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
-                "type": "string",
                 "required": null,
-                "key": "CBfmmZn"
+                "sample": "data:image/png;base64,/9j/4AAQSkZJRgABAgEASABIAAD/……",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "",
+            "key": "CrQHQmZ",
+            "name": "recipient_address_info",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "",
-            "name": "shipping_document_info",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "FRQGFsR",
             "children": [
               {
                 "description": "<p>Use this field to indicate booking weight when calculate the shipping fee. The unit of weigh is gram.<br /></p>",
+                "key": "rcmrzBs",
                 "name": "booking_weight",
-                "sample": "500",
-                "type": "int64",
                 "required": null,
-                "key": "rcmrzBs"
+                "sample": "500",
+                "type": "int64"
               },
               {
                 "description": "<p>The identity of logistic channel.<br /></p>",
+                "key": "sesEyPy",
                 "name": "logistics_channel_id",
-                "sample": "28016",
-                "type": "int64",
                 "required": null,
-                "key": "sesEyPy"
+                "sample": "28016",
+                "type": "int64"
               },
               {
                 "description": "<p>The logistics service provider for the booking.<br /></p>",
+                "key": "FZWmaaW",
                 "name": "shipping_carrier",
-                "sample": "Standard Delivery",
-                "type": "string",
                 "required": null,
-                "key": "FZWmaaW"
+                "sample": "Standard Delivery",
+                "type": "string"
               },
               {
-                "description": "<p>The sort_code of recipient.<br /></p>",
-                "name": "recipient_sort_code",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "jSYJSFE",
                 "children": [
                   {
                     "description": "<p>The first-level sort_code of recipient.<br /></p>",
+                    "key": "xQZKzRG",
                     "name": "first_recipient_sort_code",
-                    "sample": "B-151-ATP-ATP-010",
-                    "type": "string",
                     "required": null,
-                    "key": "xQZKzRG"
+                    "sample": "B-151-ATP-ATP-010",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The second-level sort_code of recipient.<br /></p>",
+                    "key": "nKFCPSJ",
                     "name": "second_recipient_sort_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "nKFCPSJ"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The third-level sort_code of recipient.<br /></p>",
+                    "key": "DFPBhzN",
                     "name": "third_recipient_sort_code",
-                    "sample": "SAN ROQUE 009",
-                    "type": "string",
                     "required": null,
-                    "key": "DFPBhzN"
+                    "sample": "SAN ROQUE 009",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The sort_code of recipient.<br /></p>",
+                "key": "jSYJSFE",
+                "name": "recipient_sort_code",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The sort_code of sender.<br /></p>",
-                "name": "sender_sort_code",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "DfdDWEE",
                 "children": [
                   {
                     "description": "<p>The first-level sort_code of sender.<br /></p>",
+                    "key": "XYjASSE",
                     "name": "first_sender_sort_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "XYjASSE"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The second-level sort_code of sender.<br /></p>",
+                    "key": "RfZGFEC",
                     "name": "second_sender_sort_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "RfZGFEC"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The third-level sort_code of sender.<br /></p>",
+                    "key": "iTKXTFW",
                     "name": "third_sender_sort_code",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "iTKXTFW"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The sort_code of sender.<br /></p>",
+                "key": "DfdDWEE",
+                "name": "sender_sort_code",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
-                "description": "<p>The sort code for 3PL doing RTS.<br /></p>",
-                "name": "return_sort_code",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "YfJMjZQ",
                 "children": [
                   {
                     "description": "<p>The first-level sort code for 3PL doing RTS.<br /></p>",
+                    "key": "hiaxYJp",
                     "name": "return_first_sort_code",
-                    "sample": "RTS-FM-MAN",
-                    "type": "string",
                     "required": null,
-                    "key": "hiaxYJp"
+                    "sample": "RTS-FM-MAN",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The sort code for 3PL doing RTS.<br /></p>",
+                "key": "YfJMjZQ",
+                "name": "return_sort_code",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>The tracking number assigned by the shipping carrier for item shipment.<br /></p>",
+                "key": "HzmFdke",
                 "name": "tracking_number",
-                "sample": "MY200448706479IT",
-                "type": "string",
                 "required": null,
-                "key": "HzmFdke"
+                "sample": "MY200448706479IT",
+                "type": "string"
               },
               {
                 "description": "<p>The name of pickup hub.<br /></p>",
+                "key": "EpjsFCb",
                 "name": "pickup_hub",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "EpjsFCb"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The name of delivery hub.<br /></p>",
+                "key": "icmQEcf",
                 "name": "delivery_hub",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "icmQEcf"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Zone name.<br /></p>",
+                "key": "KEFmbSc",
                 "name": "deliver_area",
-                "sample": "SAN ROQUE 009",
-                "type": "string",
                 "required": null,
-                "key": "KEFmbSc"
+                "sample": "SAN ROQUE 009",
+                "type": "string"
               },
               {
                 "description": "<p>The name of ec booing.<br /></p>",
+                "key": "jtsQkzj",
                 "name": "ec_booking_no",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "jtsQkzj"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The date of create shipment booking.<br /></p>",
+                "key": "tijazJe",
                 "name": "create_date_ymd_sl",
-                "sample": "2022/12/05",
-                "type": "string",
                 "required": null,
-                "key": "tijazJe"
+                "sample": "2022/12/05",
+                "type": "string"
               },
               {
                 "description": "<p>The name of manufacturer.<br /></p>",
+                "key": "QDEtDkK",
                 "name": "manufacturers_name",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "QDEtDkK"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>The website of manufacturer.<br /></p>",
+                "key": "EpkyGXJ",
                 "name": "manufacturers_website",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "EpkyGXJ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Use this field to indicate order contains dangerous goods or not.</p><p>0: Non-dangerous good</p><p>1: Dangerous good</p><p>2: Prohibited</p>",
+                "key": "hytkQkF",
                 "name": "is_lm_dg_bool",
-                "sample": "0",
-                "type": "int64",
                 "required": null,
-                "key": "hytkQkF"
+                "sample": "0",
+                "type": "int64"
               },
               {
                 "description": "<p>The sub-district of recipient's address.<br /></p>",
+                "key": "rkQpmBB",
                 "name": "spx_sub_district",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "rkQpmBB"
+                "sample": "",
+                "type": "string"
               },
               {
-                "description": "<p>The spx receive station.<br /></p>",
-                "name": "spx_receive_station",
-                "sample": "",
-                "type": "object",
-                "required": null,
-                "key": "cHKJKdH",
                 "children": [
                   {
                     "description": "<p>The first pickup station.<br /></p>",
+                    "key": "XbkthJF",
                     "name": "spx_first_receive_station",
-                    "sample": "",
-                    "type": "string",
                     "required": null,
-                    "key": "XbkthJF"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The spx receive station.<br /></p>",
+                "key": "cHKJKdH",
+                "name": "spx_receive_station",
+                "required": null,
+                "sample": "",
+                "type": "object"
               },
               {
                 "description": "<p>The zone of this booking.<br /></p>",
+                "key": "hdckTKh",
                 "name": "zone",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "hdckTKh"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Delivery Sub Zone.<br /></p>",
+                "key": "KhhFZSz",
                 "name": "zone_code",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "KhhFZSz"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Distribution Center Code.<br /></p>",
+                "key": "zHjjDWj",
                 "name": "destination_base_code",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "zHjjDWj"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Currently only applicable for&nbsp;Brazil, Indonesia, Vietnam, Philippines.</p><p>For orders with Dangerous Goods, this value indicates the severity of the danger and requires special handling by the logistics provider.&nbsp;</p><p><br /></p><p>0 = Not classified / no DG sub-type</p><p>1 = DG_A</p><p>2 = DG_B</p><p>3 = DG_C</p><p>4 = DG_D</p>",
+                "key": "ipNcEnM",
                 "name": "dg_specific_type",
-                "sample": "0",
-                "type": "int32",
                 "required": null,
-                "key": "ipNcEnM"
+                "sample": "0",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "",
+            "key": "FRQGFsR",
+            "name": "shipping_document_info",
+            "required": null,
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.<br /></p>",
+        "key": "WsfKbQx",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1736507290,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 34,
@@ -781,6 +781,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/get_booking_shipping_document_data_info",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-07-15",
       "content": "add response field \"dg_specific_type\" "

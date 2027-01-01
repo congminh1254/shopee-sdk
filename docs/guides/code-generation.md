@@ -26,6 +26,11 @@ names. Identical enums share a module-local declaration. Conflicting enum defini
 receive endpoint/request-or-response/field-path names, rather than silently keeping
 the last definition. Unknown remaining declaration collisions stop generation.
 
+When Shopee publishes a field type that its own sample payloads, field samples or
+descriptions contradict, correct it in `src/generator/spec-overrides.ts` with the
+evidence as the `reason`, and cover it in `spec-overrides.test.ts`. Never edit files in
+`schemas/`. When a type simply changed, accept it and update the handwritten tests.
+
 Methods require a request object when the schema contains a required top-level
 field; empty requests and requests with only optional fields remain optional.
 Timestamp conversion paths come only from response fields. Generated tests assert

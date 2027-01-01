@@ -326,87 +326,95 @@
   "module_id": 97,
   "module_name": "Payment",
   "params": {
-    "response_params": [
-      {
-        "sample": "",
-        "type": "string",
-        "name": "error",
-        "description": "Error Code"
-      },
-      {
-        "sample": "",
-        "type": "string",
-        "name": "message",
-        "description": "Error message"
-      },
-      {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
-        "description": "Request id"
-      },
-      {
-        "sample": "",
-        "type": "object",
-        "description": "The business content of the response",
-        "name": "response",
-        "children": [
-          {
-            "sample": "",
-            "type": "object[]",
-            "description": "",
-            "name": "item_installment_list",
-            "children": [
-              {
-                "sample": "",
-                "type": "int",
-                "name": "item_id",
-                "description": "Item unique id"
-              },
-              {
-                "sample": "",
-                "type": "int[]",
-                "name": "tenure_list",
-                "description": "The tenures of item support installment. [] represents with no installment"
-              }
-            ]
-          },
-          {
-            "sample": "",
-            "type": "object[]",
-            "description": "Only applicable for local AR sellers.",
-            "name": "item_plan_ahora_list",
-            "children": [
-              {
-                "sample": "",
-                "type": "int",
-                "name": "item_id",
-                "description": "Only applicable for local AR sellers."
-              },
-              {
-                "sample": "",
-                "type": "boolean",
-                "name": "participate_plan_ahora",
-                "description": "Only applicable for local AR sellers."
-              }
-            ]
-          }
-        ]
-      }
-    ],
     "request_params": [
       {
-        "name": "item_id_list",
+        "description": "Item id array, Max :100",
         "limits": "",
+        "name": "item_id_list",
         "required": "True",
         "sample": "",
-        "type": "int[]",
-        "description": "Item id array, Max :100"
+        "type": "int[]"
+      }
+    ],
+    "response_params": [
+      {
+        "description": "Error Code",
+        "name": "error",
+        "sample": "",
+        "type": "string"
+      },
+      {
+        "description": "Error message",
+        "name": "message",
+        "sample": "",
+        "type": "string"
+      },
+      {
+        "description": "Request id",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "description": "Item unique id",
+                "name": "item_id",
+                "sample": "",
+                "type": "int"
+              },
+              {
+                "description": "The tenures of item support installment. [] represents with no installment",
+                "name": "tenure_list",
+                "sample": "",
+                "type": "int[]"
+              }
+            ],
+            "description": "",
+            "name": "item_installment_list",
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "children": [
+              {
+                "description": "Only applicable for local AR sellers.",
+                "name": "item_id",
+                "sample": "",
+                "type": "int"
+              },
+              {
+                "description": "Only applicable for local AR sellers.",
+                "name": "participate_plan_ahora",
+                "sample": "",
+                "type": "boolean"
+              }
+            ],
+            "description": "Only applicable for local AR sellers.",
+            "name": "item_plan_ahora_list",
+            "sample": "",
+            "type": "object[]"
+          }
+        ],
+        "description": "The business content of the response",
+        "name": "response",
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
+      },
+      {
+        "name": "warning",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 5,
@@ -435,6 +443,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/payment/get_item_installment_status",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-01-19",
       "content": "add item_plan_ahora_list parameters"

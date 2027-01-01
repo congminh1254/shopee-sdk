@@ -104,6 +104,7 @@ describe("MediaManager (Generated Tests)", () => {
           thumbnail_height: 1080,
           duration: 105,
           resolution: "960x540",
+          thumbnail_image_url: "test_string",
         },
       };
 

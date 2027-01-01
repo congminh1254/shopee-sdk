@@ -235,219 +235,227 @@
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "RCyPpse",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "RCyPpse"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "NKENnXr",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "NKENnXr"
+        "sample": "",
+        "type": "string"
       },
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "6745b892295d750abf83a29430510400",
         "description": "<p>The identifier for an API request for error tracking.</p>",
-        "key": "NKCDhMN"
+        "key": "NKCDhMN",
+        "name": "request_id",
+        "sample": "6745b892295d750abf83a29430510400",
+        "type": "string"
       },
       {
-        "description": "<p>Onboarding information of the Shop.</p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "CmNYdpp",
         "children": [
           {
             "description": "<p>Type of the shop’s tax ID. Applicable values:&nbsp;</p><p>\n</p><p>1: Personal seller (CPF)<br />\n2: Company seller (CNPJ)</p>",
+            "key": "WSwBQNm",
             "name": "tax_id_type",
-            "sample": "",
-            "type": "int32",
             "required": null,
-            "key": "WSwBQNm"
+            "sample": "",
+            "type": "int32"
           },
           {
             "description": "<p>The shop’s tax ID.<br />- When tax_id_type = 1 (Personal seller), it is CPF.</p><p>- When tax_id_type = 2 (Company seller), it is CNPJ.</p>",
+            "key": "MEWkXQ",
             "name": "tax_id",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "MEWkXQ"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>CPF number of the individual seller. Valid only when tax_id_type = 1.</p>",
+            "key": "JTEjeSC",
             "name": "cpf_id",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "JTEjeSC"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>CNPJ number of the company seller. Valid only when tax_id_type = 2.</p>",
+            "key": "ataHKCZ",
             "name": "cnpj_id",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "ataHKCZ"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Full name of the individual seller. Valid&nbsp;only when&nbsp;tax_id_type = 1.</p>",
+            "key": "JTMKfCN",
             "name": "name",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "JTMKfCN"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Legal name of the company seller. Valid&nbsp;only when&nbsp;tax_id_type = 2.</p>",
+            "key": "PaGEXhY",
             "name": "legal_entity_name",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "PaGEXhY"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Birthday of the individual seller (stored as Unix timestamp).&nbsp;Valid only when tax_id_type = 1.</p>",
+            "key": "FdWbJJC",
             "name": "birthday",
-            "sample": "",
-            "type": "int64",
             "required": null,
-            "key": "FdWbJJC"
+            "sample": "",
+            "type": "int64"
           },
           {
             "description": "<p>Birthday of the individual seller (formatted as&nbsp;YYYY-MM-DD). Valid only when tax_id_type = 1.</p>",
+            "key": "GxyrSHj",
             "name": "birthday_str",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "GxyrSHj"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>State registration number of the shop.</p>",
+            "key": "ZXAtyPR",
             "name": "state_registration",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "ZXAtyPR"
+            "sample": "",
+            "type": "string"
           },
           {
-            "description": "<p>Shop’s billing address details.</p>",
-            "name": "billing_address",
-            "sample": "",
-            "type": "object",
-            "required": null,
-            "key": "YcNZiYX",
             "children": [
               {
                 "description": "<p>State of the billing address.</p>",
+                "key": "idRFtRC",
                 "name": "state",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "idRFtRC"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>City of&nbsp;the billing address.</p>",
+                "key": "iiAyPmZ",
                 "name": "city",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "iiAyPmZ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Specific detail of&nbsp;the billing address.</p>",
+                "key": "TYxJYEM",
                 "name": "address",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "TYxJYEM"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>ZIP code&nbsp;of&nbsp;the billing address.</p>",
+                "key": "FmmnSCK",
                 "name": "zipcode",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "FmmnSCK"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Neighborhood&nbsp;of&nbsp;the billing address.</p>",
+                "key": "dWEzxaC",
                 "name": "neighborhood",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "dWEzxaC"
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "name": "phone",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Shop’s billing address details.</p>",
+            "key": "YcNZiYX",
+            "name": "billing_address",
+            "required": null,
+            "sample": "",
+            "type": "object"
           },
           {
             "description": "<p>Status of the shop’s current KYC onboarding process. Applicable values:</p><p>0: None<br />1: Regis Processing</p><p>2: Regis Validated</p><p>3: Regis Rejected</p><p>4: KYC Pending<br />5: KYC Processing<br />6: KYC Processing Manually<br />7: KYC Validated<br />8: KYC Rejected</p>",
+            "key": "CNWXSTB",
             "name": "onboarding_status",
-            "sample": "",
-            "type": "int32",
             "required": null,
-            "key": "CNWXSTB"
+            "sample": "",
+            "type": "int32"
           },
           {
             "description": "<p>Timestamp when the onboarding information was submitted.</p>",
+            "key": "GsBhFFp",
             "name": "submission_time",
-            "sample": "",
-            "type": "int32",
             "required": null,
-            "key": "GsBhFFp"
+            "sample": "",
+            "type": "int32"
           },
           {
             "description": "<p>Nationality of the individual seller. Valid only when tax_id_type=1.</p>",
+            "key": "aFCCBci",
             "name": "nationality",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "aFCCBci"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Main CNAE code.</p>",
+            "key": "ySjpMQW",
             "name": "cnae_main",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "ySjpMQW"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Secondary CNAE code.</p>",
+            "key": "SamzYjK",
             "name": "cnae_secondary",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "SamzYjK"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>MEI verification result. Applicable values:</p><p>0: No<br />1: Yes</p>",
+            "key": "aCXEzdR",
             "name": "mei_check",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "aCXEzdR"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Indicate if the shop has passed KYC verification.</p>",
+            "key": "hRbBMRW",
             "name": "onboarding_passed",
-            "sample": "",
-            "type": "boolean",
             "required": null,
-            "key": "hRbBMRW"
+            "sample": "",
+            "type": "boolean"
           }
-        ]
+        ],
+        "description": "<p>Onboarding information of the Shop.</p>",
+        "key": "CmNYdpp",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1764818144,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80569,
@@ -520,6 +528,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/shop/get_br_shop_onboarding_info",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-12-04",
       "content": "New API"

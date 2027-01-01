@@ -17,6 +17,8 @@ import {
   BatchUpdateOutletStockResponse,
   BoostItemRequest,
   BoostItemResponse,
+  CalculateQualityAndPreviewRequest,
+  CalculateQualityAndPreviewResponse,
   CategoryRecommendRequest,
   CategoryRecommendResponse,
   DeleteItemRequest,
@@ -45,6 +47,8 @@ import {
   GetDirectItemListResponse,
   GetDirectShopRecommendedPriceRequest,
   GetDirectShopRecommendedPriceResponse,
+  GetImageCategoryRequest,
+  GetImageCategoryResponse,
   GetItemBaseInfoRequest,
   GetItemBaseInfoResponse,
   GetItemContentDiagnosisResultRequest,
@@ -59,6 +63,8 @@ import {
   GetItemListByContentDiagnosisResponse,
   GetItemPromotionRequest,
   GetItemPromotionResponse,
+  GetItemQualityRequest,
+  GetItemQualityResponse,
   GetItemTenureInfoRequest,
   GetItemTenureInfoResponse,
   GetItemViolationInfoRequest,
@@ -77,6 +83,8 @@ import {
   GetModelListResponse,
   GetProductCertificationRuleRequest,
   GetProductCertificationRuleResponse,
+  GetProductLockInfoRequest,
+  GetProductLockInfoResponse,
   GetRecommendAttributeRequest,
   GetRecommendAttributeResponse,
   GetSizeChartDetailRequest,
@@ -292,6 +300,28 @@ export class ProductManager extends BaseManager {
       body: params,
       request: options,
     });
+  }
+  /**
+   * Calculate the listing quality with the given item field values in real time, without saving the result. Use it to preview quality before creating an item or before updating fields.
+   *
+   * @param {CalculateQualityAndPreviewRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<CalculateQualityAndPreviewResponse>} Promise resolving to the response
+   */
+  public async calculateQualityAndPreview(
+    params: CalculateQualityAndPreviewRequest,
+    options?: RequestOptions
+  ): Promise<CalculateQualityAndPreviewResponse> {
+    return ShopeeFetch.fetch<CalculateQualityAndPreviewResponse>(
+      this.config,
+      "/product/calculate_quality_and_preview",
+      {
+        method: "POST",
+        auth: true,
+        body: params,
+        request: options,
+      }
+    );
   }
   /**
    * Recommend category by item name.
@@ -574,6 +604,24 @@ export class ProductManager extends BaseManager {
     );
   }
   /**
+   * Get image category recognize by AI model
+   *
+   * @param {GetImageCategoryRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<GetImageCategoryResponse>} Promise resolving to the response
+   */
+  public async getImageCategory(
+    params: GetImageCategoryRequest,
+    options?: RequestOptions
+  ): Promise<GetImageCategoryResponse> {
+    return ShopeeFetch.fetch<GetImageCategoryResponse>(this.config, "/product/get_image_category", {
+      method: "GET",
+      auth: true,
+      params: params,
+      request: options,
+    });
+  }
+  /**
    * Use this api to get basic info of item by item_id list.
    *
    * @param {GetItemBaseInfoRequest} params Request parameters
@@ -719,6 +767,24 @@ export class ProductManager extends BaseManager {
         "response.success_list.promotion.start_time",
         "response.success_list.promotion.end_time",
       ],
+    });
+  }
+  /**
+   * Get the listing quality result of an existing item, including quality level, each quality metric and issue details. If the saved result is outdated, it will be recalculated and saved before returning, which takes longer.
+   *
+   * @param {GetItemQualityRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<GetItemQualityResponse>} Promise resolving to the response
+   */
+  public async getItemQuality(
+    params: GetItemQualityRequest,
+    options?: RequestOptions
+  ): Promise<GetItemQualityResponse> {
+    return ShopeeFetch.fetch<GetItemQualityResponse>(this.config, "/product/get_item_quality", {
+      method: "GET",
+      auth: true,
+      params: params,
+      request: options,
     });
   }
   /**
@@ -905,6 +971,28 @@ export class ProductManager extends BaseManager {
         method: "POST",
         auth: true,
         body: params,
+        request: options,
+      }
+    );
+  }
+  /**
+   * Get the edit lock status of an item, including item level fields, model level fields and logistic channel level locks. Use it to check whether a field can be edited before updating the item.
+   *
+   * @param {GetProductLockInfoRequest} params Request parameters
+   * @param {RequestOptions} options Per-call options such as signal, timeout_ms and retry
+   * @returns {Promise<GetProductLockInfoResponse>} Promise resolving to the response
+   */
+  public async getProductLockInfo(
+    params: GetProductLockInfoRequest,
+    options?: RequestOptions
+  ): Promise<GetProductLockInfoResponse> {
+    return ShopeeFetch.fetch<GetProductLockInfoResponse>(
+      this.config,
+      "/product/get_product_lock_info",
+      {
+        method: "GET",
+        auth: true,
+        params: params,
         request: options,
       }
     );
@@ -1184,7 +1272,7 @@ export class ProductManager extends BaseManager {
    * @returns {Promise<SearchAttributeValueListResponse>} Promise resolving to the response
    */
   public async searchAttributeValueList(
-    params: SearchAttributeValueListRequest,
+    params?: SearchAttributeValueListRequest,
     options?: RequestOptions
   ): Promise<SearchAttributeValueListResponse> {
     return ShopeeFetch.fetch<SearchAttributeValueListResponse>(
@@ -1206,7 +1294,7 @@ export class ProductManager extends BaseManager {
    * @returns {Promise<SearchItemResponse>} Promise resolving to the response
    */
   public async searchItem(
-    params: SearchItemRequest,
+    params?: SearchItemRequest,
     options?: RequestOptions
   ): Promise<SearchItemResponse> {
     return ShopeeFetch.fetch<SearchItemResponse>(this.config, "/product/search_item", {
@@ -1380,7 +1468,7 @@ export class ProductManager extends BaseManager {
    * @returns {Promise<UpdatePriceResponse>} Promise resolving to the response
    */
   public async updatePrice(
-    params: UpdatePriceRequest,
+    params?: UpdatePriceRequest,
     options?: RequestOptions
   ): Promise<UpdatePriceResponse> {
     return ShopeeFetch.fetch<UpdatePriceResponse>(this.config, "/product/update_price", {

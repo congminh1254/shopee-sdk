@@ -348,112 +348,116 @@
   "params": {
     "request_params": [
       {
-        "name": "add_on_deal_id",
+        "description": "Shopee's unique identifier for add on deal activity.",
+        "key": "shdGCiH",
         "limits": "",
+        "name": "add_on_deal_id",
         "required": "True",
         "sample": "12069",
-        "type": "int",
-        "description": "Shopee's unique identifier for add on deal activity.",
-        "key": "shdGCiH"
+        "type": "int"
       },
       {
-        "name": "main_item_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "item_id",
+            "description": "Shopee's unique identifier for an item.",
+            "key": "mGcWYjs",
             "limits": "",
+            "name": "item_id",
             "required": "True",
             "sample": "100862623",
-            "type": "int",
-            "description": "Shopee's unique identifier for an item.",
-            "key": "mGcWYjs"
+            "type": "int"
           },
           {
-            "name": "status",
+            "description": "The status of add on deal item：enable = 1；disable =2",
+            "key": "BykfCz",
             "limits": [
               1,
               2
             ],
+            "name": "status",
             "required": "True",
             "sample": "2",
-            "type": "int",
-            "description": "The status of add on deal item：enable = 1；disable =2",
-            "key": "BykfCz"
+            "type": "int"
           }
         ],
         "description": "The main items added in this add on deal promotion.",
-        "key": "rZPsrya"
+        "key": "rZPsrya",
+        "limits": "",
+        "name": "main_item_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Error code",
-        "key": "fTWmpr"
+        "key": "fTWmpr",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "The description of error code",
-        "key": "fwyHwFJ"
-      },
-      {
-        "sample": "f58b21d56343d4297c339f92b611886c",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking",
-        "key": "BKGXXxn"
-      },
-      {
+        "key": "fwyHwFJ",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking",
+        "key": "BKGXXxn",
+        "name": "request_id",
+        "sample": "f58b21d56343d4297c339f92b611886c",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "The main items added in this add on deal promotion.",
-            "name": "main_item_list",
             "children": [
               {
-                "sample": "100862623",
-                "type": "int",
-                "name": "item_id",
                 "description": "Shopee's unique identifier for an item.",
-                "key": "nEyiNSe"
+                "key": "nEyiNSe",
+                "name": "item_id",
+                "sample": "100862623",
+                "type": "int"
               },
               {
-                "sample": "2",
-                "type": "int",
-                "name": "status",
                 "description": "The status of add on deal item：enable = 1；disable =2",
-                "key": "fTyWBJz"
+                "key": "fTyWBJz",
+                "name": "status",
+                "sample": "2",
+                "type": "int"
               }
             ],
-            "key": "KjdXAGN"
+            "description": "The main items added in this add on deal promotion.",
+            "key": "KjdXAGN",
+            "name": "main_item_list",
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "name": "add_on_deal_id",
+            "type": "number"
           }
         ],
-        "key": "aABJZcW"
+        "description": "",
+        "key": "aABJZcW",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       },
       {
-        "sample": "12069",
-        "type": "int",
-        "name": "add_on_deal_id",
         "description": "Shopee's unique identifier for add on deal activity.",
-        "key": "NEGyJbi"
+        "key": "NEGyJbi",
+        "name": "add_on_deal_id",
+        "sample": "12069",
+        "type": "int"
       }
     ]
   },
   "perm_mtime": 1621250665,
-  "perm_operator": "jianwen.zhong@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80289,
@@ -499,6 +503,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/add_on_deal/update_add_on_deal_main_item",
   "update_log_list": [
+    {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-07-26",
       "content": "Add Error Example information"

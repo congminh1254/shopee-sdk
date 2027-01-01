@@ -199,6 +199,12 @@ describe("VoucherManager (Generated Tests)", () => {
             percentage: 10,
             cmt_voucher_status: 1,
             display_start_time: 1638342000,
+            display_channel_list: [123],
+            item_id_list: [123],
+            max_price: 123,
+            min_basket_price: 123,
+            target_voucher: 123,
+            usecase: 123,
           },
         ],
       };

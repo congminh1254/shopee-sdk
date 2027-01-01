@@ -87,8 +87,8 @@ response.response.collection_list[0].item_list.forEach((item) => {
       item_list: [{
         item_name: "tools Sep 28 2020 16:57:068",
         item_id: 3400134771,
-        current_price: 2000.00,
-        inflated_price_of_current_price: 3000.00,
+        current_price: "2000.00",
+        inflated_price_of_current_price: "3000.00",
         sales: 0
       }],
       top_picks_id: 62,
@@ -177,8 +177,8 @@ response.response.collection_list.forEach((collection) => {
       item_list: [{
         item_name: "tools Sep 28 2020 16:57:068",
         item_id: 3400134771,
-        current_price: 2000.00,
-        inflated_price_of_current_price: 2100.00,
+        current_price: "2000.00",
+        inflated_price_of_current_price: "2100.00",
         sales: 0
       }],
       top_picks_id: 62,
@@ -242,8 +242,8 @@ const response3 = await sdk.topPicks.updateTopPicks({
       item_list: [{
         item_name: "tools Sep 28 2020 16:57:068",
         item_id: 3400134771,
-        current_price: 2000.00,
-        inflated_price_of_current_price: 2000.00,
+        current_price: "2000.00",
+        inflated_price_of_current_price: "2000.00",
         sales: 0
       }],
       top_picks_id: 62,

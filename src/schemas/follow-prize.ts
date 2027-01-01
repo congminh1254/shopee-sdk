@@ -95,6 +95,7 @@ export interface DeleteFollowPrizeResponseData {
    * The unique identifier for the created follow prize.
    */
   campagin_id?: number;
+  campaign_id?: number;
 }
 /**
  * Response payload for delete_follow_prize
@@ -304,6 +305,7 @@ export interface UpdateFollowPrizeResponseData {
    * The unique identifier for the created follow prize.
    */
   campagin_id?: number;
+  campaign_id?: number;
 }
 /**
  * Response payload for update_follow_prize

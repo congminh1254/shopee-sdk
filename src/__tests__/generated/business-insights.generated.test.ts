@@ -26,8 +26,8 @@ describe("BusinessInsightsManager (Generated Tests)", () => {
   describe("getMarketingHotListing", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
-        start_time: 123,
-        end_time: 123,
+        start_time: "test_string",
+        end_time: "test_string",
         period: "real_time/yesterday/past7days/past30days/monthday/week/",
         product_id_list: ["test_string"],
       };

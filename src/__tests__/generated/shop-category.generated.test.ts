@@ -199,6 +199,7 @@ describe("ShopCategoryManager (Generated Tests)", () => {
             status: 1,
             name: "Dream_test",
             sort_weight: 33,
+            created_by: "test_string",
           },
         ],
         total_count: 45,

@@ -331,12 +331,14 @@ describe("BundleDealManager", () => {
             fix_price: 11,
             discount_percentage: 33,
             min_amount: 2,
-            additional_tiers: {
-              min_amount: 3,
-              fix_price: 10,
-              discount_value: 12,
-              discount_percentage: 35,
-            },
+            additional_tiers: [
+              {
+                min_amount: 3,
+                fix_price: 10,
+                discount_value: 12,
+                discount_percentage: 35,
+              },
+            ],
           },
           purchase_limit: 6,
         },

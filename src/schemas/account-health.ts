@@ -201,6 +201,7 @@ export interface GetMetricSourceDetailLsrOrder {
    * Diagnosis of the issue.
    */
   diagnosis_scenario?: string[];
+  last_fail_pick_up_reason?: string;
 }
 /**
  * GetMetricSourceDetailFhrOrder sub-interface for GetMetricSourceDetailResponseData
@@ -254,6 +255,8 @@ export interface GetMetricSourceDetailFhrOrder {
    * Diagnosis of the issue.
    */
   diagnosis_scenario?: string[];
+  actual_pick_up_time?: number;
+  last_fail_pick_up_reason?: string;
 }
 /**
  * GetMetricSourceDetailOpfrDayDetailData sub-interface for GetMetricSourceDetailResponseData
@@ -550,6 +553,7 @@ export interface GetMetricSourceDetailResponseData {
    * Total number of Affected Orders or Relevant Listings.
    */
   total_count?: number;
+  metrics_id?: number;
 }
 /**
  * Response payload for get_metric_source_detail

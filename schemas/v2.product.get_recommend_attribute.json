@@ -268,107 +268,107 @@
   "params": {
     "request_params": [
       {
-        "name": "item_name",
+        "description": "name of item",
+        "key": "FXtWrzN",
         "limits": "",
+        "name": "item_name",
         "required": "True",
         "sample": "Ipone11",
-        "type": "string",
-        "description": "name of item",
-        "key": "FXtWrzN"
+        "type": "string"
       },
       {
-        "name": "cover_image_id",
+        "description": "Cover image id of item",
+        "key": "RckJEsW",
         "limits": "",
+        "name": "cover_image_id",
         "required": "False",
         "sample": "",
-        "type": "int",
-        "description": "Cover image id of item",
-        "key": "RckJEsW"
+        "type": "string"
       },
       {
-        "name": "category_id",
+        "description": "ID of category",
+        "key": "BjJKfxx",
         "limits": "",
+        "name": "category_id",
         "required": "True",
         "sample": "14695",
-        "type": "int",
-        "description": "ID of category",
-        "key": "BjJKfxx"
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "BStXptC"
+        "key": "BStXptC",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "TWFfEcT"
+        "key": "TWFfEcT",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Indicate waring details if hit waring. Empty if no waring happened.",
-        "key": "jYTDBXf"
-      },
-      {
-        "sample": "98eae35efff24dd0974c21a847127184\t",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier for an API request for error tracking",
-        "key": "JGcwEHx"
-      },
-      {
+        "key": "jYTDBXf",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking",
+        "key": "JGcwEHx",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184\t",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "Attribute info list.",
-            "name": "attribute_list",
             "children": [
               {
-                "sample": "",
-                "type": "int",
-                "name": "attribute_id",
                 "description": "ID of attribute.",
-                "key": "KiTTdEZ"
+                "key": "KiTTdEZ",
+                "name": "attribute_id",
+                "sample": "",
+                "type": "int"
               },
               {
-                "sample": "",
-                "type": "object[]",
-                "description": "Value list of this attribute.",
-                "name": "attribute_value_list",
                 "children": [
                   {
-                    "sample": "",
-                    "type": "int",
-                    "name": "value_id",
                     "description": "ID of attribute value.",
-                    "key": "pPnJwyY"
+                    "key": "pPnJwyY",
+                    "name": "value_id",
+                    "sample": "",
+                    "type": "int"
                   }
                 ],
-                "key": "mWYSRCF"
+                "description": "Value list of this attribute.",
+                "key": "mWYSRCF",
+                "name": "attribute_value_list",
+                "sample": "",
+                "type": "object[]"
               }
             ],
-            "key": "eYtzzY"
+            "description": "Attribute info list.",
+            "key": "eYtzzY",
+            "name": "attribute_list",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "eRzXjGM"
+        "description": "",
+        "key": "eRzXjGM",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1682591705,
-  "perm_operator": "tenghui.huang@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 32,
@@ -487,6 +487,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/get_recommend_attribute",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-01-26",
       "content": "Update parameter/example/response"

@@ -49,6 +49,26 @@
   },
   "error_list": [
     {
+      "name": "product.error_busi_item_status_invalid",
+      "description": "Invalid item status.",
+      "solution": null
+    },
+    {
+      "name": "product.error_invalid_brand",
+      "description": "The brand is invalid. Please verify and update it.",
+      "solution": null
+    },
+    {
+      "name": "product.cnsc_shop_block",
+      "description": "Cannot update weight in Shop SKU for CBSC shop. Please update this field in the Global SKU instead.",
+      "solution": null
+    },
+    {
+      "name": "product.error_cannt_unlisted_in_promotion",
+      "description": "The product cannot be delisted because the product has promotion",
+      "solution": null
+    },
+    {
       "name": "product.error_busi",
       "description": "The GTIN code is mandatory, please check and upload again.",
       "solution": null
@@ -1004,1343 +1024,1495 @@
   "params": {
     "request_params": [
       {
-        "sample": "Hello product product WlQPdMV4SlVoG7QD1v0fEecNoCVEBNx6",
+        "description": "Description of item.",
+        "key": "PMCwirh",
         "name": "description",
         "required": "False",
-        "type": "string",
-        "description": "Description of item.",
-        "key": "PMCwirh"
+        "sample": "Hello product product WlQPdMV4SlVoG7QD1v0fEecNoCVEBNx6",
+        "type": "string"
       },
       {
-        "sample": 0.9,
+        "description": "<p>The weight of this item, the unit is KG.</p><p>Updating the weight of this item will overwrite the weight of all models under this item.</p>",
+        "key": "GKEserp",
         "name": "weight",
         "required": "False",
-        "type": "float",
-        "description": "<p>The weight of this item, the unit is KG.</p><p>Updating the weight of this item will overwrite the weight of all models under this item.</p>",
-        "key": "GKEserp"
+        "sample": 0.9,
+        "type": "float"
       },
       {
-        "description": "Pre Order setting.",
-        "required": "False",
-        "sample": "",
-        "type": "object",
         "children": [
           {
-            "sample": 7,
-            "name": "days_to_ship",
-            "required": "True",
-            "type": "int32",
             "description": "Days to ship.",
-            "key": "XwpXGpy"
+            "key": "XwpXGpy",
+            "name": "days_to_ship",
+            "required": "No",
+            "sample": 7,
+            "type": "int32"
           },
           {
-            "sample": "false",
+            "description": "Whether the item is pre order.",
+            "key": "FXRMbps",
             "name": "is_pre_order",
             "required": "True",
-            "type": "boolean",
-            "description": "Whether the item is pre order.",
-            "key": "FXRMbps"
+            "sample": "false",
+            "type": "boolean"
           }
         ],
+        "description": "Pre Order setting.",
+        "key": "HmzPzQM",
         "name": "pre_order",
-        "key": "HmzPzQM"
-      },
-      {
-        "sample": "Hello Pgkk50jdNgEnlWvX",
-        "name": "item_name",
-        "required": "False",
-        "type": "string",
-        "description": "Item name.",
-        "key": "KRPNQe"
-      },
-      {
-        "description": "Item attributes.",
         "required": "False",
         "sample": "",
-        "type": "object[]",
+        "type": "object"
+      },
+      {
+        "description": "Item name.",
+        "key": "KRPNQe",
+        "name": "item_name",
+        "required": "False",
+        "sample": "Hello Pgkk50jdNgEnlWvX",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "5357",
+            "description": "ID of attribute.",
+            "key": "jnyYKx",
             "name": "attribute_id",
             "required": "True",
-            "type": "int32",
-            "description": "ID of attribute.",
-            "key": "jnyYKx"
+            "sample": "5357",
+            "type": "int32"
           },
           {
-            "name": "attribute_value_list",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "object[]",
             "children": [
               {
-                "name": "value_id",
+                "description": "ID of attribute value. In the following cases, the value id needs to be uploaded as 0, and original_value_name is mandatory, needs to be filled in customized value. (1) AttributeInputType is TEXT_FILED; (2) AttributeInputType is COMBO_BOX or MULTIPLE_SELECT_COMBO_BOX, and the seller want to fill in a customized value.",
+                "key": "dRxGtZr",
                 "limits": "",
+                "name": "value_id",
                 "required": "True",
                 "sample": "38173",
-                "type": "int32",
-                "description": "ID of attribute value. In the following cases, the value id needs to be uploaded as 0, and original_value_name is mandatory, needs to be filled in customized value. (1) AttributeInputType is TEXT_FILED; (2) AttributeInputType is COMBO_BOX or MULTIPLE_SELECT_COMBO_BOX, and the seller want to fill in a customized value.",
-                "key": "dRxGtZr"
+                "type": "int32"
               },
               {
-                "name": "original_value_name",
+                "description": "Value name. original_value_name from produc.get_attributes api. If value id=0, this field is required. If AttributeType is DATE_TYPE or TIMESTAMP_TYPE, you can upload timestamp(string type) as the original_value_name.",
+                "key": "CzMFAPm",
                 "limits": "",
+                "name": "original_value_name",
                 "required": "False",
                 "sample": "Red",
-                "type": "string",
-                "description": "Value name. original_value_name from produc.get_attributes api. If value id=0, this field is required. If AttributeType is DATE_TYPE or TIMESTAMP_TYPE, you can upload timestamp(string type) as the original_value_name.",
-                "key": "CzMFAPm"
+                "type": "string"
               },
               {
-                "name": "value_unit",
+                "description": "Unit of attribute value (quantitative attribute only).",
+                "key": "jaSZKiN",
                 "limits": "",
+                "name": "value_unit",
                 "required": "False",
                 "sample": "kg",
-                "type": "string",
-                "description": "Unit of attribute value (quantitative attribute only).",
-                "key": "jaSZKiN"
+                "type": "string"
               }
             ],
             "description": "",
-            "key": "aNaCQQm"
+            "key": "aNaCQQm",
+            "limits": "",
+            "name": "attribute_value_list",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           }
         ],
+        "description": "Item attributes.",
+        "key": "DckxHDW",
         "name": "attribute_list",
-        "key": "DckxHDW"
-      },
-      {
-        "description": "Images of item.",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object[]"
+      },
+      {
         "children": [
           {
-            "sample": "",
+            "description": "Image ID.",
+            "key": "xyNzGZQ",
             "name": "image_id_list",
             "required": "True",
-            "type": "object[]",
-            "description": "Image ID.",
-            "key": "xyNzGZQ"
+            "sample": "",
+            "type": "string[]"
           },
           {
             "description": "<p>Ratio of image, <br />OptionalAllowed ratios :<br />\"1:1\" (default)&nbsp;<br />\"3:4\"<br /></p>",
+            "key": "eQxTcp",
             "name": "image_ratio",
-            "sample": "3:4",
-            "type": "string",
             "required": "False",
-            "key": "eQxTcp"
+            "sample": "3:4",
+            "type": "string"
           }
         ],
+        "description": "Images of item.",
+        "key": "wxbzMXa",
         "name": "image",
-        "key": "wxbzMXa"
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
-        "sample": "abc",
+        "description": "SKU tag for item.",
+        "key": "tjXsGX",
         "name": "item_sku",
         "required": "False",
-        "type": "string",
-        "description": "SKU tag for item.",
-        "key": "tjXsGX"
+        "sample": "abc",
+        "type": "string"
       },
       {
-        "sample": "UNLIST",
+        "description": "Item status, could be UNLIST or NORMAL.",
+        "key": "YZXbjZ",
         "name": "item_status",
         "required": "False",
-        "type": "string",
-        "description": "Item status, could be UNLIST or NORMAL.",
-        "key": "YZXbjZ"
+        "sample": "UNLIST",
+        "type": "string"
       },
       {
-        "description": "<p>Wholesale setting.</p><p>If you want to delete it, please pass it with blank.<br /></p>",
-        "required": "False",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "sample": 0,
+            "description": "Minimum count of this tier.",
+            "key": "DmGQB",
             "name": "min_count",
             "required": "True",
-            "type": "int32",
-            "description": "Minimum count of this tier.",
-            "key": "DmGQB"
+            "sample": 0,
+            "type": "int32"
           },
           {
-            "sample": 9.9,
+            "description": "Price of this tier.",
+            "key": "PCmpTif",
             "name": "unit_price",
             "required": "True",
-            "type": "float",
-            "description": "Price of this tier.",
-            "key": "PCmpTif"
+            "sample": 9.9,
+            "type": "float"
           },
           {
-            "sample": 10,
+            "description": "Maximum count of this tier.",
+            "key": "bHWnMDD",
             "name": "max_count",
             "required": "True",
-            "type": "int32",
-            "description": "Maximum count of this tier.",
-            "key": "bHWnMDD"
+            "sample": 10,
+            "type": "int32"
           }
         ],
+        "description": "<p>Wholesale setting.</p><p>If you want to delete it, please pass it with blank.<br /></p>",
+        "key": "iHmFSFH",
         "name": "wholesale",
-        "key": "iHmFSFH"
-      },
-      {
-        "sample": "28001430",
-        "name": "item_id",
-        "required": "True",
-        "type": "int64",
-        "description": "ID of item.",
-        "key": "KewQKRF"
-      },
-      {
-        "sample": 34106,
-        "name": "category_id",
-        "required": "False",
-        "type": "int32",
-        "description": "ID of category.",
-        "key": "pfmWmfR"
-      },
-      {
-        "description": "<p>The dimension of this item.</p><p>Updating the dimension of this item will overwrite the dimension of all models under this item.<br /></p>",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object[]"
+      },
+      {
+        "description": "ID of item.",
+        "key": "KewQKRF",
+        "name": "item_id",
+        "required": "True",
+        "sample": "28001430",
+        "type": "int64"
+      },
+      {
+        "description": "ID of category.",
+        "key": "pfmWmfR",
+        "name": "category_id",
+        "required": "False",
+        "sample": 34106,
+        "type": "int32"
+      },
+      {
         "children": [
           {
-            "sample": 13,
+            "description": "<p>The height of package for this item, the unit is CM.</p>",
+            "key": "tsYpQNp",
             "name": "package_height",
             "required": "True",
-            "type": "int32",
-            "description": "<p>The height of package for this item, the unit is CM.</p>",
-            "key": "tsYpQNp"
+            "sample": 13,
+            "type": "int32"
           },
           {
-            "sample": 12,
+            "description": "<p>The length of package for this item, the unit is CM.</p>",
+            "key": "xWTfyjd",
             "name": "package_length",
             "required": "True",
-            "type": "int32",
-            "description": "<p>The length of package for this item, the unit is CM.</p>",
-            "key": "xWTfyjd"
+            "sample": 12,
+            "type": "int32"
           },
           {
-            "sample": 14,
+            "description": "<p>The width of package for this item, the unit is CM.</p>",
+            "key": "pdSWxM",
             "name": "package_width",
             "required": "True",
-            "type": "int32",
-            "description": "<p>The width of package for this item, the unit is CM.</p>",
-            "key": "pdSWxM"
+            "sample": 14,
+            "type": "int32"
           }
         ],
+        "description": "<p>The dimension of this item.</p><p>Updating the dimension of this item will overwrite the dimension of all models under this item.<br /></p>",
+        "key": "yYSAWwX",
         "name": "dimension",
-        "key": "yYSAWwX"
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
-        "sample": "USED",
+        "description": "Condition of item, could be NEW or USED.",
+        "key": "BCsbXxn",
         "name": "condition",
         "required": "False",
-        "type": "string",
-        "description": "Condition of item, could be NEW or USED.",
-        "key": "BCsbXxn"
+        "sample": "USED",
+        "type": "string"
       },
       {
-        "name": "video_upload_id",
+        "description": "<p>Video upload ID returned from video uploading API.</p><p>If you want to delete it, please pass it with blank.</p>",
+        "key": "iDZXBSW",
         "limits": "",
+        "name": "video_upload_id",
         "required": "False",
         "sample": [
           "sg_f4bde9bc-ff3c-485e-a6dd-3161dab4b942_000000"
         ],
-        "type": "string[]",
-        "description": "<p>Video upload ID returned from video uploading API.</p><p>If you want to delete it, please pass it with blank.</p>",
-        "key": "iDZXBSW"
+        "type": "string[]"
       },
       {
-        "name": "brand",
-        "limits": "",
-        "required": "False",
-        "sample": "",
-        "type": "object",
         "children": [
           {
-            "name": "brand_id",
+            "description": "Id of brand.",
+            "key": "epifEsS",
             "limits": "",
+            "name": "brand_id",
             "required": "False",
             "sample": "0",
-            "type": "int32",
-            "description": "Id of brand.",
-            "key": "epifEsS"
+            "type": "int32"
           },
           {
-            "name": "original_brand_name",
+            "description": "Original name of brand.",
+            "key": "KYexepT",
             "limits": "",
+            "name": "original_brand_name",
             "required": "False",
             "sample": "nike",
-            "type": "string",
-            "description": "Original name of brand.",
-            "key": "KYexepT"
+            "type": "string"
           }
         ],
         "description": "",
-        "key": "zCjpcwE"
-      },
-      {
-        "name": "item_dangerous",
+        "key": "zCjpcwE",
         "limits": "",
-        "required": "False",
-        "sample": "0",
-        "type": "int32",
-        "description": "This field is only applicable for local sellers in Indonesia and Malaysia. Use this field to identify whether a product is a dangerous product. 0 for non-dangerous product and 1 for dangerous product. For more information, please visit the market's respective Seller Education Hub.",
-        "key": "GsHCHCt"
-      },
-      {
-        "name": "tax_info",
-        "limits": "",
+        "name": "brand",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object"
+      },
+      {
+        "description": "This field is only applicable for local sellers in Indonesia and Malaysia. Use this field to identify whether a product is a dangerous product. 0 for non-dangerous product and 1 for dangerous product. For more information, please visit the market's respective Seller Education Hub.",
+        "key": "GsHCHCt",
+        "limits": "",
+        "name": "item_dangerous",
+        "required": "False",
+        "sample": "0",
+        "type": "int32"
+      },
+      {
         "children": [
           {
-            "name": "ncm",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "string",
             "description": "<p>Mercosur Common Nomenclature, it is a convention between Mercosur member countries to easily recognize goods, services and productive factors negotiated among themselves.&nbsp;(BR region)<br /></p><p><br />NCM must have 8 digits, OR, if your item doesn't have a NCM enter the value \"00\"</p>",
-            "key": "MksBRwh"
-          },
-          {
-            "name": "same_state_cfop",
+            "key": "MksBRwh",
             "limits": "",
+            "name": "ncm",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "Tax Code of Operations and Installments for orders that seller and buyer are in the same state. It identifies a specific operation by category at the time of issuing the invoice.",
-            "key": "bJTSZbz"
-          },
-          {
-            "name": "diff_state_cfop",
+            "key": "bJTSZbz",
             "limits": "",
+            "name": "same_state_cfop",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "Tax Code of Operations and Installments for orders that seller and buyer are in different states. It identifies a specific operation by category at the time of issuing the invoice.",
-            "key": "nKSSBAe"
-          },
-          {
-            "name": "csosn",
+            "key": "nKSSBAe",
             "limits": "",
+            "name": "diff_state_cfop",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "Code of Operation Status – Simples Nacional, code for company operations to identify the origin of the goods and the taxation regime of the operations.",
-            "key": "NBTnhmS"
-          },
-          {
-            "name": "origin",
+            "key": "NBTnhmS",
             "limits": "",
+            "name": "csosn",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "Product source, domestic or foreig",
-            "key": "mjMhJXQ"
-          },
-          {
-            "name": "cest",
+            "key": "mjMhJXQ",
             "limits": "",
+            "name": "origin",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "<p>Tax Replacement Specifying Code (CEST), to separate within the same NCM products that do or do not have ICMS tax substitution. (BR region)<br /><br />CEST must have 7 digits, OR, if your item doesn't have a CEST enter the value \"00\".<br /></p>",
-            "key": "jjphnsz"
-          },
-          {
-            "name": "measure_unit",
+            "key": "jjphnsz",
             "limits": "",
+            "name": "cest",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "<p>(BR region)<br /><br /></p><p>The value must be provided in uppercase and must match one of the supported units below:<br /><br /></p><p>AMPOLA, BALDE, BANDEJ, BARRA, BISNAG, BLOCO, BOBINA, BOMB, CAPS, CART, CENTO, CJ, CM, CM2, CX, CX2, CX3, CX5, CX10, CX15, CX20, CX25, CX50, CX100, DISP, DUZIA, EMBAL, FARDO, FOLHA, FRASCO, GALAO, GF, GRAMAS, JOGO, KG, KIT, LATA, LITRO, M, M2, M3, MILHEI, ML, MWH, PACOTE, PALETE, PARES, PC, POTE, K, RESMA, ROLO, SACO, SACOLA, TAMBOR, TANQUE, TON, TUBO, UN, VASIL, VIDRO.</p>",
-            "key": "xYesetM"
-          },
-          {
-            "name": "invoice_option",
+            "key": "xYesetM",
             "limits": "",
+            "name": "measure_unit",
             "required": "False",
             "sample": "",
-            "type": "string",
-            "description": "Value shuold be one of NO_INVOICES VAT_MARGIN_SCHEME_INVOICES VAT_INVOICES NON_VAT_INVOICES and if value is NON_VAT_INVOICE vat_rate should be null (PL region)",
-            "key": "XfybDzG"
+            "type": "string"
           },
           {
-            "name": "vat_rate",
+            "description": "Value shuold be one of NO_INVOICES VAT_MARGIN_SCHEME_INVOICES VAT_INVOICES NON_VAT_INVOICES and if value is NON_VAT_INVOICE vat_rate should be null (PL region)",
+            "key": "XfybDzG",
             "limits": "",
+            "name": "invoice_option",
+            "required": "False",
+            "sample": "",
+            "type": "string"
+          },
+          {
+            "description": "<p>Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)</p><p><strong>AR local shops:</strong> To change the VAT rate, submit an allowed rate for the shop as a percentage string, for example <code>21%</code> or <code>10.5%</code>. Omit this field to leave the current AR VAT rate unchanged.</p><p>AR request fragment: <code>{&quot;tax_info&quot;:{&quot;vat_rate&quot;:&quot;21%&quot;}}</code></p>",
+            "key": "XkZmimr",
+            "limits": "",
+            "name": "vat_rate",
             "required": "False",
             "sample": "\"21%\"",
-            "type": "string",
-            "description": "<p>Value should be one of 0% 5% 8% 23% NO_VAT_RATE (PL region)</p><p><strong>AR local shops:</strong> To change the VAT rate, submit an allowed rate for the shop as a percentage string, for example <code>21%</code> or <code>10.5%</code>. Omit this field to leave the current AR VAT rate unchanged.</p><p>AR request fragment: <code>{&quot;tax_info&quot;:{&quot;vat_rate&quot;:&quot;21%&quot;}}</code></p>",
-            "key": "XkZmimr"
+            "type": "string"
           },
           {
-            "name": "hs_code",
-            "limits": "1234",
-            "required": "False",
-            "sample": "",
-            "type": "string",
             "description": "HS Code. (Only for IN region)",
-            "key": "YRhTzZi"
-          },
-          {
-            "name": "tax_code",
-            "limits": "GEN_Zero",
+            "key": "YRhTzZi",
+            "limits": "1234",
+            "name": "hs_code",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "string"
+          },
+          {
             "description": "Tax Code. (Only for IN region)",
-            "key": "iDTKkrZ"
+            "key": "iDTKkrZ",
+            "limits": "GEN_Zero",
+            "name": "tax_code",
+            "required": "False",
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>tax_type only for TW whitelist shop. Shopee will referred Tax type when substitute sellers for issuing e-receipts to buyers. All variations share the same tax type. The meaning of value:&nbsp;</p><p>0: no tax type</p><p>1: tax-able</p><p>2: tax-free</p>",
+            "key": "zCWHnKY",
             "name": "tax_type",
-            "sample": "",
-            "type": "int32",
             "required": "False",
-            "key": "zCWHnKY"
+            "sample": "",
+            "type": "int32"
           },
           {
             "description": "<p>Only for BR shop.</p><p>PIS - Programa de Integração Social (Social Integration Program). It is a government tax to collect resources for the payment of unemployment insurance and other employee related rights.</p><p>PIS % - the tax applied to this product</p>",
+            "key": "phDPphH",
             "name": "pis",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "phDPphH"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.<br /></p><p>COFINS – Contribuição para Financiamento da Seguridade Social (Contribution for Social Security Funding). It&nbsp;is a government tax to collect resources for public health system and social security.</p><p>COFINS&nbsp;% - the tax applied to this product</p>",
+            "key": "GmkhNt",
             "name": "cofins",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "GmkhNt"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.<br /></p><p>ICMS - Imposto sobre Circulação de Mercadorias e Serviços (Circulation of Goods and Services Tax).&nbsp;</p><p>CST - Código da Situação Tributária (Tax Situation Code) is represented by a combination of 3 numbers with the purpose of demonstrating the origin of a product and determining the form of taxation that will apply to it. Therefore, each digit in the CST Table has a specific meaning: the first digit indicates the origin of the operation, the second digit represents the ICMS taxation on the operation and the third digit provides additional information about the form of taxation.</p>",
+            "key": "HSBsZCt",
             "name": "icms_cst",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "HSBsZCt"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.</p><p>The CST PIS/Cofins is a code on the Electronic Invoice (NF-e) that identifies the tax situation of PIS (Programa de Integração Social) and Cofins (Contribuição para o Financiamento da Seguridade Social) in sales of goods.</p>",
+            "key": "xPbneDT",
             "name": "pis_cofins_cst",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "xPbneDT"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.</p><p>Enter the total percentage of the combination of federal, state, and municipal taxes, using up to two decimals.</p>",
+            "key": "TePPrWF",
             "name": "federal_state_taxes",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "TePPrWF"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.</p><p>1: Retailer</p><p>2: Manufacturer</p>",
+            "key": "FkzEmiD",
             "name": "operation_type",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "FkzEmiD"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.<br /></p><p>The EXTIPI field in the NF-e (Nota Fiscal Eletrônica) is used to indicate if there's an exception to the IPI (Imposto sobre Produtos Industrializados) tax rate for a specific product.</p>",
+            "key": "jKYMtmW",
             "name": "ex_tipi",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "jKYMtmW"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.<br /></p><p>The FCI Control Number is a unique identifier assigned to each import FCI (Import Content Form). It's mandatory on the corresponding NF-e (electronic invoice) to ensure compliance with Brazilian import tax regulations.</p>",
+            "key": "GGfKcPy",
             "name": "fci_num",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "GGfKcPy"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.</p><p>RECOPI NACIONAL is a Brazilian government system that facilitates the registration and management of tax-exempt operations involving paper destined for printing books, newspapers, and periodicals (known as \"papel imune\" in Portuguese).</p>",
+            "key": "bhytwDY",
             "name": "recopi_num",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "bhytwDY"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>Only for BR shop.</p><p>Include relevant information to display on Invoice.</p>",
+            "key": "eMYSRfk",
             "name": "additional_info",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "eMYSRfk"
+            "sample": "",
+            "type": "string"
           },
           {
-            "description": "<p>Only for BR shop.</p><p>Required if the item is a group item.</p>",
-            "name": "group_item_info",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "QxxHRkb",
             "children": [
               {
                 "description": "<p>Example: The package contains 6 soda cans. Whether you are selling a pack of 6 cans (fardo) or a single can (unit), enter 6.<br /></p>",
+                "key": "hCwpCkz",
                 "name": "group_qtd",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "hCwpCkz"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Example: The package contains 6 soda cans. Whether you are selling a pack of 6 cans (fardo) or a single can (unit), enter UNI for the individual can.<br /></p>",
+                "key": "bdtHBNX",
                 "name": "group_unit",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "bdtHBNX"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Example: The package contains 6 soda cans. Whether you are selling a pack of 6 cans (fardo) or a single can (unity), enter the value of the individual can.<br /></p>",
+                "key": "RnCjMjY",
                 "name": "group_unit_value",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "RnCjMjY"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Example: The item is a package that contains 6 soda cans. Enter the price of the whole package.<br /></p>",
+                "key": "XDDhFce",
                 "name": "original_group_price",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "XDDhFce"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Example: The item is a package that contains 6 soda cans. Please inform the GTIN SSCC code for the package.<br /></p>",
+                "key": "QRdsRrT",
                 "name": "group_gtin_sscc",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "QRdsRrT"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Example: The item is box, that contain 6 packages. Each package contains 6 soda cans. Please inform the GRAI GTIN SSCC code for the Box.<br /></p>",
+                "key": "JhGiywr",
                 "name": "group_grai_gtin_sscc",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "JhGiywr"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Only for BR shop.</p><p>Required if the item is a group item.</p>",
+            "key": "QxxHRkb",
+            "name": "group_item_info",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           },
           {
             "description": "<p><br />7101 - for sales of self-produced goods</p><p>7102 - resale of third-party goods</p>",
+            "key": "BnmjjiA",
             "name": "export_cfop",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "BnmjjiA"
+            "sample": "",
+            "type": "string"
           }
         ],
         "description": "Tax information",
-        "key": "aFGfbCH"
-      },
-      {
-        "name": "complaint_policy",
+        "key": "aFGfbCH",
         "limits": "",
+        "name": "tax_info",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object"
+      },
+      {
         "children": [
           {
-            "name": "warranty_time",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "string",
             "description": "Value should be in one of ONE_YEAR TWO_YEARS OVER_TWO_YEARS.",
-            "key": "YHeETh"
-          },
-          {
-            "name": "exclude_entrepreneur_warranty",
+            "key": "YHeETh",
             "limits": "",
+            "name": "warranty_time",
             "required": "False",
             "sample": "",
-            "type": "boolean",
+            "type": "string"
+          },
+          {
             "description": "If True means \"I exclude warranty complaints for entrepreneur\"",
-            "key": "yGTFZZ"
-          },
-          {
-            "name": "complaint_address_id",
+            "key": "yGTFZZ",
             "limits": "",
+            "name": "exclude_entrepreneur_warranty",
             "required": "False",
             "sample": "",
-            "type": "int32",
+            "type": "boolean"
+          },
+          {
             "description": " Address for complaint. Fetch available addresses using v2.logistics.get_address_list, and use address_id returned from it.",
-            "key": "aiNimbb"
-          },
-          {
-            "name": "additional_information",
+            "key": "aiNimbb",
             "limits": "",
+            "name": "complaint_address_id",
             "required": "False",
             "sample": "",
-            "type": "string",
+            "type": "int32"
+          },
+          {
             "description": "Additional information for warranty claim. Should be less than 1000 characters.",
-            "key": "JRYTiQH"
+            "key": "JRYTiQH",
+            "limits": "",
+            "name": "additional_information",
+            "required": "False",
+            "sample": "",
+            "type": "string"
           }
         ],
         "description": "Complaint Policy for item. Only required for local PL sellers, ignored otherwise.",
-        "key": "PnehFYD"
-      },
-      {
-        "name": "description_info",
+        "key": "PnehFYD",
         "limits": "",
+        "name": "complaint_policy",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object"
+      },
+      {
         "children": [
           {
-            "name": "extended_description",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "object",
             "children": [
               {
-                "name": "field_list",
-                "limits": "",
-                "required": "False",
-                "sample": "",
-                "type": "object[]",
                 "children": [
                   {
-                    "name": "field_type",
-                    "limits": "",
-                    "required": "False",
-                    "sample": "",
-                    "type": "string",
                     "description": "Type of extended description field ：values: See Data Definition- description_field_type (text , image).",
-                    "key": "rzQaFPa"
-                  },
-                  {
-                    "name": "text",
+                    "key": "rzQaFPa",
                     "limits": "",
+                    "name": "field_type",
                     "required": "False",
                     "sample": "",
-                    "type": "string",
+                    "type": "string"
+                  },
+                  {
                     "description": "If field_type is text， text information will be set by this field.",
-                    "key": "STihBAM"
-                  },
-                  {
-                    "name": "image_info",
+                    "key": "STihBAM",
                     "limits": "",
+                    "name": "text",
                     "required": "False",
                     "sample": "",
-                    "type": "object",
+                    "type": "string"
+                  },
+                  {
                     "children": [
                       {
-                        "name": "image_id",
+                        "description": "Image id.",
+                        "key": "zBkJxn",
                         "limits": "",
+                        "name": "image_id",
                         "required": "False",
                         "sample": "",
-                        "type": "string",
-                        "description": "Image id.",
-                        "key": "zBkJxn"
+                        "type": "string"
                       }
                     ],
                     "description": "If field_type is image，image url will be set by this field.",
-                    "key": "QjRtiXS"
+                    "key": "QjRtiXS",
+                    "limits": "",
+                    "name": "image_info",
+                    "required": "False",
+                    "sample": "",
+                    "type": "object"
                   }
                 ],
                 "description": "Field of extended description.",
-                "key": "XrYHfw"
+                "key": "XrYHfw",
+                "limits": "",
+                "name": "field_list",
+                "required": "False",
+                "sample": "",
+                "type": "object[]"
               }
             ],
             "description": "If description_type is extended , description information should be set by this field.",
-            "key": "HhEnYBZ"
+            "key": "HhEnYBZ",
+            "limits": "",
+            "name": "extended_description",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
         ],
         "description": "New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal",
-        "key": "sXFyJwi"
-      },
-      {
-        "name": "description_type",
+        "key": "sXFyJwi",
         "limits": "",
+        "name": "description_info",
         "required": "False",
         "sample": "",
-        "type": "string",
+        "type": "object"
+      },
+      {
         "description": "Values: See Data Definition- description_type (normal , extended). If you want to use extended_description or change description type ,this field must be inputed",
-        "key": "tfXRPHr"
+        "key": "tfXRPHr",
+        "limits": "",
+        "name": "description_type",
+        "required": "False",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>- GTIN is an identifier for trade items, developed by the international organization GS1.<br />- They have 8 to 14 digits. The most common are UPC, EAN, JAN and ISBN.<br />- GTIN will help boost positioning in online marketing channels like Google and Facebook.<br />- That incorporation with GTIN will also aid in Search and Recommendation in Shopee itself allowing buyers to have higher likelihood of finding one's listing.<br /></p><p><br /></p><p>Note: If you want to set “Item without GTIN”, please pass the gtin_code as \"00\".<br /><br />The validation rule is based on the value return in gtin_validation_rule\" field in v2.product.get_item_limit API</p><p>- Mandatory:&nbsp;This field is required and must contain a correctly formatted GTiN number.</p><p>- Flexible: This field is required and must contain either a correctly formatted GTlN number or \"00\" to declare that the item/model has no valid GTlN.<br />- Optional: This field is optional and can contain a correctly formatted GTiN number, \"00\" or be omitted entirely.</p>",
+        "key": "JQtFEFx",
         "name": "gtin_code",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "JQtFEFx"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>category recommendation service id<br /></p>",
+        "key": "TSHTcKE",
         "name": "ds_cat_rcmd_id",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "TSHTcKE"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "<p>Promotion Image<br />Currently only allow one promoton image<br />You could set promotion image only if the product images' ratio is 3:4<br /></p>",
-        "name": "promotion_images",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "pfsBtEZ",
         "children": [
           {
             "description": "<p>Promotion Image<br /></p>",
+            "key": "pjwbGGA",
             "name": "image_id_list",
-            "sample": "",
-            "type": "string[]",
             "required": "False",
-            "key": "pjwbGGA"
+            "sample": "",
+            "type": "string[]"
           }
-        ]
+        ],
+        "description": "<p>Promotion Image<br />Currently only allow one promoton image<br />You could set promotion image only if the product images' ratio is 3:4<br /></p>",
+        "key": "pfsBtEZ",
+        "name": "promotion_images",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
-        "description": "",
-        "name": "compatibility_info",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "YwQMWYD",
         "children": [
           {
-            "description": "",
-            "name": "vehicle_info_list",
-            "sample": "",
-            "type": "object[]",
-            "required": "True",
-            "key": "pJhSMSA",
             "children": [
               {
                 "description": "<p>ID of the brand.</p>",
+                "key": "WfYBMCF",
                 "name": "brand_id",
-                "sample": "1234",
-                "type": "int64",
                 "required": "True",
-                "key": "WfYBMCF"
+                "sample": "1234",
+                "type": "int64"
               },
               {
                 "description": "<p>ID of the model.</p>",
+                "key": "mnnPpKN",
                 "name": "model_id",
-                "sample": "2345",
-                "type": "int64",
                 "required": "True",
-                "key": "mnnPpKN"
+                "sample": "2345",
+                "type": "int64"
               },
               {
                 "description": "<p>ID of the year.</p>",
+                "key": "EYDXcRR",
                 "name": "year_id",
-                "sample": "3456",
-                "type": "int64",
                 "required": "False",
-                "key": "EYDXcRR"
+                "sample": "3456",
+                "type": "int64"
               },
               {
                 "description": "<p>ID of the version.</p>",
+                "key": "JFBEpNz",
                 "name": "version_id",
-                "sample": "4567",
-                "type": "int64",
                 "required": "False",
-                "key": "JFBEpNz"
+                "sample": "4567",
+                "type": "int64"
               }
-            ]
+            ],
+            "description": "",
+            "key": "pJhSMSA",
+            "name": "vehicle_info_list",
+            "required": "True",
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "YwQMWYD",
+        "name": "compatibility_info",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
         "description": "<p>Scheduled publish time of this item:&nbsp;</p><p>1) Can only set scheduled_publish_time for item with UNLIST status</p><p>2) Can only set the time from current time +1hour to current time +90days, and the time is only allowed to be accurate to the minute</p>",
+        "key": "iYtCGRd",
         "name": "scheduled_publish_time",
-        "sample": "1733590920",
-        "type": "timestamp",
         "required": "False",
-        "key": "iYtCGRd"
+        "sample": "1733590920",
+        "type": "timestamp"
       },
       {
         "description": "<p>ID of authorised reseller brand.<br /></p>",
+        "key": "CsxJitF",
         "name": "authorised_brand_id",
-        "sample": "",
-        "type": "int64",
         "required": "False",
-        "key": "CsxJitF"
+        "sample": "",
+        "type": "int64"
       },
       {
-        "description": "<p><br /></p>",
-        "name": "size_chart_info",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "WscAkRX",
         "children": [
           {
             "description": "<p>ID of size chart image. If you want to remove the image size chart of the item, please pass the \"size_chart\" empty.<br /></p><p><br /></p><p>You only need to fill out either the image or template. If both are filled, only the template will be kept.<br /></p><p><br /></p><p>Notes: Both CB shops and local shops are supported to set \"size_chart\".</p>",
+            "key": "AYandxX",
             "name": "size_chart",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "AYandxX"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>ID of template size chart. If you want to remove the template size chart of the item, please pass the \"size_chart_id\" as 0.</p><p><br /></p><p>You only need to fill out either the image or template. If both are filled, only the template will be kept.<br /></p><p><br /></p><p>Notes: Only local shops are supported to set \"size_chart_id\", for CB shops please use \"size_chart\".</p>",
+            "key": "bjRrpNC",
             "name": "size_chart_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "bjRrpNC"
+            "sample": "",
+            "type": "int64"
           }
-        ]
+        ],
+        "description": "<p><br /></p>",
+        "key": "WscAkRX",
+        "name": "size_chart_info",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
-        "description": "<p>For PH product certification input<br />Required for some category and attribute option</p>",
-        "name": "certification_info",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "QJyDmCf",
         "children": [
           {
-            "description": "<p>Array of certification records for the product, each containing type, certificate number, permit ID, and proof documents.</p><p>\n\n</p><p><br /></p>",
-            "name": "certification_list",
-            "sample": "",
-            "type": "object[]",
-            "required": "False",
-            "key": "fxXTsSk",
             "children": [
               {
                 "description": "<p>Certification number issued by the regulatory or certifying authority; uniquely identifies the certification.</p><p>refer to<br /><a href=\"https://seller.shopee.ph/edu/article/24236\" target=\"_blank\">https://seller.shopee.ph/edu/article/24236</a></p>",
+                "key": "iWJPcFX",
                 "name": "certification_no",
-                "sample": "",
-                "type": "string",
                 "required": "True",
-                "key": "iWJPcFX"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Platform-defined permit ID used to link to a specific certification template or rule.</p><p>get from&nbsp;v2.product.get_product_certification_rule</p>",
+                "key": "fNCSHYd",
                 "name": "permit_id",
-                "sample": "",
-                "type": "int64",
                 "required": "True",
-                "key": "fNCSHYd"
+                "sample": "",
+                "type": "int64"
               },
               {
                 "description": "<p>Expiry timestamp. Required for PH, but not needed for TW.</p>",
+                "key": "AyPzXJS",
                 "name": "expiry_date",
-                "sample": "1610000000",
-                "type": "int32",
                 "required": "False",
-                "key": "AyPzXJS"
+                "sample": "1610000000",
+                "type": "int32"
               },
               {
-                "description": "<p>An array of proof documents for the certification; each element represents one proof file.&lt;path&gt;&lt;/path&gt;</p>",
-                "name": "certification_proofs",
-                "sample": "",
-                "type": "object",
-                "required": "False",
-                "key": "eEbrSDb",
                 "children": [
                   {
                     "description": "<p>The unique image ID of the certification proof, returned by the image upload API.</p>",
+                    "key": "KRNTXtZ",
                     "name": "image_id",
-                    "sample": "",
-                    "type": "string",
                     "required": "True",
-                    "key": "KRNTXtZ"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The name of the uploaded certification proof file.</p>",
+                    "key": "niEysGi",
                     "name": "file_name",
-                    "sample": "",
-                    "type": "string",
                     "required": "True",
-                    "key": "niEysGi"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "<p>image weight/ image height<br /><br />Will be optional in the future; can input 0.75 by default</p>",
+                    "key": "NBDXDQE",
                     "name": "ratio",
-                    "sample": "",
-                    "type": "float",
                     "required": "True",
-                    "key": "NBDXDQE"
+                    "sample": "",
+                    "type": "float"
                   }
-                ]
+                ],
+                "description": "<p>An array of proof documents for the certification; each element represents one proof file.&lt;path&gt;&lt;/path&gt;</p>",
+                "key": "eEbrSDb",
+                "name": "certification_proofs",
+                "required": "False",
+                "sample": "",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>Array of certification records for the product, each containing type, certificate number, permit ID, and proof documents.</p><p>\n\n</p><p><br /></p>",
+            "key": "fxXTsSk",
+            "name": "certification_list",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>For PH product certification input<br />Required for some category and attribute option</p>",
+        "key": "QJyDmCf",
+        "name": "certification_info",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
-        "description": "<p>purchase limit info</p>",
-        "name": "purchase_limit_info",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "PezNYDw",
         "children": [
           {
             "description": "<p>minimum purchase count for each order</p>",
+            "key": "DRnZWri",
             "name": "min_purchase_limit",
-            "sample": "",
-            "type": "int32",
             "required": "False",
-            "key": "DRnZWri"
+            "sample": "",
+            "type": "int32"
           },
           {
-            "description": "<p><br /></p>",
-            "name": "max_purchase_limit",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "kaKAxT",
             "children": [
               {
                 "description": "<p>maximum purchase limit for each order.</p>",
+                "key": "cZCYwPp",
                 "name": "purchase_limit",
-                "sample": "",
-                "type": "int32",
                 "required": "False",
-                "key": "cZCYwPp"
+                "sample": "",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p><br /></p>",
+            "key": "kaKAxT",
+            "name": "max_purchase_limit",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
-        ]
+        ],
+        "description": "<p>purchase limit info</p>",
+        "key": "PezNYDw",
+        "name": "purchase_limit_info",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
         "description": "<p>[For ID、TH、MY local sellers] as a unique identifier for each standardized medicine, the medicine id can only be obtained offline</p>",
+        "key": "fMEDPQ",
         "name": "medicine_id",
-        "sample": "",
-        "type": "int64",
         "required": "False",
-        "key": "fMEDPQ"
+        "sample": "",
+        "type": "int64"
       },
       {
         "description": "<p>Whether the item is subject to the Beverage Container Return Scheme (BCRS). true: BCRS item; false: non-BCRS item. Applicable only to eligible shops and items in Singapore. Omit this field when BCRS is not applicable. On an existing item, omission retains the current BCRS value. Setting false is subject to the shop's BCRS opt-out policy; if the update is allowed, existing BCRS container settings are cleared. When false is supplied, bcrs_setting in the same request is ignored. Setting is_bcrs alone does not provide container settings for the item's models.</p>",
+        "key": "wD6aNo24",
         "name": "is_bcrs",
-        "sample": "true",
-        "type": "boolean",
         "required": "False",
-        "key": "wD6aNo24"
+        "sample": "true",
+        "type": "boolean"
       },
       {
-        "description": "<p>BCRS container settings for an item without variations, applied to its default model. This field can be updated without sending gtin_code. For an item with variations, a nonempty item-level bcrs_setting returns a parameter error; use v2.product.update_model with model_id and bcrs_setting for each existing model instead. An omitted setting, an empty object, or an empty container_unit_list is treated as not provided and cannot clear existing settings. If is_bcrs is explicitly false, this setting is ignored and the BCRS opt-out policy still applies. Do not submit total_refundable_container_quantity, which is not a request field.</p>",
-        "name": "bcrs_setting",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "dZg4pxwI",
         "children": [
           {
-            "description": "<p>Container units in one sales pack of this model. Provide at least one entry when submitting BCRS container settings. Each entry describes containers of the same volume. An empty list is treated as not provided and cannot clear existing settings.</p>",
-            "name": "container_unit_list",
-            "sample": "",
-            "type": "object[]",
-            "required": "True",
-            "key": "uHqw22Zc",
             "children": [
               {
                 "description": "<p>Number of containers of this volume in one sales pack. Required for each submitted container unit. Use a non-negative integer; applicable BCRS quantity limits are validated by the service.</p>",
+                "key": "QIcDeD3h",
                 "name": "quantity_per_pack",
-                "sample": "12",
-                "type": "int32",
                 "required": "True",
-                "key": "QIcDeD3h"
+                "sample": "12",
+                "type": "int32"
               },
               {
                 "description": "<p>Volume of each beverage container in millilitres (ml). Required for each submitted container unit. Use a non-negative integer; applicable BCRS volume limits are validated by the service.</p>",
+                "key": "RgYUzym5",
                 "name": "volume",
-                "sample": "600",
-                "type": "int32",
                 "required": "True",
-                "key": "RgYUzym5"
+                "sample": "600",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Container units in one sales pack of this model. Provide at least one entry when submitting BCRS container settings. Each entry describes containers of the same volume. An empty list is treated as not provided and cannot clear existing settings.</p>",
+            "key": "uHqw22Zc",
+            "name": "container_unit_list",
+            "required": "True",
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>BCRS container settings for an item without variations, applied to its default model. This field can be updated without sending gtin_code. For an item with variations, a nonempty item-level bcrs_setting returns a parameter error; use v2.product.update_model with model_id and bcrs_setting for each existing model instead. An omitted setting, an empty object, or an empty container_unit_list is treated as not provided and cannot clear existing settings. If is_bcrs is explicitly false, this setting is ignored and the BCRS opt-out policy still applies. Do not submit total_refundable_container_quantity, which is not a request field.</p>",
+        "key": "dZg4pxwI",
+        "name": "bcrs_setting",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "required": "yes",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "WxXQxPA"
+        "key": "WxXQxPA",
+        "name": "message",
+        "required": "yes",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "required": "yes",
-        "type": "string",
-        "name": "warning",
         "description": "Indicate waring details if hit waring. Empty if no waring happened.",
-        "key": "bQraRmT"
-      },
-      {
-        "sample": "326527603d034fd1b2dd6a74d70ade54",
-        "required": "yes",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier for an API request for error tracking.",
-        "key": "EKCstJw"
-      },
-      {
-        "description": "",
+        "key": "bQraRmT",
+        "name": "warning",
         "required": "yes",
         "sample": "",
-        "type": "object",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking.",
+        "key": "EKCstJw",
+        "name": "request_id",
+        "required": "yes",
+        "sample": "326527603d034fd1b2dd6a74d70ade54",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "Hello product product 6xnhI3ug5D2rFpH3QoJSNNOrfUSP8rw5",
-            "required": "yes",
-            "type": "string",
-            "name": "description",
             "description": "Item description.",
-            "key": "mmzQCMZ"
+            "key": "mmzQCMZ",
+            "name": "description",
+            "required": "yes",
+            "sample": "Hello product product 6xnhI3ug5D2rFpH3QoJSNNOrfUSP8rw5",
+            "type": "string"
           },
           {
-            "sample": 0.9,
-            "required": "yes",
-            "type": "float",
-            "name": "weight",
             "description": "<p>The weight of this item, the unit is KG.</p>",
-            "key": "jZNWTHQ"
+            "key": "jZNWTHQ",
+            "name": "weight",
+            "required": "yes",
+            "sample": 0.9,
+            "type": "float"
           },
           {
-            "description": "",
-            "required": "yes",
-            "sample": "",
-            "type": "object",
             "children": [
               {
-                "sample": 2,
-                "required": "yes",
-                "type": "int32",
-                "name": "days_to_ship",
                 "description": "The time it takes to ship the item.",
-                "key": "QmaAjTE"
+                "key": "QmaAjTE",
+                "name": "days_to_ship",
+                "required": "yes",
+                "sample": 2,
+                "type": "int32"
               },
               {
-                "sample": "false",
-                "required": "yes",
-                "type": "boolean",
-                "name": "is_pre_order",
                 "description": "Whether item is pre order.",
-                "key": "itDhfBE"
-              }
-            ],
-            "name": "pre_order",
-            "key": "ynNFRjS"
-          },
-          {
-            "sample": "Hello QdlHimD4nto0OGIQ",
-            "required": "yes",
-            "type": "string",
-            "name": "item_name",
-            "description": "Item name.",
-            "key": "JyeStBi"
-          },
-          {
-            "sample": "UNLIST",
-            "required": "yes",
-            "type": "string",
-            "name": "item_status",
-            "description": "Item status.",
-            "key": "AQfmPNJ"
-          },
-          {
-            "description": "Item images.",
-            "required": "yes",
-            "sample": "",
-            "type": "object",
-            "children": [
-              {
-                "sample": "",
+                "key": "itDhfBE",
+                "name": "is_pre_order",
                 "required": "yes",
-                "type": "string[]",
-                "name": "image_id_list",
-                "description": "ID list of item image.",
-                "key": "MidkXXr"
-              },
-              {
-                "sample": "",
-                "required": "yes",
-                "type": "string[]",
-                "name": "image_url_list",
-                "description": "URL list of item image",
-                "key": "jknbEnQ"
-              }
-            ],
-            "name": "images",
-            "key": "SGmtKwr"
-          },
-          {
-            "description": "",
-            "required": "yes",
-            "sample": "",
-            "type": "object[]",
-            "children": [
-              {
-                "sample": 1.49,
-                "required": "yes",
-                "type": "float",
-                "name": "estimated_shipping_fee",
-                "description": "Estimated shipping fee.",
-                "key": "bSBnSdn"
-              },
-              {
-                "sample": "Ninja Van",
-                "required": "yes",
-                "type": "string",
-                "name": "logistic_name",
-                "description": "Name of logistics channel.",
-                "key": "hMMsZtd"
-              },
-              {
-                "sample": "true",
-                "required": "yes",
-                "type": "boolean",
-                "name": "enabled",
-                "description": "Whether this channel is enabled.",
-                "key": "aaBpPCm"
-              },
-              {
-                "sample": 10007,
-                "required": "yes",
-                "type": "int32",
-                "name": "logistic_id",
-                "description": "ID of this channel.",
-                "key": "nJxtEwd"
-              },
-              {
                 "sample": "false",
-                "required": "yes",
-                "type": "boolean",
-                "name": "is_free",
-                "description": "Whether cover shipping fee for buyer.",
-                "key": "nimpCrA"
+                "type": "boolean"
               }
             ],
-            "name": "logistic_info",
-            "key": "jpXiSRC"
-          },
-          {
-            "sample": "28001430",
-            "required": "yes",
-            "type": "int64",
-            "name": "item_id",
-            "description": "ID of item.",
-            "key": "anNJJir"
-          },
-          {
-            "sample": 34106,
-            "required": "yes",
-            "type": "int32",
-            "name": "category_id",
-            "description": "ID of item category.",
-            "key": "SDSWHGY"
-          },
-          {
-            "description": "<p>The dimension of this item.</p>",
-            "required": "yes",
-            "sample": "",
-            "type": "object",
-            "children": [
-              {
-                "sample": 14,
-                "required": "yes",
-                "type": "int32",
-                "name": "package_width",
-                "description": "<p>The width of package for this item, the unit is CM.</p>",
-                "key": "cXBFwKZ"
-              },
-              {
-                "sample": 12,
-                "required": "yes",
-                "type": "int32",
-                "name": "package_length",
-                "description": "<p>The length of package for this item, the unit is CM.</p>",
-                "key": "EixTxBm"
-              },
-              {
-                "sample": 13,
-                "required": "yes",
-                "type": "int32",
-                "name": "package_height",
-                "description": "<p>The height of package for this item, the unit is CM.</p>",
-                "key": "XmfbjRF"
-              }
-            ],
-            "name": "dimension",
-            "key": "brAWcWm"
-          },
-          {
-            "sample": "USED",
-            "required": "yes",
-            "type": "string",
-            "name": "condition",
-            "description": "Item condition, could be USED or NEW.",
-            "key": "RhXzzNM"
-          },
-          {
-            "sample": "",
             "description": "",
-            "type": "object",
+            "key": "ynNFRjS",
+            "name": "pre_order",
+            "required": "yes",
+            "sample": "",
+            "type": "object"
+          },
+          {
+            "description": "Item name.",
+            "key": "JyeStBi",
+            "name": "item_name",
+            "required": "yes",
+            "sample": "Hello QdlHimD4nto0OGIQ",
+            "type": "string"
+          },
+          {
+            "description": "Item status.",
+            "key": "AQfmPNJ",
+            "name": "item_status",
+            "required": "yes",
+            "sample": "UNLIST",
+            "type": "string"
+          },
+          {
             "children": [
               {
-                "sample": "0",
-                "type": "int32",
-                "name": "brand_id",
+                "description": "ID list of item image.",
+                "key": "MidkXXr",
+                "name": "image_id_list",
+                "required": "yes",
+                "sample": "",
+                "type": "string[]"
+              },
+              {
+                "description": "URL list of item image",
+                "key": "jknbEnQ",
+                "name": "image_url_list",
+                "required": "yes",
+                "sample": "",
+                "type": "string[]"
+              },
+              {
+                "name": "image_ratio",
+                "type": "string"
+              }
+            ],
+            "description": "Item images.",
+            "key": "SGmtKwr",
+            "name": "images",
+            "required": "yes",
+            "sample": "",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "description": "Estimated shipping fee.",
+                "key": "bSBnSdn",
+                "name": "estimated_shipping_fee",
+                "required": "yes",
+                "sample": 1.49,
+                "type": "float"
+              },
+              {
+                "description": "Name of logistics channel.",
+                "key": "hMMsZtd",
+                "name": "logistic_name",
+                "required": "yes",
+                "sample": "Ninja Van",
+                "type": "string"
+              },
+              {
+                "description": "Whether this channel is enabled.",
+                "key": "aaBpPCm",
+                "name": "enabled",
+                "required": "yes",
+                "sample": "true",
+                "type": "boolean"
+              },
+              {
+                "description": "ID of this channel.",
+                "key": "nJxtEwd",
+                "name": "logistic_id",
+                "required": "yes",
+                "sample": 10007,
+                "type": "int32"
+              },
+              {
+                "description": "Whether cover shipping fee for buyer.",
+                "key": "nimpCrA",
+                "name": "is_free",
+                "required": "yes",
+                "sample": "false",
+                "type": "boolean"
+              }
+            ],
+            "description": "",
+            "key": "jpXiSRC",
+            "name": "logistic_info",
+            "required": "yes",
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "description": "ID of item.",
+            "key": "anNJJir",
+            "name": "item_id",
+            "required": "yes",
+            "sample": "28001430",
+            "type": "int64"
+          },
+          {
+            "description": "ID of item category.",
+            "key": "SDSWHGY",
+            "name": "category_id",
+            "required": "yes",
+            "sample": 34106,
+            "type": "int32"
+          },
+          {
+            "children": [
+              {
+                "description": "<p>The width of package for this item, the unit is CM.</p>",
+                "key": "cXBFwKZ",
+                "name": "package_width",
+                "required": "yes",
+                "sample": 14,
+                "type": "int32"
+              },
+              {
+                "description": "<p>The length of package for this item, the unit is CM.</p>",
+                "key": "EixTxBm",
+                "name": "package_length",
+                "required": "yes",
+                "sample": 12,
+                "type": "int32"
+              },
+              {
+                "description": "<p>The height of package for this item, the unit is CM.</p>",
+                "key": "XmfbjRF",
+                "name": "package_height",
+                "required": "yes",
+                "sample": 13,
+                "type": "int32"
+              }
+            ],
+            "description": "<p>The dimension of this item.</p>",
+            "key": "brAWcWm",
+            "name": "dimension",
+            "required": "yes",
+            "sample": "",
+            "type": "object"
+          },
+          {
+            "description": "Item condition, could be USED or NEW.",
+            "key": "RhXzzNM",
+            "name": "condition",
+            "required": "yes",
+            "sample": "USED",
+            "type": "string"
+          },
+          {
+            "children": [
+              {
                 "description": "Id of brand.",
-                "key": "tZEXCHn"
+                "key": "tZEXCHn",
+                "name": "brand_id",
+                "sample": "0",
+                "type": "int32"
               },
               {
-                "sample": "nike",
-                "type": "string",
-                "name": "original_brand_name",
                 "description": " Original name of brand.",
-                "key": "THXcWZs"
+                "key": "THXcWZs",
+                "name": "original_brand_name",
+                "sample": "nike",
+                "type": "string"
               }
             ],
+            "description": "",
+            "key": "CbKXkKt",
             "name": "brand",
-            "key": "CbKXkKt"
-          },
-          {
-            "sample": "0",
-            "type": "int32",
-            "name": "item_dangerous",
-            "description": "This field is only applicable for local sellers in Indonesia and Malaysia. Use this field to identify whether a product is a dangerous product. 0 for non-dangerous product and 1 for dangerous product. For more information, please visit the market's respective Seller Education Hub.",
-            "key": "YEEHPTm"
-          },
-          {
             "sample": "",
-            "description": "Complaint policy",
-            "type": "object",
+            "type": "object"
+          },
+          {
+            "description": "This field is only applicable for local sellers in Indonesia and Malaysia. Use this field to identify whether a product is a dangerous product. 0 for non-dangerous product and 1 for dangerous product. For more information, please visit the market's respective Seller Education Hub.",
+            "key": "YEEHPTm",
+            "name": "item_dangerous",
+            "sample": "0",
+            "type": "int32"
+          },
+          {
             "children": [
               {
-                "sample": "",
-                "type": "string",
-                "name": "warranty_time",
                 "description": "Value should be in one of ONE_YEAR TWO_YEARS OVER_TWO_YEARS.",
-                "key": "xxJZZDz"
+                "key": "xxJZZDz",
+                "name": "warranty_time",
+                "sample": "",
+                "type": "string"
               },
               {
-                "sample": "",
-                "type": "boolean",
-                "name": "exclude_entrepreneur_warranty",
                 "description": "If True means \"I exclude warranty complaints for entrepreneur\"",
-                "key": "sykWjMj"
+                "key": "sykWjMj",
+                "name": "exclude_entrepreneur_warranty",
+                "sample": "",
+                "type": "boolean"
               },
               {
-                "sample": "",
-                "type": "string",
-                "name": "additional_information",
                 "description": "Additional information for complaint policy",
-                "key": "biQkeJN"
+                "key": "biQkeJN",
+                "name": "additional_information",
+                "sample": "",
+                "type": "string"
               }
             ],
+            "description": "Complaint policy",
+            "key": "rCJedYd",
             "name": "complaint_policy",
-            "key": "rCJedYd"
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
-            "description": "New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal",
-            "type": "object",
             "children": [
               {
-                "sample": "",
-                "description": "If description_type is extended , description information should be set by this field.",
-                "type": "object",
                 "children": [
                   {
-                    "sample": "",
-                    "description": " Field of extended description.",
-                    "type": "object[]",
-                    "name": "field_list",
                     "children": [
                       {
-                        "sample": "",
-                        "type": "string",
-                        "name": "field_type",
                         "description": "Type of extended description field ：values: See Data Definition- description_field_type (text , image).",
-                        "key": "YSYWeBC"
+                        "key": "YSYWeBC",
+                        "name": "field_type",
+                        "sample": "",
+                        "type": "string"
                       },
                       {
-                        "sample": "",
-                        "type": "string",
-                        "name": "text",
                         "description": "If field_type is text， text information will be set by this field.",
-                        "key": "wEQaGwW"
+                        "key": "wEQaGwW",
+                        "name": "text",
+                        "sample": "",
+                        "type": "string"
                       },
                       {
-                        "sample": "",
-                        "description": "If field_type is image，image url will be set by this field.",
-                        "type": "object",
                         "children": [
                           {
-                            "sample": "",
-                            "type": "string",
-                            "name": "image_id",
                             "description": "Image id.",
-                            "key": "xcCKPzj"
+                            "key": "xcCKPzj",
+                            "name": "image_id",
+                            "sample": "",
+                            "type": "string"
                           }
                         ],
+                        "description": "If field_type is image，image url will be set by this field.",
+                        "key": "KfmmpkH",
                         "name": "image_info",
-                        "key": "KfmmpkH"
+                        "sample": "",
+                        "type": "object"
                       }
                     ],
-                    "key": "XkraHsN"
+                    "description": " Field of extended description.",
+                    "key": "XkraHsN",
+                    "name": "field_list",
+                    "sample": "",
+                    "type": "object[]"
                   }
                 ],
+                "description": "If description_type is extended , description information should be set by this field.",
+                "key": "iFbEEPf",
                 "name": "extended_description",
-                "key": "iFbEEPf"
+                "sample": "",
+                "type": "object"
               }
             ],
+            "description": "New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal",
+            "key": "czSdspS",
             "name": "description_info",
-            "key": "czSdspS"
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
-            "type": "string",
-            "name": "description_type",
             "description": "Values: See Data Definition- description_type (normal , extended). ",
-            "key": "jxyNyxZ"
+            "key": "jxyNyxZ",
+            "name": "description_type",
+            "sample": "",
+            "type": "string"
+          },
+          {
+            "children": [
+              {
+                "name": "attribute_id",
+                "type": "number"
+              },
+              {
+                "children": [
+                  {
+                    "name": "value_id",
+                    "type": "number"
+                  },
+                  {
+                    "name": "value_unit",
+                    "type": "string"
+                  },
+                  {
+                    "name": "original_value_name",
+                    "type": "string"
+                  }
+                ],
+                "name": "attribute_value_list",
+                "type": "object[]"
+              }
+            ],
+            "name": "attribute",
+            "type": "object[]"
+          },
+          {
+            "name": "item_sku",
+            "type": "string"
+          },
+          {
+            "children": [
+              {
+                "name": "size_chart_id",
+                "type": "number"
+              },
+              {
+                "name": "size_chart",
+                "type": "string"
+              }
+            ],
+            "name": "size_chart_info",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "name": "tax_type",
+                "type": "number"
+              },
+              {
+                "name": "cest",
+                "type": "string"
+              },
+              {
+                "name": "csosn",
+                "type": "string"
+              },
+              {
+                "name": "diff_state_cfop",
+                "type": "string"
+              },
+              {
+                "name": "measure_unit",
+                "type": "string"
+              },
+              {
+                "name": "ncm",
+                "type": "string"
+              },
+              {
+                "name": "origin",
+                "type": "string"
+              },
+              {
+                "name": "same_state_cfop",
+                "type": "string"
+              }
+            ],
+            "name": "tax_info",
+            "type": "object"
+          },
+          {
+            "children": [
+              {
+                "name": "duration",
+                "type": "number"
+              },
+              {
+                "name": "thumbnail_url",
+                "type": "string"
+              },
+              {
+                "name": "video_url",
+                "type": "string"
+              }
+            ],
+            "name": "video_info",
+            "type": "object[]"
+          },
+          {
+            "children": [
+              {
+                "name": "min_purchase_limit",
+                "type": "number"
+              },
+              {
+                "children": [
+                  {
+                    "name": "purchase_limit",
+                    "type": "number"
+                  }
+                ],
+                "name": "max_purchase_limit",
+                "type": "object"
+              }
+            ],
+            "name": "purchase_limit_info",
+            "type": "object"
+          },
+          {
+            "name": "medicine_id",
+            "type": "number"
+          },
+          {
+            "children": [
+              {
+                "name": "max_count",
+                "type": "number"
+              },
+              {
+                "name": "min_count",
+                "type": "number"
+              },
+              {
+                "name": "unit_price",
+                "type": "number"
+              }
+            ],
+            "name": "wholesale",
+            "type": "object[]"
           }
         ],
+        "description": "",
+        "key": "ZRnXsTf",
         "name": "response",
-        "key": "ZRnXsTf"
+        "required": "yes",
+        "sample": "",
+        "type": "object"
       },
       {
-        "sample": "",
-        "required": "yes",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "CnZQKTt"
+        "key": "CnZQKTt",
+        "name": "error",
+        "required": "yes",
+        "sample": "",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591756,
-  "perm_operator": "guanlin.ma@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 10,
@@ -2547,6 +2719,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/update_item",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2026-12-14",
       "content": "Clarify how to update tax_info.vat_rate for AR local shops."
     },
@@ -2561,10 +2737,6 @@
     {
       "date": "2026-03-13",
       "content": "Introduce \"medicine_id\" as the request parameter"
-    },
-    {
-      "date": "2025-11-17",
-      "content": "add new request field \"has_promotion\""
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/update_item",

@@ -443,222 +443,226 @@
   "params": {
     "request_params": [
       {
-        "name": "first_mile_tracking_number",
+        "description": "<p>If using \"pickup\" or \"self_deliver\" as the shipment method the \"first_mile_tracking_number\" field should pass the value generated from v2.first_mile.generate_first_mile_tracking_number.</p><p><br /></p><p>If using \"dropoff\" as the shipment method the \"first_mile_tracking_number\" field should pass the tracking number provide by the supplier.</p>",
+        "key": "GXtyekF",
         "limits": "",
+        "name": "first_mile_tracking_number",
         "required": "True",
         "sample": "CNF731738838434210105",
-        "type": "string",
-        "description": "<p>If using \"pickup\" or \"self_deliver\" as the shipment method the \"first_mile_tracking_number\" field should pass the value generated from v2.first_mile.generate_first_mile_tracking_number.</p><p><br /></p><p>If using \"dropoff\" as the shipment method the \"first_mile_tracking_number\" field should pass the tracking number provide by the supplier.</p>",
-        "key": "GXtyekF"
+        "type": "string"
       },
       {
-        "name": "shipment_method",
+        "description": "<p>The shipment method for bound orders, should be pickup, dropoff or self_deliver.</p>",
+        "key": "rxhJihn",
         "limits": "",
+        "name": "shipment_method",
         "required": "True",
         "sample": "pickup",
-        "type": "string",
-        "description": "<p>The shipment method for bound orders, should be pickup, dropoff or self_deliver.</p>",
-        "key": "rxhJihn"
+        "type": "string"
       },
       {
-        "name": "region",
+        "description": "<p>Use this field to specify the region you want to ship parcel.</p><p>Available value: cn,kr.&nbsp;</p><p>Please fill in the field according to the region of the Merchant to which the shop belongs.</p><p></p>",
+        "key": "KxSsaYM",
         "limits": "",
+        "name": "region",
         "required": "True",
         "sample": "cn",
-        "type": "string",
-        "description": "<p>Use this field to specify the region you want to ship parcel.</p><p>Available value: cn,kr.&nbsp;</p><p>Please fill in the field according to the region of the Merchant to which the shop belongs.</p><p></p>",
-        "key": "KxSsaYM"
+        "type": "string"
       },
       {
-        "name": "logistics_channel_id",
-        "limits": "",
-        "required": "True",
-        "sample": "813",
-        "type": "int32",
         "description": "<p>The identity of first-mile logistic channel.</p><p>If you using \"dropoff\" or \"pickup\" as shipment method, please call&nbsp;v2.first_mile.get_channel_list to get the logsitc_channel_id then fill it.</p><p><br /></p><p>If you using \"self_deliver\"as shipment method then the logistics_channel_id should be \"null\".<br /></p>",
-        "key": "BerAthe"
+        "key": "BerAthe",
+        "limits": "",
+        "name": "logistics_channel_id",
+        "required": "No",
+        "sample": "813",
+        "type": "int32"
       },
       {
-        "name": "volume",
+        "description": "The volume of the parcel.",
+        "key": "sWrQbmr",
         "limits": "",
+        "name": "volume",
         "required": "False",
         "sample": "1.0",
-        "type": "float",
-        "description": "The volume of the parcel.",
-        "key": "sWrQbmr"
+        "type": "float"
       },
       {
-        "name": "weight",
+        "description": "The weight of the parcel.",
+        "key": "tFdMZjf",
         "limits": "",
+        "name": "weight",
         "required": "False",
         "sample": "2.0",
-        "type": "float",
-        "description": "The weight of the parcel.",
-        "key": "tFdMZjf"
+        "type": "float"
       },
       {
-        "name": "width",
+        "description": "The width of the parcel.",
+        "key": "RhxEYHB",
         "limits": "",
+        "name": "width",
         "required": "False",
         "sample": "3.0",
-        "type": "float",
-        "description": "The width of the parcel.",
-        "key": "RhxEYHB"
+        "type": "float"
       },
       {
-        "name": "length",
+        "description": "The length of the parcel.",
+        "key": "yKSAMwj",
         "limits": "",
+        "name": "length",
         "required": "False",
         "sample": "4.0",
-        "type": "float",
-        "description": "The length of the parcel.",
-        "key": "yKSAMwj"
+        "type": "float"
       },
       {
-        "name": "height",
+        "description": "The height of the parcel.",
+        "key": "sSJNAWi",
         "limits": "",
+        "name": "height",
         "required": "False",
         "sample": "5.0",
-        "type": "float",
-        "description": "The height of the parcel.",
-        "key": "sSJNAWi"
+        "type": "float"
       },
       {
-        "name": "order_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "order_sn",
+            "description": "Shopee's unique identifier for an order.",
+            "key": "TzDHpyz",
             "limits": "",
+            "name": "order_sn",
             "required": "True",
             "sample": "201229TVRKVB8W",
-            "type": "string",
-            "description": "Shopee's unique identifier for an order.",
-            "key": "TzDHpyz"
+            "type": "string"
           },
           {
-            "name": "package_number",
+            "description": "Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there is't a package number.",
+            "key": "tYzXZcP",
             "limits": "",
+            "name": "package_number",
             "required": "False",
             "sample": "",
-            "type": "string",
-            "description": "Shopee's unique identifier for the package under an order. You should't fill the field with empty string when there is't a package number.",
-            "key": "tYzXZcP"
+            "type": "string"
           }
         ],
         "description": "The set of ordersn. You can specify up to 50 ordersns in this call.one fm_tn maximum number of total bind orders is 10000.",
-        "key": "SYcWKSy"
+        "key": "SYcWKSy",
+        "limits": "",
+        "name": "order_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       },
       {
         "description": "<p>The identity of transit warehouse address. Retrieved from&nbsp;v2.first_mile.get_transit_warehouse_list.</p><p><br /></p><p>Note: <b>When the first-mile delivery mode is \"Drop Off\", this field is expected to be a required field</b>. However, to avoid affecting your existing services, this field will be temporarily optional until&nbsp;<b><font color=\"#c24f4a\">April 30, 2026</font></b>. Please complete the integration before then to avoid any impact on your services if it is changed to a required field later.</p>",
+        "key": "nXwYeFB",
         "name": "warehouse_id",
-        "sample": "ECP03",
-        "type": "string",
         "required": "False",
-        "key": "nXwYeFB"
+        "sample": "ECP03",
+        "type": "string"
       },
       {
         "description": "<p>Warehouse type.&nbsp;Retrieved from&nbsp;v2.first_mile.get_transit_warehouse_list.<br />0 = normal warehouse<br />1 = vendor warehouse</p><p><br /></p><p>Note:&nbsp;<b>When the first-mile delivery mode is \"Drop Off\", this field is expected to be a required field</b>.&nbsp;However, to avoid affecting your existing services, this field will be temporarily optional until&nbsp;<b><font color=\"#c24f4a\">April 30, 2026</font></b>. Please complete the integration before then to avoid any impact on your services if it is changed to a required field later.</p>",
+        "key": "wXjnZtY",
         "name": "warehouse_type",
-        "sample": "0",
-        "type": "int32",
         "required": "False",
-        "key": "wXjnZtY"
+        "sample": "0",
+        "type": "int32"
       }
     ],
     "response_params": [
       {
-        "sample": "uyavvIOqyJUSgWCNaXkCSHigqrFgHpuJ",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking.",
-        "key": "sicCbKA"
+        "key": "sicCbKA",
+        "name": "request_id",
+        "sample": "uyavvIOqyJUSgWCNaXkCSHigqrFgHpuJ",
+        "type": "string"
       },
       {
-        "sample": "firstmile.batch_api_all_failed",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "GeFYdBT"
+        "key": "GeFYdBT",
+        "name": "error",
+        "sample": "firstmile.batch_api_all_failed",
+        "type": "string"
       },
       {
-        "sample": "All failed, please check result_list for detail",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "CcXYjdr"
+        "key": "CcXYjdr",
+        "name": "message",
+        "sample": "All failed, please check result_list for detail",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "object[]",
-        "description": "Indicate warning message you should take care.",
-        "name": "warning",
         "children": [
           {
-            "sample": "201229TVRKVB8W",
-            "type": "string",
-            "name": "order_sn",
             "description": "Shopee's unique identifier for an order.",
-            "key": "MxDFZee"
-          }
-        ],
-        "key": "NPmRWrS"
-      },
-      {
-        "sample": "",
-        "type": "object",
-        "description": "Detail informations you are querying.",
-        "name": "response",
-        "children": [
-          {
-            "sample": "CNF731738838434210105",
-            "type": "string",
-            "name": "first_mile_tracking_number",
-            "description": "The first mile tracking number",
-            "key": "bdnKtaH"
+            "key": "MxDFZee",
+            "name": "order_sn",
+            "sample": "201229TVRKVB8W",
+            "type": "string"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "The list of orders.",
-            "name": "order_list",
-            "children": [
-              {
-                "sample": "201229TVRKVB80",
-                "type": "string",
-                "name": "order_sn",
-                "description": "Shopee's unique identifier for an order.",
-                "key": "JSGXedH"
-              },
-              {
-                "sample": "",
-                "type": "string",
-                "name": "package_number",
-                "description": "Shopee's unique identifier for the package under an order.",
-                "key": "JPZkCPx"
-              },
-              {
-                "sample": "firstmile.order_not_exist",
-                "type": "string",
-                "name": "fail_error",
-                "description": "Indicate error type if one element hit error.",
-                "key": "WSQPPFZ"
-              },
-              {
-                "sample": "Order is not exist.",
-                "type": "string",
-                "name": "fail_message",
-                "description": "Indicate error details if one element hit error.",
-                "key": "iPEBcsw"
-              }
-            ],
-            "key": "teQRNYY"
+            "name": "package_number",
+            "type": "string"
           }
         ],
-        "key": "jCKSmtp"
+        "description": "Indicate warning message you should take care.",
+        "key": "NPmRWrS",
+        "name": "warning",
+        "sample": "",
+        "type": "object[]"
+      },
+      {
+        "children": [
+          {
+            "description": "The first mile tracking number",
+            "key": "bdnKtaH",
+            "name": "first_mile_tracking_number",
+            "sample": "CNF731738838434210105",
+            "type": "string"
+          },
+          {
+            "children": [
+              {
+                "description": "Shopee's unique identifier for an order.",
+                "key": "JSGXedH",
+                "name": "order_sn",
+                "sample": "201229TVRKVB80",
+                "type": "string"
+              },
+              {
+                "description": "Shopee's unique identifier for the package under an order.",
+                "key": "JPZkCPx",
+                "name": "package_number",
+                "sample": "",
+                "type": "string"
+              },
+              {
+                "description": "Indicate error type if one element hit error.",
+                "key": "WSQPPFZ",
+                "name": "fail_error",
+                "sample": "firstmile.order_not_exist",
+                "type": "string"
+              },
+              {
+                "description": "Indicate error details if one element hit error.",
+                "key": "iPEBcsw",
+                "name": "fail_message",
+                "sample": "Order is not exist.",
+                "type": "string"
+              }
+            ],
+            "description": "The list of orders.",
+            "key": "teQRNYY",
+            "name": "order_list",
+            "sample": "",
+            "type": "object[]"
+          }
+        ],
+        "description": "Detail informations you are querying.",
+        "key": "jCKSmtp",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
@@ -808,24 +812,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/first_mile/bind_first_mile_tracking_number",
   "update_log_list": [
     {
-      "date": "2026-03-20",
-      "content": "Add warehouse_id and warehouse_type request parameter"
-    },
-    {
-      "date": "2024-08-27",
-      "content": "update the description of the request field \"region\""
-    },
-    {
-      "date": "2024-06-06",
-      "content": "update first_mile_tracking_number field description\nIf using self_deliver, you must also pass the first_mile_tracking_number value generated from v2.first_mile.generate_first_mile_tracking_number."
-    },
-    {
-      "date": "2024-04-25",
-      "content": "update the description of first_mile_tracking_number"
-    },
-    {
-      "date": "2023-03-28",
-      "content": "update the description of logistic_channel_id\n"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/first_mile/bind_first_mile_tracking_number",

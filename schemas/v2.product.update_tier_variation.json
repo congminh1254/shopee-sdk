@@ -37,6 +37,21 @@
   "define": "This api can only be used without changing the tier structure, you can add options, delete options, and update the option image by this api. More detail please check: https://open.shopee.com/developer-guide/219",
   "error_list": [
     {
+      "name": "product.error_tier_var_level_not_same",
+      "description": "Item tier-variation level not same",
+      "solution": null
+    },
+    {
+      "name": "product.error_buis",
+      "description": "You cannot edit this field as the item is under Shopee review.",
+      "solution": null
+    },
+    {
+      "name": "product.error_tier_index",
+      "description": "The tier_index is not exist",
+      "solution": null
+    },
+    {
       "name": "error_tier_index",
       "description": "The tier_index is not exist",
       "solution": null
@@ -538,145 +553,149 @@
   "params": {
     "request_params": [
       {
-        "name": "item_id",
+        "description": "ID of item.",
+        "key": "bWzaJj",
         "limits": "",
+        "name": "item_id",
         "required": "True",
         "sample": "1000",
-        "type": "int64",
-        "description": "ID of item.",
-        "key": "bWzaJj"
+        "type": "int64"
       },
       {
-        "description": "<p>Item's model list</p>",
-        "name": "model_list",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "FKSAWkf",
         "children": [
           {
             "description": "<p>ID of model</p>",
+            "key": "hjrkjZe",
             "name": "model_id",
-            "sample": "1002066586922",
-            "type": "int64",
             "required": "True",
-            "key": "hjrkjZe"
+            "sample": "1002066586922",
+            "type": "int64"
           },
           {
             "description": "<p>Model's tier_variation</p>",
+            "key": "KxipsJc",
             "name": "tier_index",
+            "required": "True",
             "sample": [
               1,
               1
             ],
-            "type": "int64[]",
-            "required": "True",
-            "key": "KxipsJc"
+            "type": "int64[]"
           }
-        ]
+        ],
+        "description": "<p>Item's model list</p>",
+        "key": "FKSAWkf",
+        "name": "model_list",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       },
       {
-        "description": "<p>&nbsp;item standardise tier variation<br />&nbsp;There is at least one standardise_tier_variation and&nbsp;tier_variation&nbsp;<br /></p>",
-        "name": "standardise_tier_variation",
-        "sample": "",
-        "type": "object[]",
-        "required": "False",
-        "key": "PhafTyb",
         "children": [
           {
             "description": "<p>standardise tier variation ID<br /></p>",
+            "key": "yxZsEZw",
             "name": "variation_id",
+            "required": "No",
             "sample": "",
-            "type": "int64",
-            "required": "True",
-            "key": "yxZsEZw"
+            "type": "int64"
           },
           {
             "description": "<p>standardise tier variation name<br /></p>",
+            "key": "jdRpJQw",
             "name": "variation_name",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "jdRpJQw"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>standardise tier variation group id<br /></p>",
+            "key": "dtsGPPf",
             "name": "variation_group_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "dtsGPPf"
+            "sample": "",
+            "type": "int64"
           },
           {
-            "description": "<p>standardise tier variation option list<br /></p>",
-            "name": "variation_option_list",
-            "sample": "",
-            "type": "object[]",
-            "required": "True",
-            "key": "bAKnswM",
             "children": [
               {
                 "description": "<p>standardise tier variation option ID<br /></p>",
+                "key": "jGjfpXY",
                 "name": "variation_option_id",
+                "required": "No",
                 "sample": "",
-                "type": "int64",
-                "required": "True",
-                "key": "jGjfpXY"
+                "type": "int64"
               },
               {
                 "description": "<p>standardise tier variation option value<br /></p>",
+                "key": "zRARdZj",
                 "name": "variation_option_name",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "zRARdZj"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>ID of image</p>",
+                "key": "Qrwxcmb",
                 "name": "image_id",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "Qrwxcmb"
+                "sample": "",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>standardise tier variation option list<br /></p>",
+            "key": "bAKnswM",
+            "name": "variation_option_list",
+            "required": "True",
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>&nbsp;item standardise tier variation<br />&nbsp;There is at least one standardise_tier_variation and&nbsp;tier_variation&nbsp;<br /></p>",
+        "key": "PhafTyb",
+        "name": "standardise_tier_variation",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "bFyzQiA"
+        "key": "bFyzQiA",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "hxFHPa"
+        "key": "hxFHPa",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "SZXXDTT"
+        "key": "SZXXDTT",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "request_id",
         "description": "The identifier for an API request for error tracking",
-        "key": "Ejscspd"
+        "key": "Ejscspd",
+        "name": "request_id",
+        "sample": "",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1682591786,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 13,
@@ -911,6 +930,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/product/update_tier_variation",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-12",
       "content": "The tier_variation structure in the documentation has been deprecated.\nPlease use the standardise_tier_variation structure when uploading variations."
     },
@@ -925,10 +948,6 @@
     {
       "date": "2022-03-30",
       "content": "update image id description"
-    },
-    {
-      "date": "2022-01-27",
-      "content": "update the define and tier_variation description"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/product/update_tier_variation",

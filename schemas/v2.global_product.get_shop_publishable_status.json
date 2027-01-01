@@ -234,133 +234,137 @@
     "request_params": [
       {
         "description": "<p>Id of global item.<br /></p>",
+        "key": "SYtiDKM",
         "name": "global_item_id",
-        "sample": "3000141126",
-        "type": "int",
         "required": "True",
-        "key": "SYtiDKM"
+        "sample": "3000141126",
+        "type": "int"
       },
       {
         "description": "<p>Specifies the starting entry of data to return in the current call. Default is 0. if data is more than one page, the offset can be some entry to start next call.<br /></p>",
+        "key": "hZrNrPF",
         "name": "offset",
-        "sample": "0",
-        "type": "int",
         "required": "True",
-        "key": "hZrNrPF"
+        "sample": "0",
+        "type": "int"
       },
       {
         "description": "<p>the size of one page.Max=100<br /></p>",
+        "key": "zmTWszr",
         "name": "page_size",
-        "sample": "10",
-        "type": "int",
         "required": "True",
-        "key": "zmTWszr"
+        "sample": "10",
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": " ",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.<br /></p>",
-        "key": "JrrwRcm"
+        "key": "JrrwRcm",
+        "name": "error",
+        "sample": " ",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.<br /></p>",
+        "key": "FQreWDM",
         "name": "message",
-        "sample": " ",
-        "type": "string",
         "required": null,
-        "key": "FQreWDM"
+        "sample": " ",
+        "type": "string"
       },
       {
         "description": "<p>Warning message.<br /></p>",
+        "key": "znRxxRz",
         "name": "warning",
-        "sample": " ",
-        "type": "string",
         "required": null,
-        "key": "znRxxRz"
+        "sample": " ",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
+        "key": "KzatSQD",
         "name": "request_id",
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
         "required": null,
-        "key": "KzatSQD"
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
       },
       {
-        "description": "<p>Detail informations you are querying.<br /></p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "aafXNnr",
         "children": [
           {
-            "description": "<p>Detail of publishable shops.<br /></p>",
-            "name": "shop_publishable_status_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "FjkBNZM",
             "children": [
               {
                 "description": "<p>Id of publishable shop.<br /></p>",
+                "key": "TDPzDHM",
                 "name": "shop_id",
-                "sample": "1000567",
-                "type": "int",
                 "required": null,
-                "key": "TDPzDHM"
+                "sample": "1000567",
+                "type": "int"
               },
               {
                 "description": "<p>Region of published shop.<br /></p>",
+                "key": "fYQpXCM",
                 "name": "region",
-                "sample": "TW",
-                "type": "string",
                 "required": null,
-                "key": "fYQpXCM"
+                "sample": "TW",
+                "type": "string"
               },
               {
                 "description": "<p>If the shop is publishable, ture means shop is publishable, fals means shop is unpublishable<br /></p>",
+                "key": "cRwZsjE",
                 "name": "shop_publishable_status",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "cRwZsjE"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>Return the unpublishable reason. If the shop is publishable, will return empty for this field.<br /></p>",
+                "key": "ZSfWDDd",
                 "name": "unpublishable_reason",
-                "sample": "The shop is under penalty",
-                "type": "string",
                 "required": null,
-                "key": "ZSfWDDd"
+                "sample": "The shop is under penalty",
+                "type": "string"
+              },
+              {
+                "name": "warning_msg",
+                "type": "string"
               }
-            ]
+            ],
+            "description": "<p>Detail of publishable shops.<br /></p>",
+            "key": "FjkBNZM",
+            "name": "shop_publishable_status_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>This is to indicate whether the item list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of items.<br /></p>",
+            "key": "hjzhrax",
             "name": "has_next_page",
-            "sample": "true",
-            "type": "boolean",
             "required": null,
-            "key": "hjzhrax"
+            "sample": "true",
+            "type": "boolean"
           },
           {
             "description": "<p>if has_next_page is true, this value need set to next request.offset<br /></p>",
+            "key": "DdmdXBM",
             "name": "next_offset",
-            "sample": "1",
-            "type": "int",
             "required": null,
-            "key": "DdmdXBM"
+            "sample": "1",
+            "type": "int"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.<br /></p>",
+        "key": "aafXNnr",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1706872823,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80357,
@@ -416,6 +420,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_shop_publishable_status",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-02-02",
       "content": "New API"

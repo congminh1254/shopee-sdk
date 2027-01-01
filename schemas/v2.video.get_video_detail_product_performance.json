@@ -219,237 +219,237 @@
     "request_params": [
       {
         "description": "<p>The start index of request. Starting from 1.</p>",
+        "key": "xGEznGb",
         "name": "page_no",
-        "sample": "",
-        "type": "int64",
         "required": "True",
-        "key": "xGEznGb"
+        "sample": "",
+        "type": "int64"
       },
       {
         "description": "<p>The number of item returned by this request. Max is 20.</p>",
+        "key": "feRwAcf",
         "name": "page_size",
-        "sample": "",
-        "type": "int64",
         "required": "True",
-        "key": "feRwAcf"
+        "sample": "",
+        "type": "int64"
       },
       {
         "description": "<p>The unique identifier for post Shopee Video.</p>",
+        "key": "FmyHwBF",
         "name": "post_id",
-        "sample": "",
-        "type": "string",
         "required": "True",
-        "key": "FmyHwBF"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Shopee's unique identifier for an item.</p>",
+        "key": "nZKsCDF",
         "name": "item_id",
-        "sample": "",
-        "type": "int64",
         "required": "False",
-        "key": "nZKsCDF"
+        "sample": "",
+        "type": "int64"
       },
       {
         "description": "<p>Name of the item.</p>",
+        "key": "BNRQRbe",
         "name": "item_name",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "BNRQRbe"
+        "sample": "",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
-        "key": "iNsDkWk"
+        "key": "iNsDkWk",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "KYEAMGa",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "KYEAMGa"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "ZBrGYPS",
         "name": "request_id",
-        "sample": "2af852cd-7420-4714-b7cd-33317f6fe548",
-        "type": "string",
         "required": null,
-        "key": "ZBrGYPS"
+        "sample": "2af852cd-7420-4714-b7cd-33317f6fe548",
+        "type": "string"
       },
       {
-        "description": "<p>Detail informations you are querying.</p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "sPhmKF",
         "children": [
           {
-            "description": "<p>The list of item that match the condition.</p>",
-            "name": "list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "YapSFmY",
             "children": [
               {
                 "description": "<p>Shopee's unique identifier for a shop.&nbsp;</p>",
+                "key": "HKSiNP",
                 "name": "shop_id",
-                "sample": "",
-                "type": "int64",
                 "required": null,
-                "key": "HKSiNP"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Shopee's unique identifier for an item.</p>",
+                "key": "PEBQaGJ",
                 "name": "item_id",
-                "sample": "34002",
-                "type": "int64",
                 "required": null,
-                "key": "PEBQaGJ"
+                "sample": "34002",
+                "type": "string"
               },
               {
                 "description": "<p>Name of the item.</p>",
+                "key": "WXtrZKP",
                 "name": "item_name",
-                "sample": "seller discount",
-                "type": "string",
                 "required": null,
-                "key": "WXtrZKP"
+                "sample": "seller discount",
+                "type": "string"
               },
               {
                 "description": "<p>Cover image url of the item.</p>",
+                "key": "jYZpSxJ",
                 "name": "item_cover_image_url",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "jYZpSxJ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Description of the item.</p>",
+                "key": "AckCQsQ",
                 "name": "item_description",
-                "sample": "",
-                "type": "string",
                 "required": null,
-                "key": "AckCQsQ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "<p>Like count the post Shopee Video.</p>",
+                "key": "JxnzCme",
                 "name": "likes",
-                "sample": "1",
-                "type": "int64",
                 "required": null,
-                "key": "JxnzCme"
+                "sample": "1",
+                "type": "int64"
               },
               {
                 "description": "<p>Comment count the post Shopee Video.</p>",
+                "key": "nYjpzj",
                 "name": "comments",
-                "sample": "1",
-                "type": "int64",
                 "required": null,
-                "key": "nYjpzj"
+                "sample": "1",
+                "type": "int64"
               },
               {
                 "description": "<p>Amount of product orders from the video.</p>",
+                "key": "cjjJnks",
                 "name": "placed_orders",
-                "sample": "1",
-                "type": "int64",
                 "required": null,
-                "key": "cjjJnks"
+                "sample": "1",
+                "type": "int64"
               },
               {
                 "description": "<p>Amount of product sales from the video.</p>",
+                "key": "SSPWHxZ",
                 "name": "placed_sales",
-                "sample": "2.0",
-                "type": "float",
                 "required": null,
-                "key": "SSPWHxZ"
+                "sample": "2.0",
+                "type": "float"
               },
               {
                 "description": "<p>Buyers of the product in the video.</p>",
+                "key": "ZbMkwmK",
                 "name": "unique_buyers",
-                "sample": "2",
-                "type": "int64",
                 "required": null,
-                "key": "ZbMkwmK"
+                "sample": "2",
+                "type": "int64"
               },
               {
                 "description": "<p>Amount of products sold from the video.</p>",
+                "key": "xKrDzYk",
                 "name": "sold_items",
-                "sample": "1",
-                "type": "int64",
                 "required": null,
-                "key": "xKrDzYk"
+                "sample": "1",
+                "type": "int64"
               },
               {
                 "description": "<p>Amount of product clicks from the video.</p>",
+                "key": "CrHeHYJ",
                 "name": "product_clicks",
-                "sample": "1",
-                "type": "int64",
                 "required": null,
-                "key": "CrHeHYJ"
+                "sample": "1",
+                "type": "int64"
               },
               {
                 "description": "<p>Amount of product clicks from the video/Product view from video.</p>",
+                "key": "WjssQaP",
                 "name": "product_click_rate",
-                "sample": "1.0",
-                "type": "float",
                 "required": null,
-                "key": "WjssQaP"
+                "sample": "1.0",
+                "type": "float"
               },
               {
                 "description": "<p>Amount of products sold from the video/amount of views from the video.</p>",
+                "key": "JpDPpEw",
                 "name": "conversion_rate",
-                "sample": "1.0",
-                "type": "float",
                 "required": null,
-                "key": "JpDPpEw"
+                "sample": "1.0",
+                "type": "float"
               },
               {
                 "description": "<p>Amount of product sales from the video/amount of product orders from the video.</p>",
+                "key": "HHeyddP",
                 "name": "sales_per_order",
-                "sample": "2.0",
-                "type": "float",
                 "required": null,
-                "key": "HHeyddP"
+                "sample": "2.0",
+                "type": "float"
               },
               {
                 "description": "<p>Amount of product sales from the video/amount of buyers from the video.</p>",
+                "key": "QESaJcm",
                 "name": "sales_per_buyer",
-                "sample": "2.0",
-                "type": "float",
                 "required": null,
-                "key": "QESaJcm"
+                "sample": "2.0",
+                "type": "float"
               }
-            ]
+            ],
+            "description": "<p>The list of item that match the condition.</p>",
+            "key": "YapSFmY",
+            "name": "list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
             "description": "<p>The total count of video that match the condition.</p>",
+            "key": "zJNdjWR",
             "name": "total_count",
-            "sample": "10",
-            "type": "int64",
             "required": null,
-            "key": "zJNdjWR"
+            "sample": "10",
+            "type": "int64"
           },
           {
             "description": "<p>This is to indicate whether the video list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of data.</p>",
+            "key": "eCQyQiY",
             "name": "has_more",
-            "sample": "false",
-            "type": "boolean",
             "required": null,
-            "key": "eCQyQiY"
+            "sample": "false",
+            "type": "boolean"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.</p>",
+        "key": "sPhmKF",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1766124137,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 15,
@@ -510,6 +510,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/video/get_video_detail_product_performance",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "-",
       "content": "New API"

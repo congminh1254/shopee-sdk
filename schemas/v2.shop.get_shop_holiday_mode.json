@@ -235,97 +235,127 @@
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "BnDEKb",
         "name": "error",
-        "sample": "error_shop_not_exists",
-        "type": "string",
         "required": null,
-        "key": "BnDEKb"
+        "sample": "error_shop_not_exists",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "Wicnszd",
         "name": "message",
+        "required": null,
         "sample": "Invalid partner_id or shopid.",
-        "type": "string",
-        "required": null,
-        "key": "Wicnszd"
+        "type": "string"
       },
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "6745b892295d750abf83a29430510400",
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
-        "key": "rmnGGna"
+        "key": "rmnGGna",
+        "name": "request_id",
+        "sample": "6745b892295d750abf83a29430510400",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "HdeWJJs",
         "children": [
           {
             "description": "<p>Indicate whether the shop has enabled holiday mode. true means ON, false means OFF.</p>",
+            "key": "ANQnTPW",
             "name": "holiday_mode_on",
-            "sample": "true",
-            "type": "boolean",
             "required": null,
-            "key": "ANQnTPW"
+            "sample": "true",
+            "type": "boolean"
           },
           {
             "description": "<p>The last time the holiday mode was modifies.</p>",
+            "key": "DBTBNZj",
             "name": "holiday_mode_mtime",
-            "sample": "1763435974",
-            "type": "timestamp",
             "required": null,
-            "key": "DBTBNZj"
+            "sample": "1763435974",
+            "type": "timestamp"
           },
           {
             "description": "<p>Indicate whether the holiday mode is partial&nbsp;holiday or full holiday.</p><p>1: Partial Holiday: seller can still receive orders during partial holiday</p><p>0: Full Holiday: seller can not receive orders during full holiday</p><p><br />only when holiday_mode_on = true will the holiday_mode_type work</p>",
+            "key": "mBhYwWw",
             "name": "holiday_mode_type",
-            "sample": "1",
-            "type": "int32",
             "required": null,
-            "key": "mBhYwWw"
+            "sample": "1",
+            "type": "int32"
           },
           {
             "description": "<p>Holiday start time timestamp.</p>",
+            "key": "GCsPzsc",
             "name": "holiday_mode_start_time",
-            "sample": "1770883200",
-            "type": "timestamp",
             "required": null,
-            "key": "GCsPzsc"
+            "sample": "1770883200",
+            "type": "timestamp"
           },
           {
             "description": "<p>Holiday end time timestamp.</p>",
+            "key": "EabBRwA",
             "name": "holiday_mode_end_time",
-            "sample": "1773305999",
-            "type": "timestamp",
             "required": null,
-            "key": "EabBRwA"
+            "sample": "1773305999",
+            "type": "timestamp"
           },
           {
             "description": "<p>Description of the holiday</p>",
+            "key": "DnHZZew",
             "name": "holiday_mode_description",
-            "sample": "\"Spring Festival\"",
-            "type": "string",
             "required": null,
-            "key": "DnHZZew"
+            "sample": "\"Spring Festival\"",
+            "type": "string"
           },
           {
             "description": "<p>Debug message.</p>",
+            "key": "TryEixS",
             "name": "debug_msg",
-            "sample": "\"\"",
-            "type": "string",
             "required": null,
-            "key": "TryEixS"
+            "sample": "\"\"",
+            "type": "string"
+          },
+          {
+            "children": [
+              {
+                "name": "annual_limit",
+                "type": "number"
+              },
+              {
+                "name": "available_days",
+                "type": "number"
+              },
+              {
+                "name": "reserved_days",
+                "type": "number"
+              },
+              {
+                "name": "used_days",
+                "type": "number"
+              },
+              {
+                "name": "year",
+                "type": "number"
+              }
+            ],
+            "name": "partial_quota",
+            "type": "object"
+          },
+          {
+            "name": "partial_vacation_available",
+            "type": "boolean"
           }
-        ]
+        ],
+        "description": "",
+        "key": "HdeWJJs",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1764747430,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80571,
@@ -371,6 +401,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/shop/get_shop_holiday_mode",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-03-13",
       "content": "Add Response Parameters \nholiday_mode_type、holiday_mode_start_time、holiday_mode_end_time、holiday_mode_description"

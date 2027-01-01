@@ -42,6 +42,11 @@
       "solution": null
     },
     {
+      "name": "product.error_price_ratio",
+      "description": "The price of the most expensive variation divided by the price (including both oringinal price and promotion price) of the cheapest variation is out of limit 5 for item {id} of shop ccmat.th",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -373,174 +378,178 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "ID of global item.",
+        "key": "ajxWfW",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "37001402",
-        "type": "int64",
-        "description": "ID of global item.",
-        "key": "ajxWfW"
+        "type": "int64"
       },
       {
-        "name": "global_model",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "global_model_sku",
+            "description": "Sku of global model. model_sku length information needs to be no more than 100 characters.",
+            "key": "SFPBhPS",
             "limits": "",
+            "name": "global_model_sku",
             "required": "False",
             "sample": "sku",
-            "type": "string",
-            "description": "Sku of global model. model_sku length information needs to be no more than 100 characters.",
-            "key": "SFPBhPS"
+            "type": "string"
           },
           {
-            "name": "tier_index",
+            "description": "Tier index of global model.",
+            "key": "kCSFRBF",
             "limits": "",
+            "name": "tier_index",
             "required": "True",
             "sample": [
               1
             ],
-            "type": "int32[]",
-            "description": "Tier index of global model.",
-            "key": "kCSFRBF"
+            "type": "int32[]"
           },
           {
-            "description": "<p>seller_stock of global item<br /></p>",
-            "name": "seller_stock",
-            "sample": "",
-            "type": "object[]",
-            "required": "False",
-            "key": "aiGhGFt",
             "children": [
               {
                 "description": "<p>location_id of stock, if the merchant has 3PF shop, the location_id cannot be empty, can use the&nbsp;<a href=\"https://open.shopee.com/documents/v2/v2.merchant.get_merchant_warehouse_location_list?module=93&amp;type=1\" target=\"_blank\">get_merchant_warehouse_location_list</a>&nbsp;API to obtain the location_id list of the merchant, if the merchant does not have 3PF shop (only has normal CBSC shop), the location_id can be empty<br /></p>",
+                "key": "DpSfwYm",
                 "name": "location_id",
-                "sample": "CNZ",
-                "type": "string",
                 "required": "False",
-                "key": "DpSfwYm"
+                "sample": "CNZ",
+                "type": "string"
               },
               {
                 "description": "<p>stock<br /></p>",
+                "key": "DMJafaG",
                 "name": "stock",
-                "sample": "100",
-                "type": "int32",
                 "required": "True",
-                "key": "DMJafaG"
+                "sample": "100",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>seller_stock of global item<br /></p>",
+            "key": "aiGhGFt",
+            "name": "seller_stock",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "name": "original_price",
+            "description": "Original price of global item.",
+            "key": "wyWzDCW",
             "limits": "",
+            "name": "original_price",
             "required": "True",
             "sample": "123.21",
-            "type": "float",
-            "description": "Original price of global item.",
-            "key": "wyWzDCW"
+            "type": "float"
           },
           {
             "description": "<p>The weight of this global model, the unit is KG.</p><p>If don't set the weight of this global model, will use the weight of global item by default.</p><p>If set the dimension of this global model, them must set the weight of this global model.</p>",
+            "key": "xPQJTkf",
             "name": "weight",
-            "sample": "1.1",
-            "type": "float",
             "required": "False",
-            "key": "xPQJTkf"
+            "sample": "1.1",
+            "type": "float"
           },
           {
-            "description": "<p>The dimension of this global model.</p><p>If don't set the dimension of this global model, will use the dimension of global item by default.</p>",
-            "name": "dimension",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "mSGjnEB",
             "children": [
               {
                 "description": "<p>The height of package for this global model, the unit is CM.</p>",
+                "key": "fkWkJan",
                 "name": "package_height",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "fkWkJan"
+                "sample": "11",
+                "type": "int32"
               },
               {
                 "description": "<p>The length of package for this global model, the unit is CM.</p>",
+                "key": "XccppTG",
                 "name": "package_length",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "XccppTG"
+                "sample": "11",
+                "type": "int32"
               },
               {
                 "description": "<p>The width of package for this global model, the unit is CM.</p>",
+                "key": "NympCD",
                 "name": "package_width",
-                "sample": "11",
-                "type": "int32",
                 "required": "True",
-                "key": "NympCD"
+                "sample": "11",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>The dimension of this global model.</p><p>If don't set the dimension of this global model, will use the dimension of global item by default.</p>",
+            "key": "mSGjnEB",
+            "name": "dimension",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "<p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>",
-            "name": "pre_order",
-            "sample": "",
-            "type": "object",
-            "required": "False",
-            "key": "QmBEheG",
             "children": [
               {
                 "description": "<p>Days to ship. Please get the days_to_ship range from the get_dts_limit API.</p>",
+                "key": "JEGSXeS",
                 "name": "days_to_ship",
-                "sample": "2",
-                "type": "int32",
                 "required": "True",
-                "key": "JEGSXeS"
+                "sample": "2",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "<p>Pre-order information of this global model.</p><p><br /></p><p>Notes:&nbsp;</p><p>If don't set the DTS of this global model, will use the DTS of the global item by default.</p>",
+            "key": "QmBEheG",
+            "name": "pre_order",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
         ],
         "description": "Global model setting list. Limit is  [1,50].",
-        "key": "XEZWtHR"
+        "key": "XEZWtHR",
+        "limits": "",
+        "name": "global_model",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "jwniiaB"
+        "key": "jwniiaB",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "NYhyyPw"
-      },
-      {
+        "key": "NYhyyPw",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Warning message.",
-        "key": "QDYErBp"
+        "type": "string"
       },
       {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
+        "description": "Warning message.",
+        "key": "QDYErBp",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier for an API request for error tracking.",
-        "key": "RQcTkwr"
+        "key": "RQcTkwr",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 13,
@@ -588,6 +597,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/add_global_model",
   "update_log_list": [
     {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2024-10-23",
       "content": "sunset the normal_stock"
     },
@@ -602,10 +615,6 @@
     {
       "date": "2023-05-12",
       "content": "add seller_stock parameter"
-    },
-    {
-      "date": "2022-02-14",
-      "content": "add model_sku description"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/global_product/add_global_model",

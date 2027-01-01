@@ -88,9 +88,9 @@ describe("VideoManager (Generated Tests)", () => {
               scheduled_post: true,
               scheduled_post_time: 1761734929450,
             },
+            aigc_label: true,
           },
         ],
-        aigc_label: true,
       };
       const exampleResponse = {
         success_list: ["sg-11110199-6v99e-mgezdwct5eyya0"],
@@ -226,6 +226,71 @@ describe("VideoManager (Generated Tests)", () => {
     });
   });
 
+  describe("getEligibleVideoList", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        cursor: "rVd5kLrT9uF4sNw3aYx6gHp2mQz8bCe7",
+        page_size: 1,
+      };
+      const exampleResponse = {
+        next_cursor: "g3Kt6Vn2sQj8Bx9HaYc4Df7WeLp5Rm1Z",
+        has_next_page: true,
+        list: [
+          {
+            video_upload_id: "id-11110201-6ko2m-mczrffx878mba3",
+            post_id: "YwOo_gZqCACXbM0UAAAAAA==",
+            post_time: 1761188662147,
+            video_url:
+              "https://down-bs-id.vod.susercontent.com/c3/50007225/201/A3oxONdWALgpg8thEbEBACc.mp4",
+            cover_image_url:
+              "https://down-sp-id.vod.susercontent.com/c3/50007225/201/A3oyOUXSAFAbg8thIfYBBgAn.jpg",
+            caption: "How to pack a travel bag",
+            duration: 6866,
+            views: 128,
+            likes: 12,
+            comments: 0,
+            item_list: [
+              {
+                shop_id: 123456789,
+                item_id: 2345678901,
+                item_name: "Travel bag",
+                item_cover_image_url:
+                  "https://down-id.img.susercontent.com/file/id-11134207-7r98o-example",
+                min_price: 125000,
+                max_price: 149000,
+                stock: 36,
+              },
+            ],
+            allow_info: {
+              allow_stitch: true,
+              allow_duet: false,
+            },
+            update_time: 1761188662147,
+          },
+        ],
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.getEligibleVideoList(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/video/get_eligible_video_list", {
+        method: "GET",
+        auth: "user",
+        params: exampleRequest,
+        timestampPaths: ["response.list.post_time", "response.list.update_time"],
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("getMetricTrend", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
@@ -304,6 +369,33 @@ describe("VideoManager (Generated Tests)", () => {
           total_viewers: 4,
           effective_views: 4,
           avg_view_duration: 5,
+          placed_discovery_orders: 5,
+          placed_discovery_sales: 1,
+          confirmed_discovery_orders: 6,
+          confirmed_discovery_sales: 1,
+          placed_conversion_orders: 6,
+          placed_conversion_sales: 1,
+          confirmed_conversion_orders: 7,
+          confirmed_conversion_sales: 1,
+          sales_trends: [
+            {
+              date_time: "2026-06-16",
+              placed_sales: 1,
+              confirmed_sales: 1,
+              placed_discovery_sales: 1,
+              confirmed_discovery_sales: 1,
+            },
+          ],
+          order_trends: [
+            {
+              date_time: "2026-06-16",
+              placed_orders: 1,
+              confirmed_orders: 1,
+              placed_discovery_orders: 1,
+              confirmed_discovery_orders: 1,
+            },
+          ],
+          atc: 2,
         },
         conversion: {
           placed_buyers: 2,
@@ -369,7 +461,7 @@ describe("VideoManager (Generated Tests)", () => {
           {
             shop_id: 1,
             item_id: 1,
-            item_name: "test item name",
+            name: "test item name",
             item_cover_image_url: "test_string",
             item_description: "desc",
             placed_orders: 1,
@@ -500,8 +592,8 @@ describe("VideoManager (Generated Tests)", () => {
         has_performance: false,
         item_list: [
           {
-            shop_id: 123,
-            item_id: 34002,
+            shop_id: "test_string",
+            item_id: "34002",
             item_name: "seller discount",
             custom_item_name: "test_string",
             item_cover_image_url: "test_string",
@@ -519,6 +611,7 @@ describe("VideoManager (Generated Tests)", () => {
           scheduled_post_time: 1761734929450,
         },
         update_time: 1761188662147,
+        aigc_label: true,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -647,6 +740,24 @@ describe("VideoManager (Generated Tests)", () => {
           product_click_rate: 2,
           sales_per_order: 1,
           sales_per_buyer: 1,
+          order_trends: [
+            {
+              date_time: "2025-10-23",
+              placed_orders: 1,
+              confirmed_orders: 1,
+              placed_discovery_orders: 1,
+              confirmed_discovery_orders: 1,
+            },
+          ],
+          sales_trends: [
+            {
+              date_time: "2025-10-23",
+              placed_sales: 1,
+              confirmed_sales: 1,
+              placed_discovery_sales: 1,
+              confirmed_discovery_sales: 1,
+            },
+          ],
         },
       };
 
@@ -683,8 +794,8 @@ describe("VideoManager (Generated Tests)", () => {
       const exampleResponse = {
         list: [
           {
-            shop_id: 123,
-            item_id: 34002,
+            shop_id: "test_string",
+            item_id: "34002",
             item_name: "seller discount",
             item_cover_image_url: "test_string",
             item_description: "test_string",
@@ -844,6 +955,7 @@ describe("VideoManager (Generated Tests)", () => {
             placed_item_sold: 1,
             confirmed_item_sold: 1,
             fetched_date_range: "2025-10-30",
+            post_type: 0,
           },
         ],
       };

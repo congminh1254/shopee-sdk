@@ -745,7 +745,7 @@ export interface GetRecentItemListList {
   /**
    * The item's sequence number in the livestream shopping bag, starting from 1.
    */
-  item_no?: any;
+  item_no?: number;
   price?: GetRecentItemListPrice;
   affiliate?: GetRecentItemListAffiliate;
 }

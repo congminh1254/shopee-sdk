@@ -263,77 +263,89 @@
   "params": {
     "request_params": [
       {
-        "description": "<p>-</p>",
-        "name": "request_id_list",
-        "sample": "",
-        "type": "object",
-        "required": "True",
-        "key": "RbcYefF",
         "children": [
           {
             "description": "<p>A list of integers representing the request IDs to be queried.</p>",
+            "key": "HkXnQdH",
             "name": "request_id",
+            "required": "True",
             "sample": [
               123,
               234,
               456
             ],
-            "type": "int64[]",
-            "required": "True",
-            "key": "HkXnQdH"
+            "type": "int64[]"
           }
-        ]
+        ],
+        "description": "<p>-</p>",
+        "key": "RbcYefF",
+        "name": "request_id_list",
+        "required": "True",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "int32",
-        "sample": "10001",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
-        "key": "dRSSeTp"
+        "key": "dRSSeTp",
+        "name": "error",
+        "sample": "10001",
+        "type": "int32"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "yrpfbXD",
         "name": "error_msg",
-        "sample": "Invalid access_token.",
-        "type": "string",
         "required": null,
-        "key": "yrpfbXD"
+        "sample": "Invalid access_token.",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "result_list",
-        "sample": "",
-        "type": "object[]",
-        "required": null,
-        "key": "dGcXDzt",
         "children": [
           {
             "description": "<p>Represents the current status of the request</p>",
+            "key": "aEyQbMF",
             "name": "request_id",
-            "sample": "123",
-            "type": "int64",
             "required": null,
-            "key": "aEyQbMF"
+            "sample": "123",
+            "type": "int64"
           },
           {
             "description": "<p>Name of the file&nbsp;to be downloaded</p>",
+            "key": "RYBJCwD",
             "name": "file_name",
-            "sample": "test.xlsx",
-            "type": "string",
             "required": null,
-            "key": "RYBJCwD"
+            "sample": "test.xlsx",
+            "type": "string"
           },
           {
             "description": "<p>Represents the current status of the request</p>",
+            "key": "BFmAkXB",
             "name": "status",
-            "sample": "Available",
-            "type": "string",
             "required": null,
-            "key": "BFmAkXB"
+            "sample": "Available",
+            "type": "string"
+          },
+          {
+            "name": "is_split",
+            "type": "boolean"
+          },
+          {
+            "name": "download_part",
+            "type": "number"
           }
-        ]
+        ],
+        "description": "",
+        "key": "dGcXDzt",
+        "name": "result_list",
+        "required": null,
+        "sample": "",
+        "type": "object[]"
+      },
+      {
+        "name": "timestamp",
+        "type": "string"
       }
     ]
   },
@@ -350,8 +362,8 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/order/get_fbs_invoices_result",
   "update_log_list": [
     {
-      "date": "2025-07-11",
-      "content": "New API"
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/order/get_fbs_invoices_result",

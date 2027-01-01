@@ -37,6 +37,11 @@
   "define": "Get Add-on Deal Sub Item",
   "error_list": [
     {
+      "name": "add_on.add_on_deal_not_exists",
+      "description": "The add on deal not existed",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -379,7 +384,7 @@
     ]
   },
   "perm_mtime": 1621250632,
-  "perm_operator": "jianwen.zhong@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80287,
@@ -433,6 +438,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/add_on_deal/get_add_on_deal_sub_item",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-07-26",
       "content": "Add Error Example information"

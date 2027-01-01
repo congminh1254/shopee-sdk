@@ -83,7 +83,7 @@ describe("ProductManager", () => {
           item_comment_list: [
             {
               order_sn: "ORDER123",
-              comment_id: "123",
+              comment_id: 123,
               comment: "Great product!",
               buyer_username: "user123",
               item_id: 789,
@@ -1749,7 +1749,7 @@ describe("ProductManager", () => {
       const result = await productManager.getRecommendAttribute({
         category_id: 100001,
         item_name: "T-Shirt",
-        cover_image_id: 12345,
+        cover_image_id: "12345",
       });
 
       expect(mockShopeeFetch).toHaveBeenCalledWith(mockConfig, "/product/get_recommend_attribute", {
@@ -1758,7 +1758,7 @@ describe("ProductManager", () => {
         params: {
           category_id: 100001,
           item_name: "T-Shirt",
-          cover_image_id: 12345,
+          cover_image_id: "12345",
         },
       });
 

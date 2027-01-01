@@ -193,7 +193,7 @@ export interface AddItemBrand {
   /**
    * Original name of brand( No Brand if not brand).
    */
-  original_brand_name: string;
+  original_brand_name?: string;
 }
 /**
  * AddItemGroupItemInfo sub-interface for AddItemTaxInfo
@@ -456,15 +456,15 @@ export interface AddItemCertificationProof {
   /**
    * The name of the uploaded certification proof file.
    */
-  file_name: string;
+  file_name?: string;
   /**
    * The unique image ID of the certification proof, returned by the image upload API.
    */
-  image_id: number;
+  image_id: string;
   /**
    * image weight/ image heightWill be optional in the future; can input 0.75 by default
    */
-  ratio: number;
+  ratio?: number;
 }
 /**
  * AddItemCertification sub-interface for AddItemCertificationInfo
@@ -550,11 +550,11 @@ export interface AddItemRequest {
   /**
    * if description_type is normal , Description information should be set by this field.
    */
-  description: string;
+  description?: string;
   /**
    * The weight of this item, the unit is KG.
    */
-  weight: number;
+  weight?: number;
   /**
    * Item name
    */
@@ -704,6 +704,7 @@ export interface AddItem_AddItemImage {
    * Display URL of image
    */
   image_url_list: string[];
+  image_ratio?: string;
 }
 /**
  * AddItemPriceInfo sub-interface for AddItemResponseData
@@ -742,6 +743,9 @@ export interface AddItem_AddItemLogisticInfo {
    * Whether cover shipping fee for buyer
    */
   is_free: boolean;
+  estimated_shipping_fee?: number;
+  include_pickup?: boolean;
+  logistic_name?: string;
 }
 /**
  * AddItem_AddItemAttributeValue sub-interface for AddItem_AddItemAttribute
@@ -831,6 +835,18 @@ export interface AddItem_AddItemSellerStock {
   stock?: number;
 }
 /**
+ * AddItem_AddItemTaxInfo sub-interface for AddItemResponseData
+ */
+export interface AddItem_AddItemTaxInfo {
+  cest?: string;
+  measure_unit?: string;
+  ncm?: string;
+  origin?: string;
+  csosn?: string;
+  diff_state_cfop?: string;
+  same_state_cfop?: string;
+}
+/**
  * AddItemResponseData sub-interface for AddItemResponse
  */
 export interface AddItemResponseData {
@@ -915,6 +931,9 @@ export interface AddItemResponseData {
    * seller stock
    */
   seller_stock?: AddItem_AddItemSellerStock[];
+  item_sku?: string;
+  size_chart_info?: AddItemSizeChartInfo;
+  tax_info?: AddItem_AddItemTaxInfo;
 }
 /**
  * Response payload for add_item
@@ -1380,6 +1399,13 @@ export interface AddModel_AddModelDimension {
   package_width?: number;
 }
 /**
+ * AddModelStockInfo sub-interface for AddModel_AddModelModel
+ */
+export interface AddModelStockInfo {
+  normal_stock?: number;
+  stock_type?: number;
+}
+/**
  * AddModel_AddModelModel sub-interface for AddModelResponseData
  */
 export interface AddModel_AddModelModel {
@@ -1408,6 +1434,7 @@ export interface AddModel_AddModelModel {
    * The dimension of this model.If don't set the dimension of this model, will use the dimension of item by default.
    */
   dimension?: AddModel_AddModelDimension;
+  stock_info?: AddModelStockInfo[];
 }
 /**
  * AddModelResponseData sub-interface for AddModelResponse
@@ -1898,7 +1925,7 @@ export interface BatchAddItemItem {
   /**
    * if description_type is normal , Description information should be set by this field.
    */
-  description: string;
+  description?: string;
   /**
    * The weight of this item, the unit is KG.
    */
@@ -2388,6 +2415,591 @@ export interface BoostItemResponseData {
  */
 export type BoostItemResponse = FetchResponse<BoostItemResponseData>;
 /**
+ * CalculateQualityAndPreviewDescriptionInfo sub-interface for CalculateQualityAndPreviewProductInfo
+ */
+export interface CalculateQualityAndPreviewDescriptionInfo {
+  /**
+   * Description content. Format depends on description_type.
+   */
+  description?: string;
+  /**
+   * normal: plain text description; json: rich text description, the description is a JSON string like {"field_list":[{"type":0,"value":"text"},{"type":1,"value":"image_id"}]}, type 0 is text and 1 is image.
+   */
+  description_type?: string;
+}
+/**
+ * CalculateQualityAndPreviewAttributeValue sub-interface for CalculateQualityAndPreviewAttribute
+ */
+export interface CalculateQualityAndPreviewAttributeValue {
+  /**
+   * Predefined attribute value ID. Takes priority when not 0.
+   */
+  value_id?: number;
+  /**
+   * Custom value.
+   */
+  raw_value?: string;
+  /**
+   * Unit, used together with raw_value.
+   */
+  unit?: string;
+}
+/**
+ * CalculateQualityAndPreviewAttribute sub-interface for CalculateQualityAndPreviewProductInfo
+ */
+export interface CalculateQualityAndPreviewAttribute {
+  /**
+   * Attribute ID.
+   */
+  attribute_id?: number;
+  /**
+   * Attribute values. Use value_id for a predefined value; use raw_value for a custom value; use raw_value with unit for a quantitative value.
+   */
+  attribute_values?: CalculateQualityAndPreviewAttributeValue[];
+}
+/**
+ * CalculateQualityAndPreviewVideo sub-interface for CalculateQualityAndPreviewProductInfo
+ */
+export interface CalculateQualityAndPreviewVideo {
+  /**
+   * Video ID.
+   */
+  video_id?: string;
+  /**
+   * Video vid.
+   */
+  vid?: string;
+  /**
+   * Video cover.
+   */
+  thumb_url?: string;
+  /**
+   * Duration in seconds.
+   */
+  duration?: number;
+  /**
+   * Video version.
+   */
+  version?: number;
+}
+/**
+ * CalculateQualityAndPreviewSizeChartInfo sub-interface for CalculateQualityAndPreviewProductInfo
+ */
+export interface CalculateQualityAndPreviewSizeChartInfo {
+  /**
+   * Size chart image ID.
+   */
+  size_chart?: string;
+  /**
+   * Size chart template ID.
+   */
+  size_chart_id?: number;
+}
+/**
+ * CalculateQualityAndPreviewTierVariation sub-interface for CalculateQualityAndPreviewProductInfo
+ */
+export interface CalculateQualityAndPreviewTierVariation {
+  /**
+   * Variation name.
+   */
+  name?: string;
+  /**
+   * Variation options.
+   */
+  options?: string[];
+  /**
+   * Option image IDs, aligned with options by index. Can be shorter than options.
+   */
+  images?: string[];
+}
+/**
+ * CalculateQualityAndPreviewValue sub-interface for CalculateQualityAndPreviewStdTierVariation
+ */
+export interface CalculateQualityAndPreviewValue {
+  /**
+   * Standard variation value ID.
+   */
+  id?: number;
+  /**
+   * Custom variation value.
+   */
+  custom_value?: string;
+  /**
+   * Variation value image ID.
+   */
+  image_id?: string;
+}
+/**
+ * CalculateQualityAndPreviewStdTierVariation sub-interface for CalculateQualityAndPreviewProductInfo
+ */
+export interface CalculateQualityAndPreviewStdTierVariation {
+  /**
+   * Standard variation ID.
+   */
+  id?: number;
+  /**
+   * Custom variation name.
+   */
+  custom_value?: string;
+  /**
+   * Variation group ID.
+   */
+  group_id?: number;
+  /**
+   * Variation values.
+   */
+  value_list?: CalculateQualityAndPreviewValue[];
+}
+/**
+ * CalculateQualityAndPreviewProductInfo sub-interface for CalculateQualityAndPreviewRequest
+ */
+export interface CalculateQualityAndPreviewProductInfo {
+  /**
+   * Shopee item ID. Pass 0 or omit when the item is being created.
+   */
+  item_id?: number;
+  /**
+   * Item name.
+   */
+  name?: string;
+  /**
+   * Item status.
+   */
+  status?: number;
+  /**
+   * Category path from the first level category to the leaf category.
+   */
+  category_path?: number[];
+  /**
+   * Brand ID.
+   */
+  brand_id?: number;
+  /**
+   * Item description.
+   */
+  description_info?: CalculateQualityAndPreviewDescriptionInfo;
+  /**
+   * Attributes.
+   */
+  attributes?: CalculateQualityAndPreviewAttribute[];
+  /**
+   * Item image ID list.
+   */
+  images?: string[];
+  /**
+   * Long image ID list.
+   */
+  long_images?: string[];
+  /**
+   * Gallery image ID list.
+   */
+  gallery_images?: string[];
+  /**
+   * Videos.
+   */
+  video_list?: CalculateQualityAndPreviewVideo[];
+  /**
+   * Size chart.
+   */
+  size_chart_info?: CalculateQualityAndPreviewSizeChartInfo;
+  /**
+   * Custom variations.
+   */
+  tier_variation?: CalculateQualityAndPreviewTierVariation[];
+  /**
+   * Standardized variations.
+   */
+  std_tier_variation_list?: CalculateQualityAndPreviewStdTierVariation[];
+}
+/**
+ * Request parameters for calculate_quality_and_preview
+ *
+ * Calculate the listing quality with the given item field values in real time, without saving the result. Use it to preview quality before creating an item or before updating fields.
+ */
+export interface CalculateQualityAndPreviewRequest {
+  /**
+   * Item field values. Only fields used by quality calculation are needed.
+   */
+  product_info: CalculateQualityAndPreviewProductInfo;
+}
+/**
+ * CalculateQualityAndPreviewTaskDescription sub-interface for CalculateQualityAndPreviewMetric
+ */
+export interface CalculateQualityAndPreviewTaskDescription {
+  /**
+   * Text or Transify key, may contain placeholders.
+   */
+  format?: string;
+  /**
+   * plaintext: format is plain text; transifykey: format is a Transify key.
+   */
+  format_type?: string;
+  /**
+   * Values for the placeholders in format. Map key is the placeholder name, value has the same structure as this object (format / format_type / placeholders).
+   */
+  placeholders?: any;
+}
+/**
+ * CalculateQualityAndPreviewIssueDescription sub-interface for CalculateQualityAndPreviewMetric
+ */
+export interface CalculateQualityAndPreviewIssueDescription {
+  /**
+   * Text or Transify key, may contain placeholders.
+   */
+  format?: string;
+  /**
+   * plaintext: format is plain text; transifykey: format is a Transify key.
+   */
+  format_type?: string;
+  /**
+   * Values for the placeholders in format. Map key is the placeholder name, value has the same structure as this object (format / format_type / placeholders).
+   */
+  placeholders?: any;
+}
+/**
+ * CalculateQualityAndPreviewTip sub-interface for CalculateQualityAndPreviewMetric
+ */
+export interface CalculateQualityAndPreviewTip {
+  /**
+   * Text or Transify key, may contain placeholders.
+   */
+  format?: string;
+  /**
+   * plaintext: format is plain text; transifykey: format is a Transify key.
+   */
+  format_type?: string;
+  /**
+   * Values for the placeholders in format. Map key is the placeholder name, value has the same structure as this object (format / format_type / placeholders).
+   */
+  placeholders?: any;
+}
+/**
+ * CalculateQualityAndPreviewTitleCharCount sub-interface for CalculateQualityAndPreviewCalculationLogic
+ */
+export interface CalculateQualityAndPreviewTitleCharCount {
+  /**
+   * Minimum characters.
+   */
+  min_words?: number;
+  /**
+   * Whether livestream items are excluded.
+   */
+  exclude_livestream?: boolean;
+}
+/**
+ * CalculateQualityAndPreviewDescriptionCharCountOrImageCount sub-interface for CalculateQualityAndPreviewCalculationLogic
+ */
+export interface CalculateQualityAndPreviewDescriptionCharCountOrImageCount {
+  /**
+   * Minimum characters.
+   */
+  min_word_count?: number;
+  /**
+   * Minimum images.
+   */
+  min_image_count?: number;
+}
+/**
+ * CalculateQualityAndPreviewImageCount sub-interface for CalculateQualityAndPreviewCalculationLogic
+ */
+export interface CalculateQualityAndPreviewImageCount {
+  /**
+   * Minimum images.
+   */
+  min_images?: number;
+  /**
+   * Whether livestream items are excluded.
+   */
+  exclude_livestream?: boolean;
+}
+/**
+ * CalculateQualityAndPreviewCalculationLogic sub-interface for CalculateQualityAndPreviewMetric
+ */
+export interface CalculateQualityAndPreviewCalculationLogic {
+  /**
+   * Title minimum character count.
+   */
+  title_char_count?: CalculateQualityAndPreviewTitleCharCount;
+  /**
+   * Title has no keyword spam.
+   */
+  title_not_spam?: any;
+  /**
+   * Title has no exaggerated words.
+   */
+  title_not_exaggerate?: any;
+  /**
+   * Title contains product type or brand name.
+   */
+  title_contains_product_or_brand?: any;
+  /**
+   * Description minimum characters or images.
+   */
+  description_char_count_or_image_count?: CalculateQualityAndPreviewDescriptionCharCountOrImageCount;
+  /**
+   * Minimum image count.
+   */
+  image_count?: CalculateQualityAndPreviewImageCount;
+  /**
+   * Images have no unfitted content.
+   */
+  image_not_unfitted?: any;
+  /**
+   * Images are not blurry.
+   */
+  image_not_blurry?: any;
+  /**
+   * Images have clean background.
+   */
+  image_clean_background?: any;
+  /**
+   * Images have no watermark.
+   */
+  image_not_watermarked?: any;
+  /**
+   * Attributes are meaningful.
+   */
+  attribute_meaningful?: any;
+  /**
+   * Variations are meaningful.
+   */
+  variation_meaningful?: any;
+  /**
+   * Item includes a video.
+   */
+  video_include?: any;
+}
+/**
+ * CalculateQualityAndPreviewConfig sub-interface for CalculateQualityAndPreviewMetric
+ */
+export interface CalculateQualityAndPreviewConfig {
+  /**
+   * Quality level this metric belongs to. QUALITY_LEVEL_NONE means it is excluded from quality level calculation.QUALITY_LEVEL_NONE = 0; // not calculated yetQUALITY_LEVEL_TO_BE_IMPROVED = 1;QUALITY_LEVEL_QUALIFIED = 2;QUALITY_LEVEL_EXCELLENT = 3;
+   */
+  quality_level?: number;
+  /**
+   * The metric always passes if true.
+   */
+  skip_check?: boolean;
+}
+/**
+ * CalculateQualityAndPreviewMetric sub-interface for CalculateQualityAndPreviewItemMetric
+ */
+export interface CalculateQualityAndPreviewMetric {
+  /**
+   * Item field checked by this metric.FIELD_TYPE_UNKNOWN = 0;FIELD_TYPE_IMAGE = 1;FIELD_TYPE_CATEGORY = 2;FIELD_TYPE_TITLE = 3;FIELD_TYPE_DESCRIPTION = 4;FIELD_TYPE_WEIGHT = 5;FIELD_TYPE_TIER_VARIATION = 6;FIELD_TYPE_ATTRIBUTE = 7;FIELD_TYPE_BRAND = 8;FIELD_TYPE_SIZE_CHART = 9;FIELD_TYPE_VIDEO = 10;
+   */
+  field?: number;
+  /**
+   * Metric type.METRIC_TYPE_UNKNOWN = 0;METRIC_TYPE_IMAGE_NUM = 1;METRIC_TYPE_WRONG_CATEGORY = 2;METRIC_TYPE_QUALIFIED_ATTRIBUTE_NUM = 3;METRIC_TYPE_IF_SIZE_CHART = 4;METRIC_TYPE_IF_STANDARDIZED_VARIATION = 5;METRIC_TYPE_IF_BRAND = 6;METRIC_TYPE_DESC_LENGTH = 7;METRIC_TYPE_TITLE_LENGTH = 8;METRIC_TYPE_WRONG_WEIGHT = 9; // deprecatedMETRIC_TYPE_IF_VIDEO = 10;METRIC_TYPE_EXCELLENT_ATTRIBUTE_NUM = 11;METRIC_TYPE_KIT_MIGRATION = 12;METRIC_TYPE_LACK_KEY_ATTRIBUTE = 13;METRIC_TYPE_TITLE_NOT_SPAM = 14;METRIC_TYPE_TITLE_NOT_EXAGGERATE = 15;METRIC_TYPE_TITLE_INCLUDE_ITEM_OR_BRAND_NAME = 16;METRIC_TYPE_IMAGE_NOT_UNFITTED = 17;METRIC_TYPE_IMAGE_NOT_BLURRY = 18;METRIC_TYPE_IMAGE_CLEAN_BACKGROUND = 19;METRIC_TYPE_ATTRIBUTE_MEANINGFUL = 20;METRIC_TYPE_VARIATION_MEANINGFUL = 21;METRIC_TYPE_IMAGE_COUNT = 22;METRIC_TYPE_DESCRIPTION_CHAR_COUNT_OR_IMAGE_COUNT = 23;METRIC_TYPE_TITLE_CHAR_COUNT = 24;METRIC_TYPE_VIDEO_INCLUDE = 25;METRIC_TYPE_IMAGE_NOT_WATERMARKED = 26;New values may be added later, please handle unknown values.
+   */
+  metric_type?: number;
+  /**
+   * Task description.
+   */
+  task_description?: CalculateQualityAndPreviewTaskDescription;
+  /**
+   * Issue description.
+   */
+  issue_description?: CalculateQualityAndPreviewIssueDescription;
+  /**
+   * Tips.
+   */
+  tips?: CalculateQualityAndPreviewTip;
+  /**
+   * Whether the metric can be calculated on client side with calculation_logic.
+   */
+  client_calculable?: boolean;
+  /**
+   * Calculation parameters for client side evaluation. Returned when client_calculable is true. Each field is returned only when the corresponding metric exists.
+   */
+  calculation_logic?: CalculateQualityAndPreviewCalculationLogic;
+  /**
+   * Metric config.
+   */
+  config?: CalculateQualityAndPreviewConfig;
+}
+/**
+ * CalculateQualityAndPreviewTitleNotSpamResult sub-interface for CalculateQualityAndPreviewResultDetail
+ */
+export interface CalculateQualityAndPreviewTitleNotSpamResult {
+  /**
+   * Map of spam word to its count.
+   */
+  spam_word_count?: any;
+}
+/**
+ * CalculateQualityAndPreviewTitleNotExaggerateResult sub-interface for CalculateQualityAndPreviewResultDetail
+ */
+export interface CalculateQualityAndPreviewTitleNotExaggerateResult {
+  /**
+   * Exaggerated words.
+   */
+  exaggerate_word_list?: string[];
+}
+/**
+ * CalculateQualityAndPreviewTitleIncludeItemOrBrandNameResult sub-interface for CalculateQualityAndPreviewResultDetail
+ */
+export interface CalculateQualityAndPreviewTitleIncludeItemOrBrandNameResult {
+  /**
+   * Product type.
+   */
+  product_type?: string;
+  /**
+   * Brand name.
+   */
+  brand_name?: string;
+}
+/**
+ * CalculateQualityAndPreviewImageIssue sub-interface for CalculateQualityAndPreviewImageNotUnfittedResult
+ */
+export interface CalculateQualityAndPreviewImageIssue {
+  /**
+   * Image ID.
+   */
+  image_id?: string;
+  /**
+   * IMAGE_QUALITY_LEVEL_NONE = 0;IMAGE_QUALITY_LEVEL_PASS = 1;IMAGE_QUALITY_LEVEL_NOT_PASS = 2;
+   */
+  image_quality_level?: number;
+}
+/**
+ * CalculateQualityAndPreviewImageNotUnfittedResult sub-interface for CalculateQualityAndPreviewResultDetail
+ */
+export interface CalculateQualityAndPreviewImageNotUnfittedResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: CalculateQualityAndPreviewImageIssue[];
+}
+/**
+ * CalculateQualityAndPreviewImageNotBlurryResult sub-interface for CalculateQualityAndPreviewResultDetail
+ */
+export interface CalculateQualityAndPreviewImageNotBlurryResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: CalculateQualityAndPreviewImageIssue[];
+}
+/**
+ * CalculateQualityAndPreviewImageCleanBackgroundResult sub-interface for CalculateQualityAndPreviewResultDetail
+ */
+export interface CalculateQualityAndPreviewImageCleanBackgroundResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: CalculateQualityAndPreviewImageIssue[];
+}
+/**
+ * CalculateQualityAndPreviewImageNotWatermarkedResult sub-interface for CalculateQualityAndPreviewResultDetail
+ */
+export interface CalculateQualityAndPreviewImageNotWatermarkedResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: CalculateQualityAndPreviewImageIssue[];
+}
+/**
+ * CalculateQualityAndPreviewResultDetail sub-interface for CalculateQualityAndPreviewItemMetric
+ */
+export interface CalculateQualityAndPreviewResultDetail {
+  /**
+   * Spam words in title.
+   */
+  title_not_spam_result?: CalculateQualityAndPreviewTitleNotSpamResult;
+  /**
+   * Exaggerated words in title.
+   */
+  title_not_exaggerate_result?: CalculateQualityAndPreviewTitleNotExaggerateResult;
+  /**
+   * Recognized product type and brand.
+   */
+  title_include_item_or_brand_name_result?: CalculateQualityAndPreviewTitleIncludeItemOrBrandNameResult;
+  /**
+   * Unfitted images.
+   */
+  image_not_unfitted_result?: CalculateQualityAndPreviewImageNotUnfittedResult;
+  /**
+   * Blurry images.
+   */
+  image_not_blurry_result?: CalculateQualityAndPreviewImageNotBlurryResult;
+  /**
+   * Images without clean background.
+   */
+  image_clean_background_result?: CalculateQualityAndPreviewImageCleanBackgroundResult;
+  /**
+   * Watermarked images.
+   */
+  image_not_watermarked_result?: CalculateQualityAndPreviewImageNotWatermarkedResult;
+}
+/**
+ * CalculateQualityAndPreviewItemMetric sub-interface for CalculateQualityAndPreviewItemQuality
+ */
+export interface CalculateQualityAndPreviewItemMetric {
+  /**
+   * Metric definition.
+   */
+  metric?: CalculateQualityAndPreviewMetric;
+  /**
+   * Whether the metric passes.
+   */
+  is_pass?: boolean;
+  /**
+   * Issue details. May be returned when the metric does not pass.
+   */
+  result_detail?: CalculateQualityAndPreviewResultDetail;
+}
+/**
+ * CalculateQualityAndPreviewVisibilityControl sub-interface for CalculateQualityAndPreviewItemQuality
+ */
+export interface CalculateQualityAndPreviewVisibilityControl {
+  /**
+   * Whether the item is in new product period.
+   */
+  is_new_product_period?: boolean;
+}
+/**
+ * CalculateQualityAndPreviewItemQuality sub-interface for CalculateQualityAndPreviewResponseData
+ */
+export interface CalculateQualityAndPreviewItemQuality {
+  /**
+   * Shopee item ID.
+   */
+  item_id?: number;
+  /**
+   * Item quality level.QUALITY_LEVEL_NONE = 0; // not calculated yetQUALITY_LEVEL_TO_BE_IMPROVED = 1;QUALITY_LEVEL_QUALIFIED = 2;QUALITY_LEVEL_EXCELLENT = 3;
+   */
+  quality_level?: number;
+  /**
+   * Quality rule version.
+   */
+  quality_version_id?: number;
+  /**
+   * Result of each quality metric.
+   */
+  item_metric_list?: CalculateQualityAndPreviewItemMetric[];
+  /**
+   * Visibility control.
+   */
+  visibility_control?: CalculateQualityAndPreviewVisibilityControl;
+}
+/**
+ * CalculateQualityAndPreviewResponseData sub-interface for CalculateQualityAndPreviewResponse
+ */
+export interface CalculateQualityAndPreviewResponseData {
+  /**
+   * Listing quality result.
+   */
+  item_quality?: CalculateQualityAndPreviewItemQuality;
+}
+/**
+ * Response payload for calculate_quality_and_preview
+ *
+ * Calculate the listing quality with the given item field values in real time, without saving the result. Use it to preview quality before creating an item or before updating fields.
+ */
+export type CalculateQualityAndPreviewResponse =
+  FetchResponse<CalculateQualityAndPreviewResponseData>;
+/**
  * Request parameters for category_recommend
  *
  * Recommend category by item name.
@@ -2436,6 +3048,7 @@ export interface DeleteItemResponseData {
    * Indicate waring details if hit waring. Empty if no waring happened.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for delete_item
@@ -2466,6 +3079,7 @@ export interface DeleteModelResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for delete_model
@@ -2735,6 +3349,7 @@ export interface GetAttributeTreeAttributeInfo {
    * Indicates whether this attribute has searchable values.If yes, please call v2.product.search_attribute_value_list to get the default values
    */
   support_search_value?: boolean;
+  is_key_attribute?: boolean;
 }
 /**
  * GetAttributeTreeAttributeTree sub-interface for GetAttributeTreeList
@@ -3038,7 +3653,7 @@ export interface GetCommentRequest {
   /**
    * Specifies the starting entry of data to return in the current call. Default is "". If data is more than one page, the offset can be some entry to start next call.
    */
-  cursor: string;
+  cursor?: string;
   /**
    * Each result set is returned as a page of entries. Use the "page_size" filters to control the maximum number of entries to retrieve per page (i.e., per call). This integer value is used to specify the maximum number of entries to return in a single "page" of data. The limit of page_size if between 1 and 100.
    */
@@ -3085,7 +3700,7 @@ export interface GetCommentItemComment {
   /**
    * The identity of comment.
    */
-  comment_id?: string;
+  comment_id?: number;
   /**
    * The content of the comment.
    */
@@ -3279,6 +3894,40 @@ export interface GetDirectShopRecommendedPriceResponseData {
 export type GetDirectShopRecommendedPriceResponse =
   FetchResponse<GetDirectShopRecommendedPriceResponseData>;
 /**
+ * Request parameters for get_image_category
+ *
+ * Get image category recognize by AI model
+ */
+export interface GetImageCategoryRequest {
+  /**
+   * 0 when creating
+   */
+  item_id?: number;
+  image_list: string[];
+}
+/**
+ * GetImageCategoryImageCategory sub-interface for GetImageCategoryResponseData
+ */
+export interface GetImageCategoryImageCategory {
+  image_id?: string;
+  /**
+   * IMAGE_CATEGORY_FEATURE = 1;IMAGE_CATEGORY_WHITE_BACKGROUND = 2;IMAGE_CATEGORY_KEY_SELLING_POINT = 3;IMAGE_CATEGORY_TRY_ON = 4;IMAGE_CATEGORY_OTHER = 5;
+   */
+  suggest_category?: number;
+}
+/**
+ * GetImageCategoryResponseData sub-interface for GetImageCategoryResponse
+ */
+export interface GetImageCategoryResponseData {
+  image_category_list?: GetImageCategoryImageCategory[];
+}
+/**
+ * Response payload for get_image_category
+ *
+ * Get image category recognize by AI model
+ */
+export type GetImageCategoryResponse = FetchResponse<GetImageCategoryResponseData>;
+/**
  * Request parameters for get_item_base_info
  *
  * Use this api to get basic info of item by item_id list.
@@ -3439,6 +4088,7 @@ export interface GetItemBaseInfoLogisticInfo {
    * Estimated shipping fee calculated by weight. Don't exist if channel is no-integrated.
    */
   estimated_shipping_fee?: number;
+  include_pickup?: boolean;
 }
 /**
  * GetItemBaseInfoPreOrder sub-interface for GetItemBaseInfoItem
@@ -3628,6 +4278,102 @@ export interface GetItemBaseInfoCertificationInfo {
   certification_list?: GetItemBaseInfoCertification[];
 }
 /**
+ * GetItemBaseInfoComplaintPolicy sub-interface for GetItemBaseInfoItem
+ */
+export interface GetItemBaseInfoComplaintPolicy {
+  additional_information?: string;
+  complaint_address_id?: number;
+  exclude_entrepreneur_warranty?: boolean;
+  warranty_time?: string;
+}
+/**
+ * GetItemBaseInfoImageInfo sub-interface for GetItemBaseInfoField
+ */
+export interface GetItemBaseInfoImageInfo {
+  image_id?: string;
+  image_url?: string;
+}
+/**
+ * GetItemBaseInfoField sub-interface for GetItemBaseInfoExtendedDescription
+ */
+export interface GetItemBaseInfoField {
+  field_type?: string;
+  text?: string;
+  image_info?: GetItemBaseInfoImageInfo;
+}
+/**
+ * GetItemBaseInfoExtendedDescription sub-interface for GetItemBaseInfoDescriptionInfo
+ */
+export interface GetItemBaseInfoExtendedDescription {
+  field_list?: GetItemBaseInfoField[];
+}
+/**
+ * GetItemBaseInfoDescriptionInfo sub-interface for GetItemBaseInfoItem
+ */
+export interface GetItemBaseInfoDescriptionInfo {
+  extended_description?: GetItemBaseInfoExtendedDescription;
+}
+/**
+ * GetItemBaseInfoAdvanceStock sub-interface for GetItemBaseInfoStockInfoV2
+ */
+export interface GetItemBaseInfoAdvanceStock {
+  in_transit_advance_stock?: number;
+  sellable_advance_stock?: number;
+}
+/**
+ * GetItemBaseInfoSellerStock sub-interface for GetItemBaseInfoStockInfoV2
+ */
+export interface GetItemBaseInfoSellerStock {
+  if_saleable?: boolean;
+  location_id?: string;
+  stock?: number;
+}
+/**
+ * GetItemBaseInfoShopeeStock sub-interface for GetItemBaseInfoStockInfoV2
+ */
+export interface GetItemBaseInfoShopeeStock {
+  location_id?: string;
+  stock?: number;
+}
+/**
+ * GetItemBaseInfoSummaryInfo sub-interface for GetItemBaseInfoStockInfoV2
+ */
+export interface GetItemBaseInfoSummaryInfo {
+  total_available_stock?: number;
+  total_reserved_stock?: number;
+}
+/**
+ * GetItemBaseInfoStockInfoV2 sub-interface for GetItemBaseInfoItem
+ */
+export interface GetItemBaseInfoStockInfoV2 {
+  advance_stock?: GetItemBaseInfoAdvanceStock;
+  seller_stock?: GetItemBaseInfoSellerStock[];
+  shopee_stock?: GetItemBaseInfoShopeeStock[];
+  summary_info?: GetItemBaseInfoSummaryInfo;
+}
+/**
+ * GetItemBaseInfoTaxInfo sub-interface for GetItemBaseInfoItem
+ */
+export interface GetItemBaseInfoTaxInfo {
+  cest?: string;
+  csosn?: string;
+  diff_state_cfop?: string;
+  measure_unit?: string;
+  ncm?: string;
+  origin?: string;
+  same_state_cfop?: string;
+  additional_info?: string;
+  ex_tipi?: string;
+  fci_num?: string;
+  federal_state_taxes?: string;
+  operation_type?: string;
+  pis_cofins_cst?: string;
+  recopi_num?: string;
+  tax_rule_id?: number;
+  export_cfop?: string;
+  tax_type?: number;
+}
+/**
  * GetItemBaseInfoItem sub-interface for GetItemBaseInfoResponseData
  */
 export interface GetItemBaseInfoItem {
@@ -3697,7 +4443,7 @@ export interface GetItemBaseInfoItem {
   /**
    * If deboost is true, means that the item's search ranking is lowered.
    */
-  deboost?: boolean;
+  deboost?: string;
   /**
    * Does it contain model.
    */
@@ -3758,30 +4504,16 @@ export interface GetItemBaseInfoItem {
    * For PH product certification inputRequired for some category and attribute option
    */
   certification_info?: GetItemBaseInfoCertificationInfo;
+  complaint_policy?: GetItemBaseInfoComplaintPolicy;
+  description_info?: GetItemBaseInfoDescriptionInfo;
+  description_type?: string;
+  promotion_id?: number;
+  stock_info_v2?: GetItemBaseInfoStockInfoV2;
+  tax_info?: GetItemBaseInfoTaxInfo;
+  confirm_anvisa_exemption?: boolean;
 }
 /**
- * GetItemBaseInfoComplaintPolicy sub-interface for GetItemBaseInfoResponseData
- */
-export interface GetItemBaseInfoComplaintPolicy {
-  /**
-   * Time for a warranty claim.Value should be in one of ONE_YEAR TWO_YEARS OVER_TWO_YEARS.
-   */
-  warranty_time?: string;
-  /**
-   * If True means "I exclude warranty complaints for entrepreneur"
-   */
-  exclude_entrepreneur_warranty?: boolean;
-  /**
-   * The identity of complaint address.
-   */
-  complaint_address_id?: number;
-  /**
-   * Additional information for complaint policy
-   */
-  additional_information?: string;
-}
-/**
- * GetItemBaseInfoGroupItemInfo sub-interface for GetItemBaseInfoTaxInfo
+ * GetItemBaseInfoGroupItemInfo sub-interface for GetItemBaseInfo_GetItemBaseInfoTaxInfo
  */
 export interface GetItemBaseInfoGroupItemInfo {
   /**
@@ -3810,9 +4542,9 @@ export interface GetItemBaseInfoGroupItemInfo {
   group_grai_gtin_sscc?: string;
 }
 /**
- * GetItemBaseInfoTaxInfo sub-interface for GetItemBaseInfoResponseData
+ * GetItemBaseInfo_GetItemBaseInfoTaxInfo sub-interface for GetItemBaseInfoResponseData
  */
-export interface GetItemBaseInfoTaxInfo {
+export interface GetItemBaseInfo_GetItemBaseInfoTaxInfo {
   /**
    * Mercosur Common Nomenclature, it is a convention between Mercosur member countries to easily recognize goods, services and productive factors negotiated among themselves.(BR region)Note: ncm = "00" means that this item doesn't have a NCM.
    */
@@ -3907,131 +4639,6 @@ export interface GetItemBaseInfoTaxInfo {
   export_cfop?: string;
 }
 /**
- * GetItemBaseInfoImageInfo sub-interface for GetItemBaseInfoField
- */
-export interface GetItemBaseInfoImageInfo {
-  /**
-   * Image id
-   */
-  image_id?: string;
-  /**
-   * Image url.
-   */
-  image_url?: string;
-}
-/**
- * GetItemBaseInfoField sub-interface for GetItemBaseInfoExtendedDescription
- */
-export interface GetItemBaseInfoField {
-  /**
-   * Type of extended description field ：values: See Data Definition- description_field_type (text , image).
-   */
-  field_type?: string;
-  /**
-   * If field_type is text, text information will be returned through this field.
-   */
-  text?: string;
-  /**
-   * If field_type is image, image url will be returned through this field.
-   */
-  image_info?: GetItemBaseInfoImageInfo;
-}
-/**
- * GetItemBaseInfoExtendedDescription sub-interface for GetItemBaseInfoDescriptionInfo
- */
-export interface GetItemBaseInfoExtendedDescription {
-  /**
-   * Field of extended description
-   */
-  field_list?: GetItemBaseInfoField[];
-}
-/**
- * GetItemBaseInfoDescriptionInfo sub-interface for GetItemBaseInfoResponseData
- */
-export interface GetItemBaseInfoDescriptionInfo {
-  /**
-   * If description_type is extended , Description information will be returned through this field.
-   */
-  extended_description?: GetItemBaseInfoExtendedDescription;
-}
-/**
- * GetItemBaseInfoSummaryInfo sub-interface for GetItemBaseInfoStockInfoV2
- */
-export interface GetItemBaseInfoSummaryInfo {
-  /**
-   * Stock reserved for promotion.Note: For SIP P Item, will return the total reserved stock for P Item and all A Items under the P Item;
-   */
-  total_reserved_stock?: number;
-  /**
-   * total available stock
-   */
-  total_available_stock?: number;
-}
-/**
- * GetItemBaseInfoSellerStock sub-interface for GetItemBaseInfoStockInfoV2
- */
-export interface GetItemBaseInfoSellerStock {
-  /**
-   * location id
-   */
-  location_id?: string;
-  /**
-   * stock in the current warehouse
-   */
-  stock?: number;
-  /**
-   * To return if the stock of the location id is saleable
-   */
-  if_saleable?: boolean;
-}
-/**
- * GetItemBaseInfoShopeeStock sub-interface for GetItemBaseInfoStockInfoV2
- */
-export interface GetItemBaseInfoShopeeStock {
-  /**
-   * location id
-   */
-  location_id?: string;
-  /**
-   * stock in the current warehouse
-   */
-  stock?: number;
-}
-/**
- * GetItemBaseInfoAdvanceStock sub-interface for GetItemBaseInfoStockInfoV2
- */
-export interface GetItemBaseInfoAdvanceStock {
-  /**
-   * Refers to Advance Fulfillment stock that Seller has shipped out and is available to be used to fulfill an order.
-   */
-  sellable_advance_stock?: number;
-  /**
-   * Refers to Advance Fulfillment stock that seller has shipped out and is still in transit and unavailable to be used to fulfill an order.
-   */
-  in_transit_advance_stock?: number;
-}
-/**
- * GetItemBaseInfoStockInfoV2 sub-interface for GetItemBaseInfoResponseData
- */
-export interface GetItemBaseInfoStockInfoV2 {
-  /**
-   * stock summary info
-   */
-  summary_info?: GetItemBaseInfoSummaryInfo;
-  /**
-   * seller stock
-   */
-  seller_stock?: GetItemBaseInfoSellerStock[];
-  /**
-   * shopee stock
-   */
-  shopee_stock?: GetItemBaseInfoShopeeStock[];
-  /**
-   * Only for PH/VN/ID/MY local selected shops.
-   */
-  advance_stock?: GetItemBaseInfoAdvanceStock;
-}
-/**
  * GetItemBaseInfoResponseData sub-interface for GetItemBaseInfoResponse
  */
 export interface GetItemBaseInfoResponseData {
@@ -4043,7 +4650,7 @@ export interface GetItemBaseInfoResponseData {
   /**
    * Tax information
    */
-  tax_info?: GetItemBaseInfoTaxInfo;
+  tax_info?: GetItemBaseInfo_GetItemBaseInfoTaxInfo;
   /**
    * New description  field. Only whitelist sellers can use it.
    */
@@ -4360,6 +4967,7 @@ export interface GetItemLimitDtsLimit {
    */
   days_to_ship_limit?: GetItemLimitDaysToShipLimit;
   non_pre_order_days_to_ship?: number;
+  support_pre_order?: boolean;
 }
 /**
  * GetItemLimitWeightLimit sub-interface for GetItemLimitResponseData
@@ -4388,6 +4996,12 @@ export interface GetItemLimitSizeChartLimit {
   support_template_size_chart?: boolean;
 }
 /**
+ * GetItemLimitGtinLimit sub-interface for GetItemLimitResponseData
+ */
+export interface GetItemLimitGtinLimit {
+  gtin_validation_rule?: string;
+}
+/**
  * GetItemLimitResponseData sub-interface for GetItemLimitResponse
  */
 export interface GetItemLimitResponseData {
@@ -4405,11 +5019,12 @@ export interface GetItemLimitResponseData {
   weight_limit?: GetItemLimitWeightLimit;
   dimension_limit?: GetItemLimitDimensionLimit;
   size_chart_limit?: GetItemLimitSizeChartLimit;
+  gtin_limit?: GetItemLimitGtinLimit;
 }
 /**
- * GetItemLimitGtinLimit sub-interface for GetItemLimitResponse
+ * GetItemLimit_GetItemLimitGtinLimit sub-interface for GetItemLimitResponse
  */
-export interface GetItemLimitGtinLimit {
+export interface GetItemLimit_GetItemLimitGtinLimit {
   /**
    * Indicate gtin_code validation logic in v2.product.add_itemv2.product.update_itemv2.product.init_tier_variationv2.product.add_modelv2.product.update_model- Mandatory: This field is required and must contain a correctly formatted GTiN number.- Flexible: This field is required and must contain either a correctly formatted GTlN number or "00" todeclare that the item/model has no valid GTlN.- Optional: This field is optional and can contain a correctly formatted GTiN number, "00" or be omittedentirely.
    */
@@ -4495,6 +5110,7 @@ export interface GetItemListResponseData {
    * if has_next_page is true, this value need set to next request.offset
    */
   next_offset?: number;
+  next?: string;
 }
 /**
  * Response payload for get_item_list
@@ -4621,7 +5237,7 @@ export interface GetItemPromotionPromotion {
   /**
    * The identity of item promotion.
    */
-  promotion_id?: any;
+  promotion_id?: number;
   /**
    * The identity of product model.
    */
@@ -4692,6 +5308,393 @@ export interface GetItemPromotionResponseData {
  * Get item promotion info.
  */
 export type GetItemPromotionResponse = FetchResponse<GetItemPromotionResponseData>;
+/**
+ * Request parameters for get_item_quality
+ *
+ * Get the listing quality result of an existing item, including quality level, each quality metric and issue details. If the saved result is outdated, it will be recalculated and saved before returning, which takes longer.
+ */
+export interface GetItemQualityRequest {
+  /**
+   * Shopee item ID.
+   */
+  item_id: number;
+}
+/**
+ * GetItemQualityTaskDescription sub-interface for GetItemQualityMetric
+ */
+export interface GetItemQualityTaskDescription {
+  /**
+   * Text or Transify key, may contain placeholders.
+   */
+  format?: string;
+  /**
+   * plaintext: format is plain text; transifykey: format is a Transify key.
+   */
+  format_type?: string;
+  /**
+   * Values for the placeholders in format. Map key is the placeholder name, value has the same structure as this object (format / format_type / placeholders).
+   */
+  placeholders?: any;
+}
+/**
+ * GetItemQualityIssueDescription sub-interface for GetItemQualityMetric
+ */
+export interface GetItemQualityIssueDescription {
+  /**
+   * Text or Transify key, may contain placeholders.
+   */
+  format?: string;
+  /**
+   * plaintext: format is plain text; transifykey: format is a Transify key.
+   */
+  format_type?: string;
+  /**
+   * Values for the placeholders in format. Map key is the placeholder name, value has the same structure as this object (format / format_type / placeholders).
+   */
+  placeholders?: any;
+}
+/**
+ * GetItemQualityTip sub-interface for GetItemQualityMetric
+ */
+export interface GetItemQualityTip {
+  /**
+   * Text or Transify key, may contain placeholders.
+   */
+  format?: string;
+  /**
+   * plaintext: format is plain text; transifykey: format is a Transify key.
+   */
+  format_type?: string;
+  /**
+   * Values for the placeholders in format. Map key is the placeholder name, value has the same structure as this object (format / format_type / placeholders).
+   */
+  placeholders?: any;
+}
+/**
+ * GetItemQualityTitleCharCount sub-interface for GetItemQualityCalculationLogic
+ */
+export interface GetItemQualityTitleCharCount {
+  /**
+   * Minimum characters.
+   */
+  min_words?: number;
+  /**
+   * Whether livestream items are excluded.
+   */
+  exclude_livestream?: boolean;
+}
+/**
+ * GetItemQualityDescriptionCharCountOrImageCount sub-interface for GetItemQualityCalculationLogic
+ */
+export interface GetItemQualityDescriptionCharCountOrImageCount {
+  /**
+   * Minimum characters.
+   */
+  min_word_count?: number;
+  /**
+   * Minimum images.
+   */
+  min_image_count?: number;
+}
+/**
+ * GetItemQualityImageCount sub-interface for GetItemQualityCalculationLogic
+ */
+export interface GetItemQualityImageCount {
+  /**
+   * Minimum images.
+   */
+  min_images?: number;
+  /**
+   * Whether livestream items are excluded.
+   */
+  exclude_livestream?: boolean;
+}
+/**
+ * GetItemQualityCalculationLogic sub-interface for GetItemQualityMetric
+ */
+export interface GetItemQualityCalculationLogic {
+  /**
+   * Title minimum character count.
+   */
+  title_char_count?: GetItemQualityTitleCharCount;
+  /**
+   * Title has no keyword spam.
+   */
+  title_not_spam?: any;
+  /**
+   * Title has no exaggerated words.
+   */
+  title_not_exaggerate?: any;
+  /**
+   * Title contains product type or brand name.
+   */
+  title_contains_product_or_brand?: any;
+  /**
+   * Description minimum characters or images.
+   */
+  description_char_count_or_image_count?: GetItemQualityDescriptionCharCountOrImageCount;
+  /**
+   * Minimum image count.
+   */
+  image_count?: GetItemQualityImageCount;
+  /**
+   * Images have no unfitted content.
+   */
+  image_not_unfitted?: any;
+  /**
+   * Images are not blurry.
+   */
+  image_not_blurry?: any;
+  /**
+   * Images have clean background.
+   */
+  image_clean_background?: any;
+  /**
+   * Images have no watermark.
+   */
+  image_not_watermarked?: any;
+  /**
+   * Attributes are meaningful.
+   */
+  attribute_meaningful?: any;
+  /**
+   * Variations are meaningful.
+   */
+  variation_meaningful?: any;
+  /**
+   * Item includes a video.
+   */
+  video_include?: any;
+}
+/**
+ * GetItemQualityConfig sub-interface for GetItemQualityMetric
+ */
+export interface GetItemQualityConfig {
+  /**
+   * Quality level this metric belongs to. QUALITY_LEVEL_NONE means it is excluded from quality level calculation.QUALITY_LEVEL_NONE = 0; // not calculated yetQUALITY_LEVEL_TO_BE_IMPROVED = 1;QUALITY_LEVEL_QUALIFIED = 2;QUALITY_LEVEL_EXCELLENT = 3;
+   */
+  quality_level?: number;
+  /**
+   * The metric always passes if true.
+   */
+  skip_check?: boolean;
+}
+/**
+ * GetItemQualityMetric sub-interface for GetItemQualityItemMetric
+ */
+export interface GetItemQualityMetric {
+  /**
+   * Item field checked by this metric.FIELD_TYPE_UNKNOWN = 0;FIELD_TYPE_IMAGE = 1;FIELD_TYPE_CATEGORY = 2;FIELD_TYPE_TITLE = 3;FIELD_TYPE_DESCRIPTION = 4;FIELD_TYPE_WEIGHT = 5;FIELD_TYPE_TIER_VARIATION = 6;FIELD_TYPE_ATTRIBUTE = 7;FIELD_TYPE_BRAND = 8;FIELD_TYPE_SIZE_CHART = 9;FIELD_TYPE_VIDEO = 10;
+   */
+  field?: number;
+  /**
+   * Metric type.METRIC_TYPE_UNKNOWN = 0;METRIC_TYPE_IMAGE_NUM = 1;METRIC_TYPE_WRONG_CATEGORY = 2;METRIC_TYPE_QUALIFIED_ATTRIBUTE_NUM = 3;METRIC_TYPE_IF_SIZE_CHART = 4;METRIC_TYPE_IF_STANDARDIZED_VARIATION = 5;METRIC_TYPE_IF_BRAND = 6;METRIC_TYPE_DESC_LENGTH = 7;METRIC_TYPE_TITLE_LENGTH = 8;METRIC_TYPE_WRONG_WEIGHT = 9; // deprecatedMETRIC_TYPE_IF_VIDEO = 10;METRIC_TYPE_EXCELLENT_ATTRIBUTE_NUM = 11;METRIC_TYPE_KIT_MIGRATION = 12;METRIC_TYPE_LACK_KEY_ATTRIBUTE = 13;METRIC_TYPE_TITLE_NOT_SPAM = 14;METRIC_TYPE_TITLE_NOT_EXAGGERATE = 15;METRIC_TYPE_TITLE_INCLUDE_ITEM_OR_BRAND_NAME = 16;METRIC_TYPE_IMAGE_NOT_UNFITTED = 17;METRIC_TYPE_IMAGE_NOT_BLURRY = 18;METRIC_TYPE_IMAGE_CLEAN_BACKGROUND = 19;METRIC_TYPE_ATTRIBUTE_MEANINGFUL = 20;METRIC_TYPE_VARIATION_MEANINGFUL = 21;METRIC_TYPE_IMAGE_COUNT = 22;METRIC_TYPE_DESCRIPTION_CHAR_COUNT_OR_IMAGE_COUNT = 23;METRIC_TYPE_TITLE_CHAR_COUNT = 24;METRIC_TYPE_VIDEO_INCLUDE = 25;METRIC_TYPE_IMAGE_NOT_WATERMARKED = 26;New values may be added later, please handle unknown values.
+   */
+  metric_type?: number;
+  /**
+   * Task description.
+   */
+  task_description?: GetItemQualityTaskDescription;
+  /**
+   * Issue description.
+   */
+  issue_description?: GetItemQualityIssueDescription;
+  /**
+   * Tips.
+   */
+  tips?: GetItemQualityTip;
+  /**
+   * Whether the metric can be calculated on client side with calculation_logic.
+   */
+  client_calculable?: boolean;
+  /**
+   * Calculation parameters for client side evaluation. Returned when client_calculable is true. Each field is returned only when the corresponding metric exists.
+   */
+  calculation_logic?: GetItemQualityCalculationLogic;
+  /**
+   * Metric config.
+   */
+  config?: GetItemQualityConfig;
+}
+/**
+ * GetItemQualityTitleNotSpamResult sub-interface for GetItemQualityResultDetail
+ */
+export interface GetItemQualityTitleNotSpamResult {
+  /**
+   * Map of spam word to its count.
+   */
+  spam_word_count?: any;
+}
+/**
+ * GetItemQualityTitleNotExaggerateResult sub-interface for GetItemQualityResultDetail
+ */
+export interface GetItemQualityTitleNotExaggerateResult {
+  /**
+   * Exaggerated words.
+   */
+  exaggerate_word_list?: string[];
+}
+/**
+ * GetItemQualityTitleIncludeItemOrBrandNameResult sub-interface for GetItemQualityResultDetail
+ */
+export interface GetItemQualityTitleIncludeItemOrBrandNameResult {
+  /**
+   * Product type.
+   */
+  product_type?: string;
+  /**
+   * Brand name.
+   */
+  brand_name?: string;
+}
+/**
+ * GetItemQualityImageIssue sub-interface for GetItemQualityImageNotUnfittedResult
+ */
+export interface GetItemQualityImageIssue {
+  /**
+   * Image ID.
+   */
+  image_id?: string;
+  /**
+   * IMAGE_QUALITY_LEVEL_NONE = 0;IMAGE_QUALITY_LEVEL_PASS = 1;IMAGE_QUALITY_LEVEL_NOT_PASS = 2;
+   */
+  image_quality_level?: number;
+}
+/**
+ * GetItemQualityImageNotUnfittedResult sub-interface for GetItemQualityResultDetail
+ */
+export interface GetItemQualityImageNotUnfittedResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: GetItemQualityImageIssue[];
+}
+/**
+ * GetItemQualityImageNotBlurryResult sub-interface for GetItemQualityResultDetail
+ */
+export interface GetItemQualityImageNotBlurryResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: GetItemQualityImageIssue[];
+}
+/**
+ * GetItemQualityImageCleanBackgroundResult sub-interface for GetItemQualityResultDetail
+ */
+export interface GetItemQualityImageCleanBackgroundResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: GetItemQualityImageIssue[];
+}
+/**
+ * GetItemQualityImageNotWatermarkedResult sub-interface for GetItemQualityResultDetail
+ */
+export interface GetItemQualityImageNotWatermarkedResult {
+  /**
+   * Image issue list.
+   */
+  image_issues?: GetItemQualityImageIssue[];
+}
+/**
+ * GetItemQualityResultDetail sub-interface for GetItemQualityItemMetric
+ */
+export interface GetItemQualityResultDetail {
+  /**
+   * Spam words in title.
+   */
+  title_not_spam_result?: GetItemQualityTitleNotSpamResult;
+  /**
+   * Exaggerated words in title.
+   */
+  title_not_exaggerate_result?: GetItemQualityTitleNotExaggerateResult;
+  /**
+   * Recognized product type and brand.
+   */
+  title_include_item_or_brand_name_result?: GetItemQualityTitleIncludeItemOrBrandNameResult;
+  /**
+   * Unfitted images.
+   */
+  image_not_unfitted_result?: GetItemQualityImageNotUnfittedResult;
+  /**
+   * Blurry images.
+   */
+  image_not_blurry_result?: GetItemQualityImageNotBlurryResult;
+  /**
+   * Images without clean background.
+   */
+  image_clean_background_result?: GetItemQualityImageCleanBackgroundResult;
+  /**
+   * Watermarked images.
+   */
+  image_not_watermarked_result?: GetItemQualityImageNotWatermarkedResult;
+}
+/**
+ * GetItemQualityItemMetric sub-interface for GetItemQualityItemQuality
+ */
+export interface GetItemQualityItemMetric {
+  /**
+   * Metric definition.
+   */
+  metric?: GetItemQualityMetric;
+  /**
+   * Whether the metric passes.
+   */
+  is_pass?: boolean;
+  /**
+   * Issue details. May be returned when the metric does not pass.
+   */
+  result_detail?: GetItemQualityResultDetail;
+}
+/**
+ * GetItemQualityVisibilityControl sub-interface for GetItemQualityItemQuality
+ */
+export interface GetItemQualityVisibilityControl {
+  /**
+   * Whether the item is in new product period.
+   */
+  is_new_product_period?: boolean;
+}
+/**
+ * GetItemQualityItemQuality sub-interface for GetItemQualityResponseData
+ */
+export interface GetItemQualityItemQuality {
+  /**
+   * Shopee item ID.
+   */
+  item_id?: number;
+  /**
+   * Item quality level.QUALITY_LEVEL_NONE = 0; // not calculated yetQUALITY_LEVEL_TO_BE_IMPROVED = 1;QUALITY_LEVEL_QUALIFIED = 2;QUALITY_LEVEL_EXCELLENT = 3;
+   */
+  quality_level?: number;
+  /**
+   * Quality rule version.
+   */
+  quality_version_id?: number;
+  /**
+   * Result of each quality metric.
+   */
+  item_metric_list?: GetItemQualityItemMetric[];
+  /**
+   * Visibility control.
+   */
+  visibility_control?: GetItemQualityVisibilityControl;
+}
+/**
+ * GetItemQualityResponseData sub-interface for GetItemQualityResponse
+ */
+export interface GetItemQualityResponseData {
+  /**
+   * Listing quality result.
+   */
+  item_quality?: GetItemQualityItemQuality;
+}
+/**
+ * Response payload for get_item_quality
+ *
+ * Get the listing quality result of an existing item, including quality level, each quality metric and issue details. If the saved result is outdated, it will be recalculated and saved before returning, which takes longer.
+ */
+export type GetItemQualityResponse = FetchResponse<GetItemQualityResponseData>;
 /**
  * Request parameters for get_item_tenure_info
  *
@@ -4791,6 +5794,7 @@ export interface GetItemViolationInfoSuggestedCategory {
    * Default name for Shopee suggested category.
    */
   category_name?: string;
+  original_category_name?: string;
 }
 /**
  * GetItemViolationInfoDeboostDetail sub-interface for GetItemViolationInfoItem
@@ -5001,6 +6005,7 @@ export interface GetKitItemInfoAttribute {
    */
   original_attribute_name?: string;
   attribute_value_list?: GetKitItemInfoAttributeValue[];
+  is_mandatory?: boolean;
 }
 /**
  * GetKitItemInfoDimension sub-interface for GetKitItemInfoProductInfo
@@ -5074,7 +6079,7 @@ export interface GetKitItemInfoModel {
   /**
    * Seller SKU of this kit model.
    */
-  model_sku?: number;
+  model_sku?: string;
   /**
    * Original price of this kit model.
    */
@@ -5113,7 +6118,7 @@ export interface GetKitItemInfoOption {
    * Option name.
    */
   option?: string;
-  image?: GetKitItemInfo_GetKitItemInfoImage[];
+  image?: GetKitItemInfo_GetKitItemInfoImage;
 }
 /**
  * GetKitItemInfoTierVariation sub-interface for GetKitItemInfoProductInfo
@@ -5127,6 +6132,24 @@ export interface GetKitItemInfoTierVariation {
    * Option list.
    */
   option_list?: GetKitItemInfoOption[];
+}
+/**
+ * GetKitItemInfoLogisticInfo sub-interface for GetKitItemInfoProductInfo
+ */
+export interface GetKitItemInfoLogisticInfo {
+  enabled?: boolean;
+  estimated_shipping_fee?: number;
+  include_pickup?: boolean;
+  is_free?: boolean;
+  logistic_id?: number;
+  logistic_name?: string;
+  size_id?: number;
+}
+/**
+ * GetKitItemInfoSyncSetting sub-interface for GetKitItemInfoProductInfo
+ */
+export interface GetKitItemInfoSyncSetting {
+  auto_sync_dts?: boolean;
 }
 /**
  * GetKitItemInfoProductInfo sub-interface for GetKitItemInfoResponseData
@@ -5143,7 +6166,7 @@ export interface GetKitItemInfoProductInfo {
   /**
    * The category of this kit item, sync from the category of the main component of this kit item.
    */
-  category_id?: number[];
+  category_id?: number;
   /**
    * Enumerated type that defines the current status of the item. Applicable values: NORMAL, BANNED, UNLIST, SELLER_DELETE, SHOPEE_DELETE, REVIEWING.
    */
@@ -5201,6 +6224,12 @@ export interface GetKitItemInfoProductInfo {
    * Variation config of item.
    */
   tier_variation_list?: GetKitItemInfoTierVariation[];
+  create_time?: number;
+  image?: GetKitItemInfoImage;
+  logistic_info?: GetKitItemInfoLogisticInfo[];
+  long_image?: GetKitItemInfoLongImage;
+  sync_setting?: GetKitItemInfoSyncSetting;
+  update_time?: number;
 }
 /**
  * GetKitItemInfoResponseData sub-interface for GetKitItemInfoResponse
@@ -5720,7 +6749,8 @@ export interface GetModelListShopeeStock {
   /**
    * stock
    */
-  stock?: string;
+  stock?: number;
+  if_saleable?: boolean;
 }
 /**
  * GetModelListAdvanceStock sub-interface for GetModelListStockInfoV2
@@ -5792,7 +6822,7 @@ export interface GetModelListModel {
   /**
    * Current promotion ID of this model.
    */
-  promotion_id: any;
+  promotion_id: number;
   /**
    * Indicates whether the model is currently under any ongoing promotion.
    */
@@ -5837,6 +6867,7 @@ export interface GetModelListModel {
    * The ID of the country-specific Standardized Shop Product (CSSP) to associate with the default model of the new item. The value must be greater than 0 when provided. This field is required when ssp_id is provided.
    */
   cssp_id?: number;
+  model_name?: string;
 }
 /**
  * GetModelListVariationOption sub-interface for GetModelListStandardiseTierVariation
@@ -5980,6 +7011,1119 @@ export interface GetProductCertificationRuleResponseData {
 export type GetProductCertificationRuleResponse =
   FetchResponse<GetProductCertificationRuleResponseData>;
 /**
+ * Request parameters for get_product_lock_info
+ *
+ * Get the edit lock status of an item, including item level fields, model level fields and logistic channel level locks. Use it to check whether a field can be edited before updating the item.
+ */
+export interface GetProductLockInfoRequest {
+  /**
+   * Shopee item ID.
+   */
+  item_id: number;
+  /**
+   * Whether the item is an unpublished draft. If true, locks are calculated as item creation.
+   */
+  is_draft?: boolean;
+  /**
+   * SSP ID used to calculate SSP related locks. For published items: not passed means using the SSP bound to the item; 0 means unbinding SSP; greater than 0 means calculating with this SSP ID.
+   */
+  ssp_id?: number;
+}
+/**
+ * GetProductLockInfoPlaceholder sub-interface for GetProductLockInfoImageEdit
+ */
+export interface GetProductLockInfoPlaceholder {
+  /**
+   * fixed_text: value is plain text; transify_key: value is a Transify key.
+   */
+  type?: string;
+  /**
+   * Placeholder value.
+   */
+  value?: string;
+}
+/**
+ * GetProductLockInfoImageEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoImageEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoNameEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoNameEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoDescriptionEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoDescriptionEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoCategoryEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoCategoryEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoBrandEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoBrandEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoAttributeEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoAttributeEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+  /**
+   * Attribute IDs that are locked.
+   */
+  blocking_attribute_id_list?: number[];
+  /**
+   * Attribute IDs that are not affected by the lock.
+   */
+  no_block_attribute_list?: number[];
+}
+/**
+ * GetProductLockInfoTierVariationAdd sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoTierVariationAdd {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoTierVariationDelete sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoTierVariationDelete {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoTierVariationNameEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoTierVariationNameEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoTierOptionAdd sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoTierOptionAdd {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoTierOptionDrag sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoTierOptionDrag {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoTierOptionNameEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoTierOptionNameEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoTierImageEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoTierImageEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoMinPurchaseLimitEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoMinPurchaseLimitEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoParentSkuEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoParentSkuEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoModelLevelDtsToggleEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoModelLevelDtsToggleEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoPreOrderEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoPreOrderEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoDtsEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoDtsEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoConditionEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoConditionEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoWeightEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoWeightEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoDimensionEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoDimensionEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoLogisticChannelEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoLogisticChannelEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoCompatibilityEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoCompatibilityEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoVideoEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoVideoEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoSizeChartIdEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoSizeChartIdEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoMedicineIdEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoMedicineIdEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoProductCertificationEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoProductCertificationEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoDangerousGoodsEdit sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoDangerousGoodsEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+  /**
+   * Transify key of the notice.
+   */
+  notice_transify_key?: string;
+  /**
+   * Link of the notice.
+   */
+  notice_link?: string;
+}
+/**
+ * GetProductLockInfoProductDelist sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoProductDelist {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+  /**
+   * Cached stock quantity.
+   */
+  cache_stock_quantity?: number;
+}
+/**
+ * GetProductLockInfoProductPublish sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoProductPublish {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoProductDelete sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoProductDelete {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoPriceEdit sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoPriceEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoSipItemPriceEdit sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoSipItemPriceEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoSellerStockEdit sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoSellerStockEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoSellerStockReduce sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoSellerStockReduce {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoAvailableStatusEdit sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoAvailableStatusEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoSkuEdit sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoSkuEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoSkuImageEdit sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoSkuImageEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoGtinEdit sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoGtinEdit {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoModelDelete sub-interface for GetProductLockInfoModelLockInfo
+ */
+export interface GetProductLockInfoModelDelete {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoModelLockInfo sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoModelLockInfo {
+  /**
+   * Lock of editing price.
+   */
+  price_edit?: GetProductLockInfoPriceEdit;
+  /**
+   * Lock of editing SIP item price.
+   */
+  sip_item_price_edit?: GetProductLockInfoSipItemPriceEdit;
+  /**
+   * Lock of editing seller stock.
+   */
+  seller_stock_edit?: GetProductLockInfoSellerStockEdit;
+  /**
+   * Lock of reducing seller stock.
+   */
+  seller_stock_reduce?: GetProductLockInfoSellerStockReduce;
+  /**
+   * Lock of editing model available status.
+   */
+  available_status_edit?: GetProductLockInfoAvailableStatusEdit;
+  /**
+   * Lock of editing model SKU.
+   */
+  sku_edit?: GetProductLockInfoSkuEdit;
+  /**
+   * Lock of editing model image.
+   */
+  sku_image_edit?: GetProductLockInfoSkuImageEdit;
+  /**
+   * Lock of editing GTIN.
+   */
+  gtin_edit?: GetProductLockInfoGtinEdit;
+  /**
+   * Lock of deleting the model.
+   */
+  model_delete?: GetProductLockInfoModelDelete;
+  /**
+   * Lock of editing model days to ship.
+   */
+  dts_edit?: GetProductLockInfoDtsEdit;
+  /**
+   * Lock of editing model pre-order.
+   */
+  pre_order_edit?: GetProductLockInfoPreOrderEdit;
+  /**
+   * Lock of editing model weight.
+   */
+  weight_edit?: GetProductLockInfoWeightEdit;
+  /**
+   * Lock of editing model dimension.
+   */
+  dimension_edit?: GetProductLockInfoDimensionEdit;
+}
+/**
+ * GetProductLockInfoChannelLockInfo sub-interface for GetProductLockInfoResponseData
+ */
+export interface GetProductLockInfoChannelLockInfo {
+  /**
+   * Whether the field is locked and cannot be edited.
+   */
+  is_locked?: boolean;
+  /**
+   * Transify key of the lock reason. Empty string when not locked.
+   */
+  tip?: string;
+  /**
+   * Values for the placeholders in tip. Map key is the placeholder name.
+   */
+  placeholders?: GetProductLockInfoPlaceholder;
+  /**
+   * Whether the lock is caused by SSP.
+   */
+  is_ssp_lock?: boolean;
+}
+/**
+ * GetProductLockInfoResponseData sub-interface for GetProductLockInfoResponse
+ */
+export interface GetProductLockInfoResponseData {
+  /**
+   * Lock of editing item images.
+   */
+  image_edit?: GetProductLockInfoImageEdit;
+  /**
+   * Lock of editing item name.
+   */
+  name_edit?: GetProductLockInfoNameEdit;
+  /**
+   * Lock of editing item description.
+   */
+  description_edit?: GetProductLockInfoDescriptionEdit;
+  /**
+   * Lock of editing category.
+   */
+  category_edit?: GetProductLockInfoCategoryEdit;
+  /**
+   * Lock of editing brand.
+   */
+  brand_edit?: GetProductLockInfoBrandEdit;
+  /**
+   * Lock of editing attributes.
+   */
+  attribute_edit?: GetProductLockInfoAttributeEdit;
+  /**
+   * Lock of adding a variation.
+   */
+  tier_variation_add?: GetProductLockInfoTierVariationAdd;
+  /**
+   * Lock of deleting a variation.
+   */
+  tier_variation_delete?: GetProductLockInfoTierVariationDelete;
+  /**
+   * Lock of editing variation name.
+   */
+  tier_variation_name_edit?: GetProductLockInfoTierVariationNameEdit;
+  /**
+   * Lock of adding a variation option.
+   */
+  tier_option_add?: GetProductLockInfoTierOptionAdd;
+  /**
+   * Lock of reordering variation options.
+   */
+  tier_option_drag?: GetProductLockInfoTierOptionDrag;
+  /**
+   * Lock of editing variation option name.
+   */
+  tier_option_name_edit?: GetProductLockInfoTierOptionNameEdit;
+  /**
+   * Lock of editing variation option images.
+   */
+  tier_image_edit?: GetProductLockInfoTierImageEdit;
+  /**
+   * Lock of editing minimum purchase quantity.
+   */
+  min_purchase_limit_edit?: GetProductLockInfoMinPurchaseLimitEdit;
+  /**
+   * Lock of editing parent SKU.
+   */
+  parent_sku_edit?: GetProductLockInfoParentSkuEdit;
+  /**
+   * Lock of switching model level days to ship.
+   */
+  model_level_dts_toggle_edit?: GetProductLockInfoModelLevelDtsToggleEdit;
+  /**
+   * Lock of editing pre-order.
+   */
+  pre_order_edit?: GetProductLockInfoPreOrderEdit;
+  /**
+   * Lock of editing days to ship.
+   */
+  dts_edit?: GetProductLockInfoDtsEdit;
+  /**
+   * Lock of editing item condition.
+   */
+  condition_edit?: GetProductLockInfoConditionEdit;
+  /**
+   * Lock of editing weight.
+   */
+  weight_edit?: GetProductLockInfoWeightEdit;
+  /**
+   * Lock of editing dimension.
+   */
+  dimension_edit?: GetProductLockInfoDimensionEdit;
+  /**
+   * Lock of editing logistic channels.
+   */
+  logistic_channel_edit?: GetProductLockInfoLogisticChannelEdit;
+  /**
+   * Lock of editing vehicle compatibility.
+   */
+  compatibility_edit?: GetProductLockInfoCompatibilityEdit;
+  /**
+   * Lock of editing video.
+   */
+  video_edit?: GetProductLockInfoVideoEdit;
+  /**
+   * Lock of editing size chart.
+   */
+  size_chart_id_edit?: GetProductLockInfoSizeChartIdEdit;
+  /**
+   * Lock of editing medicine ID.
+   */
+  medicine_id_edit?: GetProductLockInfoMedicineIdEdit;
+  /**
+   * Lock of editing product certification.
+   */
+  product_certification_edit?: GetProductLockInfoProductCertificationEdit;
+  /**
+   * Lock of editing dangerous goods.
+   */
+  dangerous_goods_edit?: GetProductLockInfoDangerousGoodsEdit;
+  /**
+   * Lock of delisting the item.
+   */
+  product_delist?: GetProductLockInfoProductDelist;
+  /**
+   * Lock of publishing the item.
+   */
+  product_publish?: GetProductLockInfoProductPublish;
+  /**
+   * Lock of deleting the item.
+   */
+  product_delete?: GetProductLockInfoProductDelete;
+  /**
+   * Model level locks. Map key is model_id, value contains the fields below.
+   */
+  model_lock_info?: GetProductLockInfoModelLockInfo;
+  /**
+   * Logistic channel level locks. Map key is logistic channel ID, value contains the fields below.
+   */
+  channel_lock_info?: GetProductLockInfoChannelLockInfo;
+}
+/**
+ * Response payload for get_product_lock_info
+ *
+ * Get the edit lock status of an item, including item level fields, model level fields and logistic channel level locks. Use it to check whether a field can be edited before updating the item.
+ */
+export type GetProductLockInfoResponse = FetchResponse<GetProductLockInfoResponseData>;
+/**
  * Request parameters for get_recommend_attribute
  *
  * Get recommend attributes.
@@ -5992,7 +8136,7 @@ export interface GetRecommendAttributeRequest {
   /**
    * Cover image id of item
    */
-  cover_image_id?: number;
+  cover_image_id?: string;
   /**
    * ID of category
    */
@@ -6155,7 +8299,7 @@ export interface GetSizeChartListSizeChart {
   /**
    * ID of new size chart
    */
-  size_chart_id?: string;
+  size_chart_id?: number;
 }
 /**
  * GetSizeChartListResponseData sub-interface for GetSizeChartListResponse
@@ -6165,7 +8309,7 @@ export interface GetSizeChartListResponseData {
   /**
    * total number of new size chart under requested category_id
    */
-  total_count?: string;
+  total_count?: number;
   /**
    * if next_cursor has value, this value need set to next request.cursor
    */
@@ -6740,6 +8884,12 @@ export interface GetWeightRecommendationResponseData {
   normal_weight_range?: number[];
 }
 /**
+ * GetWeightRecommendationData sub-interface for GetWeightRecommendationResponse
+ */
+export interface GetWeightRecommendationData {
+  normal_weight_range?: number[];
+}
+/**
  * Response payload for get_weight_recommendation
  *
  * Get recommended weight. Now only BR shop support to use this api to get recommended weight.
@@ -6883,7 +9033,7 @@ export interface InitTierVariationStandardiseTierVariation {
   /**
    * standardise tier variation ID.
    */
-  variation_id: number;
+  variation_id?: number;
   /**
    * standardise tier variation name
    */
@@ -6924,6 +9074,7 @@ export interface InitTierVariationImage {
    * URL of image
    */
   image_url?: string;
+  image_id?: string;
 }
 /**
  * InitTierVariationOption sub-interface for InitTierVariationTierVariation
@@ -6991,13 +9142,20 @@ export interface InitTierVariation_InitTierVariationDimension {
   package_width?: number;
 }
 /**
+ * InitTierVariationStockInfo sub-interface for InitTierVariation_InitTierVariationModel
+ */
+export interface InitTierVariationStockInfo {
+  normal_stock?: number;
+  stock_type?: number;
+}
+/**
  * InitTierVariation_InitTierVariationModel sub-interface for InitTierVariationResponseData
  */
 export interface InitTierVariation_InitTierVariationModel {
   /**
    * Tier index of model. Index starts from 0.
    */
-  tier_index?: any[];
+  tier_index?: number[];
   /**
    * ID of model
    */
@@ -7027,6 +9185,25 @@ export interface InitTierVariation_InitTierVariationModel {
    * The ID of the country-specific Standardized Shop Product (CSSP) to associate with the default model of the new item. The value must be greater than 0 when provided. This field is required when ssp_id is provided.
    */
   cssp_id?: number;
+  stock_info?: InitTierVariationStockInfo[];
+}
+/**
+ * InitTierVariation_InitTierVariationVariationOption sub-interface for InitTierVariation_InitTierVariationStandardiseTierVariation
+ */
+export interface InitTierVariation_InitTierVariationVariationOption {
+  image_id?: string;
+  image_url?: string;
+  variation_option_id?: number;
+  variation_option_name?: string;
+}
+/**
+ * InitTierVariation_InitTierVariationStandardiseTierVariation sub-interface for InitTierVariationResponseData
+ */
+export interface InitTierVariation_InitTierVariationStandardiseTierVariation {
+  variation_id?: number;
+  variation_name?: string;
+  variation_option_list?: InitTierVariation_InitTierVariationVariationOption[];
+  variation_group_id?: number;
 }
 /**
  * InitTierVariationResponseData sub-interface for InitTierVariationResponse
@@ -7041,6 +9218,7 @@ export interface InitTierVariationResponseData {
    */
   tier_variation?: InitTierVariationTierVariation[];
   model?: InitTierVariation_InitTierVariationModel[];
+  standardise_tier_variation?: InitTierVariation_InitTierVariationStandardiseTierVariation[];
 }
 /**
  * Response payload for init_tier_variation
@@ -7305,7 +9483,7 @@ export interface RegisterBrandRequest {
   /**
    * origin region of brand.
    */
-  brand_region: string;
+  brand_region?: string;
   /**
    * For appeal blacklisted brand data
    */
@@ -7396,16 +9574,16 @@ export type ReplyCommentResponse = FetchResponse<ReplyCommentResponseData>;
  * this api is for searching attribute value list for attribute with support_search_value flag
  */
 export interface SearchAttributeValueListRequest {
-  attribute_id: number;
+  attribute_id?: number;
   /**
    * search the keywords of the attributes value
    */
   value_name?: string;
-  cursor: number;
+  cursor?: number;
   /**
    * The range is 1 to 100
    */
-  limit: number;
+  limit?: number;
 }
 /**
  * SearchAttributeValueListValue sub-interface for SearchAttributeValueListResponseData
@@ -7453,7 +9631,7 @@ export interface SearchItemRequest {
   /**
    * the size of one page.
    */
-  page_size: number;
+  page_size?: number;
   /**
    * name of item.
    */
@@ -7946,7 +10124,7 @@ export interface UpdateItemPreOrder {
   /**
    * Days to ship.
    */
-  days_to_ship: number;
+  days_to_ship?: number;
   /**
    * Whether the item is pre order.
    */
@@ -8498,6 +10676,19 @@ export interface UpdateItemRequest {
   bcrs_setting?: UpdateItemBcrsSetting;
 }
 /**
+ * UpdateItem_UpdateItemPreOrder sub-interface for UpdateItemResponseData
+ */
+export interface UpdateItem_UpdateItemPreOrder {
+  /**
+   * The time it takes to ship the item.
+   */
+  days_to_ship: number;
+  /**
+   * Whether item is pre order.
+   */
+  is_pre_order: boolean;
+}
+/**
  * UpdateItem_UpdateItemImage sub-interface for UpdateItemResponseData
  */
 export interface UpdateItem_UpdateItemImage {
@@ -8509,6 +10700,7 @@ export interface UpdateItem_UpdateItemImage {
    * URL list of item image
    */
   image_url_list: string[];
+  image_ratio?: string;
 }
 /**
  * UpdateItemLogisticInfo sub-interface for UpdateItemResponseData
@@ -8553,6 +10745,50 @@ export interface UpdateItem_UpdateItemComplaintPolicy {
   additional_information?: string;
 }
 /**
+ * UpdateItem_UpdateItemAttributeValue sub-interface for UpdateItem_UpdateItemAttribute
+ */
+export interface UpdateItem_UpdateItemAttributeValue {
+  value_id?: number;
+  value_unit?: string;
+  original_value_name?: string;
+}
+/**
+ * UpdateItem_UpdateItemAttribute sub-interface for UpdateItemResponseData
+ */
+export interface UpdateItem_UpdateItemAttribute {
+  attribute_id?: number;
+  attribute_value_list?: UpdateItem_UpdateItemAttributeValue[];
+}
+/**
+ * UpdateItem_UpdateItemTaxInfo sub-interface for UpdateItemResponseData
+ */
+export interface UpdateItem_UpdateItemTaxInfo {
+  tax_type?: number;
+  cest?: string;
+  csosn?: string;
+  diff_state_cfop?: string;
+  measure_unit?: string;
+  ncm?: string;
+  origin?: string;
+  same_state_cfop?: string;
+}
+/**
+ * UpdateItemVideoInfo sub-interface for UpdateItemResponseData
+ */
+export interface UpdateItemVideoInfo {
+  duration?: number;
+  thumbnail_url?: string;
+  video_url?: string;
+}
+/**
+ * UpdateItem_UpdateItemWholesale sub-interface for UpdateItemResponseData
+ */
+export interface UpdateItem_UpdateItemWholesale {
+  max_count?: number;
+  min_count?: number;
+  unit_price?: number;
+}
+/**
  * UpdateItemResponseData sub-interface for UpdateItemResponse
  */
 export interface UpdateItemResponseData {
@@ -8564,7 +10800,7 @@ export interface UpdateItemResponseData {
    * The weight of this item, the unit is KG.
    */
   weight: number;
-  pre_order: UpdateItemPreOrder;
+  pre_order: UpdateItem_UpdateItemPreOrder;
   /**
    * Item name.
    */
@@ -8611,6 +10847,14 @@ export interface UpdateItemResponseData {
    * Values: See Data Definition- description_type (normal , extended).
    */
   description_type?: string;
+  attribute?: UpdateItem_UpdateItemAttribute[];
+  item_sku?: string;
+  size_chart_info?: UpdateItemSizeChartInfo;
+  tax_info?: UpdateItem_UpdateItemTaxInfo;
+  video_info?: UpdateItemVideoInfo[];
+  purchase_limit_info?: UpdateItemPurchaseLimitInfo;
+  medicine_id?: number;
+  wholesale?: UpdateItem_UpdateItemWholesale[];
 }
 /**
  * Response payload for update_item
@@ -8926,7 +11170,7 @@ export interface UpdateModelPreOrder {
   /**
    * The days to ship. Only work for is_pre_order=true
    */
-  days_to_ship: number;
+  days_to_ship?: number;
 }
 /**
  * UpdateModelDimension sub-interface for UpdateModelModel
@@ -8978,7 +11222,7 @@ export interface UpdateModelModel {
   /**
    * Seller SKU for model, model_sku length information needs to be no more than 100 characters. CNSC and KRSC sellers are not allowed to update the MPSKU model sku.
    */
-  model_sku: string;
+  model_sku?: string;
   pre_order?: UpdateModelPreOrder;
   /**
    * - GTIN is an identifier for trade items, developed by the international organization GS1.- They have 8 to 14 digits. The most common are UPC, EAN, JAN and ISBN.- GTIN will help boost positioning in online marketing channels like Google and Facebook.- That incorporation with GTIN will also aid in Search and Recommendation in Shopee itself allowing buyers to have higher likelihood of finding one's listing.Note: If you want to set “Item without GTIN”, please pass the gtin_code as "00".The validation rule is based on the value return in gtin_validation_rule" field in v2.product.get_item_limit API- Mandatory: This field is required and must contain a correctly formatted GTiN number.- Flexible: This field is required and must contain either a correctly formatted GTlN number or "00" to declare that the item/model has no valid GTlN.- Optional: This field is optional and can contain a correctly formatted GTiN number, "00" or be omitted entirely.
@@ -9024,6 +11268,7 @@ export interface UpdateModelResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for update_model
@@ -9053,11 +11298,11 @@ export interface UpdatePriceRequest {
   /**
    * ID of item.
    */
-  item_id: number;
+  item_id?: number;
   /**
    * Length should be between 1 to 50.
    */
-  price_list: UpdatePricePrice[];
+  price_list?: UpdatePricePrice[];
 }
 /**
  * UpdatePriceFailure sub-interface for UpdatePriceResponseData
@@ -9254,7 +11499,7 @@ export interface UpdateTierVariationVariationOption {
   /**
    * standardise tier variation option ID
    */
-  variation_option_id: number;
+  variation_option_id?: number;
   /**
    * standardise tier variation option value
    */
@@ -9271,7 +11516,7 @@ export interface UpdateTierVariationStandardiseTierVariation {
   /**
    * standardise tier variation ID
    */
-  variation_id: number;
+  variation_id?: number;
   /**
    * standardise tier variation name
    */
@@ -9312,6 +11557,7 @@ export interface UpdateTierVariationResponseData {
    * Warning message.
    */
   warning?: string;
+  debug_message?: string;
 }
 /**
  * Response payload for update_tier_variation

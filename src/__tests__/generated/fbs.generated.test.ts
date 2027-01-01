@@ -746,6 +746,7 @@ describe("FbsManager (Generated Tests)", () => {
                 shop_item_name: "test_string",
                 shop_model_name: "test_string",
                 fail_reason: "test_string",
+                shop_sku_id: "test_string",
               },
             ],
             invoice_id: "test_string",
@@ -786,6 +787,7 @@ describe("FbsManager (Generated Tests)", () => {
         shop_model_id: 123,
         shop_item_name: "test_string",
         shop_model_name: "test_string",
+        shop_id: 123,
       };
 
       mockFetch.mockResolvedValueOnce({

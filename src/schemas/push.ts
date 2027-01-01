@@ -62,6 +62,7 @@ export interface GetAppPushConfigResponseData {
    * Use this field to indicate which push config turn on, and you can receive the push message.1=Shop authorization for partners2=Shop deauthorization for partners3=Order status update push4=TrackingNo push5=Shopee Updates6=Banned item push7=item promotion push8=reserved stock change push9=promotionn update push10=webchat push11=video upload push12=openapi authorization expiry push13=brand register result
    */
   push_config_off_list?: number[];
+  blocked_shop_id_list?: number[];
 }
 /**
  * Response payload for get_app_push_config

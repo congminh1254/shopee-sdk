@@ -42,6 +42,11 @@
       "solution": null
     },
     {
+      "name": "logistics.shipping_document_should_print_first",
+      "description": "The package can not print now, please create shipping document first.Detail: {msg}",
+      "solution": null
+    },
+    {
       "name": "logistics.invalid_address_version",
       "description": "Some addresses are no longer supported per new regulation, please update to avoid wrong fulfilment",
       "solution": null
@@ -315,7 +320,7 @@
     ]
   },
   "perm_mtime": 1736507297,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 33,
@@ -361,6 +366,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/logistics/download_booking_shipping_document",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-07-02",
       "content": "New API"

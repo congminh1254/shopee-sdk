@@ -37,6 +37,11 @@
   "define": "You need to call v2.media.init_video_upload, v2.media.upload_video_part, and v2.media.complete_video_upload to upload the video, and call the v2.media.get_video_upload_result to get the video_upload_id of uploaded video. After the video is uploaded, obtain the frame-by-frame results and select a specific frame as the video cover.",
   "error_list": [
     {
+      "name": "video data not found",
+      "description": "video data not found",
+      "solution": null
+    },
+    {
       "name": "error-param",
       "description": "video_upload_id is illegal",
       "solution": null
@@ -273,7 +278,7 @@
     ]
   },
   "perm_mtime": 1764915439,
-  "perm_operator": "yan.su@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 0,
@@ -315,6 +320,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/video/get_cover_list",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-09-02",
       "content": "New API"

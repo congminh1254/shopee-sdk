@@ -304,126 +304,148 @@
     "request_params": [
       {
         "description": "<p>Shopee's unique identifier for an item.<br /></p>",
+        "key": "mnQyjCJ",
         "name": "item_id",
-        "sample": "1111",
-        "type": "int32",
         "required": "True",
-        "key": "mnQyjCJ"
+        "sample": "1111",
+        "type": "int32"
       },
       {
         "description": "<p>The keyword seller typed in the manually add keyword window.<br /></p>",
+        "key": "xkHjpzm",
         "name": "input_keyword",
-        "sample": "keyword",
-        "type": "string",
         "required": "False",
-        "key": "xkHjpzm"
+        "sample": "keyword",
+        "type": "string"
       }
     ],
     "response_params": [
       {
         "description": "<p>Error code, empty when no error returned<br /></p>",
+        "key": "kCNJaT",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "kCNJaT"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>error description<br /></p>",
+        "key": "jQDFMje",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "jQDFMje"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>If some data cannot respond normally, set the warning<br /></p>",
+        "key": "NQbhnk",
         "name": "warning",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "NQbhnk"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>request id is unique for each request<br /></p>",
+        "key": "ebfErh",
         "name": "request_id",
-        "sample": "6f235f4a343e4feb8a9ed74c439f6663",
-        "type": "string",
         "required": null,
-        "key": "ebfErh"
+        "sample": "6f235f4a343e4feb8a9ed74c439f6663",
+        "type": "string"
       },
       {
-        "description": "<p>response body<br /></p>",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "rrhktKH",
         "children": [
           {
             "description": "<p>Shopee's unique identifier for an item.<br /></p>",
+            "key": "DwYTXdC",
             "name": "item_id",
-            "sample": "1111",
-            "type": "int32",
             "required": null,
-            "key": "DwYTXdC"
+            "sample": "1111",
+            "type": "int32"
           },
           {
             "description": "<p>The keyword seller typed in the manually add keyword window.<br /></p>",
+            "key": "MtPYdsp",
             "name": "input_keyword",
-            "sample": "keyword",
-            "type": "string",
             "required": null,
-            "key": "MtPYdsp"
+            "sample": "keyword",
+            "type": "string"
           },
           {
-            "description": "<p>Suggested keywords recommended from product.<br /></p>",
-            "name": "suggested_keywords",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "pHRfaMD",
             "children": [
               {
                 "description": "<p>Keyword value</p><p>(Only return the highly recommended keywords, will be sightly different from Seller Center)</p>",
+                "key": "BEthbds",
                 "name": "keyword",
-                "sample": "keyword",
-                "type": "string",
                 "required": null,
-                "key": "BEthbds"
+                "sample": "keyword",
+                "type": "string"
               },
               {
                 "description": "<p>This is a measure of how attractive your ad is and its relevance to the keyword. The higher the quality score, the higher your ad rank. Ad rank is based on this score and your bid price.<br /></p>",
+                "key": "ZyaGEnn",
                 "name": "quality_score",
-                "sample": "8",
-                "type": "int32",
                 "required": null,
-                "key": "ZyaGEnn"
+                "sample": "8",
+                "type": "int32"
               },
               {
                 "description": "<p>The number of times the keyword has been searched on Shopee in the last 30 days. The larger the search volume, the more impressions your ad will receive.<br /></p>",
+                "key": "WTrzaXD",
                 "name": "search_volume",
-                "sample": "1234",
-                "type": "int32",
                 "required": null,
-                "key": "WTrzaXD"
+                "sample": "1234",
+                "type": "int32"
               },
               {
                 "description": "<p>This is bid price suggested by Shopee algorithm for the keyword in local currency.<br /></p>",
+                "key": "rbTycz",
                 "name": "suggested_bid",
-                "sample": "12.34",
-                "type": "float",
                 "required": null,
-                "key": "rbTycz"
+                "sample": "12.34",
+                "type": "float"
               }
-            ]
+            ],
+            "description": "<p>Suggested keywords recommended from product.<br /></p>",
+            "key": "pHRfaMD",
+            "name": "suggested_keywords",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
+          },
+          {
+            "children": [
+              {
+                "name": "keyword",
+                "type": "string"
+              },
+              {
+                "name": "quality_score",
+                "type": "number"
+              },
+              {
+                "name": "search_volume",
+                "type": "number"
+              },
+              {
+                "name": "suggested_bid",
+                "type": "number"
+              }
+            ],
+            "name": "suggested_keyword_list",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>response body<br /></p>",
+        "key": "rrhktKH",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1714042740,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80347,
@@ -470,6 +492,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/ads/get_recommended_keyword_list",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-09-08",
       "content": "select type for some parameters"

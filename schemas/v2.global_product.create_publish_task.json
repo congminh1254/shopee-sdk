@@ -37,6 +37,21 @@
   "define": "Create publish task for global item. Only for China mainland sellers and Korean sellers.",
   "error_list": [
     {
+      "name": "product.error_busi",
+      "description": "cannot publish global item : shop cant not publish: shop reach item max limit",
+      "solution": null
+    },
+    {
+      "name": "openapi.error_busi",
+      "description": "this global product has unfinished publish task for shop, please try later",
+      "solution": null
+    },
+    {
+      "name": "product.error_auth",
+      "description": "shop is not upgraded or lack service fee rate",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -448,424 +463,424 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "Id of global item.",
+        "key": "HRyTiGp",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "3500140268",
-        "type": "int64",
-        "description": "Id of global item.",
-        "key": "HRyTiGp"
+        "type": "int64"
       },
       {
-        "name": "shop_id",
-        "limits": "",
-        "required": "True",
-        "sample": "600620392",
-        "type": "int32",
         "description": "Id of shop to publish to.",
-        "key": "JYMrEYW"
+        "key": "JYMrEYW",
+        "limits": "",
+        "name": "shop_id",
+        "required": "No",
+        "sample": "600620392",
+        "type": "int32"
       },
       {
-        "name": "shop_region",
+        "description": "Region of shop.",
+        "key": "BZifkj",
         "limits": "",
+        "name": "shop_region",
         "required": "True",
         "sample": "TW",
-        "type": "string",
-        "description": "Region of shop.",
-        "key": "BZifkj"
+        "type": "string"
       },
       {
-        "name": "item",
-        "limits": "",
-        "required": "False",
-        "sample": "",
-        "type": "object",
         "children": [
           {
-            "name": "item_name",
+            "description": "<p>Name of item.&nbsp;If you upload this field, we will take your value, so you should pass the value in the local language, if you don't upload this field, Shopee will automatically translate your global product name into the local language.</p>",
+            "key": "aJENthx",
             "limits": "",
+            "name": "item_name",
             "required": "False",
             "sample": "item name",
-            "type": "string",
-            "description": "<p>Name of item.&nbsp;If you upload this field, we will take your value, so you should pass the value in the local language, if you don't upload this field, Shopee will automatically translate your global product name into the local language.</p>",
-            "key": "aJENthx"
+            "type": "string"
           },
           {
-            "name": "description",
+            "description": "<p>Description of item.&nbsp;If you upload this field, we will take your value, so you should pass the value in the local language, if you don't upload this field, Shopee will automatically translate your global product description into the local language.</p>",
+            "key": "heJkjZe",
             "limits": "",
+            "name": "description",
             "required": "False",
             "sample": "item description",
-            "type": "string",
-            "description": "<p>Description of item.&nbsp;If you upload this field, we will take your value, so you should pass the value in the local language, if you don't upload this field, Shopee will automatically translate your global product description into the local language.</p>",
-            "key": "heJkjZe"
+            "type": "string"
           },
           {
-            "name": "item_status",
+            "description": "Status of item.",
+            "key": "XePXec",
             "limits": "",
+            "name": "item_status",
             "required": "False",
             "sample": "NORMAL",
-            "type": "string",
-            "description": "Status of item.",
-            "key": "XePXec"
+            "type": "string"
           },
           {
-            "name": "original_price",
+            "description": "<p>Original price of item.</p><p><b><font color=\"#c24f4a\">For&nbsp;SG/MY/BR/MX/PL/ES/AR seller:</font></b>&nbsp;Sellers can set the price with two decimal place,&nbsp;other regions can only set the price as an integer.&nbsp;If you upload this field, we will take your value, so you should pass the value in local currency, if you don't upload this field, Shopee will automatically calculate the price.<br /></p>",
+            "key": "QhCzArY",
             "limits": "",
+            "name": "original_price",
             "required": "False",
             "sample": "100.5",
-            "type": "float",
-            "description": "<p>Original price of item.</p><p><b><font color=\"#c24f4a\">For&nbsp;SG/MY/BR/MX/PL/ES/AR seller:</font></b>&nbsp;Sellers can set the price with two decimal place,&nbsp;other regions can only set the price as an integer.&nbsp;If you upload this field, we will take your value, so you should pass the value in local currency, if you don't upload this field, Shopee will automatically calculate the price.<br /></p>",
-            "key": "QhCzArY"
+            "type": "float"
           },
           {
-            "name": "image",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "object",
             "children": [
               {
-                "name": "image_id_list",
+                "description": "Image id list of item.",
+                "key": "YdBEbNC",
                 "limits": "",
+                "name": "image_id_list",
                 "required": "True",
                 "sample": [
                   "c54265d475b85e00ffb2404585e32b6f"
                 ],
-                "type": "string[]",
-                "description": "Image id list of item.",
-                "key": "YdBEbNC"
+                "type": "string[]"
               }
             ],
             "description": "Image information of item.",
-            "key": "QepsEyR"
-          },
-          {
-            "name": "model",
+            "key": "QepsEyR",
             "limits": "",
+            "name": "image",
             "required": "False",
             "sample": "",
-            "type": "object[]",
+            "type": "object"
+          },
+          {
             "children": [
               {
-                "name": "tier_index",
+                "description": "Tier index of model.",
+                "key": "QHTzMGt",
                 "limits": "",
+                "name": "tier_index",
                 "required": "True",
                 "sample": [
                   0,
                   0
                 ],
-                "type": "int32[]",
-                "description": "Tier index of model.",
-                "key": "QHTzMGt"
+                "type": "int32[]"
               },
               {
-                "name": "original_price",
+                "description": "<p>Original price of model.&nbsp;If you upload this field, we will take your value, so you should pass the value in local currency, if you don't upload this field, Shopee will automatically calculate the price.</p>",
+                "key": "RMJbzNd",
                 "limits": "",
+                "name": "original_price",
                 "required": "True",
                 "sample": "100.5",
-                "type": "float",
-                "description": "<p>Original price of model.&nbsp;If you upload this field, we will take your value, so you should pass the value in local currency, if you don't upload this field, Shopee will automatically calculate the price.</p>",
-                "key": "RMJbzNd"
+                "type": "float"
               },
               {
                 "description": "<p>can be&nbsp;\"NORMAL\" or \"UNAVAILABLE\". Normal models can be sold on the buyer's side, and UNAVAILABLE models cannot be sold on the buyer's side. If you do not upload this field, the model status will be considered as \"NORMAL\".</p>",
+                "key": "JBnQZcb",
                 "name": "model_status",
-                "sample": "NORMAL",
-                "type": "string",
                 "required": "False",
-                "key": "JBnQZcb"
+                "sample": "NORMAL",
+                "type": "string"
               }
             ],
             "description": "Model information of item.",
-            "key": "fFdihsH"
-          },
-          {
-            "name": "size_chart",
+            "key": "fFdihsH",
             "limits": "",
-            "required": "False",
-            "sample": "591ab15ea954b9879374765854595600",
-            "type": "string",
-            "description": "<p>Size chart of item. Only support image_id for now</p>",
-            "key": "YMHBpGR"
-          },
-          {
-            "name": "logistic",
-            "limits": "",
+            "name": "model",
             "required": "False",
             "sample": "",
-            "type": "object[]",
+            "type": "object[]"
+          },
+          {
+            "description": "<p>Size chart of item. Only support image_id for now</p>",
+            "key": "YMHBpGR",
+            "limits": "",
+            "name": "size_chart",
+            "required": "False",
+            "sample": "591ab15ea954b9879374765854595600",
+            "type": "string"
+          },
+          {
             "children": [
               {
-                "name": "logistic_id",
+                "description": "Logistic id.",
+                "key": "mHiPrHJ",
                 "limits": "",
+                "name": "logistic_id",
                 "required": "True",
                 "sample": "1001",
-                "type": "int32",
-                "description": "Logistic id.",
-                "key": "mHiPrHJ"
+                "type": "int32"
               },
               {
-                "name": "enabled",
+                "description": "If this logistic channel is enabled.",
+                "key": "jDQRGdx",
                 "limits": "",
+                "name": "enabled",
                 "required": "True",
                 "sample": "true",
-                "type": "boolean",
-                "description": "If this logistic channel is enabled.",
-                "key": "jDQRGdx"
+                "type": "boolean"
               },
               {
-                "name": "shipping_fee",
+                "description": "Shipping fee.",
+                "key": "aASjTXa",
                 "limits": "",
+                "name": "shipping_fee",
                 "required": "False",
                 "sample": "10.5",
-                "type": "float",
-                "description": "Shipping fee.",
-                "key": "aASjTXa"
+                "type": "float"
               },
               {
-                "name": "size_id",
+                "description": "Size id.",
+                "key": "YzHdmQh",
                 "limits": "",
+                "name": "size_id",
                 "required": "False",
                 "sample": "10",
-                "type": "int32",
-                "description": "Size id.",
-                "key": "YzHdmQh"
+                "type": "int32"
               },
               {
-                "name": "is_free",
+                "description": "If this logistic channel is free.",
+                "key": "KRiJRBE",
                 "limits": "",
+                "name": "is_free",
                 "required": "False",
                 "sample": "false",
-                "type": "boolean",
-                "description": "If this logistic channel is free.",
-                "key": "KRiJRBE"
+                "type": "boolean"
               }
             ],
             "description": "Logistic information of item.",
-            "key": "BsPxWTW"
-          },
-          {
-            "name": "pre_order",
+            "key": "BsPxWTW",
             "limits": "",
+            "name": "logistic",
             "required": "False",
             "sample": "",
-            "type": "object",
+            "type": "object[]"
+          },
+          {
             "children": [
               {
-                "name": "is_pre_order",
+                "description": "If this item is preorder.",
+                "key": "deFXGPR",
                 "limits": "",
+                "name": "is_pre_order",
                 "required": "True",
                 "sample": "true",
-                "type": "boolean",
-                "description": "If this item is preorder.",
-                "key": "deFXGPR"
+                "type": "boolean"
               },
               {
-                "name": "days_to_ship",
+                "description": "Days to ship, it's mandatory if is_pre_order is true.",
+                "key": "pXfkSd",
                 "limits": "",
+                "name": "days_to_ship",
                 "required": "False",
                 "sample": "3",
-                "type": "int32",
-                "description": "Days to ship, it's mandatory if is_pre_order is true.",
-                "key": "pXfkSd"
+                "type": "int32"
               }
             ],
             "description": "Preorder information of item.",
-            "key": "mczFjRJ"
-          },
-          {
-            "name": "description_info",
+            "key": "mczFjRJ",
             "limits": "",
+            "name": "pre_order",
             "required": "False",
             "sample": "",
-            "type": "object",
+            "type": "object"
+          },
+          {
             "children": [
               {
-                "name": "extended_description",
-                "limits": "",
-                "required": "False",
-                "sample": "",
-                "type": "object",
                 "children": [
                   {
-                    "name": "field_list",
-                    "limits": "",
-                    "required": "False",
-                    "sample": "",
-                    "type": "object[]",
                     "children": [
                       {
-                        "name": "field_type",
-                        "limits": "",
-                        "required": "False",
-                        "sample": "",
-                        "type": "string",
                         "description": "Type of extended description field ：values: See Data Definition- description_field_type (text , image).",
-                        "key": "DAZeABX"
-                      },
-                      {
-                        "name": "text",
+                        "key": "DAZeABX",
                         "limits": "",
+                        "name": "field_type",
                         "required": "False",
                         "sample": "",
-                        "type": "string",
+                        "type": "string"
+                      },
+                      {
                         "description": "If field_type is text， text information will be set by this field.",
-                        "key": "MBMFHza"
-                      },
-                      {
-                        "name": "image_info",
+                        "key": "MBMFHza",
                         "limits": "",
+                        "name": "text",
                         "required": "False",
                         "sample": "",
-                        "type": "object",
+                        "type": "string"
+                      },
+                      {
                         "children": [
                           {
-                            "name": "image_id",
+                            "description": "Image id.",
+                            "key": "MbPiMZt",
                             "limits": "",
+                            "name": "image_id",
                             "required": "False",
                             "sample": "",
-                            "type": "string",
-                            "description": "Image id.",
-                            "key": "MbPiMZt"
+                            "type": "string"
                           }
                         ],
                         "description": "If field_type is image，image url will be set by this field.",
-                        "key": "KiJrBCG"
+                        "key": "KiJrBCG",
+                        "limits": "",
+                        "name": "image_info",
+                        "required": "False",
+                        "sample": "",
+                        "type": "object"
                       }
                     ],
                     "description": "Field of extended description.",
-                    "key": "GQBFfkj"
+                    "key": "GQBFfkj",
+                    "limits": "",
+                    "name": "field_list",
+                    "required": "False",
+                    "sample": "",
+                    "type": "object[]"
                   }
                 ],
                 "description": "If description_type is extended , Description information should be set by this field.",
-                "key": "ZRdSKWF"
+                "key": "ZRdSKWF",
+                "limits": "",
+                "name": "extended_description",
+                "required": "False",
+                "sample": "",
+                "type": "object"
               }
             ],
             "description": "<p>New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal.&nbsp;If you upload this field, we will take your value, so you should pass the value in the local language, if you don't upload this field, Shopee will automatically translate your global product description into the local language.</p>",
-            "key": "bsaBDZJ"
+            "key": "bsaBDZJ",
+            "limits": "",
+            "name": "description_info",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           },
           {
-            "description": "",
-            "name": "standardise_tier_variation",
-            "sample": "",
-            "type": "object[]",
-            "required": "False",
-            "key": "NFpazmb",
             "children": [
               {
                 "description": "",
+                "key": "ScEXinW",
                 "name": "variation_id",
-                "sample": "",
-                "type": "int",
                 "required": "False",
-                "key": "ScEXinW"
+                "sample": "",
+                "type": "int"
               },
               {
                 "description": "",
+                "key": "KFEYzdJ",
                 "name": "variation_name",
-                "sample": "",
-                "type": "string",
                 "required": "False",
-                "key": "KFEYzdJ"
+                "sample": "",
+                "type": "string"
               },
               {
                 "description": "",
+                "key": "ikitGsY",
                 "name": "variation_group_id",
-                "sample": "",
-                "type": "int",
                 "required": "False",
-                "key": "ikitGsY"
+                "sample": "",
+                "type": "int"
               },
               {
-                "description": "",
-                "name": "variation_option_list",
-                "sample": "",
-                "type": "object[]",
-                "required": "False",
-                "key": "niAZbht",
                 "children": [
                   {
                     "description": "",
+                    "key": "xxKJTzE",
                     "name": "variation_option_id",
-                    "sample": "",
-                    "type": "int",
                     "required": "False",
-                    "key": "xxKJTzE"
+                    "sample": "",
+                    "type": "int"
                   },
                   {
                     "description": "",
+                    "key": "dWHESrw",
                     "name": "variation_option_name",
-                    "sample": "",
-                    "type": "string",
                     "required": "False",
-                    "key": "dWHESrw"
+                    "sample": "",
+                    "type": "string"
                   },
                   {
                     "description": "",
+                    "key": "cHQRQZ",
                     "name": "image_id",
-                    "sample": "",
-                    "type": "string",
                     "required": "False",
-                    "key": "cHQRQZ"
+                    "sample": "",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "",
+                "key": "niAZbht",
+                "name": "variation_option_list",
+                "required": "False",
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "",
+            "key": "NFpazmb",
+            "name": "standardise_tier_variation",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           }
         ],
         "description": "Item information.",
-        "key": "tkdXbmB"
+        "key": "tkdXbmB",
+        "limits": "",
+        "name": "item",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "ETMFHnn"
+        "key": "ETMFHnn",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "iwTxafX"
+        "key": "iwTxafX",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "MicyJbR"
-      },
-      {
-        "sample": "369c79e9a42147f6912e2bf21c96ba23",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "tkdPYmx"
-      },
-      {
+        "key": "MicyJbR",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "tkdPYmx",
+        "name": "request_id",
+        "sample": "369c79e9a42147f6912e2bf21c96ba23",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "202011300000012008",
-            "type": "int64",
-            "name": "publish_task_id",
             "description": "The id of publish task.",
-            "key": "pdjyfKG"
+            "key": "pdjyfKG",
+            "name": "publish_task_id",
+            "sample": "202011300000012008",
+            "type": "int64"
           }
         ],
-        "key": "CDwHpXQ"
+        "description": "",
+        "key": "CDwHpXQ",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "grace.li@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 19,
@@ -1005,6 +1020,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/create_publish_task",
   "update_log_list": [
     {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-15",
       "content": "The tier_variation structure in the documentation has been deprecated. Please use the standardise_tier_variation structure when uploading variations."
     },
@@ -1019,10 +1038,6 @@
     {
       "date": "2022-06-17",
       "content": "remove category id"
-    },
-    {
-      "date": "2022-02-22",
-      "content": "update"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/global_product/create_publish_task",

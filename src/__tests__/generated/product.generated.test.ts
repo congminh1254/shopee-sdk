@@ -167,7 +167,7 @@ describe("ProductManager (Generated Tests)", () => {
               certification_proofs: [
                 {
                   file_name: "test_string",
-                  image_id: 123,
+                  image_id: "test_string",
                   ratio: 123,
                 },
               ],
@@ -204,6 +204,7 @@ describe("ProductManager (Generated Tests)", () => {
         images: {
           image_id_list: ["test_string"],
           image_url_list: ["test_string"],
+          image_ratio: "test_string",
         },
         item_status: "NORMAL",
         price_info: {
@@ -217,6 +218,9 @@ describe("ProductManager (Generated Tests)", () => {
             enabled: false,
             logistic_id: 88014,
             is_free: false,
+            estimated_shipping_fee: 123,
+            include_pickup: true,
+            logistic_name: "test_string",
           },
         ],
         item_id: 3000142341,
@@ -284,6 +288,20 @@ describe("ProductManager (Generated Tests)", () => {
             stock: 123,
           },
         ],
+        item_sku: "test_string",
+        size_chart_info: {
+          size_chart_id: 123,
+          size_chart: "test_string",
+        },
+        tax_info: {
+          cest: "test_string",
+          measure_unit: "test_string",
+          ncm: "test_string",
+          origin: "test_string",
+          csosn: "test_string",
+          diff_state_cfop: "test_string",
+          same_state_cfop: "test_string",
+        },
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -473,6 +491,12 @@ describe("ProductManager (Generated Tests)", () => {
               package_length: 11,
               package_width: 11,
             },
+            stock_info: [
+              {
+                normal_stock: 123,
+                stock_type: 123,
+              },
+            ],
           },
         ],
       };
@@ -892,6 +916,198 @@ describe("ProductManager (Generated Tests)", () => {
     });
   });
 
+  describe("calculateQualityAndPreview", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        product_info: {
+          item_id: 0,
+          name: "test_string",
+          status: 123,
+          category_path: [123],
+          brand_id: 123,
+          description_info: {
+            description: "test_string",
+            description_type: "normal",
+          },
+          attributes: [
+            {
+              attribute_id: 123,
+              attribute_values: [
+                {
+                  value_id: 123,
+                  raw_value: "test_string",
+                  unit: "test_string",
+                },
+              ],
+            },
+          ],
+          images: ["test_string"],
+          long_images: ["test_string"],
+          gallery_images: ["test_string"],
+          video_list: [
+            {
+              video_id: "test_string",
+              vid: "test_string",
+              thumb_url: "test_string",
+              duration: 123,
+              version: 123,
+            },
+          ],
+          size_chart_info: {
+            size_chart: "test_string",
+            size_chart_id: 123,
+          },
+          tier_variation: [
+            {
+              name: "test_string",
+              options: ["test_string"],
+              images: ["test_string"],
+            },
+          ],
+          std_tier_variation_list: [
+            {
+              id: 123,
+              custom_value: "test_string",
+              group_id: 123,
+              value_list: [
+                {
+                  id: 123,
+                  custom_value: "test_string",
+                  image_id: "test_string",
+                },
+              ],
+            },
+          ],
+        },
+      };
+      const exampleResponse = {
+        item_quality: {
+          item_id: 123,
+          quality_level: 123,
+          quality_version_id: 123,
+          item_metric_list: [
+            {
+              metric: {
+                field: 123,
+                metric_type: 123,
+                task_description: {
+                  format: "test_string",
+                  format_type: "test_string",
+                  placeholders: "test_string",
+                },
+                issue_description: {
+                  format: "test_string",
+                  format_type: "test_string",
+                  placeholders: "test_string",
+                },
+                tips: {
+                  format: "test_string",
+                  format_type: "test_string",
+                  placeholders: "test_string",
+                },
+                client_calculable: true,
+                calculation_logic: {
+                  title_char_count: {
+                    min_words: 123,
+                    exclude_livestream: true,
+                  },
+                  title_not_spam: "test_string",
+                  title_not_exaggerate: "test_string",
+                  title_contains_product_or_brand: "test_string",
+                  description_char_count_or_image_count: {
+                    min_word_count: 123,
+                    min_image_count: 123,
+                  },
+                  image_count: {
+                    min_images: 123,
+                    exclude_livestream: true,
+                  },
+                  image_not_unfitted: "test_string",
+                  image_not_blurry: "test_string",
+                  image_clean_background: "test_string",
+                  image_not_watermarked: "test_string",
+                  attribute_meaningful: "test_string",
+                  variation_meaningful: "test_string",
+                  video_include: "test_string",
+                },
+                config: {
+                  quality_level: 123,
+                  skip_check: true,
+                },
+              },
+              is_pass: true,
+              result_detail: {
+                title_not_spam_result: {
+                  spam_word_count: "test_string",
+                },
+                title_not_exaggerate_result: {
+                  exaggerate_word_list: ["test_string"],
+                },
+                title_include_item_or_brand_name_result: {
+                  product_type: "test_string",
+                  brand_name: "test_string",
+                },
+                image_not_unfitted_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+                image_not_blurry_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+                image_clean_background_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+                image_not_watermarked_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+          visibility_control: {
+            is_new_product_period: true,
+          },
+        },
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.calculateQualityAndPreview(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/product/calculate_quality_and_preview", {
+        method: "POST",
+        auth: true,
+        body: exampleRequest,
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("categoryRecommend", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
@@ -932,6 +1148,7 @@ describe("ProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "7b9da0c6926642199c33ee9dd3a266f5",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -965,6 +1182,7 @@ describe("ProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "test_string",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -1144,6 +1362,7 @@ describe("ProductManager (Generated Tests)", () => {
                   introduction: "test_string",
                   is_oem: true,
                   support_search_value: true,
+                  is_key_attribute: true,
                 },
                 multi_lang: [
                   {
@@ -1349,7 +1568,7 @@ describe("ProductManager (Generated Tests)", () => {
         item_comment_list: [
           {
             order_sn: "200922CTK2J6KN",
-            comment_id: "120590834",
+            comment_id: 120590834,
             comment: "thank you",
             buyer_username: "tom",
             item_id: 16509872,
@@ -1493,6 +1712,41 @@ describe("ProductManager (Generated Tests)", () => {
     });
   });
 
+  describe("getImageCategory", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        item_id: 123,
+        image_list: ["test_string"],
+      };
+      const exampleResponse = {
+        image_category_list: [
+          {
+            image_id: "test_string",
+            suggest_category: 123,
+          },
+        ],
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.getImageCategory(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/product/get_image_category", {
+        method: "GET",
+        auth: true,
+        params: exampleRequest,
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("getItemBaseInfo", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
@@ -1557,6 +1811,7 @@ describe("ProductManager (Generated Tests)", () => {
                 size_id: 123,
                 is_free: false,
                 estimated_shipping_fee: 4.02,
+                include_pickup: true,
               },
             ],
             pre_order: {
@@ -1574,7 +1829,7 @@ describe("ProductManager (Generated Tests)", () => {
             condition: "NEW/USED",
             size_chart: "test_string",
             item_status: "NORMAL",
-            deboost: false,
+            deboost: "false",
             has_model: false,
             default_model_id: 123,
             has_promotion: true,
@@ -1638,6 +1893,71 @@ describe("ProductManager (Generated Tests)", () => {
                 },
               ],
             },
+            complaint_policy: {
+              additional_information: "test_string",
+              complaint_address_id: 123,
+              exclude_entrepreneur_warranty: true,
+              warranty_time: "test_string",
+            },
+            description_info: {
+              extended_description: {
+                field_list: [
+                  {
+                    field_type: "test_string",
+                    text: "test_string",
+                    image_info: {
+                      image_id: "test_string",
+                      image_url: "test_string",
+                    },
+                  },
+                ],
+              },
+            },
+            description_type: "test_string",
+            promotion_id: 123,
+            stock_info_v2: {
+              advance_stock: {
+                in_transit_advance_stock: 123,
+                sellable_advance_stock: 123,
+              },
+              seller_stock: [
+                {
+                  if_saleable: true,
+                  location_id: "test_string",
+                  stock: 123,
+                },
+              ],
+              shopee_stock: [
+                {
+                  location_id: "test_string",
+                  stock: 123,
+                },
+              ],
+              summary_info: {
+                total_available_stock: 123,
+                total_reserved_stock: 123,
+              },
+            },
+            tax_info: {
+              cest: "test_string",
+              csosn: "test_string",
+              diff_state_cfop: "test_string",
+              measure_unit: "test_string",
+              ncm: "test_string",
+              origin: "test_string",
+              same_state_cfop: "test_string",
+              additional_info: "test_string",
+              ex_tipi: "test_string",
+              fci_num: "test_string",
+              federal_state_taxes: "test_string",
+              operation_type: "test_string",
+              pis_cofins_cst: "test_string",
+              recopi_num: "test_string",
+              tax_rule_id: 123,
+              export_cfop: "test_string",
+              tax_type: 123,
+            },
+            confirm_anvisa_exemption: true,
           },
         ],
         complaint_policy: {
@@ -1888,6 +2208,7 @@ describe("ProductManager (Generated Tests)", () => {
             max_limit: 123,
           },
           non_pre_order_days_to_ship: 123,
+          support_pre_order: true,
         },
         weight_limit: {
           weight_mandatory: true,
@@ -1899,6 +2220,9 @@ describe("ProductManager (Generated Tests)", () => {
           size_chart_mandatory: true,
           support_image_size_chart: true,
           support_template_size_chart: true,
+        },
+        gtin_limit: {
+          gtin_validation_rule: "test_string",
         },
       };
 
@@ -1945,6 +2269,7 @@ describe("ProductManager (Generated Tests)", () => {
         total_count: 10,
         has_next_page: true,
         next_offset: 10,
+        next: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -2030,7 +2355,7 @@ describe("ProductManager (Generated Tests)", () => {
             promotion: [
               {
                 promotion_type: "Campaign",
-                promotion_id: "test_string",
+                promotion_id: 123,
                 model_id: 123,
                 start_time: "test_string",
                 end_time: "test_string",
@@ -2074,6 +2399,139 @@ describe("ProductManager (Generated Tests)", () => {
           "response.success_list.promotion.start_time",
           "response.success_list.promotion.end_time",
         ],
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
+  describe("getItemQuality", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        item_id: 123,
+      };
+      const exampleResponse = {
+        item_quality: {
+          item_id: 123,
+          quality_level: 123,
+          quality_version_id: 123,
+          item_metric_list: [
+            {
+              metric: {
+                field: 123,
+                metric_type: 123,
+                task_description: {
+                  format: "test_string",
+                  format_type: "test_string",
+                  placeholders: "test_string",
+                },
+                issue_description: {
+                  format: "test_string",
+                  format_type: "test_string",
+                  placeholders: "test_string",
+                },
+                tips: {
+                  format: "test_string",
+                  format_type: "test_string",
+                  placeholders: "test_string",
+                },
+                client_calculable: true,
+                calculation_logic: {
+                  title_char_count: {
+                    min_words: 123,
+                    exclude_livestream: true,
+                  },
+                  title_not_spam: "test_string",
+                  title_not_exaggerate: "test_string",
+                  title_contains_product_or_brand: "test_string",
+                  description_char_count_or_image_count: {
+                    min_word_count: 123,
+                    min_image_count: 123,
+                  },
+                  image_count: {
+                    min_images: 123,
+                    exclude_livestream: true,
+                  },
+                  image_not_unfitted: "test_string",
+                  image_not_blurry: "test_string",
+                  image_clean_background: "test_string",
+                  image_not_watermarked: "test_string",
+                  attribute_meaningful: "test_string",
+                  variation_meaningful: "test_string",
+                  video_include: "test_string",
+                },
+                config: {
+                  quality_level: 123,
+                  skip_check: true,
+                },
+              },
+              is_pass: true,
+              result_detail: {
+                title_not_spam_result: {
+                  spam_word_count: "test_string",
+                },
+                title_not_exaggerate_result: {
+                  exaggerate_word_list: ["test_string"],
+                },
+                title_include_item_or_brand_name_result: {
+                  product_type: "test_string",
+                  brand_name: "test_string",
+                },
+                image_not_unfitted_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+                image_not_blurry_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+                image_clean_background_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+                image_not_watermarked_result: {
+                  image_issues: [
+                    {
+                      image_id: "test_string",
+                      image_quality_level: 123,
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+          visibility_control: {
+            is_new_product_period: true,
+          },
+        },
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.getItemQuality(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/product/get_item_quality", {
+        method: "GET",
+        auth: true,
+        params: exampleRequest,
       });
 
       expect(result.response).toEqual(exampleResponse);
@@ -2152,6 +2610,7 @@ describe("ProductManager (Generated Tests)", () => {
                   {
                     category_id: 107478,
                     category_name: "Personal Care",
+                    original_category_name: "test_string",
                   },
                 ],
                 fix_deadline_time: 1705202227,
@@ -2199,7 +2658,7 @@ describe("ProductManager (Generated Tests)", () => {
         product_info: {
           item_id: 28001430,
           item_name: "item name sample",
-          category_id: [14646],
+          category_id: 14646,
           item_status: "NORMAL",
           item_sku: "test_string",
           images: {
@@ -2246,6 +2705,7 @@ describe("ProductManager (Generated Tests)", () => {
                   value_unit: "g",
                 },
               ],
+              is_mandatory: true,
             },
           ],
           weight: '"1.5"',
@@ -2261,7 +2721,7 @@ describe("ProductManager (Generated Tests)", () => {
           model_list: [
             {
               model_id: 123,
-              model_sku: 123,
+              model_sku: "test_string",
               original_price: 123,
               tier_index: [123],
               component_list: [
@@ -2288,16 +2748,40 @@ describe("ProductManager (Generated Tests)", () => {
               option_list: [
                 {
                   option: "test_string",
-                  image: [
-                    {
-                      image_id: "test_string",
-                      image_url: "test_string",
-                    },
-                  ],
+                  image: {
+                    image_id: "test_string",
+                    image_url: "test_string",
+                  },
                 },
               ],
             },
           ],
+          create_time: 123,
+          image: {
+            image_id_list: ["test_string"],
+            image_ratio: "test_string",
+            image_url_list: ["test_string"],
+          },
+          logistic_info: [
+            {
+              enabled: true,
+              estimated_shipping_fee: 123,
+              include_pickup: true,
+              is_free: true,
+              logistic_id: 123,
+              logistic_name: "test_string",
+              size_id: 123,
+            },
+          ],
+          long_image: {
+            image_ratio: "test_string",
+            image_id_list: ["test_string"],
+            image_url_list: ["test_string"],
+          },
+          sync_setting: {
+            auto_sync_dts: true,
+          },
+          update_time: 123,
         },
       };
 
@@ -2557,7 +3041,7 @@ describe("ProductManager (Generated Tests)", () => {
             ],
             model_id: 2000458802,
             tier_index: [0, 1],
-            promotion_id: "0",
+            promotion_id: 0,
             has_promotion: true,
             model_sku: "blue bag",
             model_status: "MODEL_NORMAL",
@@ -2580,7 +3064,8 @@ describe("ProductManager (Generated Tests)", () => {
               shopee_stock: [
                 {
                   location_id: "test_string",
-                  stock: "test_string",
+                  stock: 123,
+                  if_saleable: true,
                 },
               ],
               advance_stock: {
@@ -2598,6 +3083,7 @@ describe("ProductManager (Generated Tests)", () => {
             is_fulfillment_by_shopee: true,
             ssp_id: 123,
             cssp_id: 123,
+            model_name: "test_string",
           },
         ],
         standardise_tier_variation: [
@@ -2689,11 +3175,453 @@ describe("ProductManager (Generated Tests)", () => {
     });
   });
 
+  describe("getProductLockInfo", () => {
+    it("should forward the exact request options and return the response", async () => {
+      const exampleRequest = {
+        item_id: 123,
+        is_draft: false,
+        ssp_id: 123,
+      };
+      const exampleResponse = {
+        image_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        name_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        description_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        category_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        brand_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        attribute_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+          blocking_attribute_id_list: [123],
+          no_block_attribute_list: [123],
+        },
+        tier_variation_add: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        tier_variation_delete: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        tier_variation_name_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        tier_option_add: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        tier_option_drag: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        tier_option_name_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        tier_image_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        min_purchase_limit_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        parent_sku_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        model_level_dts_toggle_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        pre_order_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        dts_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        condition_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        weight_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        dimension_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        logistic_channel_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        compatibility_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        video_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        size_chart_id_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        medicine_id_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        product_certification_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        dangerous_goods_edit: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+          notice_transify_key: "test_string",
+          notice_link: "test_string",
+        },
+        product_delist: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+          cache_stock_quantity: 123,
+        },
+        product_publish: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        product_delete: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+        model_lock_info: {
+          price_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          sip_item_price_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          seller_stock_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          seller_stock_reduce: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          available_status_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          sku_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          sku_image_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          gtin_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          model_delete: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          dts_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          pre_order_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          weight_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+          dimension_edit: {
+            is_locked: true,
+            tip: "test_string",
+            placeholders: {
+              type: "test_string",
+              value: "test_string",
+            },
+            is_ssp_lock: true,
+          },
+        },
+        channel_lock_info: {
+          is_locked: true,
+          tip: "test_string",
+          placeholders: {
+            type: "test_string",
+            value: "test_string",
+          },
+          is_ssp_lock: true,
+        },
+      };
+
+      mockFetch.mockResolvedValueOnce({
+        request_id: "test-request-id",
+        error: "",
+        message: "",
+        response: exampleResponse,
+      });
+
+      const result = await manager.getProductLockInfo(exampleRequest);
+
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      expect(mockFetch).toHaveBeenCalledWith(mockConfig, "/product/get_product_lock_info", {
+        method: "GET",
+        auth: true,
+        params: exampleRequest,
+      });
+
+      expect(result.response).toEqual(exampleResponse);
+    });
+  });
+
   describe("getRecommendAttribute", () => {
     it("should forward the exact request options and return the response", async () => {
       const exampleRequest = {
         item_name: "Ipone11",
-        cover_image_id: 123,
+        cover_image_id: "test_string",
         category_id: 14695,
       };
       const exampleResponse = {
@@ -2788,10 +3716,10 @@ describe("ProductManager (Generated Tests)", () => {
       const exampleResponse = {
         size_chart_list: [
           {
-            size_chart_id: "123456",
+            size_chart_id: 123456,
           },
         ],
-        total_count: "10",
+        total_count: 10,
         next_cursor: "test_string",
       };
 
@@ -3196,6 +4124,7 @@ describe("ProductManager (Generated Tests)", () => {
               {
                 image: {
                   image_url: "https://cf.shopee.sg/file/82becb4830bd2ee90ad6acf8a9dc26d7",
+                  image_id: "test_string",
                 },
                 option: "Red",
               },
@@ -3204,7 +4133,7 @@ describe("ProductManager (Generated Tests)", () => {
         ],
         model: [
           {
-            tier_index: ["test_string"],
+            tier_index: [123],
             model_id: 3813,
             model_sku: "SKU",
             price_info: [
@@ -3226,6 +4155,27 @@ describe("ProductManager (Generated Tests)", () => {
             },
             ssp_id: 123,
             cssp_id: 123,
+            stock_info: [
+              {
+                normal_stock: 123,
+                stock_type: 123,
+              },
+            ],
+          },
+        ],
+        standardise_tier_variation: [
+          {
+            variation_id: 123,
+            variation_name: "test_string",
+            variation_option_list: [
+              {
+                image_id: "test_string",
+                image_url: "test_string",
+                variation_option_id: 123,
+                variation_option_name: "test_string",
+              },
+            ],
+            variation_group_id: 123,
           },
         ],
       };
@@ -3957,6 +4907,7 @@ describe("ProductManager (Generated Tests)", () => {
         images: {
           image_id_list: ["test_string"],
           image_url_list: ["test_string"],
+          image_ratio: "test_string",
         },
         logistic_info: [
           {
@@ -3999,6 +4950,54 @@ describe("ProductManager (Generated Tests)", () => {
           },
         },
         description_type: "test_string",
+        attribute: [
+          {
+            attribute_id: 123,
+            attribute_value_list: [
+              {
+                value_id: 123,
+                value_unit: "test_string",
+                original_value_name: "test_string",
+              },
+            ],
+          },
+        ],
+        item_sku: "test_string",
+        size_chart_info: {
+          size_chart_id: 123,
+          size_chart: "test_string",
+        },
+        tax_info: {
+          tax_type: 123,
+          cest: "test_string",
+          csosn: "test_string",
+          diff_state_cfop: "test_string",
+          measure_unit: "test_string",
+          ncm: "test_string",
+          origin: "test_string",
+          same_state_cfop: "test_string",
+        },
+        video_info: [
+          {
+            duration: 123,
+            thumbnail_url: "test_string",
+            video_url: "test_string",
+          },
+        ],
+        purchase_limit_info: {
+          min_purchase_limit: 123,
+          max_purchase_limit: {
+            purchase_limit: 123,
+          },
+        },
+        medicine_id: 123,
+        wholesale: [
+          {
+            max_count: 123,
+            min_count: 123,
+            unit_price: 123,
+          },
+        ],
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -4167,6 +5166,7 @@ describe("ProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "test_string",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -4355,6 +5355,7 @@ describe("ProductManager (Generated Tests)", () => {
         message: "test_string",
         warning: "test_string",
         request_id: "test_string",
+        debug_message: "test_string",
       };
 
       mockFetch.mockResolvedValueOnce({

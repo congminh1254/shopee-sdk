@@ -22,7 +22,7 @@ export class BusinessInsightsManager extends BaseManager {
    * @returns {Promise<GetMarketingHotListingResponse>} Promise resolving to the response
    */
   public async getMarketingHotListing(
-    params: GetMarketingHotListingRequest,
+    params?: GetMarketingHotListingRequest,
     options?: RequestOptions
   ): Promise<GetMarketingHotListingResponse> {
     return ShopeeFetch.fetch<GetMarketingHotListingResponse>(

@@ -74,6 +74,8 @@ describe("AddOnDealManager (Generated Tests)", () => {
           {
             item_id: 38001406131,
             status: 1,
+            fail_error: "test_string",
+            fail_message: "test_string",
           },
         ],
         add_on_deal_id: 20141,
@@ -121,6 +123,8 @@ describe("AddOnDealManager (Generated Tests)", () => {
             model_id: 2741743,
             fail_error: "error_unknown",
             fail_message: "Unkown error key ADD_ON_DEAL_PURCHASE_LIMIT_OVER",
+            sub_item_input_price: 123,
+            sub_item_limit: 123,
           },
         ],
         add_on_deal_id: 20141,
@@ -182,7 +186,7 @@ describe("AddOnDealManager (Generated Tests)", () => {
         main_item_list: [100197906],
       };
       const exampleResponse = {
-        main_item_list: [123],
+        main_item_list: ["test_string"],
         add_on_deal_id: 12068,
       };
 
@@ -228,6 +232,8 @@ describe("AddOnDealManager (Generated Tests)", () => {
             model_id: 2741736,
             fail_error: "error_unknown",
             fail_message: "Unkown error key ADD_ON_DEAL_PURCHASE_LIMIT_OVER",
+            status: 123,
+            sub_item_input_price: 123,
           },
         ],
         add_on_deal_id: 20141,
@@ -344,6 +350,7 @@ describe("AddOnDealManager (Generated Tests)", () => {
             add_on_deal_name: "Bundle deal name test",
             source: 1,
             sub_item_prioriry: [100862950, 100863523],
+            sub_item_priority: [123],
           },
         ],
         more: true,
@@ -466,6 +473,7 @@ describe("AddOnDealManager (Generated Tests)", () => {
         per_gift_num: 0,
         promotion_purchase_limit: 100,
         add_on_deal_name: "bundle deal test qweass",
+        source: 123,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -506,6 +514,7 @@ describe("AddOnDealManager (Generated Tests)", () => {
             status: 2,
           },
         ],
+        add_on_deal_id: 123,
       };
 
       mockFetch.mockResolvedValueOnce({
@@ -558,6 +567,7 @@ describe("AddOnDealManager (Generated Tests)", () => {
             sub_item_limit: 12,
           },
         ],
+        add_on_deal_id: 123,
       };
 
       mockFetch.mockResolvedValueOnce({

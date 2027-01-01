@@ -127,6 +127,11 @@
       "solution": null
     },
     {
+      "name": "rraoc_refund_not_allowed",
+      "description": "Type of return does not allow seller to offer refund",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "Accept offer is not available for this return",
       "solution": null
@@ -393,7 +398,7 @@
     ]
   },
   "perm_mtime": 1645619458,
-  "perm_operator": "zhiwei.qiu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 6,
@@ -443,6 +448,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/returns/accept_offer",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2022-02-23",
       "content": "New API"

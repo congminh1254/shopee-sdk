@@ -447,7 +447,10 @@ function collectSchemaFields(
       }
     }
 
-    const optional = node.required === "False" || node.required === false || node.required === null;
+    const optional =
+      node.required === false ||
+      node.required === null ||
+      (typeof node.required === "string" && ["false", "no"].includes(node.required.toLowerCase()));
 
     fields.set(fieldPath, { type, optional });
 

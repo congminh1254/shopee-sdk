@@ -35,15 +35,15 @@ export interface AddBundleDealRequest {
   /**
    * The deducted price when when buying a bundle deal. Need to input it when the bundle deal rule type is 3
    */
-  discount_value: number;
+  discount_value?: number;
   /**
    * The amount of the buyer needs to spend to purchase a bundle deal. Need to input it when the bundle deal rule type is 1
    */
-  fix_price: number;
+  fix_price?: number;
   /**
    * The discount that the buyer can get when buying a bundle deal. Need to input it when the bundle deal rule type is 2
    */
-  discount_percentage: number;
+  discount_percentage?: number;
   /**
    * The quantity of items that need buyer to combine purchased
    */
@@ -140,7 +140,7 @@ export interface AddBundleDealItemResponseData {
   /**
    * The list of succeed added items
    */
-  success_list?: any[];
+  success_list?: number[];
 }
 /**
  * Response payload for add_bundle_deal_item
@@ -226,7 +226,7 @@ export interface DeleteBundleDealItemResponseData {
   /**
    * The list of succeed added items
    */
-  success_list?: any[];
+  success_list?: number[];
 }
 /**
  * Response payload for delete_bundle_deal_item
@@ -319,7 +319,7 @@ export interface GetBundleDealBundleDealRule {
   /**
    * Use to create tiered discount for bundle deals, a max of 2 additional tiers are allowed to create bundle deals like buy 2 get 10% off, buy 3 for 15% off, buy 4 for 20% off; For each tier, we will need to set the following 4 values based on bundle deal type +    min_amount = IntAttribute() +    fix_price = IntAttribute() +    discount_percentage = IntAttribute() +    discount_value = IntAttribute()  Note: for additional tiers, the fix price, discount_percentage, discount_value should be consistent with tier 1
    */
-  additional_tiers?: GetBundleDealAdditionalTier;
+  additional_tiers?: GetBundleDealAdditionalTier[];
 }
 /**
  * GetBundleDealResponseData sub-interface for GetBundleDealResponse
@@ -580,7 +580,7 @@ export interface UpdateBundleDealRequest {
   /**
    * Use to create tiered discount for bundle deals, a max of 2 additional tiers are allowed to create bundle deals like buy 2 get 10% off, buy 3 for 15% off, buy 4 for 20% off; For each tier, we will need to set the following 4 values based on bundle deal type +    min_amount = IntAttribute() +    fix_price = IntAttribute() +    discount_percentage = IntAttribute() +    discount_value = IntAttribute()Note: for additional tiers, the fix price, discount_percentage, discount_value should be consistent with tier 1
    */
-  additional_tiers?: UpdateBundleDealAdditionalTier;
+  additional_tiers?: UpdateBundleDealAdditionalTier[];
 }
 /**
  * UpdateBundleDeal_UpdateBundleDealAdditionalTier sub-interface for UpdateBundleDealBundleDealRule
@@ -720,7 +720,7 @@ export interface UpdateBundleDealItemResponseData {
   /**
    * The list of succeed added items
    */
-  success_list?: any[];
+  success_list?: number[];
 }
 /**
  * Response payload for update_bundle_deal_item

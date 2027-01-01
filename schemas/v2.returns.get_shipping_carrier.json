@@ -239,119 +239,133 @@
     "request_params": [
       {
         "description": "<p>The serial number of return.<br /></p>",
+        "key": "QNRpScf",
         "name": "return_sn",
-        "sample": "2206150VT13E3MQ",
-        "type": "string",
         "required": "True",
-        "key": "QNRpScf"
+        "sample": "2206150VT13E3MQ",
+        "type": "string"
       }
     ],
     "response_params": [
       {
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
+        "key": "zHnXjiM",
         "name": "error",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "zHnXjiM"
+        "sample": "",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "xpPTaTE",
         "name": "message",
-        "sample": "",
-        "type": "string",
         "required": null,
-        "key": "xpPTaTE"
+        "sample": "",
+        "type": "string"
       },
       {
-        "name": "request_id",
-        "type": "string",
-        "sample": "d52ca43b277a4f9292fb8be658bfd33d",
         "description": "<p>The identifier for an API request for error tracking.<br /></p>",
-        "key": "BmYhPeD"
+        "key": "BmYhPeD",
+        "name": "request_id",
+        "sample": "d52ca43b277a4f9292fb8be658bfd33d",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "sMwmjZk",
         "children": [
           {
             "description": "<p>To indicate whether uploading shipping proof is mandatory for seller to confirm \"Arrange Pickup\" when is_seller_arrange = true.</p>",
+            "key": "pzeZTNH",
             "name": "is_shipping_proof_mandatory",
-            "sample": "true",
-            "type": "boolean",
             "required": null,
-            "key": "pzeZTNH"
+            "sample": "true",
+            "type": "boolean"
           },
           {
             "description": "<p>To indicate whether seller has already uploaded shipping proof for this return.</p>",
+            "key": "hkJSeZe",
             "name": "has_uploaded_seller_arrange_proof",
-            "sample": "false",
-            "type": "boolean",
             "required": null,
-            "key": "hkJSeZe"
+            "sample": "false",
+            "type": "boolean"
           },
           {
-            "description": "<p>To display list of request parameters needed to upload shipping proof.</p>",
-            "name": "shipping_proof_template",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "ntEaNMs",
             "children": [
               {
                 "description": "<p>To indicate whether it is mandatory to provide tracking number when uploading shipping proof.</p>",
+                "key": "wThTpfx",
                 "name": "is_tracking_number_required",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "wThTpfx"
+                "sample": "true",
+                "type": "boolean"
               },
               {
                 "description": "<p>To indicate whether it is mandatory to provide shipping image file(s) when uploading shipping proof.</p>",
+                "key": "DzPdwZn",
                 "name": "is_shipping_image_file_mandatory",
-                "sample": "true",
-                "type": "boolean",
                 "required": null,
-                "key": "DzPdwZn"
+                "sample": "true",
+                "type": "boolean"
               }
-            ]
+            ],
+            "description": "<p>To display list of request parameters needed to upload shipping proof.</p>",
+            "key": "ntEaNMs",
+            "name": "shipping_proof_template",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           },
           {
-            "description": "<p>The list of logistics carriers available for sellers to choose.</p>",
-            "name": "reverse_logistics_carrier_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "QSDGmZ",
             "children": [
               {
                 "description": "<p>To indicate the id of the non-integrated reverse logistics channel used by seller.</p>",
+                "key": "hPNdRYa",
                 "name": "reverse_logistics_carrier_id",
-                "sample": "0",
-                "type": "int64",
                 "required": null,
-                "key": "hPNdRYa"
+                "sample": "0",
+                "type": "int64"
               },
               {
                 "description": "<p>To indicate the selected carrier name from the list of carrier names provided.</p>",
+                "key": "xFCJZNn",
                 "name": "reverse_logistics_carrier_name",
-                "sample": "test_reverse_logistics_carrier_name",
-                "type": "string",
                 "required": null,
-                "key": "xFCJZNn"
+                "sample": "test_reverse_logistics_carrier_name",
+                "type": "string"
+              },
+              {
+                "children": [
+                  {
+                    "name": "is_shipping_image_file_mandatory",
+                    "type": "boolean"
+                  },
+                  {
+                    "name": "is_tracking_number_required",
+                    "type": "boolean"
+                  }
+                ],
+                "name": "shipping_proof",
+                "type": "object"
               }
-            ]
+            ],
+            "description": "<p>The list of logistics carriers available for sellers to choose.</p>",
+            "key": "QSDGmZ",
+            "name": "reverse_logistics_carrier_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "",
+        "key": "sMwmjZk",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1758280355,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 12,
@@ -404,6 +418,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/returns/get_shipping_carrier",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-09-19",
       "content": "New API"

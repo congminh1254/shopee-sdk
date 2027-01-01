@@ -37,6 +37,11 @@
   "define": "Get publish task result for global item. Only for China mainland sellers and Korean sellers.",
   "error_list": [
     {
+      "name": "admin.",
+      "description": "external api error : call crossupload.api error:task not found",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -308,110 +313,110 @@
   "params": {
     "request_params": [
       {
-        "name": "publish_task_id",
+        "description": "Id of publish task.",
+        "key": "ahMMjKn",
         "limits": "",
+        "name": "publish_task_id",
         "required": "True",
         "sample": "202011300000012008",
-        "type": "int",
-        "description": "Id of publish task.",
-        "key": "ahMMjKn"
+        "type": "int"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "faftHkj"
+        "key": "faftHkj",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "FWBhdk"
+        "key": "FWBhdk",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "akdFkWS"
-      },
-      {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier for an API request for error tracking.",
-        "key": "EyTZZzW"
-      },
-      {
+        "key": "akdFkWS",
+        "name": "warning",
         "sample": "",
-        "type": "object",
-        "description": "",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking.",
+        "key": "EyTZZzW",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "success",
-            "type": "string",
-            "name": "publish_status",
             "description": "Status of publish task.",
-            "key": "WGDJdaX"
+            "key": "WGDJdaX",
+            "name": "publish_status",
+            "sample": "success",
+            "type": "string"
           },
           {
-            "sample": "",
-            "type": "object",
-            "description": "If publish task is successful, this field shows the published results.",
-            "name": "success",
             "children": [
               {
-                "sample": "TW",
-                "type": "string",
-                "name": "region",
                 "description": "The region of published item.",
-                "key": "sWetzZz"
+                "key": "sWetzZz",
+                "name": "region",
+                "sample": "TW",
+                "type": "string"
               },
               {
-                "sample": "13349",
-                "type": "string",
-                "name": "shop_id",
                 "description": "The shop id of published item.",
-                "key": "hkmWsWf"
+                "key": "hkmWsWf",
+                "name": "shop_id",
+                "sample": "13349",
+                "type": "number"
               },
               {
-                "sample": "1099283",
-                "type": "string",
-                "name": "item_id",
                 "description": "The id of published item.",
-                "key": "sixynCc"
+                "key": "sixynCc",
+                "name": "item_id",
+                "sample": "1099283",
+                "type": "number"
               }
             ],
-            "key": "WztxNCp"
+            "description": "If publish task is successful, this field shows the published results.",
+            "key": "WztxNCp",
+            "name": "success",
+            "sample": "",
+            "type": "object"
           },
           {
-            "sample": "",
-            "type": "object",
-            "description": "If publish task is failed, this field shows the failed reason.",
-            "name": "failed",
             "children": [
               {
-                "sample": "item name length exceed upper limit",
-                "type": "string",
-                "name": "failed_reason",
                 "description": "Failed reason.",
-                "key": "Acfphae"
+                "key": "Acfphae",
+                "name": "failed_reason",
+                "sample": "item name length exceed upper limit",
+                "type": "string"
               }
             ],
-            "key": "GzRepdp"
+            "description": "If publish task is failed, this field shows the failed reason.",
+            "key": "GzRepdp",
+            "name": "failed",
+            "sample": "",
+            "type": "object"
           }
         ],
-        "key": "eyNrpQj"
+        "description": "",
+        "key": "eyNrpQj",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 21,
@@ -448,6 +453,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/get_publish_task_result",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2021-05-17",
       "content": "Add CNSC introduction in API description"

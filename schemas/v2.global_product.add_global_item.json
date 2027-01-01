@@ -54,6 +54,26 @@
       "solution": null
     },
     {
+      "name": "product.error_desc_image_no_pass",
+      "description": "Product descirption image height should be within 32-{id}",
+      "solution": null
+    },
+    {
+      "name": "product.error_title_len_no_pass",
+      "description": "Product name length must be between 15 and 180 characters. Please adjust it.",
+      "solution": null
+    },
+    {
+      "name": "product.error_desc_len_no_pass",
+      "description": "Product description length must be between 20 and 5000 characters. Please adjust it.",
+      "solution": null
+    },
+    {
+      "name": "product.error_image_unavailable",
+      "description": "Product Image is required. Please fill in it.",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -700,446 +720,450 @@
   "params": {
     "request_params": [
       {
-        "name": "category_id",
+        "description": "Category id of global item.",
+        "key": "PpCNjeH",
         "limits": "",
+        "name": "category_id",
         "required": "True",
         "sample": "14695",
-        "type": "int64",
-        "description": "Category id of global item.",
-        "key": "PpCNjeH"
+        "type": "int64"
       },
       {
-        "name": "global_item_name",
+        "description": "Name of global item.",
+        "key": "SHZyWab",
         "limits": "",
+        "name": "global_item_name",
         "required": "True",
         "sample": "item name sample",
-        "type": "string",
-        "description": "Name of global item.",
-        "key": "SHZyWab"
+        "type": "string"
       },
       {
-        "name": "description",
-        "limits": "",
-        "required": "True",
-        "sample": "item description sample",
-        "type": "string",
         "description": "Description of global item.",
-        "key": "YrACyNk"
+        "key": "YrACyNk",
+        "limits": "",
+        "name": "description",
+        "required": "No",
+        "sample": "item description sample",
+        "type": "string"
       },
       {
-        "name": "global_item_sku",
+        "description": "Sku of global item.",
+        "key": "wRNeSPY",
         "limits": "",
+        "name": "global_item_sku",
         "required": "False",
         "sample": "item sku sample",
-        "type": "string",
-        "description": "Sku of global item.",
-        "key": "wRNeSPY"
+        "type": "string"
       },
       {
-        "name": "image",
-        "limits": "",
-        "required": "False",
-        "sample": "",
-        "type": "object",
         "children": [
           {
-            "name": "image_id_list",
+            "description": "Image id list of global item.",
+            "key": "RicSFGK",
             "limits": "",
+            "name": "image_id_list",
             "required": "True",
             "sample": [
               "c54265d475b85e00ffb2404585e32b6f",
               "6fb33d484f232510b5f9b169f2758322"
             ],
-            "type": "string[]",
-            "description": "Image id list of global item.",
-            "key": "RicSFGK"
+            "type": "string[]"
           }
         ],
         "description": "Image information of global item.",
-        "key": "JrBEPP"
-      },
-      {
-        "name": "original_price",
+        "key": "JrBEPP",
         "limits": "",
-        "required": "True",
-        "sample": "95.5",
-        "type": "float",
-        "description": "Original price of global item.",
-        "key": "swGhadm"
-      },
-      {
-        "name": "normal_stock",
-        "limits": "",
-        "required": "False",
-        "sample": "100",
-        "type": "int64",
-        "description": "Normal stock of global item.",
-        "key": "PfpaPDh"
-      },
-      {
-        "name": "weight",
-        "limits": "",
-        "required": "True",
-        "sample": "100.5",
-        "type": "float",
-        "description": "Weight of global item.",
-        "key": "bjHhhmF"
-      },
-      {
-        "name": "dimension",
-        "limits": "",
+        "name": "image",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object"
+      },
+      {
+        "description": "Original price of global item.",
+        "key": "swGhadm",
+        "limits": "",
+        "name": "original_price",
+        "required": "True",
+        "sample": "95.5",
+        "type": "float"
+      },
+      {
+        "description": "Normal stock of global item.",
+        "key": "PfpaPDh",
+        "limits": "",
+        "name": "normal_stock",
+        "required": "False",
+        "sample": "100",
+        "type": "int64"
+      },
+      {
+        "description": "Weight of global item.",
+        "key": "bjHhhmF",
+        "limits": "",
+        "name": "weight",
+        "required": "True",
+        "sample": "100.5",
+        "type": "float"
+      },
+      {
         "children": [
           {
-            "name": "package_length",
-            "limits": "",
-            "required": "True",
-            "sample": "11",
-            "type": "int64",
             "description": "Package length of global item.",
-            "key": "ZHtNCm"
-          },
-          {
-            "name": "package_width",
+            "key": "ZHtNCm",
             "limits": "",
+            "name": "package_length",
             "required": "True",
             "sample": "11",
-            "type": "int64",
+            "type": "int64"
+          },
+          {
             "description": "Package width of global item.",
-            "key": "azzxDDQ"
-          },
-          {
-            "name": "package_height",
+            "key": "azzxDDQ",
             "limits": "",
+            "name": "package_width",
             "required": "True",
             "sample": "11",
-            "type": "int64",
+            "type": "int64"
+          },
+          {
             "description": "Package height of global item.",
-            "key": "EMPrDHX"
+            "key": "EMPrDHX",
+            "limits": "",
+            "name": "package_height",
+            "required": "True",
+            "sample": "11",
+            "type": "int64"
           }
         ],
         "description": "Dimension information of global item.",
-        "key": "txGRSYe"
+        "key": "txGRSYe",
+        "limits": "",
+        "name": "dimension",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       },
       {
-        "name": "pre_order",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object",
         "children": [
           {
-            "name": "days_to_ship",
+            "description": "Days to ship.",
+            "key": "YGHAACH",
             "limits": "",
+            "name": "days_to_ship",
             "required": "True",
             "sample": "3",
-            "type": "int64",
-            "description": "Days to ship.",
-            "key": "YGHAACH"
+            "type": "int64"
           }
         ],
         "description": "Preorder information of global item.",
-        "key": "YeJzdba"
-      },
-      {
-        "name": "condition",
+        "key": "YeJzdba",
         "limits": "",
+        "name": "pre_order",
         "required": "True",
-        "sample": "NEW",
-        "type": "string",
-        "description": "<p>Condition of global item, USED、Used and used will be mapped to Used; NEW、New and new will be mapped to New.</p>",
-        "key": "ZZhkJwX"
+        "sample": "",
+        "type": "object"
       },
       {
-        "name": "video_upload_id",
+        "description": "<p>Condition of global item, USED、Used and used will be mapped to Used; NEW、New and new will be mapped to New.</p>",
+        "key": "ZZhkJwX",
         "limits": "",
+        "name": "condition",
+        "required": "No",
+        "sample": "NEW",
+        "type": "string"
+      },
+      {
+        "description": "Video upload id of global item. Only accept one video_upload_id at most.",
+        "key": "jWTBJzS",
+        "limits": "",
+        "name": "video_upload_id",
         "required": "False",
         "sample": [
           "00a2258551b5a2f0a7c283f877330f93"
         ],
-        "type": "string[]",
-        "description": "Video upload id of global item. Only accept one video_upload_id at most.",
-        "key": "jWTBJzS"
+        "type": "string[]"
       },
       {
-        "name": "brand",
-        "limits": "",
-        "required": "False",
-        "sample": "",
-        "type": "object",
         "children": [
           {
-            "name": "brand_id",
+            "description": " Id of brand.",
+            "key": "TwRkrh",
             "limits": "",
+            "name": "brand_id",
             "required": "False",
             "sample": "1078",
-            "type": "int64",
-            "description": " Id of brand.",
-            "key": "TwRkrh"
+            "type": "int64"
           },
           {
-            "name": "original_brand_name",
+            "description": "Original name of brand.",
+            "key": "MjkyJEt",
             "limits": "",
+            "name": "original_brand_name",
             "required": "False",
             "sample": "Nike",
-            "type": "string",
-            "description": "Original name of brand.",
-            "key": "MjkyJEt"
+            "type": "string"
           }
         ],
         "description": "",
-        "key": "cZQiXHK"
-      },
-      {
-        "name": "attribute_list",
+        "key": "cZQiXHK",
         "limits": "",
+        "name": "brand",
         "required": "False",
         "sample": "",
-        "type": "object[]",
+        "type": "object"
+      },
+      {
         "children": [
           {
-            "name": "attribute_id",
+            "description": "ID of attribute.",
+            "key": "hZWykGJ",
             "limits": "",
+            "name": "attribute_id",
             "required": "False",
             "sample": "1007105",
-            "type": "int64",
-            "description": "ID of attribute.",
-            "key": "hZWykGJ"
+            "type": "int64"
           },
           {
-            "name": "attribute_value_list",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "object[]",
             "children": [
               {
-                "name": "value_id",
+                "description": "ID of attribute value. In the following cases, the value id needs to be uploaded as 0, and original_value_name is mandatory, needs to be filled in customized value. (1) AttributeInputType is TEXT_FILED; (2) AttributeInputType is COMBO_BOX or MULTIPLE_SELECT_COMBO_BOX, and the seller want to fill in a customized value.",
+                "key": "NtSwXte",
                 "limits": "",
+                "name": "value_id",
                 "required": "False",
                 "sample": "38173",
-                "type": "int64",
-                "description": "ID of attribute value. In the following cases, the value id needs to be uploaded as 0, and original_value_name is mandatory, needs to be filled in customized value. (1) AttributeInputType is TEXT_FILED; (2) AttributeInputType is COMBO_BOX or MULTIPLE_SELECT_COMBO_BOX, and the seller want to fill in a customized value.",
-                "key": "NtSwXte"
+                "type": "int64"
               },
               {
-                "name": "original_value_name",
+                "description": "Name of attribute value. original_value_name from global_product.get_attributes api. If value id=0, this field is required. If AttributeType is DATE_TYPE or TIMESTAMP_TYPE, you can upload timestamp(string type) as the original_value_name.",
+                "key": "DZcEjs",
                 "limits": "",
+                "name": "original_value_name",
                 "required": "False",
                 "sample": "Red",
-                "type": "string",
-                "description": "Name of attribute value. original_value_name from global_product.get_attributes api. If value id=0, this field is required. If AttributeType is DATE_TYPE or TIMESTAMP_TYPE, you can upload timestamp(string type) as the original_value_name.",
-                "key": "DZcEjs"
+                "type": "string"
               },
               {
-                "name": "value_unit",
+                "description": "Unit of attribute value.(quantitative attribute only)",
+                "key": "XtiEDJX",
                 "limits": "",
+                "name": "value_unit",
                 "required": "False",
                 "sample": "kg",
-                "type": "string",
-                "description": "Unit of attribute value.(quantitative attribute only)",
-                "key": "XtiEDJX"
+                "type": "string"
               }
             ],
             "description": "",
-            "key": "ktddbit"
+            "key": "ktddbit",
+            "limits": "",
+            "name": "attribute_value_list",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           }
         ],
         "description": "Item attributes.",
-        "key": "bbFDFdp"
-      },
-      {
-        "name": "description_info",
+        "key": "bbFDFdp",
         "limits": "",
+        "name": "attribute_list",
         "required": "False",
         "sample": "",
-        "type": "object",
+        "type": "object[]"
+      },
+      {
         "children": [
           {
-            "name": "extended_description",
-            "limits": "",
-            "required": "False",
-            "sample": "",
-            "type": "object",
             "children": [
               {
-                "name": "field_list",
-                "limits": "",
-                "required": "False",
-                "sample": "",
-                "type": "object[]",
                 "children": [
                   {
-                    "name": "field_type",
-                    "limits": "",
-                    "required": "False",
-                    "sample": "",
-                    "type": "string",
                     "description": "type of extended description field ：values: See Data Definition- description_field_type (text , image).",
-                    "key": "GxdYjJA"
-                  },
-                  {
-                    "name": "text",
+                    "key": "GxdYjJA",
                     "limits": "",
+                    "name": "field_type",
                     "required": "False",
                     "sample": "",
-                    "type": "string",
+                    "type": "string"
+                  },
+                  {
                     "description": "If field_type is text， text information will be set by this field.",
-                    "key": "azrHfnC"
-                  },
-                  {
-                    "name": "image_info",
+                    "key": "azrHfnC",
                     "limits": "",
+                    "name": "text",
                     "required": "False",
                     "sample": "",
-                    "type": "object",
+                    "type": "string"
+                  },
+                  {
                     "children": [
                       {
-                        "name": "image_id",
+                        "description": "Image id.",
+                        "key": "KGyyWM",
                         "limits": "",
+                        "name": "image_id",
                         "required": "False",
                         "sample": "",
-                        "type": "string",
-                        "description": "Image id.",
-                        "key": "KGyyWM"
+                        "type": "string"
                       }
                     ],
                     "description": "If field_type is image，image url will be set by this field.",
-                    "key": "waBQSix"
+                    "key": "waBQSix",
+                    "limits": "",
+                    "name": "image_info",
+                    "required": "False",
+                    "sample": "",
+                    "type": "object"
                   }
                 ],
                 "description": "Field of extended description.",
-                "key": "yxFBmez"
+                "key": "yxFBmez",
+                "limits": "",
+                "name": "field_list",
+                "required": "False",
+                "sample": "",
+                "type": "object[]"
               }
             ],
             "description": "If description_type is extended , Description information should be set by this field.",
-            "key": "wCkeFTz"
+            "key": "wCkeFTz",
+            "limits": "",
+            "name": "extended_description",
+            "required": "False",
+            "sample": "",
+            "type": "object"
           }
         ],
         "description": "New description field. New description field. Only whitelist sellers can use it. If you use the field, please upload the description_type=extended otherwise api will return error. If you don't use this field, you don't need to upload the description_type or upload description_type=normal",
-        "key": "jFYXspn"
-      },
-      {
-        "name": "description_type",
+        "key": "jFYXspn",
         "limits": "",
+        "name": "description_info",
         "required": "False",
         "sample": "",
-        "type": "string",
-        "description": "Values: See Data Definition- description_type (normal , extended). If you want to use extended_description, this field must be inputed",
-        "key": "cxBWeep"
+        "type": "object"
       },
       {
-        "description": "<p>seller_stock&nbsp;of global item.<br /></p>",
-        "name": "seller_stock",
-        "sample": "",
-        "type": "object[]",
+        "description": "Values: See Data Definition- description_type (normal , extended). If you want to use extended_description, this field must be inputed",
+        "key": "cxBWeep",
+        "limits": "",
+        "name": "description_type",
         "required": "False",
-        "key": "tEmAhsp",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "children": [
           {
             "description": "<p>location_id of stock<br /></p>",
+            "key": "ZPEjbPW",
             "name": "location_id",
-            "sample": "CNZ",
-            "type": "string",
             "required": "False",
-            "key": "ZPEjbPW"
+            "sample": "CNZ",
+            "type": "string"
           },
           {
             "description": "<p>stock&nbsp;</p>",
+            "key": "JYBdXzH",
             "name": "stock",
-            "sample": "100",
-            "type": "int32",
             "required": "True",
-            "key": "JYBdXzH"
+            "sample": "100",
+            "type": "int32"
           }
-        ]
+        ],
+        "description": "<p>seller_stock&nbsp;of global item.<br /></p>",
+        "key": "tEmAhsp",
+        "name": "seller_stock",
+        "required": "False",
+        "sample": "",
+        "type": "object[]"
       },
       {
         "description": "<p>category recommendation service id<br /></p>",
+        "key": "DkdKRy",
         "name": "ds_cat_rcmd_id",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "DkdKRy"
+        "sample": "",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "size_chart_info",
-        "sample": "",
-        "type": "object",
-        "required": "False",
-        "key": "KwaQiS",
         "children": [
           {
             "description": "<p>ID of size chart image. If you want to remove the image size chart of the item, please pass the \"size_chart\" empty.&nbsp;</p><p><br /></p><p>You only need to fill out either the image or template. If both are filled, only the template will be kept.</p><p><br /></p><p>Notes: Both CB shops and local shops are supported to set \"size_chart\".</p>",
+            "key": "cZcSkK",
             "name": "size_chart",
-            "sample": "",
-            "type": "string",
             "required": "False",
-            "key": "cZcSkK"
+            "sample": "",
+            "type": "string"
           },
           {
             "description": "<p>ID of template size chart. If you want to remove the template size chart of the item, please pass the \"size_chart_id\" as 0.&nbsp;</p><p><br /></p><p>You only need to fill out either the image or template. If both are filled, only the template will be kept.</p><p><br /></p><p>Notes: Both local shops and CB shops are supported to set \"size_chart_id\" now and seller need set the size_chart template in CBSC in advance</p>",
+            "key": "FsPmYKr",
             "name": "size_chart_id",
-            "sample": "",
-            "type": "int64",
             "required": "False",
-            "key": "FsPmYKr"
+            "sample": "",
+            "type": "int64"
           }
-        ]
+        ],
+        "description": "",
+        "key": "KwaQiS",
+        "name": "size_chart_info",
+        "required": "False",
+        "sample": "",
+        "type": "object"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "EFzhXXx"
+        "key": "EFzhXXx",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "bRwrZWX"
+        "key": "bRwrZWX",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "warning",
         "description": "Warning message.",
-        "key": "szSmWX"
-      },
-      {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier for an API request for error tracking.",
-        "key": "RsSxXxy"
-      },
-      {
+        "key": "szSmWX",
+        "name": "warning",
         "sample": "",
-        "description": "",
-        "type": "object",
+        "type": "string"
+      },
+      {
+        "description": "The identifier for an API request for error tracking.",
+        "key": "RsSxXxy",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "1007962",
-            "type": "int64",
-            "name": "global_item_id",
             "description": "Id of added global item.",
-            "key": "aKGfaki"
+            "key": "aKGfaki",
+            "name": "global_item_id",
+            "sample": "1007962",
+            "type": "int64"
           }
         ],
+        "description": "",
+        "key": "ifpEkBh",
         "name": "response",
-        "key": "ifpEkBh"
+        "sample": "",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "guanlin.ma@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 8,
@@ -1216,6 +1240,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/add_global_item",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2026-09-01",
       "content": "Condition is required"
     },
@@ -1230,10 +1258,6 @@
     {
       "date": "2023-05-12",
       "content": "add seller_stock parameter"
-    },
-    {
-      "date": "2022-06-17",
-      "content": "remove original_brand_name request parameter"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/global_product/add_global_item",

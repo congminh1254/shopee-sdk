@@ -278,189 +278,213 @@
   "params": {
     "request_params": [
       {
-        "name": "page_no",
+        "description": "Specifies the page number of data to return in the current call. Default to be 1 and allowed input is from 1 - 5000.",
+        "key": "wmYJhmi",
         "limits": "",
+        "name": "page_no",
         "required": "False",
         "sample": "1",
-        "type": "int32",
-        "description": "Specifies the page number of data to return in the current call. Default to be 1 and allowed input is from 1 - 5000.",
-        "key": "wmYJhmi"
+        "type": "int32"
       },
       {
-        "name": "page_size",
+        "description": "Use the 'page_size' filters to control the maximum number of entries to retrieve per page (i.e., per call). Default to be 20 and allowed input is from 1- 100.",
+        "key": "JrpiEDj",
         "limits": "",
+        "name": "page_size",
         "required": "False",
         "sample": "100",
-        "type": "int32",
-        "description": "Use the 'page_size' filters to control the maximum number of entries to retrieve per page (i.e., per call). Default to be 20 and allowed input is from 1- 100.",
-        "key": "JrpiEDj"
+        "type": "int32"
       },
       {
-        "name": "status",
+        "description": "The status filter for retrieving voucher list. Available value: upcoming/ongoing/expired/all.",
+        "key": "XWTmtFb",
         "limits": "all/ongoing/upcoming/expired",
+        "name": "status",
         "required": "True",
         "sample": "all",
-        "type": "string",
-        "description": "The status filter for retrieving voucher list. Available value: upcoming/ongoing/expired/all.",
-        "key": "XWTmtFb"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "EGMFyR"
+        "key": "EGMFyR",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "GHFWwPG"
-      },
-      {
-        "sample": "c926b49d489a143f415e7197adc9686b",
-        "type": "string",
-        "name": "request_id",
-        "description": "The identifier of the API request for error tracking.",
-        "key": "RCxPyHw"
-      },
-      {
+        "key": "GHFWwPG",
+        "name": "message",
         "sample": "",
-        "type": "object",
-        "description": "Detailed informations you are querying.",
-        "name": "response",
+        "type": "string"
+      },
+      {
+        "description": "The identifier of the API request for error tracking.",
+        "key": "RCxPyHw",
+        "name": "request_id",
+        "sample": "c926b49d489a143f415e7197adc9686b",
+        "type": "string"
+      },
+      {
         "children": [
           {
-            "sample": "true",
-            "type": "boolean",
-            "name": "more",
             "description": "This is to indicate whether the comment list is more than one page. If this value is true, you may want to continue to check next page to retrieve the rest of comments.",
-            "key": "itBriGJ"
+            "key": "itBriGJ",
+            "name": "more",
+            "sample": "true",
+            "type": "boolean"
           },
           {
-            "sample": "",
-            "type": "object[]",
-            "description": "The list of voucher.",
-            "name": "voucher_list",
             "children": [
               {
-                "sample": "395841407827968",
-                "type": "int64",
-                "name": "voucher_id",
                 "description": "The unique identifier for a voucher.",
-                "key": "EsfTWfk"
+                "key": "EsfTWfk",
+                "name": "voucher_id",
+                "sample": "395841407827968",
+                "type": "int64"
               },
               {
-                "sample": "TESTTEST1",
-                "type": "string",
-                "name": "voucher_code",
                 "description": "Voucher Code",
-                "key": "JNdxpPx"
+                "key": "JNdxpPx",
+                "name": "voucher_code",
+                "sample": "TESTTEST1",
+                "type": "string"
               },
               {
-                "sample": "test voucher",
-                "type": "string",
-                "name": "voucher_name",
                 "description": "Voucher Name",
-                "key": "Sxjtkwx"
+                "key": "Sxjtkwx",
+                "name": "voucher_name",
+                "sample": "test voucher",
+                "type": "string"
               },
               {
-                "sample": "1",
-                "type": "int32",
-                "name": "voucher_type",
                 "description": "The type of the voucher. The available values are: 1: shop voucher, 2: product voucher.",
-                "key": "HctjjHk"
+                "key": "HctjjHk",
+                "name": "voucher_type",
+                "sample": "1",
+                "type": "int32"
               },
               {
-                "sample": "1",
-                "type": "int32",
-                "name": "reward_type",
                 "description": "The reward type of the voucher. The available values are: 1: fix_amount voucher, 2: discount_percentage voucher, 3: coin_cashback voucher.",
-                "key": "nGjJpHp"
-              },
-              {
-                "sample": "11",
-                "type": "int32",
-                "name": "usage_quantity",
-                "description": "The number of times for this particular voucher could be used.",
-                "key": "PnwdTPC"
-              },
-              {
-                "sample": "0",
-                "type": "int32",
-                "name": "current_usage",
-                "description": "Up till now, how many times has this particular voucher already been used.",
-                "key": "SkmEThe"
-              },
-              {
-                "sample": "1656647700",
-                "type": "timestamp",
-                "name": "start_time",
-                "description": "The timing from when the voucher is valid; so buyer is allowed to claim and to use. ",
-                "key": "JYzeDky"
-              },
-              {
-                "sample": "1659243300",
-                "type": "timestamp",
-                "name": "end_time",
-                "description": "The timing until when the voucher is still valid. Any time after this end_time, buyer is not allowed to claim or to use. ",
-                "key": "JcBGstM"
-              },
-              {
-                "sample": "false",
-                "type": "boolean",
-                "name": "is_admin",
-                "description": "If the voucher is created by Shopee or not.",
-                "key": "jkNSmjH"
-              },
-              {
-                "sample": "0",
-                "type": "int32",
-                "name": "voucher_purpose",
-                "description": "The use case for the voucher. The available values are: 0: normal; 1: welcome, 2: referral; 3: shop_follow; 4:shop_game, 5: free_gift, 6: membership",
-                "key": "nDiXMhe"
-              },
-              {
-                "sample": "60.0",
-                "type": "float",
-                "name": "discount_amount",
-                "description": "The discount amount set for this particular voucher. Only when it is a fix amount voucher, api will return a value.",
-                "key": "MnFjxFj"
-              },
-              {
-                "sample": "10",
-                "type": "int32",
-                "name": "percentage",
-                "description": "The discount percentage set for this particular voucher. Only when it is a discount percentage voucher or coins cashback voucher, api will return a value.",
-                "key": "mJJYinW"
-              },
-              {
+                "key": "nGjJpHp",
+                "name": "reward_type",
                 "sample": "1",
-                "type": "int32",
-                "name": "cmt_voucher_status",
-                "description": "The voucher status in CMT. The available values are: 1:review, 2: approved, 3:reject. Only when this voucher is attending CMT campaign and not being rejected, api will return a value.",
-                "key": "yretSpy"
+                "type": "int32"
               },
               {
-                "sample": "1638342000",
-                "type": "timestamp",
-                "name": "display_start_time",
+                "description": "The number of times for this particular voucher could be used.",
+                "key": "PnwdTPC",
+                "name": "usage_quantity",
+                "sample": "11",
+                "type": "int32"
+              },
+              {
+                "description": "Up till now, how many times has this particular voucher already been used.",
+                "key": "SkmEThe",
+                "name": "current_usage",
+                "sample": "0",
+                "type": "int32"
+              },
+              {
+                "description": "The timing from when the voucher is valid; so buyer is allowed to claim and to use. ",
+                "key": "JYzeDky",
+                "name": "start_time",
+                "sample": "1656647700",
+                "type": "timestamp"
+              },
+              {
+                "description": "The timing until when the voucher is still valid. Any time after this end_time, buyer is not allowed to claim or to use. ",
+                "key": "JcBGstM",
+                "name": "end_time",
+                "sample": "1659243300",
+                "type": "timestamp"
+              },
+              {
+                "description": "If the voucher is created by Shopee or not.",
+                "key": "jkNSmjH",
+                "name": "is_admin",
+                "sample": "false",
+                "type": "boolean"
+              },
+              {
+                "description": "The use case for the voucher. The available values are: 0: normal; 1: welcome, 2: referral; 3: shop_follow; 4:shop_game, 5: free_gift, 6: membership",
+                "key": "nDiXMhe",
+                "name": "voucher_purpose",
+                "sample": "0",
+                "type": "int32"
+              },
+              {
+                "description": "The discount amount set for this particular voucher. Only when it is a fix amount voucher, api will return a value.",
+                "key": "MnFjxFj",
+                "name": "discount_amount",
+                "sample": "60.0",
+                "type": "float"
+              },
+              {
+                "description": "The discount percentage set for this particular voucher. Only when it is a discount percentage voucher or coins cashback voucher, api will return a value.",
+                "key": "mJJYinW",
+                "name": "percentage",
+                "sample": "10",
+                "type": "int32"
+              },
+              {
+                "description": "The voucher status in CMT. The available values are: 1:review, 2: approved, 3:reject. Only when this voucher is attending CMT campaign and not being rejected, api will return a value.",
+                "key": "yretSpy",
+                "name": "cmt_voucher_status",
+                "sample": "1",
+                "type": "int32"
+              },
+              {
                 "description": "The timing of when voucher is displayed on shop pages; so buyer is allowed to claim.",
-                "key": "RyXnEZc"
+                "key": "RyXnEZc",
+                "name": "display_start_time",
+                "sample": "1638342000",
+                "type": "timestamp"
+              },
+              {
+                "name": "display_channel_list",
+                "type": "number[]"
+              },
+              {
+                "name": "item_id_list",
+                "type": "number[]"
+              },
+              {
+                "name": "max_price",
+                "type": "number"
+              },
+              {
+                "name": "min_basket_price",
+                "type": "number"
+              },
+              {
+                "name": "target_voucher",
+                "type": "number"
+              },
+              {
+                "name": "usecase",
+                "type": "number"
               }
             ],
-            "key": "mwbMks"
+            "description": "The list of voucher.",
+            "key": "mwbMks",
+            "name": "voucher_list",
+            "sample": "",
+            "type": "object[]"
           }
         ],
-        "key": "SGRNtrY"
+        "description": "Detailed informations you are querying.",
+        "key": "SGRNtrY",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1624948542,
-  "perm_operator": "jiayi.luo@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80295,
@@ -531,6 +555,10 @@
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/voucher/get_voucher_list",
   "update_log_list": [
     {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
+    {
       "date": "2025-09-08",
       "content": "select type for some parameters"
     },
@@ -545,10 +573,6 @@
     {
       "date": "2021-12-15",
       "content": "Response Parameter add new field display_start_time"
-    },
-    {
-      "date": "2021-06-24",
-      "content": "New API"
     }
   ],
   "url": "https://partner.shopeemobile.com/api/v2/voucher/get_voucher_list",

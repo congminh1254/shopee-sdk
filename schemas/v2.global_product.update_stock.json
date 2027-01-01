@@ -42,6 +42,16 @@
       "solution": null
     },
     {
+      "name": "product.error_busi_update_stock_failed",
+      "description": "Update stock failed, please check failure_list for detailed reason",
+      "solution": null
+    },
+    {
+      "name": "product.error_busi",
+      "description": "mtsku is not found",
+      "solution": null
+    },
+    {
       "name": "error_network",
       "description": "Inner http call failed",
       "solution": null
@@ -358,94 +368,136 @@
   "params": {
     "request_params": [
       {
-        "name": "global_item_id",
+        "description": "ID of global item.",
+        "key": "ybGiCQb",
         "limits": "",
+        "name": "global_item_id",
         "required": "True",
         "sample": "2700143060",
-        "type": "int64",
-        "description": "ID of global item.",
-        "key": "ybGiCQb"
+        "type": "int64"
       },
       {
-        "name": "stock_list",
-        "limits": "",
-        "required": "True",
-        "sample": "",
-        "type": "object[]",
         "children": [
           {
-            "name": "global_model_id",
+            "description": "ID of global model.",
+            "key": "Pizthkm",
             "limits": "",
+            "name": "global_model_id",
             "required": "False",
             "sample": "123413",
-            "type": "int64",
-            "description": "ID of global model.",
-            "key": "Pizthkm"
+            "type": "int64"
           },
           {
-            "description": "",
-            "name": "seller_stock",
-            "sample": "",
-            "type": "object[]",
-            "required": "False",
-            "key": "eDRwibr",
             "children": [
               {
                 "description": "<p>location_id of stock, if the merchant has 3PF shop, the location_id cannot be empty, can use the&nbsp;<a href=\"https://open.shopee.com/documents/v2/v2.merchant.get_merchant_warehouse_location_list?module=93&amp;type=1\" target=\"_blank\">get_merchant_warehouse_location_list</a>&nbsp;API to obtain the location_id list of the merchant, if the merchant does not have 3PF shop (only has normal CBSC shop), the location_id can be empty<br /></p>",
+                "key": "JRXaPdE",
                 "name": "location_id",
-                "sample": "CNZ",
-                "type": "string",
                 "required": "False",
-                "key": "JRXaPdE"
+                "sample": "CNZ",
+                "type": "string"
               },
               {
                 "description": "<p>stock</p>",
+                "key": "eceFnxC",
                 "name": "stock",
-                "sample": "100",
-                "type": "int32",
                 "required": "True",
-                "key": "eceFnxC"
+                "sample": "100",
+                "type": "int32"
               }
-            ]
+            ],
+            "description": "",
+            "key": "eDRwibr",
+            "name": "seller_stock",
+            "required": "False",
+            "sample": "",
+            "type": "object[]"
           }
         ],
         "description": "Stock setting for global model. Limit is [1,50].",
-        "key": "PKbkXK"
+        "key": "PKbkXK",
+        "limits": "",
+        "name": "stock_list",
+        "required": "True",
+        "sample": "",
+        "type": "object[]"
       }
     ],
     "response_params": [
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "Indicate error type if hit error. Empty if no error happened.",
-        "key": "bXsmHsy"
+        "key": "bXsmHsy",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "Indicate error details if hit error. Empty if no error happened.",
-        "key": "kGWjMWp"
-      },
-      {
+        "key": "kGWjMWp",
+        "name": "message",
         "sample": "",
-        "type": "string",
-        "name": "warning",
-        "description": "Warning message.",
-        "key": "CJaXKKz"
+        "type": "string"
       },
       {
-        "sample": "98eae35efff24dd0974c21a847127184",
-        "type": "string",
-        "name": "request_id",
+        "description": "Warning message.",
+        "key": "CJaXKKz",
+        "name": "warning",
+        "sample": "",
+        "type": "string"
+      },
+      {
         "description": "The identifier of the API request for error tracking.",
-        "key": "PwyGiQs"
+        "key": "PwyGiQs",
+        "name": "request_id",
+        "sample": "98eae35efff24dd0974c21a847127184",
+        "type": "string"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "name": "global_model_id",
+                "type": "number"
+              },
+              {
+                "name": "location_id",
+                "type": "string"
+              },
+              {
+                "name": "stock",
+                "type": "number"
+              }
+            ],
+            "name": "success_list",
+            "type": "object[]"
+          },
+          {
+            "children": [
+              {
+                "name": "failed_reason",
+                "type": "string"
+              },
+              {
+                "name": "global_model_id",
+                "type": "number"
+              }
+            ],
+            "name": "failure_list",
+            "type": "object[]"
+          }
+        ],
+        "name": "response",
+        "type": "object"
+      },
+      {
+        "name": "debug_message",
+        "type": "string"
       }
     ]
   },
   "perm_mtime": 1621247802,
-  "perm_operator": "sys",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 24,
@@ -488,6 +540,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/global_product/update_stock",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2024-10-23",
       "content": "sunset the normal_stock"

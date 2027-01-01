@@ -12,15 +12,15 @@ export interface GetMarketingHotListingRequest {
   /**
    * Start of the requested time range as a Unix timestamp in seconds.
    */
-  start_time: number;
+  start_time?: string;
   /**
    * End of the requested time range as a Unix timestamp in seconds. It must be greater than or equal to start_time.
    */
-  end_time: number;
+  end_time?: string;
   /**
    * Time period of the requested data. Supported values are listed below.
    */
-  period: string;
+  period?: string;
   /**
    * Product ID list, comma-separated, e.g., 111,222,333
    */

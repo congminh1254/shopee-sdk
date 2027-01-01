@@ -259,364 +259,364 @@
     "request_params": [
       {
         "description": "<p>Start of the requested time range as a Unix timestamp in seconds.</p>",
+        "key": "PjbFcmW",
         "name": "start_time",
+        "required": "No",
         "sample": "",
-        "type": "int64",
-        "required": "True",
-        "key": "PjbFcmW"
+        "type": "string"
       },
       {
         "description": "<p>End of the requested time range as a Unix timestamp in seconds. It must be greater than or equal to start_time.</p>",
+        "key": "CrMfanh",
         "name": "end_time",
+        "required": "No",
         "sample": "",
-        "type": "int64",
-        "required": "True",
-        "key": "CrMfanh"
+        "type": "string"
       },
       {
         "description": "<p>Time period of the requested data. Supported values are listed below.</p>",
+        "key": "PSNjhEe",
         "name": "period",
+        "required": "No",
         "sample": "real_time/yesterday/past7days/past30days/monthday/week/",
-        "type": "string",
-        "required": "True",
-        "key": "PSNjhEe"
+        "type": "string"
       },
       {
         "description": "<p>Product ID list, comma-separated, e.g., 111,222,333</p>",
+        "key": "bKXiebQ",
         "name": "product_id_list",
-        "sample": "",
-        "type": "string",
         "required": "False",
-        "key": "bKXiebQ"
+        "sample": "",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "code",
-        "type": "int32",
-        "sample": "0",
         "description": "<p>Business status code. 0 indicates success.</p>",
-        "key": "re6fb06"
+        "key": "re6fb06",
+        "name": "code",
+        "sample": "0",
+        "type": "int32"
       },
       {
-        "name": "msg",
-        "type": "string",
-        "sample": "ok",
         "description": "<p>Business status message. The value is ok on success.</p>",
-        "key": "r19f34e"
+        "key": "r19f34e",
+        "name": "msg",
+        "sample": "ok",
+        "type": "string"
       },
       {
-        "name": "result",
-        "type": "object[]",
-        "sample": "",
         "description": "<p>Metrics for every order type supported by the shop country. Non-COD shops return placed and paid; COD shops additionally return confirmed.</p>",
-        "key": "r37a530"
+        "key": "r37a530",
+        "name": "result",
+        "sample": "",
+        "type": "object[]"
       },
       {
-        "name": "result_order_type",
-        "type": "string",
-        "sample": "placed",
         "description": "<p>Order type represented by this entry. Possible values are placed, confirmed, and paid.</p>",
-        "key": "r1246ba"
+        "key": "r1246ba",
+        "name": "result_order_type",
+        "sample": "placed",
+        "type": "string"
       },
       {
-        "name": "result_key_metrics",
-        "type": "object",
-        "sample": "",
         "description": "<p>Shop-level summary metrics and time-series data for the order type.</p>",
-        "key": "r2e3b71"
+        "key": "r2e3b71",
+        "name": "result_key_metrics",
+        "sample": "",
+        "type": "object"
       },
       {
-        "name": "result_key_metrics_key_metrics",
-        "type": "object",
-        "sample": "",
         "description": "<p>Shop-level summary metrics for the requested period.</p>",
-        "key": "r8c3455"
+        "key": "r8c3455",
+        "name": "result_key_metrics_key_metrics",
+        "sample": "",
+        "type": "object"
       },
       {
-        "name": "result_key_metrics_time_series",
-        "type": "object[]",
-        "sample": "",
         "description": "<p>Shop-level metrics grouped by time bucket.</p>",
-        "key": "r1bfba2"
-      },
-      {
-        "name": "result_performance",
-        "type": "object[]",
+        "key": "r1bfba2",
+        "name": "result_key_metrics_time_series",
         "sample": "",
+        "type": "object[]"
+      },
+      {
         "description": "<p>Product-level performance sorted by sales in descending order.</p>",
-        "key": "r54e671"
+        "key": "r54e671",
+        "name": "result_performance",
+        "sample": "",
+        "type": "object[]"
       },
       {
+        "description": "<p>Sales amount for the order type.</p>",
+        "key": "r5b6fa9",
         "name": "result_key_metrics_key_metrics_sales",
-        "type": "float",
         "sample": "1520.5",
-        "description": "<p>Sales amount for the order type.</p>",
-        "key": "r5b6fa9"
+        "type": "float"
       },
       {
+        "description": "<p>Number of buyers.</p>",
+        "key": "r8baf08",
         "name": "result_key_metrics_key_metrics_buyers",
-        "type": "int32",
         "sample": "120",
-        "description": "<p>Number of buyers.</p>",
-        "key": "r8baf08"
+        "type": "int32"
       },
       {
+        "description": "<p>Number of orders.</p>",
+        "key": "rd5e524",
         "name": "result_key_metrics_key_metrics_orders",
-        "type": "int32",
         "sample": "135",
-        "description": "<p>Number of orders.</p>",
-        "key": "rd5e524"
+        "type": "int32"
       },
       {
+        "description": "<p>Number of units sold.</p>",
+        "key": "r12a6b7",
         "name": "result_key_metrics_key_metrics_units",
-        "type": "int32",
         "sample": "168",
-        "description": "<p>Number of units sold.</p>",
-        "key": "r12a6b7"
+        "type": "int32"
       },
       {
+        "description": "<p>Conversion rate.</p>",
+        "key": "r036c9d",
         "name": "result_key_metrics_key_metrics_conversion_rate",
-        "type": "float",
         "sample": "0.12",
-        "description": "<p>Conversion rate.</p>",
-        "key": "r036c9d"
+        "type": "float"
       },
       {
+        "description": "<p>Number of product impressions.</p>",
+        "key": "r3dc150",
         "name": "result_key_metrics_key_metrics_product_impression",
-        "type": "int32",
         "sample": "12500",
-        "description": "<p>Number of product impressions.</p>",
-        "key": "r3dc150"
+        "type": "int32"
       },
       {
+        "description": "<p>Number of product clicks.</p>",
+        "key": "rca608b",
         "name": "result_key_metrics_key_metrics_product_clicks",
-        "type": "int32",
         "sample": "1500",
-        "description": "<p>Number of product clicks.</p>",
-        "key": "rca608b"
+        "type": "int32"
       },
       {
+        "description": "<p>Product click-through rate.</p>",
+        "key": "r280be6",
         "name": "result_key_metrics_key_metrics_click_through_rate",
-        "type": "float",
         "sample": "0.12",
-        "description": "<p>Product click-through rate.</p>",
-        "key": "r280be6"
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_key_metrics_sales_pct_diff",
-        "type": "float",
-        "sample": "0.15",
         "description": "<p>Sales change compared with the previous period.</p>",
-        "key": "r9c68d3"
+        "key": "r9c68d3",
+        "name": "result_key_metrics_key_metrics_sales_pct_diff",
+        "sample": "0.15",
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_key_metrics_buyers_pct_diff",
-        "type": "float",
-        "sample": "0.1",
         "description": "<p>Buyer-count change compared with the previous period.</p>",
-        "key": "r5308c7"
+        "key": "r5308c7",
+        "name": "result_key_metrics_key_metrics_buyers_pct_diff",
+        "sample": "0.1",
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_key_metrics_orders_pct_diff",
-        "type": "float",
-        "sample": "0.12",
         "description": "<p>Order-count change compared with the previous period.</p>",
-        "key": "raaed96"
+        "key": "raaed96",
+        "name": "result_key_metrics_key_metrics_orders_pct_diff",
+        "sample": "0.12",
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_key_metrics_units_pct_diff",
-        "type": "float",
-        "sample": "0.2",
         "description": "<p>Units-sold change compared with the previous period.</p>",
-        "key": "r2d9d1b"
+        "key": "r2d9d1b",
+        "name": "result_key_metrics_key_metrics_units_pct_diff",
+        "sample": "0.2",
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_key_metrics_conversion_rate_pct_diff",
-        "type": "float",
-        "sample": "0.01",
         "description": "<p>Conversion-rate change compared with the previous period.</p>",
-        "key": "r205240"
-      },
-      {
-        "name": "result_key_metrics_key_metrics_product_impression_pct_diff",
-        "type": "float",
-        "sample": "0.08",
-        "description": "<p>Product-impression change compared with the previous period.</p>",
-        "key": "r625c06"
-      },
-      {
-        "name": "result_key_metrics_key_metrics_product_clicks_pct_diff",
-        "type": "float",
-        "sample": "0.09",
-        "description": "<p>Product-click change compared with the previous period.</p>",
-        "key": "rbc5c7e"
-      },
-      {
-        "name": "result_key_metrics_key_metrics_click_through_rate_pct_diff",
-        "type": "float",
+        "key": "r205240",
+        "name": "result_key_metrics_key_metrics_conversion_rate_pct_diff",
         "sample": "0.01",
+        "type": "float"
+      },
+      {
+        "description": "<p>Product-impression change compared with the previous period.</p>",
+        "key": "r625c06",
+        "name": "result_key_metrics_key_metrics_product_impression_pct_diff",
+        "sample": "0.08",
+        "type": "float"
+      },
+      {
+        "description": "<p>Product-click change compared with the previous period.</p>",
+        "key": "rbc5c7e",
+        "name": "result_key_metrics_key_metrics_product_clicks_pct_diff",
+        "sample": "0.09",
+        "type": "float"
+      },
+      {
         "description": "<p>Click-through-rate change compared with the previous period.</p>",
-        "key": "rf033f5"
+        "key": "rf033f5",
+        "name": "result_key_metrics_key_metrics_click_through_rate_pct_diff",
+        "sample": "0.01",
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_time_series_t",
-        "type": "int64",
-        "sample": "1788278400",
         "description": "<p>Unix timestamp in seconds representing the time bucket.</p>",
-        "key": "rfc7106"
+        "key": "rfc7106",
+        "name": "result_key_metrics_time_series_t",
+        "sample": "1788278400",
+        "type": "int64"
       },
       {
-        "name": "result_key_metrics_time_series_sales",
-        "type": "float",
-        "sample": "520.5",
         "description": "<p>Sales amount in the time bucket.</p>",
-        "key": "r98b655"
+        "key": "r98b655",
+        "name": "result_key_metrics_time_series_sales",
+        "sample": "520.5",
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_time_series_buyers",
-        "type": "int32",
-        "sample": "40",
         "description": "<p>Number of buyers in the time bucket.</p>",
-        "key": "r403d26"
+        "key": "r403d26",
+        "name": "result_key_metrics_time_series_buyers",
+        "sample": "40",
+        "type": "int32"
       },
       {
-        "name": "result_key_metrics_time_series_orders",
-        "type": "int32",
-        "sample": "45",
         "description": "<p>Number of orders in the time bucket.</p>",
-        "key": "r7ad850"
+        "key": "r7ad850",
+        "name": "result_key_metrics_time_series_orders",
+        "sample": "45",
+        "type": "int32"
       },
       {
-        "name": "result_key_metrics_time_series_units",
-        "type": "int32",
-        "sample": "56",
         "description": "<p>Number of units sold in the time bucket.</p>",
-        "key": "r06a6bd"
+        "key": "r06a6bd",
+        "name": "result_key_metrics_time_series_units",
+        "sample": "56",
+        "type": "int32"
       },
       {
-        "name": "result_key_metrics_time_series_conversion_rate",
-        "type": "float",
-        "sample": "0.11",
         "description": "<p>Conversion rate in the time bucket.</p>",
-        "key": "rb664dc"
+        "key": "rb664dc",
+        "name": "result_key_metrics_time_series_conversion_rate",
+        "sample": "0.11",
+        "type": "float"
       },
       {
-        "name": "result_key_metrics_time_series_product_impression",
-        "type": "int32",
-        "sample": "4200",
         "description": "<p>Number of product impressions in the time bucket.</p>",
-        "key": "r80ecc8"
+        "key": "r80ecc8",
+        "name": "result_key_metrics_time_series_product_impression",
+        "sample": "4200",
+        "type": "int32"
       },
       {
-        "name": "result_key_metrics_time_series_product_clicks",
-        "type": "int32",
-        "sample": "500",
         "description": "<p>Number of product clicks in the time bucket.</p>",
-        "key": "r005be3"
+        "key": "r005be3",
+        "name": "result_key_metrics_time_series_product_clicks",
+        "sample": "500",
+        "type": "int32"
       },
       {
-        "name": "result_key_metrics_time_series_click_through_rate",
-        "type": "float",
-        "sample": "0.119",
         "description": "<p>Product click-through rate in the time bucket.</p>",
-        "key": "rb143b3"
+        "key": "rb143b3",
+        "name": "result_key_metrics_time_series_click_through_rate",
+        "sample": "0.119",
+        "type": "float"
       },
       {
-        "name": "result_performance_item_id",
-        "type": "int64",
-        "sample": "123456789",
         "description": "<p>Product ID.</p>",
-        "key": "r5f0b52"
+        "key": "r5f0b52",
+        "name": "result_performance_item_id",
+        "sample": "123456789",
+        "type": "int64"
       },
       {
-        "name": "result_performance_item_name",
-        "type": "string",
-        "sample": "Sample Product",
         "description": "<p>Product name.</p>",
-        "key": "r10692d"
+        "key": "r10692d",
+        "name": "result_performance_item_name",
+        "sample": "Sample Product",
+        "type": "string"
       },
       {
-        "name": "result_performance_image",
-        "type": "string",
-        "sample": "image_identifier_or_url",
         "description": "<p>Product image identifier or URL.</p>",
-        "key": "re3db3a"
+        "key": "re3db3a",
+        "name": "result_performance_image",
+        "sample": "image_identifier_or_url",
+        "type": "string"
       },
       {
-        "name": "result_performance_variation_name",
-        "type": "string",
-        "sample": "Black / M",
         "description": "<p>Product variation or model name.</p>",
-        "key": "r8869fe"
+        "key": "r8869fe",
+        "name": "result_performance_variation_name",
+        "sample": "Black / M",
+        "type": "string"
       },
       {
-        "name": "result_performance_status",
-        "type": "int32",
-        "sample": "1",
         "description": "<p>Product status code.</p>",
-        "key": "r864722"
+        "key": "r864722",
+        "name": "result_performance_status",
+        "sample": "1",
+        "type": "int32"
       },
       {
-        "name": "result_performance_sales",
-        "type": "float",
-        "sample": "320.5",
         "description": "<p>Sales amount for the order type.</p>",
-        "key": "r40a822"
+        "key": "r40a822",
+        "name": "result_performance_sales",
+        "sample": "320.5",
+        "type": "float"
       },
       {
-        "name": "result_performance_buyers",
-        "type": "int32",
-        "sample": "25",
         "description": "<p>Number of buyers.</p>",
-        "key": "r7fe352"
+        "key": "r7fe352",
+        "name": "result_performance_buyers",
+        "sample": "25",
+        "type": "int32"
       },
       {
-        "name": "result_performance_orders",
-        "type": "int32",
-        "sample": "28",
         "description": "<p>Number of orders.</p>",
-        "key": "rce9ae1"
+        "key": "rce9ae1",
+        "name": "result_performance_orders",
+        "sample": "28",
+        "type": "int32"
       },
       {
-        "name": "result_performance_units",
-        "type": "int32",
-        "sample": "35",
         "description": "<p>Number of units sold.</p>",
-        "key": "rae18a0"
+        "key": "rae18a0",
+        "name": "result_performance_units",
+        "sample": "35",
+        "type": "int32"
       },
       {
-        "name": "result_performance_conversion_rate",
-        "type": "float",
-        "sample": "0.14",
         "description": "<p>Conversion rate.</p>",
-        "key": "rbf0241"
+        "key": "rbf0241",
+        "name": "result_performance_conversion_rate",
+        "sample": "0.14",
+        "type": "float"
       },
       {
-        "name": "result_performance_product_impression",
-        "type": "int32",
-        "sample": "2100",
         "description": "<p>Number of product impressions.</p>",
-        "key": "rf4bf42"
+        "key": "rf4bf42",
+        "name": "result_performance_product_impression",
+        "sample": "2100",
+        "type": "int32"
       },
       {
-        "name": "result_performance_product_clicks",
-        "type": "int32",
-        "sample": "280",
         "description": "<p>Number of product clicks.</p>",
-        "key": "r7cc9d6"
+        "key": "r7cc9d6",
+        "name": "result_performance_product_clicks",
+        "sample": "280",
+        "type": "int32"
       },
       {
-        "name": "result_performance_click_through_rate",
-        "type": "float",
-        "sample": "0.133",
         "description": "<p>Product click-through rate.</p>",
-        "key": "r543ffc"
+        "key": "r543ffc",
+        "name": "result_performance_click_through_rate",
+        "sample": "0.133",
+        "type": "float"
       }
     ]
   },
   "perm_mtime": 1789627844,
-  "perm_operator": "guanlin.ma@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 80742,
@@ -716,6 +716,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/business_insights/get_marketing_hot_listing",
   "update_log_list": [
+    {
+      "date": "2026-12-28",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-10-09",
       "content": "add a sign（only for br）"

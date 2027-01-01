@@ -259,75 +259,75 @@
     "request_params": [
       {
         "description": "<p>Task id, used to query task progress</p>",
+        "key": "ntHGXMG",
         "name": "task_id",
-        "sample": "abcd-abcd-abcd",
-        "type": "string",
         "required": "True",
-        "key": "ntHGXMG"
+        "sample": "abcd-abcd-abcd",
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "name": "error",
-        "type": "string",
-        "sample": "error_business",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
-        "key": "XGAWpik"
+        "key": "XGAWpik",
+        "name": "error",
+        "sample": "error_business",
+        "type": "string"
       },
       {
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
+        "key": "pHnJrMr",
         "name": "message",
-        "sample": "Please agree to the AMS T&C in Seller Center - Affiliate Marketing Solutions first before using Open API.",
-        "type": "string",
         "required": null,
-        "key": "pHnJrMr"
+        "sample": "Please agree to the AMS T&C in Seller Center - Affiliate Marketing Solutions first before using Open API.",
+        "type": "string"
       },
       {
         "description": "<p>The identifier for an API request for error tracking.</p>",
+        "key": "XPTSJmC",
         "name": "request_id",
-        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
-        "type": "string",
         "required": null,
-        "key": "XPTSJmC"
+        "sample": "b937c04e554847789cbf3fe33a0ad5f1",
+        "type": "string"
       },
       {
-        "description": "",
-        "name": "response",
-        "sample": "",
-        "type": "object",
-        "required": null,
-        "key": "YiGKnAr",
         "children": [
           {
             "description": "<p>Task status. Applicable values:</p><p>Doing</p><p>Done</p><p>Fail</p><p><br /></p><p>Note: Please&nbsp;note that task&nbsp;<b>Done</b>&nbsp;here refers to the completion of scanning all products in the shop, but not the successful execution of all products. Some products may fail, but due to the unpredictable huge volume of data, detailed information will not returned in the&nbsp;fail_reason. After the task is&nbsp;<b>Done</b>, you need to retrieve the list again by GET API and compare it with the before list to confirm the execution details</p>",
+            "key": "MjWTcTC",
             "name": "status",
-            "sample": "Doing",
-            "type": "string",
             "required": null,
-            "key": "MjWTcTC"
+            "sample": "Doing",
+            "type": "string"
           },
           {
             "description": "<p>Progress rate, 80 means 80%</p>",
+            "key": "bYpjxYB",
             "name": "progress_rate",
-            "sample": "80",
-            "type": "int32",
             "required": null,
-            "key": "bYpjxYB"
+            "sample": "80",
+            "type": "string"
           },
           {
             "description": "<p>Error message, if it is not empty, it means there is an error</p><p>Will not return the detail error for each products, you can check the products detail by using GET API, or using the batch operate API</p>",
+            "key": "TKfTMde",
             "name": "fail_reason",
-            "sample": "",
-            "type": "string",
             "required": null,
-            "key": "TKfTMde"
+            "sample": "",
+            "type": "string"
           }
-        ]
+        ],
+        "description": "",
+        "key": "YiGKnAr",
+        "name": "response",
+        "required": null,
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1763708704,
-  "perm_operator": "yan.su@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 10,
@@ -369,6 +369,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/ams/get_open_campaign_batch_task_result",
   "update_log_list": [
+    {
+      "date": "2026-12-29",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2025-10-15",
       "content": "New API"

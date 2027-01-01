@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { validateSchema } from "./schema-validation.js";
+import { applySpecOverrides } from "./spec-overrides.js";
 import {
   AuthType,
   EndpointSpec,
@@ -65,6 +66,8 @@ export function parseEnumFromDescription(
       "integer",
       "int32",
       "int64",
+      "uint32",
+      "uint64",
       "float",
       "double",
       "numeric",
@@ -195,6 +198,19 @@ export function parseEnumFromDescription(
   return null;
 }
 
+const NUMERIC_TYPES = [
+  "int",
+  "integer",
+  "int32",
+  "int64",
+  "uint32",
+  "uint64",
+  "float",
+  "double",
+  "numeric",
+  "number",
+];
+
 function mapType(schemaType: string | undefined, name?: string): string {
   if (!schemaType) return "any";
   const t = schemaType.toLowerCase().trim();
@@ -205,12 +221,13 @@ function mapType(schemaType: string | undefined, name?: string): string {
       lowerName.endsWith("_ids") ||
       lowerName.endsWith("_sns") ||
       lowerName.includes("array") ||
-      (lowerName.includes("list") && !lowerName.includes("listen") && !lowerName.includes("blist"));
+      (lowerName.includes("list") &&
+        !lowerName.includes("listen") &&
+        !lowerName.includes("blist") &&
+        !lowerName.includes("delist"));
 
     if (isList) {
-      if (
-        ["int", "integer", "int32", "int64", "float", "double", "numeric", "number"].includes(t)
-      ) {
+      if (NUMERIC_TYPES.includes(t)) {
         return "number[]";
       }
       if (t === "string") {
@@ -223,7 +240,7 @@ function mapType(schemaType: string | undefined, name?: string): string {
   }
   if (t === "string") return "string";
   if (t === "boolean" || t === "bool") return "boolean";
-  if (["int", "integer", "int32", "int64", "float", "double", "numeric", "number"].includes(t)) {
+  if (NUMERIC_TYPES.includes(t)) {
     return "number";
   }
   if (t === "timestamp") return "Date";
@@ -234,6 +251,8 @@ function mapType(schemaType: string | undefined, name?: string): string {
       "integer[]",
       "int32[]",
       "int64[]",
+      "uint32[]",
+      "uint64[]",
       "float[]",
       "number[]",
       "int []",
@@ -370,6 +389,8 @@ export function parseSchemaFile(filePath: string): EndpointSpec {
       { cause: error }
     );
   }
+
+  applySpecOverrides(apiName, schema);
 
   const methodVal = schema.method;
   let method: "GET" | "POST" = methodVal === 2 ? "GET" : "POST";

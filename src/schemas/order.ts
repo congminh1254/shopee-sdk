@@ -150,17 +150,82 @@ export enum GetOrderListResponseResponseOrderListOrderStatus {
   CANCELLED = "CANCELLED",
 }
 /**
+ * Request parameters for batch_get_new_ordersn_from_old_ordersn
+ *
+ * Use this API to batch get new order SNs for old orders that are cancelled after modification
+ */
+export interface BatchGetNewOrdersnFromOldOrdersnRequest {
+  /**
+   * The list of old order SNs (order SNs retired by a modification) to look up the new order SN for. Limit [1,100]. Duplicate order SNs are ignored.
+   */
+  order_list: string[];
+}
+/**
+ * BatchGetNewOrdersnFromOldOrdersnSuccess sub-interface for BatchGetNewOrdersnFromOldOrdersnResponseData
+ */
+export interface BatchGetNewOrdersnFromOldOrdersnSuccess {
+  /**
+   * The old order SN before modification, as passed in order_list.
+   */
+  old_order_sn?: string;
+  /**
+   * The new order SN that replaced the old order SN after modification. Only returned once the modification has completed.
+   */
+  new_order_sn?: string;
+  /**
+   * The modification reason of the order.
+   */
+  reason?: string;
+}
+/**
+ * BatchGetNewOrdersnFromOldOrdersnFail sub-interface for BatchGetNewOrdersnFromOldOrdersnResponseData
+ */
+export interface BatchGetNewOrdersnFromOldOrdersnFail {
+  /**
+   * The old order SN before modification.
+   */
+  order_sn?: string;
+  /**
+   * The modification reason of the order.
+   */
+  reason?: string;
+  /**
+   * The reason why the new order SN could not be returned. Possible values: ORDER_NOT_FOUND (the order SN does not exist or does not belong to this shop), NOT_REPLACED (the order has not been replaced, or the modification has not completed yet), SYSTEM_ERROR (a system error occurred while looking up the order; please retry).
+   */
+  failure_reason?: string;
+}
+/**
+ * BatchGetNewOrdersnFromOldOrdersnResponseData sub-interface for BatchGetNewOrdersnFromOldOrdersnResponse
+ */
+export interface BatchGetNewOrdersnFromOldOrdersnResponseData {
+  /**
+   * Contains information for orders that are successfully modified.
+   */
+  success_list?: BatchGetNewOrdersnFromOldOrdersnSuccess[];
+  /**
+   * Contains information for orders whose new order sn could not be found.
+   */
+  fail_list?: BatchGetNewOrdersnFromOldOrdersnFail[];
+}
+/**
+ * Response payload for batch_get_new_ordersn_from_old_ordersn
+ *
+ * Use this API to batch get new order SNs for old orders that are cancelled after modification
+ */
+export type BatchGetNewOrdersnFromOldOrdersnResponse =
+  FetchResponse<BatchGetNewOrdersnFromOldOrdersnResponseData>;
+/**
  * CancelOrderItem sub-interface for CancelOrderRequest
  */
 export interface CancelOrderItem {
   /**
    * Id of item.
    */
-  item_id: number;
+  item_id?: number;
   /**
    * Id of the model that belongs to the same item.
    */
-  model_id: number;
+  model_id?: number;
 }
 /**
  * CancelOrderPartialCancelItem sub-interface for CancelOrderRequest
@@ -243,12 +308,16 @@ export interface DownloadFbsInvoicesRequest {
   request_id_list?: DownloadFbsInvoicesRequestId[];
 }
 /**
- * DownloadFbsInvoicesResponseData sub-interface for DownloadFbsInvoicesResponse
+ * DownloadFbsInvoicesResponseDataItem sub-interface for DownloadFbsInvoicesResponse
  */
-export interface DownloadFbsInvoicesResponseData {
+export interface DownloadFbsInvoicesResponseDataItem {
   request_id?: number;
   file_link?: string;
 }
+/**
+ * Response data payload for download_fbs_invoices
+ */
+export type DownloadFbsInvoicesResponseData = DownloadFbsInvoicesResponseDataItem[];
 /**
  * Response payload for download_fbs_invoices
  *
@@ -387,6 +456,10 @@ export interface GenerateFbsInvoicesResult {
    * Indicate error details if one element hit error. Empty if no error happened.
    */
   fail_message?: string;
+  download_part?: number;
+  file_name?: string;
+  is_split?: boolean;
+  status?: string;
 }
 /**
  * Response data payload for generate_fbs_invoices
@@ -397,6 +470,7 @@ export interface GenerateFbsInvoicesResponseData {
    */
   error_msg?: string;
   result_list?: GenerateFbsInvoicesResult[];
+  timestamp?: string;
 }
 /**
  * Response payload for generate_fbs_invoices
@@ -663,6 +737,7 @@ export interface GetBookingListResponseData {
    */
   more?: boolean;
   booking_list?: GetBookingListBooking[];
+  next_cursor?: string;
 }
 /**
  * Response payload for get_booking_list
@@ -723,6 +798,8 @@ export interface GetBuyerInvoiceInfoAddressBreakdown {
    * - only has value when invoice_type is personal- Buyer address in format "detailed_address, town, district, state, postcode, additional_info" for all regions--- for TH: leave the 'additional_info' as empty
    */
   full_address?: string;
+  barangay?: string;
+  district?: string;
 }
 /**
  * GetBuyerInvoiceInfoCompanyAddressBreakdown sub-interface for GetBuyerInvoiceInfoInvoiceDetail
@@ -764,6 +841,8 @@ export interface GetBuyerInvoiceInfoCompanyAddressBreakdown {
    * Concatenation of company address breakdown- only has value when invoice_type is company
    */
   company_full_address?: string;
+  company_barangay?: string;
+  company_province?: string;
 }
 /**
  * GetBuyerInvoiceInfoHouseholdAddressBreakdown sub-interface for GetBuyerInvoiceInfoInvoiceDetail
@@ -890,6 +969,8 @@ export interface GetBuyerInvoiceInfoInvoiceDetail {
    * National ID information provided by the buyer.- Only return value when invoice_type is personal- VN only
    */
   national_id?: string;
+  title?: string;
+  company_phone_number?: string;
 }
 /**
  * GetBuyerInvoiceInfoInvoiceInfo sub-interface for GetBuyerInvoiceInfoResponse
@@ -1019,6 +1100,8 @@ export interface GetFbsInvoicesResultResult {
    * Represents the current status of the request
    */
   status?: string;
+  is_split?: boolean;
+  download_part?: number;
 }
 /**
  * Response data payload for get_fbs_invoices_result
@@ -1029,6 +1112,7 @@ export interface GetFbsInvoicesResultResponseData {
    */
   error_msg?: string;
   result_list?: GetFbsInvoicesResultResult[];
+  timestamp?: string;
 }
 /**
  * Response payload for get_fbs_invoices_result
@@ -1161,6 +1245,39 @@ export interface GetOrderDetailPromotion {
   promotion_id?: number;
 }
 /**
+ * GetOrderDetailItemReplacedInfo sub-interface for GetOrderDetailItem
+ */
+export interface GetOrderDetailItemReplacedInfo {
+  /**
+   * The item_id of the original item that was replaced.
+   */
+  original_item_id?: number;
+  /**
+   * The item name of the original item that was replaced.
+   */
+  original_item_name?: string;
+  /**
+   * The item SKU (parent SKU) of the original item that was replaced.
+   */
+  original_item_sku?: string;
+  /**
+   * The model_id of the original item that was replaced.
+   */
+  original_model_id?: number;
+  /**
+   * The model name of the original item that was replaced.
+   */
+  original_model_name?: string;
+  /**
+   * The model SKU of the original item that was replaced.
+   */
+  original_model_sku?: string;
+  /**
+   * The quantity of the original item model purchased by the buyer in the order that was replaced.
+   */
+  original_model_quantity_purchased?: number;
+}
+/**
  * GetOrderDetailItem sub-interface for GetOrderDetailOrder
  */
 export interface GetOrderDetailItem {
@@ -1259,7 +1376,7 @@ export interface GetOrderDetailItem {
   /**
    * The fulfilment warehouse ID(s) of the items in the order. (Multi-Warehouse sellers only)
    */
-  product_location_id?: string;
+  product_location_id?: string[];
   /**
    * To indicate if this item is prescription item. Only for PH, TH, ID, MY local shop.
    */
@@ -1305,6 +1422,10 @@ export interface GetOrderDetailItem {
    * IMEI (International Mobile Equipment Identity) assigned to the item. Only for certain FBS shops.  If item does not have IMEl or IMEl parcel is not yet outbound from warehouse, return empty.
    */
   imei_list?: string[];
+  /**
+   * Information about the original (out-of-stock) item that this item replaced. Only returned for items introduced as a replacement through v2.order.modify_order, i.e. on the new order after a completed item replacement.
+   */
+  item_replaced_info?: GetOrderDetailItemReplacedInfo;
 }
 /**
  * GetOrderDetail_GetOrderDetailItem sub-interface for GetOrderDetailPackage
@@ -1383,6 +1504,7 @@ export interface GetOrderDetailPackage {
    * [Only for TW 30029 channel] This field indicate the sorting group value of the package. This field is only available for logistics_channel_id = 30029 and after the package has been arranged for shipment.
    */
   sorting_group?: string;
+  parcel_chargeable_weight_gram?: number;
 }
 /**
  * GetOrderDetailInvoiceData sub-interface for GetOrderDetailOrder
@@ -1698,6 +1820,31 @@ export interface GetOrderDetailOrder {
    * Indicates that this order is a refundable sample  order. Applicable values:0 = Order is not a refundable sample order1 = Order is a refundable sample order
    */
   affiliate_sample_type?: number;
+  /**
+   * Return by default. Indicates whether an item replacement (v2.order.modify_order) is still in progress for this order. If true, the order is frozen and the seller cannot act on it until the modification completes.
+   */
+  is_modifying?: boolean;
+  /**
+   * Return by default. Indicates whether this order is eligible for item replacement via v2.order.modify_order. Only instant mart orders can be true; always false for other orders.
+   */
+  item_replacement_enabled?: boolean;
+  /**
+   * The original order_sn that this order replaced after a completed item replacement. Only returned when the queried order_sn is the new order created by item replacement (see v2.order.modify_order).
+   */
+  old_order_sn?: string;
+}
+/**
+ * GetOrderDetailFail sub-interface for GetOrderDetailResponseData
+ */
+export interface GetOrderDetailFail {
+  /**
+   * The order_sn from the request that cannot be returned.
+   */
+  order_sn?: string;
+  /**
+   * The reason why this order_sn cannot be returned. If the order has been replaced after a completed item replacement, the message contains the new order_sn to use instead.
+   */
+  failed_reason?: string;
 }
 /**
  * GetOrderDetailResponseData sub-interface for GetOrderDetailResponse
@@ -1707,6 +1854,10 @@ export interface GetOrderDetailResponseData {
    * The list of orders.
    */
   order_list?: GetOrderDetailOrder[];
+  /**
+   * The list of order_sn that cannot be returned, with the reason. Currently used when an order_sn has been replaced by a new order after a completed item replacement (v2.order.modify_order): the old order_sn is returned here instead of in order_list, and the new order_sn is given in failed_reason. Only returned when there is at least one failed order_sn.
+   */
+  fail_list?: GetOrderDetailFail[];
 }
 /**
  * Response payload for get_order_detail
@@ -1831,6 +1982,31 @@ export interface GetPackageDetailComponent {
   mapping_type?: MappingType | (string & {}) | number;
 }
 /**
+ * GetPackageDetailItemReplacedInfo sub-interface for GetPackageDetailItem
+ */
+export interface GetPackageDetailItemReplacedInfo {
+  /**
+   * Shopee's unique identifier for the original item that was replaced.
+   */
+  original_item_id?: number;
+  /**
+   * The SKU of the original item that was replaced.
+   */
+  original_item_sku?: string;
+  /**
+   * Shopee's unique identifier for the model of the original item that was replaced.
+   */
+  original_model_id?: number;
+  /**
+   * The SKU of the model of the original item that was replaced.
+   */
+  original_model_sku?: string;
+  /**
+   * The quantity of the original model that was purchased before the item replacement.
+   */
+  original_model_quantity?: number;
+}
+/**
  * GetPackageDetailItem sub-interface for GetPackageDetailPackage
  */
 export interface GetPackageDetailItem {
@@ -1902,6 +2078,10 @@ export interface GetPackageDetailItem {
    * IMEI (International Mobile Equipment Identity) assigned to the item. Only for certain FBS shops.  If item does not have IMEl or IMEl parcel is not yet outbound from warehouse, return empty.
    */
   imei_list?: string[];
+  /**
+   * The original item information before the item replacement. Only returned if this item was added through item replacement (i.e. it replaced another item in the order).
+   */
+  item_replaced_info?: GetPackageDetailItemReplacedInfo;
 }
 /**
  * GetPackageDetailGeolocation sub-interface for GetPackageDetailRecipientAddress
@@ -2193,6 +2373,10 @@ export interface GetPackageDetailPackage {
    * The pickup start time for this package. Not returned if not applicable.
    */
   pickup_time?: number;
+  /**
+   * Indicates whether item replacement is enabled for the order this package belongs to. If true, items in this package may have been replaced, and the original item details are returned in item_list.item_replaced_info.
+   */
+  item_replacement_enabled?: boolean;
 }
 /**
  * GetPackageDetailResponseData sub-interface for GetPackageDetailResponse
@@ -2458,6 +2642,102 @@ export interface HandlePrescriptionCheckResponseData {
  */
 export type HandlePrescriptionCheckResponse = FetchResponse<HandlePrescriptionCheckResponseData>;
 /**
+ * ModifyOrderPartialCancelItem sub-interface for ModifyOrderRequest
+ */
+export interface ModifyOrderPartialCancelItem {
+  /**
+   * Shopee's unique identifier for an item.
+   */
+  item_id: number;
+  /**
+   * ID of the model that belongs to the same item.
+   */
+  model_id: number;
+  /**
+   * The identify of order item.
+   */
+  order_item_id?: number;
+  /**
+   * The identify of product promotion.
+   */
+  promotion_group_id?: number;
+}
+/**
+ * ModifyOrderReplaceItem sub-interface for ModifyOrderRequest
+ */
+export interface ModifyOrderReplaceItem {
+  /**
+   * Shopee's unique identifier for an item.
+   */
+  item_id: number;
+  /**
+   * ID of the model that belongs to the same item.
+   */
+  model_id: number;
+  /**
+   * The identify of order item.
+   */
+  order_item_id?: number;
+  /**
+   * The identify of product promotion.
+   */
+  promotion_group_id?: number;
+  /**
+   * The item id of the new item.
+   */
+  replacement_item_id: number;
+  /**
+   * The model id of the new item.
+   */
+  replacement_model_id: number;
+  /**
+   * The quantity of the new item.
+   */
+  replacement_quantity: number;
+}
+/**
+ * Request parameters for modify_order
+ *
+ * Use this API to modify orders. You may replace items or remove items.
+ */
+export interface ModifyOrderRequest {
+  /**
+   * Shopee's unique identifier for an order.
+   */
+  order_sn: string;
+  /**
+   * The list of items to be cancelled from an order. You may not remove all items from an order using this API
+   */
+  partial_cancel_item_list?: ModifyOrderPartialCancelItem[];
+  /**
+   * The list of items to be replaced from the order.
+   */
+  replace_item_list: ModifyOrderReplaceItem[];
+}
+/**
+ * Response data payload for modify_order
+ */
+export interface ModifyOrderResponseData {
+  /**
+   * The update time of the modification.
+   */
+  update_time?: number;
+  /**
+   * The status of the modification.
+   */
+  is_modifying?: boolean;
+  /**
+   * The new order SN after the modification, if completed.
+   */
+  new_order_sn?: string;
+}
+/**
+ * Response payload for modify_order
+ *
+ * Use this API to modify orders. You may replace items or remove items.
+ */
+export type ModifyOrderResponse = FetchResponse<ModifyOrderResponseData>;
+/**
  * SearchPackageListFilter sub-interface for SearchPackageListRequest
  */
 export interface SearchPackageListFilter {
@@ -2598,6 +2878,7 @@ export interface SearchPackageList_SearchPackageListSort {
    * As same as request param
    */
   is_asc?: boolean;
+  ascending?: boolean;
 }
 /**
  * SearchPackageListResponseData sub-interface for SearchPackageListResponse

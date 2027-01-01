@@ -873,6 +873,7 @@ export interface GetAddressListAddress {
    * The flag of shop address.Available values: DEFAULT_ADDRESS, PICK_UP_ADDRESS, RETURN_ADDRESS, INBOUND_PICKUP_ADDRESS.
    */
   address_type?: GetAddressListResponseResponseAddressListAddressType | (string & {}) | number;
+  vn_data_version?: string;
 }
 /**
  * GetAddressListResponseData sub-interface for GetAddressListResponse
@@ -1104,7 +1105,7 @@ export interface GetBookingShippingDocumentDataInfoShippingDocumentInfo {
  * GetBookingShippingDocumentDataInfoResponseData sub-interface for GetBookingShippingDocumentDataInfoResponse
  */
 export interface GetBookingShippingDocumentDataInfoResponseData {
-  recipient_address_info?: GetBookingShippingDocumentDataInfo_GetBookingShippingDocumentDataInfoRecipientAddressInfo;
+  recipient_address_info?: GetBookingShippingDocumentDataInfo_GetBookingShippingDocumentDataInfoRecipientAddressInfo[];
   shipping_document_info?: GetBookingShippingDocumentDataInfoShippingDocumentInfo;
 }
 /**
@@ -1374,6 +1375,7 @@ export interface GetBookingShippingParameterResponseData {
    * Logistics information for pickup mode booking.
    */
   pickup?: GetBookingShippingParameterPickup;
+  dropoff?: any;
 }
 /**
  * Response payload for get_booking_shipping_parameter
@@ -1541,6 +1543,8 @@ export interface GetChannelListLogisticsCapability {
    * Indicate If it's a Seller logistics channel, if it's a Seller logistics channel will return true, otherwise it will return false.
    */
   seller_logistics?: boolean;
+  direct_delivery?: boolean;
+  spx_instant?: boolean;
 }
 /**
  * GetChannelListPreparationTimeLimit sub-interface for GetChannelListAutoCallDriverSetting
@@ -1588,6 +1592,17 @@ export interface GetChannelListChannelRelationRule {
    * Channels that must be disabled before or while disabling this parent channel.
    */
   related_dependent_block_channels?: number[];
+  related_disabled_channels?: number[];
+}
+/**
+ * GetChannelListItemMinDimension sub-interface for GetChannelListLogisticsChannel
+ */
+export interface GetChannelListItemMinDimension {
+  dimension_sum?: number;
+  height?: number;
+  length?: number;
+  unit?: string;
+  width?: number;
 }
 /**
  * GetChannelListLogisticsChannel sub-interface for GetChannelListResponseData
@@ -1677,7 +1692,10 @@ export interface GetChannelListLogisticsChannel {
   /**
    * Indicate the related rules & channels of this logistic channel.
    */
-  channel_relation_rules?: GetChannelListChannelRelationRule[];
+  channel_relation_rules?: GetChannelListChannelRelationRule;
+  item_min_dimension?: GetChannelListItemMinDimension;
+  support_direct?: boolean;
+  support_pre_order?: boolean;
 }
 /**
  * GetChannelListResponseData sub-interface for GetChannelListResponse
@@ -2376,6 +2394,7 @@ export interface GetOperatingHourRestrictionsRegularOperatingHourRestriction {
    * The restrictions specific to each day
    */
   working_day_config?: GetOperatingHourRestrictionsWorkingDayConfig;
+  minimum_working_days?: number;
 }
 /**
  * GetOperatingHourRestrictionsInstantOperatingHourRestriction sub-interface for GetOperatingHourRestrictionsResponseData
@@ -2389,6 +2408,7 @@ export interface GetOperatingHourRestrictionsInstantOperatingHourRestriction {
    * The restrictions specific to each day
    */
   working_day_config?: GetOperatingHourRestrictionsWorkingDayConfig;
+  minimum_working_days?: number;
 }
 /**
  * GetOperatingHourRestrictionsSpecialDay sub-interface for GetOperatingHourRestrictionsSpecialOperatingHourRestriction
@@ -2840,10 +2860,34 @@ export interface GetOperatingHoursRepsonse {
   instant_order_cutoff_time_buffer_list?: GetOperatingHoursInstantOrderCutoffTimeBuffer[];
 }
 /**
- * Response data payload for get_operating_hours
+ * GetOperatingHours_GetOperatingHoursSpecialOperatingHour sub-interface for GetOperatingHoursResponseData
+ */
+export interface GetOperatingHours_GetOperatingHoursSpecialOperatingHour {
+  end_date?: string;
+  name?: string;
+  start_date?: string;
+}
+/**
+ * GetOperatingHours_GetOperatingHoursShopCollectionOperatingHour sub-interface for GetOperatingHoursResponseData
+ */
+export interface GetOperatingHours_GetOperatingHoursShopCollectionOperatingHour {
+  friday?: GetOperatingHoursFriday;
+  monday?: GetOperatingHoursMonday;
+  saturday?: GetOperatingHoursSaturday;
+  sunday?: GetOperatingHoursSunday;
+  thursday?: GetOperatingHoursThursday;
+  tuesday?: GetOperatingHoursTuesday;
+  wednesday?: GetOperatingHoursWednesday;
+}
+/**
+ * GetOperatingHoursResponseData sub-interface for GetOperatingHoursResponse
  */
 export interface GetOperatingHoursResponseData {
-  repsonse?: GetOperatingHoursRepsonse;
+  regular_operating_hour?: any;
+  instant_operating_hour?: GetOperatingHoursInstantOperatingHour;
+  instant_order_cutoff_time_buffer_list?: GetOperatingHoursInstantOrderCutoffTimeBuffer[];
+  special_operating_hour?: GetOperatingHours_GetOperatingHoursSpecialOperatingHour;
+  shop_collection_operating_hour?: GetOperatingHours_GetOperatingHoursShopCollectionOperatingHour;
 }
 /**
  * Response payload for get_operating_hours
@@ -3055,7 +3099,7 @@ export interface GetShippingDocumentDataInfoThirdPartyLogisticInfo {
   /**
    * The purchase_time of the store.
    */
-  purchase_time?: string;
+  purchase_time?: number;
   /**
    * The return_time of the store.
    */
@@ -3203,7 +3247,7 @@ export interface GetShippingDocumentDataInfoThirdPartyLogisticInfo {
   /**
    * Use this field to indicate the service type.
    */
-  is_cod_bool?: string;
+  is_cod_bool?: boolean;
   /**
    * Use this field to indicate the receiver name.
    */
@@ -3292,6 +3336,9 @@ export interface GetShippingDocumentDataInfoThirdPartyLogisticInfo {
    * [Only for TW channel:30017] The time buyer prefers to receive the packages.
    */
   buyer_prefer_delivery_time?: GetShippingDocumentDataInfoBuyerPreferDeliveryTime;
+  lmhub_station_code?: string;
+  lmhub_station_name?: string;
+  order_no?: string;
 }
 /**
  * GetShippingDocumentDataInfoSpxReceiveStation sub-interface for GetShippingDocumentDataInfoShippingDocumentInfo
@@ -3511,7 +3558,7 @@ export interface GetShippingDocumentDataInfoShippingDocumentInfo {
  * GetShippingDocumentDataInfoResponseData sub-interface for GetShippingDocumentDataInfoResponse
  */
 export interface GetShippingDocumentDataInfoResponseData {
-  recipient_address_info?: GetShippingDocumentDataInfo_GetShippingDocumentDataInfoRecipientAddressInfo;
+  recipient_address_info?: GetShippingDocumentDataInfo_GetShippingDocumentDataInfoRecipientAddressInfo[];
   shipping_document_info?: GetShippingDocumentDataInfoShippingDocumentInfo;
 }
 /**
@@ -4517,7 +4564,9 @@ export interface ShipOrderRequest {
 /**
  * Response data payload for ship_order
  */
-export type ShipOrderResponseData = Record<string, never>;
+export interface ShipOrderResponseData {
+  warning?: string;
+}
 /**
  * Response payload for ship_order
  *
@@ -4632,6 +4681,13 @@ export interface UpdateChannelUnsupportWarehouse {
   warehouse_name?: string;
 }
 /**
+ * UpdateChannelUnsupportedWarehouseAddresse sub-interface for UpdateChannelUpdatedChannel
+ */
+export interface UpdateChannelUnsupportedWarehouseAddresse {
+  warehouse_id?: number;
+  warehouse_name?: string;
+}
+/**
  * UpdateChannelUpdatedChannel sub-interface for UpdateChannelResponseData
  */
 export interface UpdateChannelUpdatedChannel {
@@ -4647,6 +4703,7 @@ export interface UpdateChannelUpdatedChannel {
    * List details of unsupported warehouses
    */
   unsupport_warehouse?: UpdateChannelUnsupportWarehouse[];
+  unsupported_warehouse_addresses?: UpdateChannelUnsupportedWarehouseAddresse[];
 }
 /**
  * UpdateChannelResponseData sub-interface for UpdateChannelResponse
@@ -5104,7 +5161,7 @@ export interface UpdateShippingOrderPickup {
   /**
    * The pickup time id. Retrieved from get_shipping_parameter.
    */
-  pickup_time_id: string;
+  pickup_time_id?: string;
 }
 /**
  * Request parameters for update_shipping_order

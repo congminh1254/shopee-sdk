@@ -207,7 +207,7 @@ describe("OrderManager", () => {
                   image_info: {
                     image_url: "https://example.com/image.jpg",
                   },
-                  product_location_id: "LOC001",
+                  product_location_id: ["LOC001"],
                   is_prescription_item: false,
                   is_b2c_owned_item: false,
                 },
@@ -1038,10 +1038,12 @@ describe("OrderManager", () => {
         request_id: "test-request-id",
         error: "",
         message: "",
-        response: {
-          request_id: 123,
-          file_link: "https://example.com/invoice.pdf",
-        },
+        response: [
+          {
+            request_id: 123,
+            file_link: "https://example.com/invoice.pdf",
+          },
+        ],
       };
 
       mockShopeeFetch.mockResolvedValue(mockResponse);

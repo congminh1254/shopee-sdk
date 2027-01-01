@@ -512,7 +512,7 @@ describe("LiveStreamManager (Generated Tests)", () => {
             shop_id: 1,
             name: "test",
             image_url: "https://cf.shopee.sg/file/id-11134104-7r98o-m9pjrv63z8lxe7",
-            item_no: "1",
+            item_no: 1,
             price: {
               currency: "SGD",
               current_price: 100,

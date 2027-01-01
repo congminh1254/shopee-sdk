@@ -47,6 +47,11 @@
       "solution": null
     },
     {
+      "name": "returns.return_not_found",
+      "description": "Return not found",
+      "solution": null
+    },
+    {
       "name": "error_data",
       "description": "parse data failed",
       "solution": null
@@ -288,144 +293,144 @@
   "params": {
     "request_params": [
       {
-        "name": "return_sn",
+        "description": "<p>The serial number of return.</p>",
+        "key": "PcZdQxw",
         "limits": "",
+        "name": "return_sn",
         "required": "True",
         "sample": "24112301K66SQXM",
-        "type": "string",
-        "description": "<p>The serial number of return.</p>",
-        "key": "PcZdQxw"
+        "type": "string"
       }
     ],
     "response_params": [
       {
-        "sample": "openapi-e3e3e7f32a7c6d903377b902ac7e7a00:01000237d706e07e:0000004e4d5c1f2f",
-        "type": "string",
-        "name": "request_id",
         "description": "<p>The identifier for an API request for error tracking</p>",
-        "key": "EkjyKas"
+        "key": "EkjyKas",
+        "name": "request_id",
+        "sample": "openapi-e3e3e7f32a7c6d903377b902ac7e7a00:01000237d706e07e:0000004e4d5c1f2f",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "error",
         "description": "<p>Indicate error type if hit error. Empty if no error happened.</p>",
-        "key": "NXmkDMY"
+        "key": "NXmkDMY",
+        "name": "error",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "type": "string",
-        "name": "message",
         "description": "<p>Indicate error details if hit error. Empty if no error happened.</p>",
-        "key": "Ketkas"
+        "key": "Ketkas",
+        "name": "message",
+        "sample": "",
+        "type": "string"
       },
       {
-        "sample": "",
-        "description": "<p>Detail informations you are querying.<br /></p>",
-        "type": "object",
-        "name": "response",
-        "key": "krPQwTK",
         "children": [
           {
-            "description": "<p>The dispute_reason and associated evidence list.<br /></p>",
-            "name": "dispute_reason_list",
-            "sample": "",
-            "type": "object[]",
-            "required": null,
-            "key": "frrnBBJ",
             "children": [
               {
                 "description": "<p>The dispute_reason for one specific case. See Data Definition - DisputeReason.<br /></p>",
+                "key": "GSTfPsx",
                 "name": "dispute_reason",
-                "sample": "50",
-                "type": "string",
                 "required": null,
-                "key": "GSTfPsx"
+                "sample": "50",
+                "type": "number"
               },
               {
                 "description": "<p>Indicate the importance of uploading required proof.<br /></p>",
+                "key": "YJwyGbH",
                 "name": "dispute_requirement",
-                "sample": "Regarding to your refund request, Shopee would like to request more information as follows :",
-                "type": "string",
                 "required": null,
-                "key": "YJwyGbH"
+                "sample": "Regarding to your refund request, Shopee would like to request more information as follows :",
+                "type": "string"
               },
               {
-                "description": "<p>The URL of sample evidence to upload.<br /></p>",
-                "name": "sample_evidence",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "KbQTbiM",
                 "children": [
                   {
                     "description": "<p>The type of sample evidence. Applicable value:&nbsp;</p><p>- 1: Image</p>",
+                    "key": "PbPdkab",
                     "name": "type",
-                    "sample": "1",
-                    "type": "int32",
                     "required": null,
-                    "key": "PbPdkab"
+                    "sample": "1",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The link of sample evidence.</p>",
+                    "key": "fjmdAJe",
                     "name": "url",
-                    "sample": "https://fileproxy.scsusercontent.com/api/v2/files/c2hvcGVlLWRyYzAx/bf10d801_e9c9e5473d3345d08671a8cc3bc1a6de.jpg",
-                    "type": "string",
                     "required": null,
-                    "key": "fjmdAJe"
+                    "sample": "https://fileproxy.scsusercontent.com/api/v2/files/c2hvcGVlLWRyYzAx/bf10d801_e9c9e5473d3345d08671a8cc3bc1a6de.jpg",
+                    "type": "string"
                   },
                   {
                     "description": "<p>The link of the thumbnail of sample evidence.</p>",
+                    "key": "sSZcetn",
                     "name": "thumbnail",
-                    "sample": "https://fileproxy.scsusercontent.com/api/v2/files/c2hvcGVlLWRyYzAx/bf10d801_e9c9e5473d3345d08671a8cc3bc1a6de_tn.jpg",
-                    "type": "string",
                     "required": null,
-                    "key": "sSZcetn"
+                    "sample": "https://fileproxy.scsusercontent.com/api/v2/files/c2hvcGVlLWRyYzAx/bf10d801_e9c9e5473d3345d08671a8cc3bc1a6de_tn.jpg",
+                    "type": "string"
                   }
-                ]
+                ],
+                "description": "<p>The URL of sample evidence to upload.<br /></p>",
+                "key": "KbQTbiM",
+                "name": "sample_evidence",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               },
               {
-                "description": "<p>The associated evidence module list for current dispute reason.</p>",
-                "name": "evidence_module_list",
-                "sample": "",
-                "type": "object[]",
-                "required": null,
-                "key": "PEtfWFC",
                 "children": [
                   {
                     "description": "<p>The index of current evidence module.</p>",
+                    "key": "tcjCXMG",
                     "name": "module_index",
-                    "sample": "1",
-                    "type": "int32",
                     "required": null,
-                    "key": "tcjCXMG"
+                    "sample": "1",
+                    "type": "int32"
                   },
                   {
                     "description": "<p>The specific requirement of current evidence module.</p>",
+                    "key": "iPJBFEB",
                     "name": "requirement",
-                    "sample": "Photo(s) or Video of unboxing the returned parcel with the consignment note (Airway Bill).",
-                    "type": "string",
                     "required": null,
-                    "key": "iPJBFEB"
+                    "sample": "Photo(s) or Video of unboxing the returned parcel with the consignment note (Airway Bill).",
+                    "type": "string"
                   },
                   {
                     "description": "<p>Indicate if current evidence module is mandatory or not.<br /></p>",
+                    "key": "zynbRxa",
                     "name": "is_required",
-                    "sample": "true",
-                    "type": "boolean",
                     "required": null,
-                    "key": "zynbRxa"
+                    "sample": "true",
+                    "type": "boolean"
                   }
-                ]
+                ],
+                "description": "<p>The associated evidence module list for current dispute reason.</p>",
+                "key": "PEtfWFC",
+                "name": "evidence_module_list",
+                "required": null,
+                "sample": "",
+                "type": "object[]"
               }
-            ]
+            ],
+            "description": "<p>The dispute_reason and associated evidence list.<br /></p>",
+            "key": "frrnBBJ",
+            "name": "dispute_reason_list",
+            "required": null,
+            "sample": "",
+            "type": "object[]"
           }
-        ]
+        ],
+        "description": "<p>Detail informations you are querying.<br /></p>",
+        "key": "krPQwTK",
+        "name": "response",
+        "sample": "",
+        "type": "object"
       }
     ]
   },
   "perm_mtime": 1703843429,
-  "perm_operator": "caixia.tu@shopee.com",
+  "perm_operator": "dongdong.tan@shopee.com",
   "perm_type": 1,
   "perm_upload_file_name": "",
   "priority": 10,
@@ -633,6 +638,10 @@
   "tag": "",
   "test_url": "https://partner.test-stable.shopeemobile.com/api/v2/returns/get_return_dispute_reason",
   "update_log_list": [
+    {
+      "date": "2026-12-23",
+      "content": "Platform bulk update (API–Documentation Mismatch)"
+    },
     {
       "date": "2026-04-27",
       "content": "Updated TYPE of dispute_reason from int32 to STRING based on Guanlin's feedback"
